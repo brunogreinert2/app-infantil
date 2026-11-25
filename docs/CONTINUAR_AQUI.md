@@ -275,7 +275,7 @@ pedido do Bruno; na tela, as abas da estante ficam à vista sem nenhuma marcada.
   diz «Este navegador não deixou baixar o português agora» (PUBLICADO na
   0.19.1, master `29b3977`, Actions 45659307830 com sucesso), e quando aceita, espera o download e troca o botão sozinha.
   A Calculadora também ganhou aba na fileira do alto da estante (0.19.1).
-- ETAPA 2b (2026-11-25, commit c719ee7, na branch, NÃO publicada): **o Vosk**.
+- ETAPA 2b (2026-11-25), PUBLICADA na 0.20.0 (master `d089173`, Actions 45662963332 com sucesso): **o Vosk**.
   O 🎤 não ligou em nenhum navegador do Bruno (Edge e Safari sem português no
   aparelho; Chrome recusa o install()). Agora o app traz o seu reconhecedor:
   `src/geradores/vozNoAparelho.ts` + pacote `vosk-browser` (Apache 2.0) + modelo
@@ -288,8 +288,10 @@ pedido do Bruno; na tela, as abas da estante ficam à vista sem nenhuma marcada.
   erra num lugar; a tela fica com o primeiro texto que forma conta. Testado no
   navegador embutido com microfone falso tocando a voz Maria do Windows:
   7 × 8 = 56, 342 − 100 = 242, 10 ÷ 3 = 3,333333…; parar sem falar e microfone
-  negado dão aviso. FALTA: publicar e o Bruno testar com a voz dele e das
-  crianças (voz de criança é o caso difícil), e ver no celular.
+  negado dão aviso. O BRUNO TESTOU com a voz dele no Chrome (localhost):
+  «funcionou direitinho», e quando não entende, diz que não entendeu. No ar,
+  o modelo vem sem Content-Encoding (chega inteiro) e o «Ligar a voz» leva ~7 s
+  no navegador embutido. FALTA: a voz das crianças (o caso difícil) e o celular.
 
 **Atualização 2026-11-23 (matemática da oficina):** dois arquivos novos na
 mesma pasta. `9 · Matemática nova — o que conferir` (Google Doc, id
