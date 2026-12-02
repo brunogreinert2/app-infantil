@@ -111,3 +111,19 @@ export async function gravarSenha(senha: string, dica?: string): Promise<void> {
 export async function apagarSenha(): Promise<void> {
   await armazenamento.remover(CHAVE_SENHA);
 }
+
+// Porta aberta (pedido do Bruno, 2026-12-02: «bota uma opção de tirar a trava
+// parental, eu to ficando perito na tabuada»). Ligada nos Ajustes, a área dos
+// adultos abre sem conta nem senha NESTE aparelho — o celular do professor,
+// que não fica na mão das crianças. Desligada (o padrão), volta a porta de
+// sempre.
+export const CHAVE_PORTA_ABERTA = 'adultos:portaAberta';
+
+export async function portaAberta(): Promise<boolean> {
+  return (await armazenamento.obter<unknown>(CHAVE_PORTA_ABERTA)) === true;
+}
+
+export async function definirPortaAberta(aberta: boolean): Promise<void> {
+  if (aberta) await armazenamento.definir(CHAVE_PORTA_ABERTA, true);
+  else await armazenamento.remover(CHAVE_PORTA_ABERTA);
+}
