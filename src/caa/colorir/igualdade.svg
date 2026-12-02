@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-sapato-de-cima" class="colorir-alvo" data-parte="1" aria-label="sapato de cima" fill="#ffffff" d="M18 16Q24 16 30 20Q34 22 38 18L45 13Q51 23 62 28L76 32Q84 34 84 43H17V22Q17 16 18 16Z"/>
+  <path id="regiao-sapato-de-baixo" class="colorir-alvo" data-parte="1" aria-label="sapato de baixo" fill="#ffffff" d="M18 59Q24 59 30 63Q34 65 38 61L45 56Q51 66 62 71L76 75Q84 77 84 86H17V65Q17 59 18 59Z"/>
+</svg>

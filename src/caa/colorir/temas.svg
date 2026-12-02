@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-quadro-do-circulo" class="colorir-alvo" data-parte="1" aria-label="quadro do círculo" fill="#ffffff" d="M18 13H40Q45 13 45 18V40Q45 45 40 45H18Q13 45 13 40V18Q13 13 18 13ZM23 29C23 32.314 25.686 35 29 35C32.314 35 35 32.314 35 29C35 25.686 32.314 23 29 23C25.686 23 23 25.686 23 29Z"/>
+  <path id="regiao-quadro-do-triangulo" class="colorir-alvo" data-parte="1" aria-label="quadro do triângulo" fill="#ffffff" d="M60 13H82Q87 13 87 18V40Q87 45 82 45H60Q55 45 55 40V18Q55 13 60 13ZM71 21 63 35H79Z"/>
+  <path id="regiao-quadro-do-quadrado" class="colorir-alvo" data-parte="1" aria-label="quadro do quadrado" fill="#ffffff" d="M18 55H40Q45 55 45 60V82Q45 87 40 87H18Q13 87 13 82V60Q13 55 18 55ZM25 65Q23 65 23 67V75Q23 77 25 77H33Q35 77 35 75V67Q35 65 33 65Z"/>
+  <path id="regiao-quadro-do-coracao" class="colorir-alvo" data-parte="1" aria-label="quadro do coração" fill="#ffffff" d="M60 55H82Q87 55 87 60V82Q87 87 82 87H60Q55 87 55 82V60Q55 55 60 55ZM71 81C88 71 78 61 71 68C64 61 54 71 71 81Z"/>
+  <path id="regiao-circulo" class="colorir-alvo" data-parte="1" aria-label="círculo" fill="#ffffff" d="M23 29C23 25.686 25.686 23 29 23C32.314 23 35 25.686 35 29C35 32.314 32.314 35 29 35C25.686 35 23 32.314 23 29Z"/>
+  <path id="regiao-triangulo" class="colorir-alvo" data-parte="1" aria-label="triângulo" fill="#ffffff" d="M71 21 79 35H63Z"/>
+  <path id="regiao-quadrado" class="colorir-alvo" data-parte="1" aria-label="quadrado" fill="#ffffff" d="M25 65H33Q35 65 35 67V75Q35 77 33 77H25Q23 77 23 75V67Q23 65 25 65Z"/>
+  <path id="regiao-coracao" class="colorir-alvo" data-parte="1" aria-label="coração" fill="#ffffff" d="M71 81C54 71 64 61 71 68C78 61 88 71 71 81Z"/>
+</svg>

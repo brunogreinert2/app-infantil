@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-corpo" class="colorir-alvo" data-parte="1" aria-label="corpo" fill="#ffffff" d="M9 51C22 30 40 23 57 31Q67 35 74 44V58C59.017 77.665 34.388 82.423 13.251 56.67Q21.484 66.089 34 70Q49 51 34 32Q19 36 9 51ZM48 58Q62 57 65 42Q48 44 48 58Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="cabeça" fill="#ffffff" d="M9 51Q19 36 34 32Q49 51 34 70Q18 65 9 51Z"/>
+  <path id="regiao-cauda" class="colorir-alvo" data-parte="1" aria-label="cauda" fill="#ffffff" d="M74 44 91 31Q88 49 91 70L74 58Z"/>
+  <path id="regiao-nadadeira" class="colorir-alvo" data-parte="1" aria-label="nadadeira" fill="#ffffff" d="M48 58Q48 44 65 42Q62 57 48 58Z"/>
+  <path d="M22.2 48.0 A3.8 3.8 0 1 1 29.8 48.0 A3.8 3.8 0 1 1 22.2 48.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

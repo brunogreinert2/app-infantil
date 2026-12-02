@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pena-esquerda" class="colorir-alvo" data-parte="1" aria-label="pena esquerda" fill="#ffffff" d="M35 59 40.49 62.203 40.307 62.876 28 55 26.803 56.796Q20.078 43.748 21 29L27 32L25 16Q34.756 19.794 40.106 27.113Q30.931 42.726 35 59Z"/>
+  <path id="regiao-pena-central" class="colorir-alvo" data-parte="1" aria-label="pena central" fill="#ffffff" d="M35 59Q30 39 45 20L46 28Q54 14 67 8Q69.43 25.009 60.707 40.05L61 38Q48 45 42 62L47.426 65.101L47 66Z"/>
+  <path id="regiao-pena-direita" class="colorir-alvo" data-parte="1" aria-label="pena direita" fill="#ffffff" d="M42 62Q48 45 61 38L60 45Q73 32 89 32Q83 48 75 51L68 50L70 55Q61 61 49 66Z"/>
+  <path id="regiao-faixa" class="colorir-alvo" data-parte="1" aria-label="faixa" fill="#ffffff" d="M28 55 53 71 47 79 22 64Z"/>
+  <path id="regiao-base" class="colorir-alvo" data-parte="1" aria-label="base" fill="#ffffff" d="M22 64 47 80C39 94 25 94 16 84Q10 74 22 64Z"/>
+</svg>

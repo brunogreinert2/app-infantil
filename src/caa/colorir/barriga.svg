@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-barriga" class="colorir-alvo" data-parte="1" aria-label="barriga" fill="#ffffff" d="M24 78 24.299 80.091Q24.149 80.046 24 80Q19 69 25 57Q32 42 27 25Q50 32 73 25Q67 42 75 57Q81 71 76 80Q75.851 80.046 75.701 80.091L76 78Q50 85 24 78Z"/>
+  <path id="regiao-camiseta" class="colorir-alvo" data-parte="1" aria-label="camiseta" fill="#ffffff" d="M29 9H71L73 25Q50 32 27 25Z"/>
+  <path id="regiao-cos" class="colorir-alvo" data-parte="1" aria-label="cós" fill="#ffffff" d="M24 78Q50 85 76 78L74 92H26Z"/>
+  <path d="M46.4 61.0 A3.6 3.6 0 1 1 53.6 61.0 A3.6 3.6 0 1 1 46.4 61.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

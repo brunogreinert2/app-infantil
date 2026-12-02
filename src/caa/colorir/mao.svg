@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-palma-e-dedos" class="colorir-alvo" data-parte="1" aria-label="palma e dedos" fill="#ffffff" d="M27 51.889V28C27 19 38 18 39 27V16C39 7 51 7 52 16V20C52 10 64 10 65 20V29C65 20 77 20 78 29V62Q78 76.251 69.273 81.776L69 80Q54 85 40 81L39.889 82.337Q30.195 79.793 25 72L12 54C8 45 17 40 23 47Z"/>
+  <path id="regiao-punho" class="colorir-alvo" data-parte="1" aria-label="punho" fill="#ffffff" d="M40 81Q54 85 69 80L71 93H39Z"/>
+</svg>

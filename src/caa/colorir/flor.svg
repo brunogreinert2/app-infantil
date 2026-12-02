@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-caule" class="colorir-alvo" data-parte="1" aria-label="caule" fill="#ffffff" d="M47 80Q45.644 76.779 44 74.19V58.999C46.718 59.447 49.641 58.78 52 56.771V68.72Q50.797 71.131 50 74Q51.02 73.911 52 73.795V87Q52 87.796 51.696 88.531Q51.391 89.266 50.828 89.828Q50.266 90.391 49.531 90.696Q48.796 91 48 91Q47.204 91 46.469 90.696Q45.734 90.391 45.172 89.828Q44.609 89.266 44.304 88.531Q44 87.796 44 87V80.332Q45.458 80.231 47 80Z"/>
+  <path id="regiao-folha-esquerda" class="colorir-alvo" data-parte="1" aria-label="folha esquerda" fill="#ffffff" d="M47 80Q27 83 21 64Q39 61 47 80Z"/>
+  <path id="regiao-folha-direita" class="colorir-alvo" data-parte="1" aria-label="folha direita" fill="#ffffff" d="M50 74Q55 56 76 56Q73 72 50 74Z"/>
+  <path id="regiao-petalas" class="colorir-alvo" data-parte="1" aria-label="pétalas" fill="#ffffff" d="M39 25C32 10 52 4 57 18C70 10 80 27 66 34C79 42 68 58 56 50C52 65 33 60 36 46C20 50 15 31 29 26Q34 24 39 25ZM42 34C42 37.314 44.686 40 48 40C51.314 40 54 37.314 54 34C54 30.686 51.314 28 48 28C44.686 28 42 30.686 42 34Z"/>
+  <path id="regiao-miolo" class="colorir-alvo" data-parte="1" aria-label="miolo" fill="#ffffff" d="M42 34C42 30.686 44.686 28 48 28C51.314 28 54 30.686 54 34C54 37.314 51.314 40 48 40C44.686 40 42 37.314 42 34Z"/>
+</svg>

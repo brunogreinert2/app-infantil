@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-apoio-menor" class="colorir-alvo" data-parte="1" aria-label="apoio menor" fill="#ffffff" d="M36 71H65V86H36Z"/>
+  <path id="regiao-apoio-maior" class="colorir-alvo" data-parte="1" aria-label="apoio maior" fill="#ffffff" d="M65 57H94V86H65Z"/>
+  <path id="regiao-cabeca-esquerda" class="colorir-alvo" data-parte="1" aria-label="cabeça esquerda" fill="#ffffff" d="M12 22C12 17.582 15.582 14 20 14C24.418 14 28 17.582 28 22C28 26.418 24.418 30 20 30C15.582 30 12 26.418 12 22Z"/>
+  <path id="regiao-corpo-esquerda" class="colorir-alvo" data-parte="1" aria-label="corpo esquerda" fill="#ffffff" d="M17 35H23Q29 35 29 41V79Q29 85 23 85H17Q11 85 11 79V41Q11 35 17 35Z"/>
+  <path id="regiao-cabeca-centro" class="colorir-alvo" data-parte="1" aria-label="cabeça centro" fill="#ffffff" d="M42 22C42 17.582 45.582 14 50 14C54.418 14 58 17.582 58 22C58 26.418 54.418 30 50 30C45.582 30 42 26.418 42 22Z"/>
+  <path id="regiao-corpo-centro" class="colorir-alvo" data-parte="1" aria-label="corpo centro" fill="#ffffff" d="M47 35H53Q59 35 59 41V65Q59 71 53 71H47Q41 71 41 65V41Q41 35 47 35Z"/>
+  <path id="regiao-cabeca-direita" class="colorir-alvo" data-parte="1" aria-label="cabeça direita" fill="#ffffff" d="M72 22C72 17.582 75.582 14 80 14C84.418 14 88 17.582 88 22C88 26.418 84.418 30 80 30C75.582 30 72 26.418 72 22Z"/>
+  <path id="regiao-corpo-direita" class="colorir-alvo" data-parte="1" aria-label="corpo direita" fill="#ffffff" d="M77 35H83Q89 35 89 41V51Q89 57 83 57H77Q71 57 71 51V41Q71 35 77 35Z"/>
+  <path d="M6 86 H94" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

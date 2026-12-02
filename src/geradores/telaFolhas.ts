@@ -11,6 +11,7 @@ import { barraTopo, el } from '../telas/comum';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
 import { nomesDosGrupos } from './pictogramasFolha';
+import { nomesParaColorir } from '../caa/pictogramasParaColorir';
 import { MODELOS as MODELOS_DE_ROTINA } from './rotina';
 import { NOMES_DAS_PARTES, sugerirPalavras, type ParteDaSequencia } from './sequencia';
 import { obterLivro } from '../conteudo/catalogo';
@@ -187,6 +188,7 @@ async function reduzirParaCalendario(arquivo: File): Promise<{ url: string; aspe
 
 export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => void }): Promise<void> {
   const guardado = (await armazenamento.obter<Guardado>(CHAVE)) ?? { tipo: 'caca', pedidos: {} };
+  const pinturasGuardadas = new Set(await armazenamento.chaves('folhas:pintura:'));
   let tipo: TipoDeFolha = TIPOS.some((t) => t.tipo === guardado.tipo) ? guardado.tipo : 'caca';
   const pedidos: Partial<Record<TipoDeFolha, Pedido>> = guardado.pedidos ?? {};
   let letra: Letra = guardado.letra && guardado.letra in NOMES_DAS_LETRAS ? guardado.letra : 'atkinson';
@@ -266,11 +268,11 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           const indice = previa.childElementCount;
           // para pintar, a folha é refeita com as CASAS ligadas (o dia do
           // calendário, a casa do sudoku, a letra do caça-palavras viram região)
-          const fonte = () => ({
-            svg: folhaParaPintar(comCasas(() => fazerFolhas(pedido(), letra)).folhas[indice]?.svg ?? f.svg).svg,
-            titulo: f.titulo,
-            chave: chaveDaPintura(codigoAtual, indice, semear(f.svg)),
-          });
+          const chaveAnterior = chaveDaPintura(codigoAtual, indice, semear(f.svg));
+          const fonte = (usarArteNova = true) => {
+            const arte = folhaParaPintar(comCasas(() => fazerFolhas(pedido(), letra)).folhas[indice]?.svg ?? f.svg, usarArteNova);
+            return { svg: arte.svg, titulo: f.titulo, chave: arte.figurasNovas ? chaveAnterior + ':pictogramas-v1' : chaveAnterior };
+          };
           const voltarParaCa = { perfis: nav.voltar, voltar: () => void montarTelaFolhas(raiz, nav) };
           const fazer = el('div', 'folhas-fazer');
           fazer.append(
@@ -283,6 +285,9 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
               void montarTelaQuebraCabeca(raiz, fonte(), '', voltarParaCa);
             }),
           );
+          if (pinturasGuardadas.has(chaveAnterior) && fonte().chave !== chaveAnterior) {
+            fazer.append(botao('Continuar pintura anterior', () => void montarTelaColorir(raiz, fonte(false), '', voltarParaCa)));
+          }
           // caça-palavras, cruzadinha, sudoku, labirinto, contas e memória: também se JOGAM na tela
           // só na primeira folha do aluno (a memória tem várias folhas de cartas e o verso)
           const jogavel = !ehDoProfessor(f) && indice === 0 ? jogoDoPedido(pedido()) : undefined;
@@ -755,8 +760,18 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
       }
       case 'pictogramas': {
         campos.appendChild(
-          rotulado('Qual folha?', lista(opcoes(NOMES_DOS_PICTOGRAMAS_DA_FOLHA), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))),
+          rotulado('Qual folha?', lista(opcoes(NOMES_DOS_PICTOGRAMAS_DA_FOLHA), p.modelo, (v) => {
+            if (v === 'colorir') p.folha = 'arvore';
+            else if (p.modelo === 'colorir') p.folha = 'todos';
+            p.modelo = v;
+            desenharCampos();
+            atualizar(true);
+          })),
         );
+        if (p.modelo === 'colorir') {
+          campos.appendChild(rotulado('Qual desenho?', lista(opcoes(nomesParaColorir), p.folha, (v) => ((p.folha = v), atualizar(true)))));
+          break;
+        }
         const grupos = nomesDosGrupos();
         campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
         campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));

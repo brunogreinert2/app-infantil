@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-casca" class="colorir-alvo" data-parte="1" aria-label="casca" fill="#ffffff" d="M20.433 26.403 29.919 22.45 32 28C36 49 56 64 77 62Q85 61 90 57L92 64C79 81 59 86 40 78C20 69 11 48 20 29L20.433 26.403Z"/>
+  <path id="regiao-cabinho" class="colorir-alvo" data-parte="1" aria-label="cabinho" fill="#ffffff" d="M19 27 13 14 24 9 31 22 19 27Z"/>
+  <path d="M26 45 Q37 69 63 71" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

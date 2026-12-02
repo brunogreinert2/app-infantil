@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-agua" class="colorir-alvo" data-parte="1" aria-label="água" fill="#ffffff" d="M31 10H62C45 21 53 27 70 35C95 46 89 62 73 71Q58 80 54 90H22Q29 77 49 68C69 59 71 50 47 42C26 35 16 24 31 10Z"/>
+  <path d="M38 23 Q40 29 48 31 M49 77 L55 73" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

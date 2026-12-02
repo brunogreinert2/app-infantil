@@ -13,6 +13,8 @@
 // da pintura, e lá as regiões perdem o branco (`fill: none`). Uma forma branca
 // que não fosse região taparia o que a criança pintou embaixo.
 
+import { desenhoParaColorir } from '../caa/pictogramasParaColorir';
+
 /** Formas que viram região: retângulo, círculo, elipse e caminho fechado. */
 const FORMA = /<(rect|circle|ellipse|path)\b([^>]*?)(\/?)>/g;
 
@@ -21,6 +23,7 @@ const atributo = (atributos: string, nome: string): string | undefined =>
 
 /** A forma tem tinta própria que não é branca? Então é desenho, não região. */
 function podeVirarRegiao(tag: string, atributos: string): boolean {
+  if (atributo(atributos, 'data-picto-detalhe') === '1') return false;
   if (/\bclass="[^"]*colorir-alvo/.test(atributos)) return false; // já é
   if (/\sdata-casa="1"/.test(atributos)) return true; // casa de grade: sempre
   const fill = atributo(atributos, 'fill');
@@ -39,7 +42,7 @@ function podeVirarRegiao(tag: string, atributos: string): boolean {
  * A folha pronta para a tela de pintura. Devolve também quantas regiões ela
  * ganhou: zero quer dizer que só dá para desenhar e escrever, não usar o balde.
  */
-export function folhaParaPintar(svgOriginal: string): { svg: string; regioes: number } {
+export function folhaParaPintar(svgOriginal: string, usarArteNova = true) {
   let n = 0;
   // Os desenhos marcados (as figuras das cartas) saem da folha e voltam no
   // FIM, depois das casas: assim a parte do desenho fica por cima da casa da
@@ -92,7 +95,18 @@ export function folhaParaPintar(svgOriginal: string): { svg: string; regioes: nu
   });
   const fim = semCasas.lastIndexOf('</svg>');
   const comCasasNoFim = fim < 0 ? semRepetir : semCasas.slice(0, fim) + casas.join('') + desenhos.join('') + semCasas.slice(fim);
-  return { svg: comCasasNoFim, regioes: n };
+  // O gerador antigo numera primeiro: uma figura nova nunca desloca os ids
+  // das outras casas. Cada ocorrência do símbolo recebe ids próprios.
+  const copias = new Map<string, number>();
+  const svgFinal = comCasasNoFim.replace(/<!--picto:([a-z0-9-]+)-->([\s\S]*?)<!--\/picto-->/g, (_m, chave: string, antiga: string) => {
+    const copia = (copias.get(chave) ?? 0) + 1;
+    const nova = usarArteNova && desenhoParaColorir(chave, copia);
+    if (!nova) return antiga;
+    copias.set(chave, copia);
+    n += (nova.match(/class="colorir-alvo"/g) ?? []).length - (antiga.match(/class="colorir-alvo"/g) ?? []).length;
+    return nova;
+  });
+  return { svg: svgFinal, regioes: n, figurasNovas: copias.size > 0 };
 }
 
 /** Onde guardar a pintura de uma folha: pelo código (mesma folha, mesma pintura). */

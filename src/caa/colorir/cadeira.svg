@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pe-traseiro" class="colorir-alvo" data-parte="1" aria-label="pé traseiro" fill="#ffffff" d="M23 60Q23 63 26 63H35V86Q35 88 33 88H25Q23 88 23 86V60Z"/>
+  <path id="regiao-pe-dianteiro" class="colorir-alvo" data-parte="1" aria-label="pé dianteiro" fill="#ffffff" d="M68 63H77Q80 63 80 60V86Q80 88 78 88H70Q68 88 68 86V63Z"/>
+  <path id="regiao-encosto" class="colorir-alvo" data-parte="1" aria-label="encosto" fill="#ffffff" d="M26 11H36Q40 11 40 15V49H26Q23 49 23 52V55Q22 54 22 52V15Q22 11 26 11Z"/>
+  <path id="regiao-assento" class="colorir-alvo" data-parte="1" aria-label="assento" fill="#ffffff" d="M26 49H77Q80 49 80 52V60Q80 63 77 63H26Q23 63 23 60V52Q23 49 26 49Z"/>
+</svg>

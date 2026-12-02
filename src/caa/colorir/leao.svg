@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-juba" class="colorir-alvo" data-parte="1" aria-label="juba" fill="#ffffff" d="M50 13C57 4 68 7 71 17C82 13 90 21 86 32C98 37 96 48 89 54C98 63 90 74 80 74C81 87 70 93 60 86C53 96 43 94 38 86C27 93 17 85 19 74C7 73 4 63 11 54C2 46 5 36 15 32C11 21 20 13 30 17C34 7 43 6 50 13ZM29 42C23 60 33 75 50 76C67 75 77 60 71 42C74 34 68 28 60 34Q50 30 40 34C33 28 26 32 29 42Z"/>
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M29 42C26 32 33 28 40 34Q50 30 60 34C68 28 74 34 71 42C77 60 67 75 50 76C33 75 23 60 29 42ZM43 55Q45 61 50 63Q55 61 57 55Q50 52 43 55Z"/>
+  <path id="regiao-nariz" class="colorir-alvo" data-parte="1" aria-label="nariz" fill="#ffffff" d="M43 55Q50 52 57 55Q55 61 50 63Q45 61 43 55Z"/>
+  <path d="M36.5 47.0 A3.5 3.5 0 1 1 43.5 47.0 A3.5 3.5 0 1 1 36.5 47.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M56.5 47.0 A3.5 3.5 0 1 1 63.5 47.0 A3.5 3.5 0 1 1 56.5 47.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M50 62 V66 M42 66 Q46 70 50 66 Q54 70 58 66" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

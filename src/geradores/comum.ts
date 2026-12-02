@@ -88,6 +88,11 @@ export function casaD(d: string, cor = 'none'): string {
 /** As casas estão ligadas? (O tabuleiro troca as casas escuras por casas pintáveis.) */
 export const pintando = (): boolean => casasLigadas;
 
+/** A conversão para pintura escolhe a segunda arte depois de montar a folha. */
+export function marcarPictograma(chave: string, desenho: string): string {
+  return casasLigadas ? `<!--picto:${chave}-->${desenho}<!--/picto-->` : desenho;
+}
+
 // ---------------------------------------------------------------------------
 // FOLHA AMPLIADA (pedido do Bruno, 2026-11-20): um liga/desliga a mais, para
 // enxergar melhor — o que já existe continua igual com ele desligado (e o
@@ -309,7 +314,7 @@ export function folha(
   const desenho = op.icone ? PICTOGRAMAS[op.icone] : undefined;
   const icone = desenho
     ? `<g transform="translate(688 64)"><rect width="64" height="64" rx="10" fill="none" stroke="${TINTA}" stroke-width="3"/>` +
-      `<g transform="translate(7 7) scale(0.5)" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="7">${desenho}</g></g>`
+      `<g transform="translate(7 7) scale(0.5)" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="7">${marcarPictograma(op.icone!, desenho)}</g></g>`
     : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1131" data-folha-a4="true" role="img" aria-label="${esc(t)}" stroke-linecap="round" stroke-linejoin="round">
 <title>${esc(t)}</title><desc>${esc(id.descricao.replace('{categoria}', categoria))}</desc>

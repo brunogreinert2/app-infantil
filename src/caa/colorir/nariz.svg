@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-nariz" class="colorir-alvo" data-parte="1" aria-label="nariz" fill="#ffffff" d="M43 11Q51 7 56 13Q56 41 70 56C81 70 71 85 59 81Q54 81 50 77Q43 84 34 81C23 78 22 67 30 56Q42 38 43 11Z"/>
+  <path d="M34 71 Q38 67 42 71 M57 71 Q61 67 66 71" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

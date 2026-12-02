@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-turma" class="colorir-alvo" data-parte="1" aria-label="turma" fill="#ffffff" d="M8 42C8 24.879 21.879 11 39 11C56.121 11 70 24.879 70 42C70 59.121 56.121 73 39 73C21.879 73 8 59.121 8 42Z"/>
+  <path id="regiao-estudante-a-direita" class="colorir-alvo" data-parte="1" aria-label="estudante à direita" fill="#ffffff" d="M76.5 66C76.5 61.858 79.858 58.5 84 58.5C88.142 58.5 91.5 61.858 91.5 66C91.5 70.142 88.142 73.5 84 73.5C79.858 73.5 76.5 70.142 76.5 66Z"/>
+  <path id="regiao-estudante-de-baixo" class="colorir-alvo" data-parte="1" aria-label="estudante de baixo" fill="#ffffff" d="M58.5 84C58.5 79.858 61.858 76.5 66 76.5C70.142 76.5 73.5 79.858 73.5 84C73.5 88.142 70.142 91.5 66 91.5C61.858 91.5 58.5 88.142 58.5 84Z"/>
+  <path d="M21.7 31 A6.3 6.3 0 1 1 34.3 31 A6.3 6.3 0 1 1 21.7 31Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M43.7 31 A6.3 6.3 0 1 1 56.3 31 A6.3 6.3 0 1 1 43.7 31Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M21.7 52 A6.3 6.3 0 1 1 34.3 52 A6.3 6.3 0 1 1 21.7 52Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M43.7 52 A6.3 6.3 0 1 1 56.3 52 A6.3 6.3 0 1 1 43.7 52Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

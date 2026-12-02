@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-orelha" class="colorir-alvo" data-parte="1" aria-label="orelha" fill="#ffffff" d="M26 51C13 26 29 10 47 10C70 7 82 26 78 45C75 59 65 65 58 75Q52 82 50 88C43 98 27 91 28 78Q32 62 26 51ZM35 39Q44 47 45 61C55 57 69 43 59 29C51 19 32 23 35 39Z"/>
+  <path id="regiao-concha" class="colorir-alvo" data-parte="1" aria-label="concha" fill="#ffffff" d="M35 39C32 23 51 19 59 29C69 43 55 57 45 61Q44 47 35 39Z"/>
+</svg>

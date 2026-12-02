@@ -12,6 +12,7 @@ import { CORES_CAA } from '../caa/cores';
 import type { CategoriaCaa } from '../caa/modelo';
 import { conjuntoEssencial } from '../caa/padrao';
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
+import { desenhoParaColorir, nomesParaColorir } from '../caa/pictogramasParaColorir';
 import { TINTA, ampliada, escrever, folhaNua, n } from './comum';
 import { cabecalho, face, gradeDeCartas, paginar, recorte, versoDasCartas, type Folha, type Peca } from './jogosDeMesa';
 
@@ -50,6 +51,14 @@ export function gruposDePictogramas(): GrupoDePictogramas[] {
 }
 
 export const TODOS = 'todos';
+
+export function pictogramaGrande(chave: string): Folha {
+  const desenho = desenhoParaColorir(chave);
+  const titulo = nomesParaColorir[desenho ? chave : 'arvore'];
+  const corpo = escrever(titulo, 400, 125, 47, 'middle', 700) +
+    `<g transform="translate(20 216) scale(7.6)">${desenho ?? desenhoParaColorir('arvore')}</g>`;
+  return { titulo, svg: folhaNua(titulo, corpo) };
+}
 
 /** Os nomes para o seletor: «Todos» e cada grupo. */
 export function nomesDosGrupos(): Record<string, string> {

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M33 9 V40" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-disco-de-tras" class="colorir-alvo" data-parte="1" aria-label="disco de trás" fill="#ffffff" d="M18 61C18 45.536 28.745 33 42 33C44.942 33 47.761 33.618 50.366 34.748C39.829 37.6 32 48.271 32 61C32 73.729 39.829 84.4 50.366 87.252C47.761 88.382 44.942 89 42 89C28.745 89 18 76.464 18 61Z"/>
+  <path id="regiao-disco-da-frente" class="colorir-alvo" data-parte="1" aria-label="disco da frente" fill="#ffffff" d="M32 61C32 46.088 42.745 34 56 34C69.255 34 80 46.088 80 61C80 75.912 69.255 88 56 88C42.745 88 32 75.912 32 61ZM48 61C48 65.418 51.582 69 56 69C60.418 69 64 65.418 64 61C64 56.582 60.418 53 56 53C51.582 53 48 56.582 48 61Z"/>
+  <path id="regiao-eixo" class="colorir-alvo" data-parte="1" aria-label="eixo" fill="#ffffff" d="M48 61C48 56.582 51.582 53 56 53C60.418 53 64 56.582 64 61C64 65.418 60.418 69 56 69C51.582 69 48 65.418 48 61Z"/>
+</svg>

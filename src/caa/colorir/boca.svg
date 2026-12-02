@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-labio-superior" class="colorir-alvo" data-parte="1" aria-label="lábio superior" fill="#ffffff" d="M8 48C13.458 45.661 17.853 41.801 21.953 38.2C28.37 32.564 34.068 27.56 42 30Q47 31 50 35Q55 28 62 30C73 31 81 44 92 48Q78 53 66 49Q58 46 50 50Q42 46 34 49Q22 53 8 48Z"/>
+  <path id="regiao-labio-inferior" class="colorir-alvo" data-parte="1" aria-label="lábio inferior" fill="#ffffff" d="M8 48Q22 53 34 49Q42 46 50 50Q58 46 66 49Q78 53 92 48Q77 76 51 77Q25 77 8 48Z"/>
+</svg>

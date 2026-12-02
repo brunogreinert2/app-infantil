@@ -1618,6 +1618,11 @@ button {
   filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 3px #ffffff);
 }
 
+.camada-linhas [data-pictograma-colorir] .parte-escolhida {
+  stroke-width: 3.5;
+  stroke-dasharray: 5 3;
+}
+
 /* ---------- lupa, setas do zoom e escolha de impressão ---------- */
 .botao-lupa {
   padding: 0 12px;

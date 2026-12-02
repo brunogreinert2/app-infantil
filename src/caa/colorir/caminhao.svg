@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-bau" class="colorir-alvo" data-parte="1" aria-label="baú" fill="#ffffff" d="M10 24H53Q56 24 56 27V64Q56 67 53 67H31.484C29.87 64.588 27.12 63 24 63C20.88 63 18.13 64.588 16.516 67H10Q7 67 7 64V27Q7 24 10 24Z"/>
+  <path id="regiao-cabine" class="colorir-alvo" data-parte="1" aria-label="cabine" fill="#ffffff" d="M56 36H70Q74 36 77 40L92 56V69H84.488C83.252 65.504 79.919 63 76 63C72.081 63 68.748 65.504 67.512 69H56ZM64 41V55H84L71 41Z"/>
+  <path id="regiao-janela" class="colorir-alvo" data-parte="1" aria-label="janela" fill="#ffffff" d="M64 41H71L84 55H64Z"/>
+  <path id="regiao-roda-traseira" class="colorir-alvo" data-parte="1" aria-label="roda traseira" fill="#ffffff" d="M15 72C15 67.029 19.029 63 24 63C28.971 63 33 67.029 33 72C33 76.971 28.971 81 24 81C19.029 81 15 76.971 15 72Z"/>
+  <path id="regiao-roda-dianteira" class="colorir-alvo" data-parte="1" aria-label="roda dianteira" fill="#ffffff" d="M67 72C67 67.029 71.029 63 76 63C80.971 63 85 67.029 85 72C85 76.971 80.971 81 76 81C71.029 81 67 76.971 67 72Z"/>
+</svg>

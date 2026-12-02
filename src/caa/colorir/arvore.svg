@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-tronco" class="colorir-alvo" data-parte="1" aria-label="tronco" fill="#ffffff" d="M40.186 63.316Q47.7 67.358 55.974 65.313Q53.422 79.552 63 90H35Q42.649 78.102 40.186 63.316Z"/>
+  <path id="regiao-copa" class="colorir-alvo" data-parte="1" aria-label="copa" fill="#ffffff" d="M38 62C24 69 10 60 12 47Q12 34 25 31C24 20 35 12 46 15C54 5 72 11 73 25C85 25 91 34 88 44C96 58 80 70 64 62Q50 70 38 62Z"/>
+</svg>

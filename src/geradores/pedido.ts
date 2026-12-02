@@ -35,7 +35,7 @@ import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTe
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
-import { TODOS, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
+import { TODOS, pictogramaGrande, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
 import type { Contexto } from '../conteudo/lerOMundo';
 import { folhasDaRotina, lerPassos, type ModeloRotina } from './rotina';
@@ -92,11 +92,12 @@ export type ModeloContas = 'armadas' | 'tabuada' | 'tabua';
 export type ModeloMotora = 'tesoura' | 'tracar';
 export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas';
 export type ModeloBraille = 'alfabeto' | 'molde';
-export type ModeloPictogramas = 'cartas' | 'prancha';
+export type ModeloPictogramas = 'cartas' | 'prancha' | 'colorir';
 
 export const NOMES_DOS_PICTOGRAMAS_DA_FOLHA: Record<ModeloPictogramas, string> = {
   cartas: 'Cartas para recortar (jogo de montar frases)',
   prancha: 'Prancha inteira (uma folha por assunto)',
+  colorir: 'Um pictograma grande para colorir',
 };
 
 export const NOMES_DO_BRAILLE: Record<ModeloBraille, string> = {
@@ -742,6 +743,10 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       return { titulo: NOMES_DO_RECORTAR[p.modelo] ?? 'Recortar', folhas: folhasDeRecortar(p.modelo, p.ordens), avisos };
     }
     case 'pictogramas': {
+      if (p.modelo === 'colorir') {
+        const desenho = pictogramaGrande(p.folha);
+        return { titulo: desenho.titulo, folhas: [desenho], avisos };
+      }
       const op = { cores: p.cores, verso: p.verso };
       const grupo = p.folha || TODOS;
       if (p.modelo === 'prancha') return { titulo: 'Prancha de pictogramas', folhas: svgPranchaDePictogramasA4(grupo, op), avisos };

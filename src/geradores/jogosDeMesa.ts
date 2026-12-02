@@ -9,7 +9,7 @@
 // bingo é de papel (as fichas de chamar vão para um saquinho).
 
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
-import { TINTA, ampliada, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando } from './comum';
+import { TINTA, ampliada, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando, marcarPictograma } from './comum';
 import { braille, desenharBraille, textoDaPeca } from './braille';
 
 export interface Peca {
@@ -69,7 +69,7 @@ export function face(p: Peca, x: number, y: number, w: number, hInteira: number,
     const lado = Math.min(w - folga * 2, h - alturaPalavra - folga * 1.5);
     const fx = x + (w - lado) / 2;
     const fy = y + folga + (h - alturaPalavra - folga * 1.5 - lado) / 2;
-    const grupo = `<g transform="translate(${n(fx)} ${n(fy)}) scale(${n(lado / 100)})" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${PICTOGRAMAS[p.figura!]}</g>`;
+    const grupo = `<g transform="translate(${n(fx)} ${n(fy)}) scale(${n(lado / 100)})" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${marcarPictograma(p.figura!, PICTOGRAMAS[p.figura!])}</g>`;
     // na tela de pintura o desenho vai marcado: as formas fechadas dele (o
     // rosto, a boca, a lataria do ônibus) viram partes pintáveis, separadas
     // do fundo da carta. Na folha impressa, nada muda.

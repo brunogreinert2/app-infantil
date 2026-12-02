@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pe-esquerdo" class="colorir-alvo" data-parte="1" aria-label="pé esquerdo" fill="#ffffff" d="M16 75H28V83Q28 85 26 85H18Q16 85 16 83V75Z"/>
+  <path id="regiao-pe-direito" class="colorir-alvo" data-parte="1" aria-label="pé direito" fill="#ffffff" d="M72 75H84V83Q84 85 82 85H74Q72 85 72 83V75Z"/>
+  <path id="regiao-encosto-esquerdo" class="colorir-alvo" data-parte="1" aria-label="encosto esquerdo" fill="#ffffff" d="M26 49Q24.968 49 24.113 49.178Q22.175 44 16 44Q15.483 44 15 44.042V38Q15 22 31 22H50V49Z"/>
+  <path id="regiao-encosto-direito" class="colorir-alvo" data-parte="1" aria-label="encosto direito" fill="#ffffff" d="M50 22H69Q85 22 85 38V44.042Q84.517 44 84 44Q77.825 44 75.887 49.178Q75.032 49 74 49H50Z"/>
+  <path id="regiao-almofada-do-assento" class="colorir-alvo" data-parte="1" aria-label="almofada do assento" fill="#ffffff" d="M26 49H74Q75.032 49 75.887 49.178Q75 51.547 75 55V61H25V55Q25 51.547 24.113 49.178Q24.968 49 26 49Z"/>
+  <path id="regiao-bracos-e-base" class="colorir-alvo" data-parte="1" aria-label="braços e base" fill="#ffffff" d="M25 55V61H75V55Q75 44 84 44Q92 44 92 54V68Q92 75 84 75H16Q8 75 8 68V54Q8 44 16 44Q25 44 25 55Z"/>
+</svg>

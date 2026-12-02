@@ -341,6 +341,7 @@ export async function montarTelaColorir(
   document.addEventListener('keydown', aoTeclar);
 
   const idsDasPartes = base.regioes();
+  const nomeVisivel = (id: string) => base.svg.querySelector(`#${CSS.escape(id)}`)?.getAttribute('aria-label') || nomeDaParte(id);
   let parteAtual = 0;
   let partesAbertas = false;
 
@@ -357,7 +358,7 @@ export async function montarTelaColorir(
   const seletor = el('select', 'seletor-partes');
   seletor.setAttribute('aria-label', 'Parte do desenho');
   idsDasPartes.forEach((id, i) => {
-    const opcao = el('option', undefined, `${i + 1} de ${idsDasPartes.length} · ${nomeDaParte(id)}`);
+    const opcao = el('option', undefined, `${i + 1} de ${idsDasPartes.length} · ${nomeVisivel(id)}`);
     opcao.value = String(i);
     seletor.appendChild(opcao);
   });
@@ -393,7 +394,7 @@ export async function montarTelaColorir(
     const topo = tela.getBoundingClientRect().top;
     if (topo < 80) window.scrollBy({ top: topo - 86, behavior: 'instant' });
     const id = idsDasPartes[parteAtual];
-    avisar(`${parteAtual + 1} de ${n}: ${nomeDaParte(id)}. Está ${nomeDaCor(base.corDe(id))}.`);
+    avisar(`${parteAtual + 1} de ${n}: ${nomeVisivel(id)}. Está ${nomeDaCor(base.corDe(id))}.`);
   };
   parteAntes.addEventListener('click', () => irParaParte(parteAtual - 1));
   parteDepois.addEventListener('click', () => irParaParte(parteAtual + 1));

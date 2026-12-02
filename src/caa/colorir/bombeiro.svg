@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-casco-do-capacete" class="colorir-alvo" data-parte="1" aria-label="casco do capacete" fill="#ffffff" d="M14.197 58.528Q15.767 34.425 27.841 26.663Q34.037 22.68 43 23L48 16H55L61 24Q83.522 27.754 85.79 58.807Q50.882 53.336 14.197 58.528ZM42 33V42Q42 48 50 52Q58 48 58 42V33Q50 36 42 33Z"/>
+  <path id="regiao-aba" class="colorir-alvo" data-parte="1" aria-label="aba" fill="#ffffff" d="M11 59Q50 53 87 59L92 66Q77 68 71 76Q46 68 13 70Q9.595 70 8.444 68.389Q7.568 67.162 8 65Z"/>
+  <path id="regiao-escudo" class="colorir-alvo" data-parte="1" aria-label="escudo" fill="#ffffff" d="M42 33Q50 36 58 33V42Q58 48 50 52Q42 48 42 42Z"/>
+</svg>

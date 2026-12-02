@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-chifre-esquerdo" class="colorir-alvo" data-parte="1" aria-label="chifre esquerdo" fill="#ffffff" d="M39.706 21.15Q36.353 22.225 33 24C31.43 24.724 30.065 25.697 28.893 26.871Q18.359 22.085 21 8Q30 18 41 20L39.706 21.15Z"/>
+  <path id="regiao-chifre-direito" class="colorir-alvo" data-parte="1" aria-label="chifre direito" fill="#ffffff" d="M71.107 26.871C69.935 25.697 68.57 24.724 67 24Q63.647 22.225 60.294 21.15L59 20Q70 18 79 8Q81.641 22.085 71.107 26.871Z"/>
+  <path id="regiao-orelha-esquerda" class="colorir-alvo" data-parte="1" aria-label="orelha esquerda" fill="#ffffff" d="M24.543 34.383C22.998 39.285 22.865 45.186 23.903 51.044Q9.731 50.723 6 33Q14.251 27.225 24.543 34.383Z"/>
+  <path id="regiao-orelha-direita" class="colorir-alvo" data-parte="1" aria-label="orelha direita" fill="#ffffff" d="M76.097 51.044C77.135 45.186 77.002 39.285 75.457 34.383Q85.749 27.225 94 33Q90.269 50.723 76.097 51.044Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="cabeça" fill="#ffffff" d="M50 60C40.692 60 33.151 61.768 29.143 65.599C20.95 51.514 20.425 29.804 33 24Q50 15 67 24C79.575 29.804 79.05 51.514 70.857 65.599C66.849 61.768 59.308 60 50 60ZM46 21C47 34 57 39 62 34Q66 29 63 24Q56 20 46 21Z"/>
+  <path id="regiao-mancha" class="colorir-alvo" data-parte="1" aria-label="mancha" fill="#ffffff" d="M46 21Q56 20 63 24Q66 29 62 34C57 39 47 34 46 21Z"/>
+  <path id="regiao-focinho" class="colorir-alvo" data-parte="1" aria-label="focinho" fill="#ffffff" d="M50 60C64 60 74 64 74 73C74 83 63 89 50 89C37 89 26 83 26 73C26 64 36 60 50 60Z"/>
+  <path d="M33.1 46.0 A3.9 3.9 0 1 1 40.9 46.0 A3.9 3.9 0 1 1 33.1 46.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M59.1 46.0 A3.9 3.9 0 1 1 66.9 46.0 A3.9 3.9 0 1 1 59.1 46.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M35.5 73.0 A3.5 3.5 0 1 1 42.5 73.0 A3.5 3.5 0 1 1 35.5 73.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M57.5 73.0 A3.5 3.5 0 1 1 64.5 73.0 A3.5 3.5 0 1 1 57.5 73.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

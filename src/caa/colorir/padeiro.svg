@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-chapeu" class="colorir-alvo" data-parte="1" aria-label="chapéu" fill="#ffffff" d="M32 37Q30.044 37 30.001 38.913Q22.909 38.172 20.288 34.359Q18.13 31.22 19 26Q19.764 21.797 22.281 19.784Q26.35 16.528 35 19C39 6 58 6 64 17C81 9 89 29 73 37L69.967 38.517Q69.742 37 68 37Z"/>
+  <path id="regiao-faixa-do-chapeu" class="colorir-alvo" data-parte="1" aria-label="faixa do chapéu" fill="#ffffff" d="M32 37H68Q70 37 70 39V48Q70 50 68 50H32Q30 50 30 48V39Q30 37 32 37Z"/>
+  <path id="regiao-pao" class="colorir-alvo" data-parte="1" aria-label="pão" fill="#ffffff" d="M12 77C15 61 35 55 52 55C69 54 86 61 89 75Q89.852 79.26 88.163 81.887Q85.888 85.426 79 86H23Q14.716 86 12.523 82.345Q11.275 80.265 12 77Z"/>
+  <path d="M33 65 L38 73 M49 62 L55 70 M65 63 L71 71" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>
