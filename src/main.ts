@@ -36,6 +36,7 @@ import {
   removerPainel,
 } from './telas/painelLateral';
 import { pararFala } from './tts';
+import { manterTelaAcesa } from './telaAcesa';
 import { montarTelaPrancha } from './caa/telaPrancha';
 import { montarTelaPranchasAdultos } from './caa/telaMontar';
 import { FOLHAS_LIGADAS } from './geradores/ligado';
@@ -44,6 +45,9 @@ import { conjuntoAtivo } from './caa/guardar';
 import type { ConjuntoCaa } from './caa/modelo';
 
 const raiz = document.getElementById('app')!;
+
+// a tela não apaga enquanto o app está aberto, como no Pedra Angular
+manterTelaAcesa();
 let livroAtual: Livro | null = null;
 
 function irPerfis(): void {
