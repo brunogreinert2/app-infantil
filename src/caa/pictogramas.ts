@@ -27,7 +27,27 @@ const maoAberta = (giro: number) =>
   '<rect x="52" y="14" width="10" height="42" rx="5"/><rect x="63" y="22" width="10" height="36" rx="5"/>' +
   '<path d="M30 50 V74 Q30 92 50 92 Q73 92 73 74 V50 Z"/><path d="M30 70 L16 56 Q12 50 18 47 L30 56" />' +
   '</g>';
+// a MÃO do traço novo (a mesma de MÃO, refeita no Codex/GPT): OI e TCHAU acenam com ela
+const MAO_ABERTA =
+  '<path d="M27 53 V28 C27 19 38 18 39 27 V45 V16 C39 7 51 7 52 16 V43 V20 C52 10 64 10 65 20 V45 V29 C65 20 77 20 78 29 V62 C78 82 68 91 51 91 C39 91 31 84 25 74 L13 55 C8 46 17 40 23 47 L33 59"/>';
 const alfinete = '<path d="M50 92 C30 64 22 50 22 38 A28 28 0 0 1 78 38 C78 50 70 64 50 92 Z"/>';
+
+// PESSOAS (2026-12-02, tema Pessoas): gente menor, para caber duas ou três.
+// cabelo: 'curto' (ele), 'longo' (ela) ou nada (qualquer um).
+const gente = (cx: number, cy: number, r: number, cabelo: '' | 'curto' | 'longo' = '') => {
+  const ombro = r * 1.75;
+  const base = cy + r * 4.2;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}"/>` +
+    `<path d="M${cx - ombro} ${base} Q${cx - ombro} ${cy + r * 1.9} ${cx} ${cy + r * 1.9} Q${cx + ombro} ${cy + r * 1.9} ${cx + ombro} ${base}"/>`;
+  if (cabelo === 'curto') s += `<path d="M${cx - r} ${cy - 1} Q${cx - r} ${cy - r - 4} ${cx} ${cy - r - 3} Q${cx + r} ${cy - r - 4} ${cx + r} ${cy - 1}" fill="currentColor"/>`;
+  if (cabelo === 'longo') s += `<path d="M${cx - r - 1} ${cy + r * 1.5} Q${cx - r - 5} ${cy - r - 4} ${cx} ${cy - r - 3} Q${cx + r + 5} ${cy - r - 4} ${cx + r + 1} ${cy + r * 1.5}"/>`;
+  return s;
+};
+// a seta que aponta para quem a palavra quer dizer (a mesma de EU e VOCÊ)
+const setaDaDireita = (y: number) => grosso(`M98 ${y} H76 M86 ${y - 10} L76 ${y} L86 ${y + 10}`, 6);
+const setaDaEsquerda = (y: number) => grosso(`M2 ${y} H24 M14 ${y - 10} L24 ${y} L14 ${y + 10}`, 6);
+// a mão que aponta para outra pessoa (ELE, ELA, ELES, ELAS): longe de quem fala
+const apontaLa = grosso('M4 20 H22', 5) + grosso('M14 12 L22 20 L14 28', 5);
 
 const FRUTA = '<path d="M50 32 C28 20 12 40 18 62 C24 84 40 92 50 86 C60 92 76 84 82 62 C88 40 72 20 50 32 Z"/>' + '<path d="M50 30 Q56 10 74 12 Q70 28 50 30 Z" fill="currentColor"/>';
 const QUARTO = grosso('M10 30 V86 M90 58 V86', 7) + '<path d="M10 62 H90 V76 H10 Z"/><path d="M14 62 Q14 44 32 44 H44 V62"/>';
@@ -46,12 +66,18 @@ export const PICTOGRAMAS: Record<string, string> = {
   voce: busto(66) + grosso('M2 60 H28 M18 50 L28 60 L18 70', 6),
   sim: grosso('M16 54 L40 78 L86 22', 12),
   nao: grosso('M22 22 L78 78 M78 22 L22 78', 12),
-  quero: '<circle cx="50" cy="30" r="15"/>' + grosso('M12 58 Q50 104 88 58', 8) + grosso('M50 50 V66 M43 60 L50 67 L57 60', 4),
+  // QUERO (2026-12-02): a pessoa estica o braço e a mão para a coisa que quer.
+  // O de antes (cabeça, braços em U e seta para baixo) lia como ♀ e ♂.
+  quero:
+    '<g transform="translate(84 22) rotate(90) scale(0.86)">' + MAO_ABERTA + '</g>' +
+    '<circle cx="86" cy="20" r="10" fill="currentColor" stroke="none"/>',
   gosto: '<path d="M50 86 C8 56 12 18 35 18 C46 18 50 28 50 34 C50 28 54 18 65 18 C88 18 92 56 50 86 Z"/>',
   mais: grosso('M50 16 V84 M16 50 H84', 13),
+  // ACABOU (2026-12-02): a bandeira quadriculada da linha de chegada, 4 × 3
   acabou:
-    grosso('M24 10 V92', 6) +
-    '<path d="M24 14 H82 V54 H24 Z"/><path d="M24 14 H53 V34 H24 Z M53 34 H82 V54 H53 Z" fill="currentColor"/>',
+    grosso('M18 8 V94', 7) +
+    '<path d="M18 12 H88 V60 H18 Z"/>' +
+    '<path d="M18 12 H35.5 V28 H18 Z M53 12 H70.5 V28 H53 Z M35.5 28 H53 V44 H35.5 Z M70.5 28 H88 V44 H70.5 Z M18 44 H35.5 V60 H18 Z M53 44 H70.5 V60 H53 Z" fill="currentColor" stroke="none"/>',
   ajuda:
     '<circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="17"/>' +
     '<path d="M22 22 L38 38 M78 22 L62 38 M22 78 L38 62 M78 78 L62 62"/>',
@@ -77,8 +103,12 @@ export const PICTOGRAMAS: Record<string, string> = {
   onde: alfinete + grosso('M40 34 Q40 24 50 24 Q60 24 60 33 Q60 40 50 43 V50', 6) + '<circle cx="50" cy="60" r="4" fill="currentColor"/>',
   // mão ABERTA, quatro dedos quase da mesma altura e o polegar ao lado.
   // Nunca um dedo sobrando acima dos outros: lido como gesto obsceno.
-  oi: maoAberta(0) + grosso('M8 30 Q2 44 8 58 M16 34 Q12 44 16 54', 4),
-  tchau: maoAberta(-14) + grosso('M92 30 Q98 44 92 58 M84 34 Q88 44 84 54', 4),
+  // OI e TCHAU (2026-12-02): a mão do traço novo. OI: a mão parada, de frente,
+  // com o aceno dos dois lados. TCHAU: a mão inclinada, balançando para o lado.
+  oi: '<g transform="translate(13 6) scale(0.86)">' + MAO_ABERTA + '</g>' + '<path d="M8 30 Q2 42 8 54 M92 30 Q98 42 92 54"/>',
+  tchau:
+    '<g transform="rotate(-22 50 60) translate(10 6) scale(0.86)">' + MAO_ABERTA + '</g>' +
+    '<path d="M12 18 Q4 30 8 44 M88 34 Q96 46 90 60"/>',
   obrigado: '<path d="M50 88 C14 62 16 26 38 26 C46 26 50 34 50 38 C50 34 54 26 62 26 C84 26 86 62 50 88 Z"/>' +
     grosso('M50 4 V16 M28 8 L34 18 M72 8 L66 18', 4),
   'por-favor': '<path d="M20 90 L34 36 Q40 24 50 34 L50 90 Z"/><path d="M80 90 L66 36 Q60 24 50 34"/>' + grosso('M50 8 V18 M36 12 L41 20 M64 12 L59 20', 4),
@@ -194,6 +224,31 @@ export const PICTOGRAMAS: Record<string, string> = {
     grosso('M50 44 V20 Q50 12 60 12 H70', 6) +
     grosso('M50 96 V84', 6),
 
+  // --- PESSOAS (2026-12-02): o tema dos sujeitos da frase (quem) ---
+  tu: busto(66) + grosso('M2 60 H28 M18 50 L28 60 L18 70', 6),
+  ele: apontaLa + gente(58, 34, 15, 'curto'),
+  ela: apontaLa + gente(58, 34, 15, 'longo'),
+  nos: gente(24, 34, 12) + gente(52, 34, 12) + setaDaDireita(70),
+  voces: setaDaEsquerda(70) + gente(48, 34, 12) + gente(76, 34, 12),
+  eles: apontaLa + gente(42, 40, 11, 'curto') + gente(74, 40, 11, 'curto'),
+  elas: apontaLa + gente(42, 40, 11, 'longo') + gente(74, 40, 11, 'longo'),
+  familia: gente(24, 26, 11, 'curto') + gente(76, 26, 11, 'longo') + gente(50, 52, 8),
+  // --- AÇÕES (2026-12-02): o tema dos verbos da frase (o que faz) ---
+  // BEBER: o copo de ÁGUA inclinado e a água caindo na boca aberta
+  beber:
+    '<g transform="translate(66 46) rotate(-58)"><path d="M-17 -30 H17 L11 28 H-11 Z"/><path d="M-15 -12 H15"/></g>' +
+    '<path d="M36 30 Q26 44 26 60"/>' +
+    '<path d="M10 72 Q26 62 42 72 Q26 90 10 72 Z"/>',
+  // BRINCAR: a criança pulando, de braços para cima, e a BOLA
+  brincar:
+    '<circle cx="36" cy="22" r="11"/>' + grosso('M36 34 V62 M36 42 L20 26 M36 42 L52 26 M36 62 L24 84 M36 62 L50 82', 6) +
+    '<circle cx="76" cy="70" r="16"/><path d="M62 64 Q76 72 90 64 M70 55 Q78 70 72 86"/>',
+  // LER: o LIVRO aberto e os olhos em cima, lendo
+  ler:
+    '<circle cx="38" cy="18" r="5" fill="currentColor" stroke="none"/><circle cx="62" cy="18" r="5" fill="currentColor" stroke="none"/>' +
+    '<path d="M50 44 Q32 34 10 40 V90 Q32 84 50 94 Q68 84 90 90 V40 Q68 34 50 44 Z"/><path d="M50 44 V94"/>' +
+    grosso('M20 56 H40 M20 68 H40 M60 56 H80 M60 68 H80', 3),
+
   // --- os TEMAS de sempre (2026-12-02): os mesmos assuntos nos jogos e na
   // prancha (src/conteudo/assuntos.ts). Os desenhos novos moram em
   // pictogramasDosTemas.ts (refeitos no Codex/GPT). Uma palavra, um desenho:
@@ -246,6 +301,8 @@ export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
   integracao: 'integração', inclusao: 'inclusão', igualdade: 'igualdade', diversidade: 'diversidade',
   equidade: 'equidade', acessibilidade: 'acessibilidade', 'acessibilidade-onu': 'acessibilidade (símbolo da ONU)',
   pertencimento: 'pertencimento',
+  tu: 'tu', ele: 'ele', ela: 'ela', nos: 'nós', voces: 'vocês', eles: 'eles', elas: 'elas', familia: 'família',
+  beber: 'beber', brincar: 'brincar', ler: 'ler',
 };
 
 /** O desenho como SVG pronto, em traço da cor do texto (`currentColor`). */
