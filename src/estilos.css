@@ -2928,3 +2928,52 @@ button.casa-caa.vazia { cursor: pointer; }
 .calc-ouvi { margin: 0; min-height: 1.4em; font-weight: 700; }
 .calc-nota { margin: 0; color: var(--texto-suave); font-size: 0.95em; }
 .calc-microfone.ouvindo { background: var(--destaque); color: var(--cartao); border-color: var(--destaque); }
+
+/* ---------- editor da prancha: arrastar e a folha da casa (2026-12-02) ---------- */
+.caa-editor-acoes { margin-top: 0; }
+.caa-editor-abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.caa-editor-aba {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--cartao); color: var(--texto); border: 2px solid var(--borda);
+}
+.caa-editor-aba[aria-pressed='true'] { background: var(--texto); color: var(--cartao); border-color: var(--texto); }
+.caa-editor-aba-nova { border-style: dashed; }
+.caa-editor-dica { margin: 4px 0; }
+.caa-editor-aviso { min-height: 1.4em; margin: 4px 0; font-weight: 700; }
+.caa-editor-secao { border-top: 2px solid var(--borda); }
+/* no editor a casa se segura e arrasta: sem lupa, menu ou seleção do iOS */
+.caa-grade-editor .casa-caa {
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+  transition: transform 0.12s ease;
+}
+.caa-grade-editor .casa-caa img { -webkit-user-drag: none; pointer-events: none; }
+.caa-grade-editor.caa-arrastando .casa-caa { cursor: grabbing; }
+.casa-caa.caa-origem { opacity: 0.3; }
+.casa-caa.caa-alvo { outline: 5px dashed var(--destaque); outline-offset: 2px; transform: scale(0.94); }
+.casa-caa.caa-pousou { outline: 5px solid var(--destaque); outline-offset: 2px; }
+.casa-caa.caa-fantasma {
+  position: fixed; left: 0; top: 0; z-index: 1000; margin: 0; pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); opacity: 0.95; transition: none;
+}
+body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) {
+  .caa-grade-editor .casa-caa { transition: none; }
+  .casa-caa.caa-alvo { transform: none; }
+}
+/* a folha da casa: por cima da prancha; no celular, sobe de baixo */
+.caa-editor-folha {
+  width: min(640px, calc(100vw - 16px)); max-height: min(88vh, 900px); max-height: min(88dvh, 900px);
+  padding: 0; border: 2px solid var(--borda); border-radius: 18px;
+  background: var(--cartao); color: var(--texto); font-size: inherit;
+}
+.caa-editor-folha::backdrop { background: rgba(0, 0, 0, 0.45); }
+.caa-editor-folha-miolo { padding: 12px 14px 16px; max-height: inherit; overflow-y: auto; box-sizing: border-box; overscroll-behavior: contain; }
+.caa-editor-folha-topo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; position: sticky; top: -12px; z-index: 1;
+  background: var(--cartao); padding: 12px 0 8px; margin-top: -12px;
+}
+.caa-editor-folha-topo .caa-cartao-nome { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; margin: 0; }
+@media (max-width: 600px) {
+  .caa-editor-folha { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; border-bottom: 0; }
+}
+.caa-editor-folha .aviso-trava:empty { display: none; }

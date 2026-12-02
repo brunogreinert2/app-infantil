@@ -8,6 +8,7 @@ import {
   idLivre,
   paraArquivo,
   textoDaFrase,
+  trocarCasas,
   validarConjunto,
   type CasaCaa,
 } from './modelo';
@@ -186,5 +187,24 @@ describe('casa no papel', () => {
         expect(maior * 0.72 * m.letra, r).toBeLessThanOrEqual(lado * 0.881);
       }
     }
+  });
+});
+
+describe('arrumar (arrastar no editor)', () => {
+  const prancha = () => ({ id: 'p', titulo: 'P', colunas: 2, casas: [casa('A'), casa('B'), casa(''), casa('D')] });
+  it('troca as duas casas e deixa as outras onde estavam', () => {
+    const p = prancha();
+    expect(trocarCasas(p, 0, 3)).toBe(true);
+    expect(p.casas.map((c) => c.rotulo)).toEqual(['D', 'B', '', 'A']);
+  });
+  it('soltar sobre a vazia leva a casa e deixa o lugar vazio', () => {
+    const p = prancha();
+    trocarCasas(p, 1, 2);
+    expect(p.casas.map((c) => c.rotulo)).toEqual(['A', '', 'B', 'D']);
+  });
+  it('fora da prancha ou no mesmo lugar não mexe em nada', () => {
+    const p = prancha();
+    for (const [de, para] of [[0, 0], [-1, 2], [1, 4], [0.5, 1]]) expect(trocarCasas(p, de, para)).toBe(false);
+    expect(p.casas.map((c) => c.rotulo)).toEqual(['A', 'B', '', 'D']);
   });
 });

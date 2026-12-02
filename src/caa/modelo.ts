@@ -303,3 +303,19 @@ export function deArquivo(texto: string, pictogramas: ReadonlySet<string>): Vali
 export function nomeDoArquivo(conjunto: ConjuntoCaa): string {
   return `prancha-${idLivre(conjunto.nome, [])}.json`;
 }
+
+// ------------------------------------------------------------------ arrumar ---
+
+/**
+ * Troca duas casas de lugar: é o "arrastar" do editor. TROCA, e não empurra:
+ * todas as outras casas ficam exatamente onde estavam (regra 1 lá em cima).
+ * Soltar sobre uma casa vazia leva a casa para lá e deixa vazio o lugar de
+ * onde ela saiu. Devolve false (e não mexe em nada) se não há o que trocar.
+ */
+export function trocarCasas(prancha: PranchaCaa, de: number, para: number): boolean {
+  const casas = prancha.casas;
+  const valido = (i: number) => Number.isInteger(i) && i >= 0 && i < casas.length;
+  if (!valido(de) || !valido(para) || de === para) return false;
+  [casas[de], casas[para]] = [casas[para], casas[de]];
+  return true;
+}
