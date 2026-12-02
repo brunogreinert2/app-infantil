@@ -1,7 +1,7 @@
 // OS PICTOGRAMAS DA PRANCHA NA OFICINA (pedido do Bruno, 2026-12-02): as
 // figuras da prancha de comunicação também em «Fazer uma folha», como as da
-// rotina — cartas para recortar (a pseudo-memória da apresentação: desvirar
-// cinco ou dez cartas e montar uma frase engraçada, na ordem que quiser) e a
+// rotina — cartas para recortar (o jogo de montar frase: três montes, quem,
+// o que faz e o quê, e uma carta de cada; ver «AS PEÇAS DA FRASE») e a
 // prancha inteira numa folha, colorida pela categoria ou em preto e branco.
 //
 // As palavras e as categorias vêm do conjunto Essencial (src/caa/padrao.ts):
@@ -26,6 +26,9 @@ export interface GrupoDePictogramas {
   itens: Pictograma[];
 }
 
+/** As figuras da rotina que são coisa, não ação (o resto é verbo: acordar, vestir…). */
+const COISAS_DA_ROTINA = new Set(['mochila', 'sabonete', 'cafe', 'carro']);
+
 /** Os grupos: as pranchas do Essencial, na ordem dela, e a rotina no fim. */
 export function gruposDePictogramas(): GrupoDePictogramas[] {
   const essencial = conjuntoEssencial();
@@ -44,13 +47,76 @@ export function gruposDePictogramas(): GrupoDePictogramas[] {
   const pastas = new Set(essencial.pranchas.flatMap((p) => p.casas.filter((c) => c.abre).map((c) => c.pictograma)));
   const rotina = Object.keys(PICTOGRAMAS)
     .filter((k) => !usados.has(k) && !pastas.has(k))
-    .map((k): Pictograma => ({ texto: (NOMES_DOS_PICTOGRAMAS[k] ?? k).toLocaleUpperCase('pt-BR'), figura: k, categoria: 'acao' }));
+    .map((k): Pictograma => ({
+      texto: (NOMES_DOS_PICTOGRAMAS[k] ?? k).toLocaleUpperCase('pt-BR'),
+      figura: k,
+      categoria: COISAS_DA_ROTINA.has(k) ? 'coisa' : 'acao',
+    }));
   if (rotina.length) grupos.push({ id: 'rotina', nome: 'Rotina e casa', itens: rotina });
   // a prancha Temas só tem pastas: no papel não vira grupo
   return grupos.filter((g) => g.itens.length > 0);
 }
 
 export const TODOS = 'todos';
+
+// ---------------------------------------------------------------------------
+// AS PEÇAS DA FRASE (pedido do Bruno, 2026-12-02): além dos assuntos, os
+// pictogramas juntados pelo papel que fazem na frase — QUEM (o sujeito: todas
+// as pessoas), O QUE FAZ (o verbo: todas as ações) e O QUÊ (o objeto: todas as
+// coisas). E «Montar frase»: doze de cada, em três montes, para tirar uma
+// carta de cada e ler EU · QUERO · ÁGUA. Uma frase tem pelo menos três cartas.
+// ---------------------------------------------------------------------------
+
+export const PARTES_DA_FRASE = [
+  { id: 'quem', nome: 'Quem (pessoas)', curto: 'QUEM', categorias: ['pessoa'] },
+  { id: 'faz', nome: 'O que faz (ações)', curto: 'FAZ', categorias: ['acao'] },
+  { id: 'oque', nome: 'O quê (coisas)', curto: 'O QUÊ', categorias: ['coisa', 'necessidade'] },
+] as const;
+
+export const MONTAR_FRASE = 'frase';
+
+/** As palavras de partida de cada monte (todas com desenho), na ordem. */
+const MONTES_DA_FRASE: Record<string, string[]> = {
+  quem: ['eu', 'voce', 'ele', 'ela', 'nos', 'eles', 'elas', 'professora', 'colega', 'familia', 'tu', 'voces'],
+  faz: ['quero', 'gosto', 'ir', 'comer', 'beber', 'brincar', 'ler', 'dormir', 'acordar', 'vestir', 'ajuda', 'parar'],
+  oque: ['agua', 'suco', 'pao', 'fruta', 'leite', 'lanche', 'bola', 'livro', 'lapis', 'boneca', 'pipa', 'carrinho'],
+};
+
+/** Todas as peças de uma parte da frase, sem repetir figura. */
+function pecasDaParte(categorias: readonly string[]): Pictograma[] {
+  const vistas = new Set<string>();
+  const r: Pictograma[] = [];
+  for (const g of gruposDePictogramas()) {
+    for (const p of g.itens) {
+      if (!categorias.includes(p.categoria) || vistas.has(p.figura!)) continue;
+      vistas.add(p.figura!);
+      r.push(p);
+    }
+  }
+  return r;
+}
+
+/** Os grupos da frase: quem, o que faz, o quê (todas as peças de cada). */
+export function gruposDaFrase(): GrupoDePictogramas[] {
+  return PARTES_DA_FRASE.map((x) => ({ id: x.id, nome: x.nome, itens: pecasDaParte(x.categorias) }));
+}
+
+/** Os três montes de «Montar frase»: doze de cada parte. */
+export function montesDaFrase(): GrupoDePictogramas[] {
+  // a palavra como está nos temas Pessoas e Ações (AJUDAR, não o AJUDA da Início)
+  const porFigura = new Map<string, Pictograma>();
+  const grupos = gruposDePictogramas();
+  const ordem = [...grupos.filter((g) => g.id === 'pessoas' || g.id === 'acoes'), ...grupos];
+  for (const g of ordem) for (const p of g.itens) if (!porFigura.has(p.figura!)) porFigura.set(p.figura!, p);
+  return gruposDaFrase().map((g) => {
+    const parte = PARTES_DA_FRASE.find((x) => x.id === g.id)!;
+    return {
+      id: g.id,
+      nome: parte.nome,
+      itens: MONTES_DA_FRASE[g.id].map((k) => porFigura.get(k)).filter((p): p is Pictograma => Boolean(p)),
+    };
+  });
+}
 
 export function pictogramaGrande(chave: string): Folha {
   const desenho = desenhoParaColorir(chave);
@@ -63,11 +129,16 @@ export function pictogramaGrande(chave: string): Folha {
 /** Os nomes para o seletor: «Todos» e cada grupo. */
 export function nomesDosGrupos(): Record<string, string> {
   const r: Record<string, string> = { [TODOS]: 'Todos os pictogramas' };
+  r[MONTAR_FRASE] = 'Montar frase: quem + o que faz + o quê (3 montes)';
+  for (const g of gruposDaFrase()) r[g.id] = `${g.nome}, todos (${g.itens.length})`;
   for (const g of gruposDePictogramas()) r[g.id] = `${g.nome} (${g.itens.length})`;
   return r;
 }
 
 const escolhidos = (grupo: string): GrupoDePictogramas[] => {
+  if (grupo === MONTAR_FRASE) return montesDaFrase();
+  const frase = gruposDaFrase().filter((g) => g.id === grupo);
+  if (frase.length) return frase;
   const todos = gruposDePictogramas();
   const um = todos.filter((g) => g.id === grupo);
   return um.length ? um : todos;
@@ -83,23 +154,64 @@ export interface OpcoesPictogramas {
   verso?: boolean;
 }
 
-/** Cartas de recortar: 12 por folha (6 na ampliada), com a figura e a palavra. */
-export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): Folha[] {
-  const itens = escolhidos(grupo).flatMap((g) => g.itens);
+/** As folhas de cartas de uma lista: 12 por folha (6 na ampliada). */
+function folhasDeCartas(itens: Pictograma[], titulo: string, como: string, nome: string, op: OpcoesPictogramas): Folha[] {
   const { lado, colunas, porFolha, x0, y0 } = gradeDeCartas();
   const paginas = paginar(itens, porFolha);
-  const folhas = paginas.map((pagina, i): Folha => {
-    let corpo = cabecalho('Cartas de pictogramas', 'Recorte no tracejado. Vire para baixo, desvire algumas e monte uma frase na ordem que quiser.');
+  return paginas.map((pagina, i): Folha => {
+    let corpo = cabecalho(titulo, como);
     pagina.forEach((p, k) => {
       const x = x0 + (k % colunas) * lado;
       const y = y0 + Math.floor(k / colunas) * lado;
       corpo += fundo(p, x, y, lado, lado, op.cores) + face(p, x, y, lado, lado, 'ambos');
     });
     corpo += recorte(x0, y0, lado, lado, colunas, Math.ceil(pagina.length / colunas));
-    return { titulo: `Pictogramas ${i + 1} de ${paginas.length}`, svg: folhaNua('Cartas de pictogramas', corpo) };
+    return { titulo: `${nome} ${i + 1} de ${paginas.length}`, svg: folhaNua(titulo, corpo) };
   });
+}
+
+/** Cartas de recortar: 12 por folha (6 na ampliada), com a figura e a palavra. */
+export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): Folha[] {
+  const folhas: Folha[] = [];
+  if (grupo === MONTAR_FRASE) {
+    // cada monte começa numa folha nova, com o nome dele; a tira no fim
+    for (const b of montesDaFrase()) {
+      folhas.push(...folhasDeCartas(b.itens, `Monte ${b.nome}`, 'Recorte no tracejado e faça um monte só com estas cartas.', b.nome, op));
+    }
+    if (folhas.length) folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
+  } else {
+    const itens = escolhidos(grupo).flatMap((g) => g.itens);
+    folhas.push(...folhasDeCartas(itens, 'Cartas de pictogramas', 'Recorte no tracejado. Separe em montes: quem, o que faz e o quê.', 'Pictogramas', op));
+  }
   if (op.verso && folhas.length) folhas.push({ titulo: 'Pictogramas — verso', svg: versoDasCartas() });
   return folhas;
+}
+
+/**
+ * A tira de «Montar frase»: três casas, QUEM · O QUE FAZ · O QUÊ, da
+ * esquerda para a direita, na cor de cada monte. Duas tiras por folha.
+ */
+export function svgTiraDaFrase(cores: boolean): string {
+  const { lado } = gradeDeCartas();
+  const casa = Math.min(lado + mm(3), 704 / 3);
+  const largura = casa * 3;
+  const xt = (800 - largura) / 2;
+  const alturaTira = casa + 120;
+  const tiras = Math.max(1, Math.min(2, Math.floor((1060 - 130) / alturaTira)));
+  let corpo = cabecalho('Tira da frase', 'Tire uma carta de cada monte e ponha na casa da cor dela: EU · QUERO · ÁGUA.');
+  for (let t = 0; t < tiras; t++) {
+    const y = 180 + t * alturaTira;
+    PARTES_DA_FRASE.forEach((parte, c) => {
+      const x = xt + c * casa + 6;
+      const cor = cores ? CORES_CAA[parte.categorias[0]] : 'none';
+      corpo += `<rect x="${n(x)}" y="${n(y)}" width="${n(casa - 12)}" height="${n(casa)}" rx="14" fill="${cor}" stroke="${TINTA}" stroke-width="4"/>`;
+      corpo += escrever(parte.curto, x + (casa - 12) / 2, y - 12, 26, 'middle', casa - 16);
+    });
+    const ys = y + casa + 32;
+    corpo += `<path d="M${n(xt + 20)} ${n(ys)}H${n(xt + largura - 30)}M${n(xt + largura - 52)} ${n(ys - 16)}L${n(xt + largura - 28)} ${n(ys)}L${n(xt + largura - 52)} ${n(ys + 16)}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    corpo += `<path d="M${n(xt - 10)} ${n(y - 50)}H${n(xt + largura + 10)}V${n(ys + 24)}H${n(xt - 10)}Z" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
+  }
+  return folhaNua('Tira da frase', corpo);
 }
 
 /** A prancha inteira, uma folha por grupo, com casas de borda cheia (para plastificar). */
@@ -240,8 +352,12 @@ export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string
 export function folhasDoJogoDePictogramas(grupo: string, op: OpcoesPictogramas): Folha[] {
   const folhas: Folha[] = [];
   for (const g of escolhidos(grupo)) {
-    const cartas = svgCartasDePictogramasA4(g.id, op).map((f) => ({ ...f, titulo: `${g.nome} — ${f.titulo}` }));
-    folhas.push(...cartas, { titulo: `${g.nome} — caixinha`, svg: svgCaixaA4(g, op) });
+    // em «Montar frase», um monte por caixinha: as doze cartas de cada parte
+    const cartas = grupo === MONTAR_FRASE
+      ? folhasDeCartas(g.itens, `Monte ${g.nome}`, 'Recorte no tracejado e guarde na caixinha deste monte.', 'Cartas', op)
+      : svgCartasDePictogramasA4(g.id, op);
+    folhas.push(...cartas.map((f) => ({ ...f, titulo: `${g.nome} — ${f.titulo}` })), { titulo: `${g.nome} — caixinha`, svg: svgCaixaA4(g, op) });
   }
+  if (grupo === MONTAR_FRASE) folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
   return folhas;
 }

@@ -29,7 +29,8 @@ export const CRUZADINHAS_PRONTAS: CruzadinhaPronta[] = TEMAS_COMUNS.map((t) => (
   id: t.id,
   tema: t.nome,
   pictograma: t.pictograma,
-  itens: t.palavras.map((x) => ({ palavra: x.palavra, dica: x.dica })),
+  // a palavra que fica só na prancha (EU, IR) não entra na grade
+  itens: t.palavras.filter((x) => !x.soNaPrancha).map((x) => ({ palavra: x.palavra, dica: x.dica })),
 }));
 
 /** O texto do formulário (uma por linha: PALAVRA: dica). */

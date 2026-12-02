@@ -30,6 +30,12 @@ export interface PalavraDoTema {
   pictograma: string;
   /** o que a casa da prancha tem de diferente da palavra */
   casa?: { id?: string; rotulo?: string; fala?: string; naFrase?: string; categoria?: CategoriaCaa };
+  /**
+   * só na prancha, fora dos jogos: a palavra curta demais para a grade (EU,
+   * IR) ou que mora dentro de outra (ELE em ELES), que o caça-palavras não
+   * consegue esconder sozinha. Na prancha ela faz falta; no jogo, não.
+   */
+  soNaPrancha?: true;
 }
 
 export interface TemaComum {
@@ -48,6 +54,8 @@ export interface TemaComum {
 
 const p = (palavra: string, pictograma: string, dica: string, casa?: PalavraDoTema['casa']): PalavraDoTema =>
   casa ? { palavra, dica, pictograma, casa } : { palavra, dica, pictograma };
+/** uma palavra que fica só na prancha (ver `soNaPrancha`) */
+const sp = (palavra: string, pictograma: string, dica: string): PalavraDoTema => ({ palavra, dica, pictograma, soNaPrancha: true });
 
 /** SÓ ACRESCENTAR NO FIM. */
 export const TEMAS_COMUNS: TemaComum[] = [
@@ -294,6 +302,52 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('EQUIDADE', 'equidade', 'Cada um ganha o sapato do tamanho do seu pé.'),
       p('ACESSIBILIDADE', 'acessibilidade', 'Rampa, braille e letra grande: todo mundo chega.'),
       p('PERTENCIMENTO', 'pertencimento', 'Chegar com ou sem sapatos, sem medo de ser julgado.'),
+    ],
+  },
+  {
+    // QUEM (2026-12-02, pedido do Bruno): os sujeitos da frase, todo mundo
+    // que é gente. Com AÇÕES (o que faz) e um tema de coisas (o quê), dá a
+    // frase inteira: EU · QUERO · ÁGUA.
+    id: 'pessoas',
+    nome: 'Pessoas',
+    pictograma: 'nos',
+    categoria: 'pessoa',
+    prancha: { id: 'pessoas', titulo: 'Pessoas', pasta: 'PESSOAS' },
+    palavras: [
+      sp('EU', 'eu', 'Quem está falando.'),
+      sp('TU', 'tu', 'Com quem eu falo, como se diz no Sul.'),
+      p('VOCÊ', 'voce', 'A pessoa com quem eu falo.'),
+      p('ELE', 'ele', 'Um menino ou um homem de quem a gente fala.'),
+      p('ELA', 'ela', 'Uma menina ou uma mulher de quem a gente fala.'),
+      p('NÓS', 'nos', 'Eu e mais alguém.'),
+      sp('VOCÊS', 'voces', 'As pessoas com quem eu falo.'),
+      sp('ELES', 'eles', 'Os meninos de quem a gente fala.'),
+      sp('ELAS', 'elas', 'As meninas de quem a gente fala.'),
+      p('PROFESSORA', 'professora', 'Ensina a turma na escola.'),
+      p('COLEGA', 'colega', 'Estuda na mesma turma.'),
+      p('FAMÍLIA', 'familia', 'Quem mora junto e cuida da gente.'),
+    ],
+  },
+  {
+    // O QUE FAZ (2026-12-02): os verbos da frase, os mesmos desenhos da Início
+    id: 'acoes',
+    nome: 'Ações',
+    pictograma: 'brincar',
+    categoria: 'acao',
+    prancha: { id: 'acoes', titulo: 'Ações', pasta: 'AÇÕES' },
+    palavras: [
+      p('QUERO', 'quero', 'O que eu digo quando desejo uma coisa.'),
+      p('GOSTO', 'gosto', 'O que eu digo do que me faz bem.'),
+      sp('IR', 'ir', 'Sair de um lugar para outro.'),
+      p('COMER', 'comer', 'O que a gente faz no almoço.'),
+      p('BEBER', 'beber', 'O que a gente faz com a água.'),
+      p('BRINCAR', 'brincar', 'O que a gente mais gosta de fazer no recreio.'),
+      p('LER', 'ler', 'O que a gente faz com um livro.'),
+      p('DORMIR', 'dormir', 'O que a gente faz na cama, de noite.'),
+      p('ACORDAR', 'acordar', 'Abrir os olhos de manhã.'),
+      p('VESTIR', 'vestir', 'Pôr a roupa.'),
+      p('AJUDAR', 'ajuda', 'Dar uma mão a quem precisa.'),
+      p('PARAR', 'parar', 'Não andar mais.'),
     ],
   },
 ];

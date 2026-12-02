@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { MONTAR_FRASE, gruposDaFrase, montesDaFrase, nomesDosGrupos, svgCartasDePictogramasA4, folhasDoJogoDePictogramas } from './pictogramasFolha';
+import { fazerFolhas } from './pedido';
+import { acrescentarNovidades, conjuntoEssencial, VERSAO_DO_PADRAO } from '../caa/padrao';
+import { PICTOGRAMAS } from '../caa/pictogramas';
+
+describe('montar frase: quem + o que faz + o quê (2026-12-02)', () => {
+  it('os três montes têm doze cartas cada, todas com desenho', () => {
+    const montes = montesDaFrase();
+    expect(montes.map((m) => m.id)).toEqual(['quem', 'faz', 'oque']);
+    for (const m of montes) {
+      expect(m.itens, m.id).toHaveLength(12);
+      for (const p of m.itens) expect(PICTOGRAMAS[p.figura!], p.texto).toBeTruthy();
+    }
+    expect(montes[0].itens.map((p) => p.texto)).toContain('ELE');
+    expect(montes[1].itens.map((p) => p.texto)).toContain('BRINCAR');
+  });
+  it('os grupos da frase juntam todas as pessoas, ações e coisas, sem repetir', () => {
+    const [quem, faz, oque] = gruposDaFrase();
+    expect(quem.itens.every((p) => p.categoria === 'pessoa')).toBe(true);
+    expect(quem.itens.map((p) => p.texto)).toEqual(expect.arrayContaining(['EU', 'VOCÊ', 'PROFESSORA', 'COLEGA', 'BOMBEIRO']));
+    expect(faz.itens.map((p) => p.figura)).toEqual(expect.arrayContaining(['quero', 'comer', 'acordar', 'vestir']));
+    expect(oque.itens.map((p) => p.figura)).toEqual(expect.arrayContaining(['agua', 'gato', 'bola', 'mochila']));
+    for (const g of [quem, faz, oque]) expect(new Set(g.itens.map((p) => p.figura)).size).toBe(g.itens.length);
+    const nomes = nomesDosGrupos();
+    expect(Object.keys(nomes).slice(0, 5)).toEqual(['todos', MONTAR_FRASE, 'quem', 'faz', 'oque']);
+  });
+  it('as cartas da frase: um monte por folha e a tira de três casas no fim', () => {
+    const folhas = svgCartasDePictogramasA4(MONTAR_FRASE, { cores: true });
+    expect(folhas.map((f) => f.titulo)).toEqual(['Quem (pessoas) 1 de 1', 'O que faz (ações) 1 de 1', 'O quê (coisas) 1 de 1', 'Tira da frase']);
+    const tira = folhas[3].svg;
+    for (const t of ['QUEM', 'FAZ', 'O QUÊ']) expect(tira).toContain(t);
+    const jogo = folhasDoJogoDePictogramas(MONTAR_FRASE, { cores: false });
+    expect(jogo.filter((f) => f.titulo.endsWith('caixinha'))).toHaveLength(3);
+    expect(jogo[jogo.length - 1].titulo).toBe('Tira da frase');
+  });
+  it('cartões de frase com menos de três palavras avisam', () => {
+    const r = fazerFolhas({ tipo: 'jogo', jogo: 'frases', pecas: 'EU\nQUERO' } as never);
+    expect(r.avisos.join(' ')).toContain('pelo menos três cartas');
+  });
+});
+
+describe('Pessoas e Ações chegam ao Essencial já guardado (padrão 2)', () => {
+  it('as pranchas novas e as pastas delas no fim da Temas, uma vez', () => {
+    const c = conjuntoEssencial();
+    c.pranchas = c.pranchas.filter((p) => p.id !== 'pessoas' && p.id !== 'acoes');
+    const temas = c.pranchas.find((p) => p.id === 'temas')!;
+    temas.casas = temas.casas.filter((x) => x.abre !== 'pessoas' && x.abre !== 'acoes' && x.abre !== 'bichos');
+    c.padrao = 1;
+    expect(acrescentarNovidades(c)).toBe(true);
+    expect(c.padrao).toBe(VERSAO_DO_PADRAO);
+    expect(c.pranchas.map((p) => p.id)).toEqual(expect.arrayContaining(['pessoas', 'acoes']));
+    const abre = c.pranchas.find((p) => p.id === 'temas')!.casas.map((x) => x.abre);
+    expect(abre.slice(-2)).toEqual(['pessoas', 'acoes']);
+    // a pasta que a professora tirou de um tema antigo não volta
+    expect(abre).not.toContain('bichos');
+    expect(acrescentarNovidades(c)).toBe(false);
+  });
+});

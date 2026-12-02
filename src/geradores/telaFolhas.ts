@@ -781,7 +781,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             el(
               'p',
               'texto-sobre',
-              'Brincadeira: recorte, vire as cartas para baixo, desvire de 5 a 10 e monte uma frase engraçada na ordem que quiser. Depois, diga a frase na prancha do app.',
+              'Brincadeira: escolha «Montar frase» em Quais pictogramas. Recorte, faça três montes (quem, o que faz, o quê) e tire uma carta de cada: EU · QUERO · ÁGUA. Uma frase tem pelo menos três cartas. Troque uma carta e a frase fica engraçada. Depois, diga a frase na prancha do app.',
             ),
           );
         }

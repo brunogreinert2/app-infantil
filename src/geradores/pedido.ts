@@ -592,6 +592,7 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       }
       if (p.jogo === 'frases') {
         if (!pecas.length) avisos.push('Escreva as palavras da frase, uma por linha: EU, QUERO, ÁGUA.');
+        else if (pecas.length < 3) avisos.push('Uma frase tem pelo menos três cartas: quem, o que faz e o quê (EU, QUERO, ÁGUA).');
         if (pecas.length > 60) avisos.push('Saem as 60 primeiras palavras.');
         return { titulo: 'Cartões para montar frases', folhas: svgCartoesDeFraseA4(pecas), avisos };
       }
@@ -755,7 +756,7 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
         avisos.push('Imprima em tamanho real (escala 100%): a caixinha é do tamanho das cartas. Papel mais grosso (180 g ou cartolina) deixa a caixa firme.');
         return { titulo: 'Jogo de pictogramas', folhas: folhasDoJogoDePictogramas(grupo, op), avisos };
       }
-      avisos.push('Para o jogo: recorte, vire as cartas para baixo, desvire de 5 a 10 e monte uma frase na ordem que quiser.');
+      avisos.push('Para o jogo: separe as cartas em três montes (quem, o que faz, o quê) e tire uma de cada. Uma frase tem pelo menos três cartas: EU · QUERO · ÁGUA.');
       return { titulo: 'Cartas de pictogramas', folhas: svgCartasDePictogramasA4(grupo, op), avisos };
     }
     case 'braille': {

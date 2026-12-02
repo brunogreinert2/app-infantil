@@ -77,7 +77,7 @@ describe('conjunto essencial', () => {
       expect(prancha.casas.map((c) => c.pictograma)).toEqual(t.palavras.map((x) => x.pictograma));
       const jogo = CRUZADINHAS_PRONTAS.find((x) => x.id === t.id)!;
       expect(jogo.pictograma).toBe(t.pictograma);
-      expect(jogo.itens.map((x) => x.palavra)).toEqual(t.palavras.map((x) => x.palavra));
+      expect(jogo.itens.map((x) => x.palavra)).toEqual(t.palavras.filter((x) => !x.soNaPrancha).map((x) => x.palavra));
       // a casa diz a mesma palavra (COM MEDO é o MEDO da grade)
       prancha.casas.forEach((c, i) => expect(c.rotulo, c.id).toContain(t.palavras[i].palavra));
       expect(temas.casas.find((c) => c.abre === t.prancha.id)!.pictograma).toBe(t.pictograma);

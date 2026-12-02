@@ -47,9 +47,10 @@ const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUN
 /**
  * A versão do padrão. Sobe quando o Essencial ganha pranchas novas que
  * devem chegar também ao Essencial já guardado num aparelho
- * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02).
+ * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02);
+ * 2 = Pessoas e Ações, os temas de quem e do que faz (2026-12-02).
  */
-export const VERSAO_DO_PADRAO = 1;
+export const VERSAO_DO_PADRAO = 2;
 
 const ESSENCIAL: ConjuntoCaa = {
   id: 'essencial',
@@ -124,8 +125,8 @@ export function conjuntoEssencial(id = 'essencial', nome = 'Essencial'): Conjunt
 /**
  * O Essencial JÁ GUARDADO num aparelho (o da Luiza, o do Bruno) nasceu antes
  * dos temas: o padrão novo não chegaria nunca. Uma vez por versão, isto
- * ACRESCENTA o que falta — pranchas que o conjunto não tem e a pasta TEMAS no
- * fim da Início — sem tirar, mexer ou trocar de lugar nada do que já está lá
+ * ACRESCENTA o que falta — pranchas que o conjunto não tem, a pasta TEMAS no
+ * fim da Início e a pasta de cada tema novo no fim da Temas — sem tirar, mexer ou trocar de lugar nada do que já está lá
  * (a casa não muda de lugar sozinha). Só o conjunto de id `essencial`: os que
  * a professora montou são dela. Devolve true quando mudou algo.
  */
@@ -133,10 +134,12 @@ export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
   if (conjunto.id !== 'essencial' || (conjunto.padrao ?? 0) >= VERSAO_DO_PADRAO) return false;
   const novo = conjuntoEssencial();
   const ids = new Set(conjunto.pranchas.map((p) => p.id));
+  const chegaram = new Set<string>();
   for (const p of novo.pranchas) {
     if (ids.has(p.id) || conjunto.pranchas.length >= LIMITES.pranchas) continue;
     conjunto.pranchas.push(copiar(p));
     ids.add(p.id);
+    chegaram.add(p.id);
   }
   const inicio = conjunto.pranchas.find((p) => p.id === 'inicio');
   const pastaTemas = novo.pranchas.find((p) => p.id === 'inicio')!.casas.find((x) => x.abre === 'temas')!;
@@ -147,6 +150,17 @@ export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
     inicio.casas.length < LIMITES.casasPorPrancha
   ) {
     inicio.casas.push(copiar(pastaTemas));
+  }
+  // a prancha Temas já guardada ganha, no fim, a pasta de cada tema que
+  // acabou de chegar (a pasta que a professora tirou de um tema antigo não volta)
+  const temas = conjunto.pranchas.find((p) => p.id === 'temas');
+  const temasNovos = novo.pranchas.find((p) => p.id === 'temas')!;
+  if (temas) {
+    for (const pasta of temasNovos.casas) {
+      if (temas.casas.length >= LIMITES.casasPorPrancha) break;
+      if (!pasta.abre || !chegaram.has(pasta.abre) || temas.casas.some((x) => x.abre === pasta.abre || x.id === pasta.id)) continue;
+      temas.casas.push(copiar(pasta));
+    }
   }
   conjunto.padrao = VERSAO_DO_PADRAO;
   return true;
