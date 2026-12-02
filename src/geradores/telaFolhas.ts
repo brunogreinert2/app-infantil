@@ -61,6 +61,7 @@ import { CRUZADINHAS_PRONTAS, proximaPronta, textoDaPronta } from './cruzadinhas
 import { NOMES_DOS_CADERNOS, NOMES_DOS_CONTEXTOS, PALAVRA_PROPRIA, opcoesDeFolha, type Caderno } from './cadernos';
 import type { ParteDaCapa } from './capas';
 import { MOLDURA_DA_FIGURA, encaixeDaFigura, zoomFiguraInteira } from './papeis';
+import { buscarFolhas, type FolhaAchada } from './buscaDeFolhas';
 
 // do aparelho, não do perfil (como as pranchas): é material de quem ensina
 const CHAVE = 'folhas:pedidos';
@@ -1014,7 +1015,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   const abas = el('div', 'folhas-secoes');
   abas.setAttribute('role', 'group');
   abas.setAttribute('aria-label', 'Seções da oficina');
-  const lugarDoSeletor = el('div');
+  const lugarDoSeletor = el('div', 'folhas-lugar-do-seletor');
   const desenharSeletor = (): void => {
     for (const b of abas.querySelectorAll<HTMLButtonElement>('button')) {
       const ativa = b.dataset.secao === secao;
@@ -1044,6 +1045,75 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     abas.appendChild(b);
   }
   desenharSeletor();
+
+  // A PESQUISA (Bruno, 2026-12-02): quem já sabe o que quer digita «tangram» e
+  // vai direto, sem passar pelas seções e pelo «Qual folha?». Os menus ficam.
+  const pesquisa = el('div', 'folhas-pesquisa');
+  pesquisa.setAttribute('role', 'search');
+  const campoPesquisa = el('input');
+  campoPesquisa.type = 'search';
+  campoPesquisa.id = 'folhas-pesquisa';
+  campoPesquisa.placeholder = 'Ex.: tangram, relógio, sudoku';
+  campoPesquisa.autocomplete = 'off';
+  campoPesquisa.spellcheck = false;
+  campoPesquisa.enterKeyHint = 'search';
+  const nomeDaPesquisa = el('label', 'caa-campo-nome', '🔎 Procurar uma folha');
+  nomeDaPesquisa.htmlFor = campoPesquisa.id;
+  const achados = el('ul', 'folhas-achados');
+  achados.setAttribute('aria-label', 'Folhas achadas');
+  const contagem = el('p', 'folhas-dica');
+  contagem.setAttribute('aria-live', 'polite');
+  let achadosAgora: FolhaAchada[] = [];
+  const abrirAchado = (a: FolhaAchada): void => {
+    tipo = a.tipo;
+    secao = a.secao;
+    a.aplicar?.(pedido());
+    campoPesquisa.value = '';
+    mostrarAchados();
+    contagem.textContent = `Aberta: ${a.nome}.`;
+    desenharSeletor();
+    desenharCampos();
+    atualizar(true);
+    // a folha escolhida aparece logo abaixo, com os campos dela
+    lugarDoSeletor.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  const mostrarAchados = (): void => {
+    achadosAgora = buscarFolhas(campoPesquisa.value);
+    achados.innerHTML = '';
+    for (const a of achadosAgora) {
+      const item = el('li');
+      const b = el('button', 'botao-opcao folhas-achado');
+      b.type = 'button';
+      b.append(el('span', 'folhas-achado-nome', a.nome), el('span', 'folhas-achado-caminho', a.caminho));
+      b.addEventListener('click', () => abrirAchado(a));
+      item.appendChild(b);
+      achados.appendChild(item);
+    }
+    achados.hidden = !achadosAgora.length;
+    const digitado = campoPesquisa.value.trim();
+    contagem.textContent = !digitado
+      ? ''
+      : achadosAgora.length
+        ? achadosAgora.length === 1
+          ? 'Achei 1 folha. Toque nela para abrir.'
+          : `Achei ${achadosAgora.length} folhas. Toque numa para abrir.`
+        : 'Não achei nenhuma folha com essa palavra. Tente outra, ou use as seções abaixo.';
+  };
+  campoPesquisa.addEventListener('input', mostrarAchados);
+  campoPesquisa.addEventListener('keydown', (ev) => {
+    // Enter abre a primeira; Esc limpa
+    if (ev.key === 'Enter' && achadosAgora[0]) {
+      ev.preventDefault();
+      abrirAchado(achadosAgora[0]);
+    } else if (ev.key === 'Escape' && campoPesquisa.value) {
+      ev.preventDefault();
+      campoPesquisa.value = '';
+      mostrarAchados();
+    }
+  });
+  mostrarAchados();
+  pesquisa.append(nomeDaPesquisa, campoPesquisa, contagem, achados);
+  formulario.appendChild(pesquisa);
   formulario.appendChild(abas);
   formulario.appendChild(lugarDoSeletor);
   formulario.appendChild(campos);
