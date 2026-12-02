@@ -14,7 +14,7 @@
 import { armazenamento } from '../armazenamento/armazenamento';
 import { soltarConfetes } from '../efeitos/confete';
 import { barraTopo, el } from '../telas/comum';
-import { falar } from '../tts';
+import { falar, pararFala } from '../tts';
 import {
   casasDaEntrada,
   casasDoAchado,
@@ -64,6 +64,36 @@ function botaoDoJogo(texto: string, aoClicar: () => void): HTMLButtonElement {
   return b;
 }
 
+// ---------------------------------------------------------------------------
+// 🔊 Falas dos jogos — liga/desliga (2026-12-02). Vale para todos os jogos da
+// tela; lembrado por criança (`<perfil>:falasDosJogos`), ou pelo aparelho sem
+// perfil. Desligado, o jogo fica em silêncio: nem a palavra achada, nem a lista.
+// ---------------------------------------------------------------------------
+let falasLigadas = true;
+const chaveDasFalas = () => `${temPerfilAtivo() ? perfilAtivo().id : 'aparelho'}:falasDosJogos`;
+
+function falarNoJogo(texto: string): void {
+  if (falasLigadas) falar(texto);
+}
+
+function botaoDasFalas(corpo: HTMLElement): HTMLButtonElement {
+  const b = el('button', 'botao-opcao jogo-falas');
+  b.type = 'button';
+  const mostrar = () => {
+    b.textContent = falasLigadas ? '🔊 Falas ligadas' : '🔇 Falas desligadas';
+    b.setAttribute('aria-pressed', String(falasLigadas));
+    corpo.classList.toggle('jogo-mudo', !falasLigadas);
+  };
+  b.addEventListener('click', () => {
+    falasLigadas = !falasLigadas;
+    if (!falasLigadas) pararFala();
+    void armazenamento.definir(chaveDasFalas(), falasLigadas);
+    mostrar();
+  });
+  mostrar();
+  return b;
+}
+
 const chaveCasa = (c: Casa) => `${c[0]},${c[1]}`;
 
 export async function montarTelaJogo(
@@ -81,6 +111,8 @@ export async function montarTelaJogo(
   const aviso = el('p', 'jogo-aviso');
   aviso.setAttribute('role', 'status');
   aviso.setAttribute('aria-live', 'polite');
+  falasLigadas = (await armazenamento.obter<boolean>(chaveDasFalas())) ?? true;
+  if (alvo.tipo !== 'labirinto') corpo.appendChild(botaoDasFalas(corpo));
   if (alvo.tipo === 'caca') await montarCaca(corpo, aviso, alvo.jogo, chave);
   else if (alvo.tipo === 'sudoku') await montarSudoku(corpo, aviso, alvo.jogo, alvo.figuras, chave);
   else if (alvo.tipo === 'labirinto') await montarLabirinto(corpo, aviso, alvo.jogo, chave);
@@ -100,6 +132,139 @@ export async function montarTelaJogo(
     outra.classList.add('jogo-outra');
     corpo.appendChild(outra);
   }
+}
+
+// ---------------------------------------------------------------------------
+// O quadro das letras que rola (2026-12-02). Com a letra grande (A+), a grade
+// do caça-palavras cresce junto e não se rearranja: passa da tela. Então ela
+// mora num quadro que rola SÓ por dentro, e quem rola são as BEIRAS — um
+// trilho embaixo e outro à direita, largos para o dedo — porque arrastar sobre
+// as letras é marcar palavra. Também rolam: dois dedos sobre as letras, a
+// rodinha do mouse, e o próprio dedo marcando, quando chega perto da beira.
+// ---------------------------------------------------------------------------
+interface QuadroQueRola {
+  elemento: HTMLElement;
+  /** Marcando perto da beira: o quadro anda para mostrar o resto. */
+  rolarNaBeira(x: number, y: number): void;
+  /** Conta os dedos; true quando há dois (o gesto é de mover, não de marcar). */
+  doisDedos(ev: PointerEvent): boolean;
+  /** Tira o dedo da conta; true se o gesto era de mover. */
+  soltouDedo(ev: PointerEvent): boolean;
+}
+
+function quadroQueRola(grade: HTMLElement): QuadroQueRola {
+  const elemento = el('div', 'jogo-quadro');
+  const janela = el('div', 'jogo-quadro-janela');
+  janela.appendChild(grade);
+  const trilhoX = el('div', 'jogo-trilho jogo-trilho-x');
+  const trilhoY = el('div', 'jogo-trilho jogo-trilho-y');
+  const puxadorX = el('div', 'jogo-puxador');
+  const puxadorY = el('div', 'jogo-puxador');
+  trilhoX.appendChild(puxadorX);
+  trilhoY.appendChild(puxadorY);
+  trilhoX.setAttribute('aria-hidden', 'true');
+  trilhoY.setAttribute('aria-hidden', 'true');
+  const dica = el('p', 'jogo-quadro-dica', '↔ Arraste a beira do quadro para ver o resto das letras.');
+  elemento.append(janela, trilhoY, trilhoX, dica);
+
+  const atualizar = () => {
+    const sobraX = janela.scrollWidth - janela.clientWidth;
+    const sobraY = janela.scrollHeight - janela.clientHeight;
+    elemento.classList.toggle('rola-x', sobraX > 1);
+    elemento.classList.toggle('rola-y', sobraY > 1);
+    dica.hidden = sobraX <= 1 && sobraY <= 1;
+    const px = janela.clientWidth / Math.max(1, janela.scrollWidth);
+    const py = janela.clientHeight / Math.max(1, janela.scrollHeight);
+    puxadorX.style.width = `${px * 100}%`;
+    puxadorX.style.left = `${(janela.scrollLeft / Math.max(1, janela.scrollWidth)) * 100}%`;
+    puxadorY.style.height = `${py * 100}%`;
+    puxadorY.style.top = `${(janela.scrollTop / Math.max(1, janela.scrollHeight)) * 100}%`;
+  };
+  janela.addEventListener('scroll', atualizar, { passive: true });
+  new ResizeObserver(atualizar).observe(janela);
+  new ResizeObserver(atualizar).observe(grade);
+
+  // o trilho: tocar leva o puxador até ali; arrastar anda junto com o dedo
+  const ligarTrilho = (trilho: HTMLElement, eixo: 'x' | 'y') => {
+    const mover = (ev: PointerEvent) => {
+      const r = trilho.getBoundingClientRect();
+      const fracao = eixo === 'x' ? (ev.clientX - r.left) / r.width : (ev.clientY - r.top) / r.height;
+      if (eixo === 'x') janela.scrollLeft = fracao * janela.scrollWidth - janela.clientWidth / 2;
+      else janela.scrollTop = fracao * janela.scrollHeight - janela.clientHeight / 2;
+    };
+    let ativo = false;
+    trilho.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault();
+      ativo = true;
+      try {
+        trilho.setPointerCapture(ev.pointerId);
+      } catch {
+        /* sem captura: segue assim mesmo */
+      }
+      mover(ev);
+    });
+    trilho.addEventListener('pointermove', (ev) => ativo && mover(ev));
+    const parar = () => (ativo = false);
+    trilho.addEventListener('pointerup', parar);
+    trilho.addEventListener('pointercancel', parar);
+  };
+  ligarTrilho(trilhoX, 'x');
+  ligarTrilho(trilhoY, 'y');
+
+  // dois dedos sobre as letras movem o quadro
+  const dedos = new Map<number, [number, number]>();
+  let movendo = false;
+  const meio = (): [number, number] => {
+    const p = [...dedos.values()];
+    return [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2];
+  };
+  let ultimoMeio: [number, number] | undefined;
+  grade.addEventListener('pointermove', (ev) => {
+    if (!dedos.has(ev.pointerId)) return;
+    dedos.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (!movendo || dedos.size < 2) return;
+    const m = meio();
+    if (ultimoMeio) {
+      janela.scrollLeft -= m[0] - ultimoMeio[0];
+      janela.scrollTop -= m[1] - ultimoMeio[1];
+    }
+    ultimoMeio = m;
+  });
+
+  let ultimaBeira = 0;
+  return {
+    elemento,
+    rolarNaBeira(x, y) {
+      if (movendo) return;
+      const agora = performance.now();
+      if (agora - ultimaBeira < 30) return;
+      ultimaBeira = agora;
+      const r = janela.getBoundingClientRect();
+      const beira = Math.min(48, r.width / 6);
+      const passo = 18;
+      if (x > r.right - beira) janela.scrollLeft += passo;
+      else if (x < r.left + beira) janela.scrollLeft -= passo;
+      if (y > r.bottom - beira) janela.scrollTop += passo;
+      else if (y < r.top + beira) janela.scrollTop -= passo;
+    },
+    doisDedos(ev) {
+      dedos.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (dedos.size >= 2) {
+        movendo = true;
+        ultimoMeio = meio();
+      }
+      return movendo;
+    },
+    soltouDedo(ev) {
+      dedos.delete(ev.pointerId);
+      const eraMover = movendo;
+      if (dedos.size === 0) {
+        movendo = false;
+        ultimoMeio = undefined;
+      }
+      return eraMover;
+    },
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -128,7 +293,8 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
       casas[l].push(casa);
     }
   }
-  corpo.appendChild(grade);
+  const quadro = quadroQueRola(grade);
+  corpo.appendChild(quadro.elemento);
   corpo.appendChild(aviso);
 
   // cada palavra da lista fala quando tocada (🔊 marca que ela fala)
@@ -139,11 +305,11 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
     li.tabIndex = 0;
     li.setAttribute('role', 'button');
     li.setAttribute('aria-label', `Ouvir: ${a.palavra}`);
-    li.addEventListener('click', () => falar(a.palavra));
+    li.addEventListener('click', () => falarNoJogo(a.palavra));
     li.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Enter' && ev.key !== ' ') return;
       ev.preventDefault();
-      falar(a.palavra);
+      falarNoJogo(a.palavra);
     });
     lista.appendChild(li);
     itens.set(a.letras, li);
@@ -181,7 +347,7 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
     achadas.add(a.letras);
     salvar();
     desenharAchadas();
-    falar(a.palavra);
+    falarNoJogo(a.palavra);
     if (achadas.size === jogo.achados.length) {
       aviso.textContent = 'Você achou todas as palavras!';
       soltarConfetes();
@@ -198,6 +364,12 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
   let atual: Casa | undefined;
   let tocado: Casa | undefined; // o "começo" de quem toca em vez de arrastar
   grade.addEventListener('pointerdown', (ev) => {
+    // dois dedos na grade: é para mover o quadro, não para marcar
+    if (quadro.doisDedos(ev)) {
+      inicio = undefined;
+      marcar([]);
+      return;
+    }
     const c = casaNoPonto(ev.clientX, ev.clientY);
     if (!c) return;
     ev.preventDefault();
@@ -212,6 +384,7 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
   });
   grade.addEventListener('pointermove', (ev) => {
     if (!inicio) return;
+    quadro.rolarNaBeira(ev.clientX, ev.clientY);
     const c = casaNoPonto(ev.clientX, ev.clientY);
     if (!c || (atual && c[0] === atual[0] && c[1] === atual[1])) return;
     atual = c;
@@ -240,8 +413,12 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
     inicio = undefined;
     atual = undefined;
   };
-  grade.addEventListener('pointerup', soltar);
-  grade.addEventListener('pointercancel', () => {
+  grade.addEventListener('pointerup', (ev) => {
+    if (quadro.soltouDedo(ev)) return;
+    soltar();
+  });
+  grade.addEventListener('pointercancel', (ev) => {
+    quadro.soltouDedo(ev);
     inicio = undefined;
     marcar([]);
   });
@@ -255,7 +432,7 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
       casas[l][c].classList.add('dica');
       window.setTimeout(() => casas[l][c].classList.remove('dica'), 2500);
       aviso.textContent = `${falta.palavra} começa na letra que está piscando.`;
-      falar(falta.palavra);
+      falarNoJogo(falta.palavra);
     }),
     botaoDoJogo('Mostrar todas', () => {
       for (const a of jogo.achados) achadas.add(a.letras);
@@ -391,7 +568,7 @@ async function montarCruzadinha(corpo: HTMLElement, aviso: HTMLElement, jogo: Cr
         const prox = proximaCasa(atual, casa);
         if (prox) campos.get(chaveCasa(prox))?.focus();
       }
-      if (atual && entradaCompleta(atual, letras)) falar(atual.palavra);
+      if (atual && entradaCompleta(atual, letras)) falarNoJogo(atual.palavra);
       // a festa é uma vez, na hora em que a última palavra fecha
       if (completas === jogo.entradas.length && completasAntes < completas) {
         aviso.textContent = 'Cruzadinha completa!';
@@ -576,7 +753,7 @@ async function montarSudoku(corpo: HTMLElement, aviso: HTMLElement, s: Sudoku, f
         aviso.textContent = 'Primeiro toque numa casa vazia.';
         return;
       }
-      if (figuras) falar(nomeDoValor(v, figuras));
+      if (figuras) falarNoJogo(nomeDoValor(v, figuras));
       por(escolhida, v);
     });
     paleta.appendChild(b);
@@ -957,7 +1134,7 @@ async function montarContas(corpo: HTMLElement, aviso: HTMLElement, contas: Cont
       soltarConfetes();
     } else if (certa && !antesCerta) {
       aviso.textContent = `${textoDaConta(c)} = ${c.resultado}. Certinho!`;
-      falar(`${c.resultado}`);
+      falarNoJogo(`${c.resultado}`);
     } else if (!certa && valorDasCaixas(caixas[atual]) !== undefined && caixas[atual].filter(Boolean).length >= String(c.resultado).length) {
       // escreveu uma resposta inteira que não fecha: um convite, nunca uma marca
       aviso.textContent = 'Confira de novo, com calma. Se quiser, peça uma ajuda.';
@@ -1106,7 +1283,7 @@ async function montarMemoria(corpo: HTMLElement, aviso: HTMLElement, cartas: Car
       if (r.achou !== undefined) {
         salvar();
         const palavra = c.peca.texto;
-        falar(palavra.toLocaleLowerCase('pt-BR'));
+        falarNoJogo(palavra.toLocaleLowerCase('pt-BR'));
         if (memoriaCompleta(cartas, estado.achados)) {
           // a festa é uma vez, na hora do último par
           aviso.textContent = 'Achou todos os pares!';
@@ -1115,7 +1292,7 @@ async function montarMemoria(corpo: HTMLElement, aviso: HTMLElement, cartas: Car
       } else if (estado.abertas.length === 1) {
         aviso.textContent = '';
         // na de leitura, ouvir a palavra ajuda a ler
-        if (leitura && c.mostrar === 'figura') falar(c.peca.texto.toLocaleLowerCase('pt-BR'));
+        if (leitura && c.mostrar === 'figura') falarNoJogo(c.peca.texto.toLocaleLowerCase('pt-BR'));
       }
     });
     botoes.push(b);
