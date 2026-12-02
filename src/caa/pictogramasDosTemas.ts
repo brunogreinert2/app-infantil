@@ -165,6 +165,9 @@ export const DESENHOS_DOS_TEMAS: Record<string, string> = {
     '<path d="M34 29 C34 18 38 9 47 11 C56 12 55 24 62 26 C68 28 74 18 81 23 C89 30 75 39 81 45 C87 50 95 51 91 60 C88 69 76 64 71 70 C66 75 73 86 62 89 C52 92 49 78 42 79 C35 79 28 91 20 84 C12 77 26 66 21 60 C17 55 7 57 8 47 C9 37 22 41 27 38 Q34 37 34 29Z" fill="#2e9e3e"/>',
   vermelho:
     '<path d="M34 29 C34 18 38 9 47 11 C56 12 55 24 62 26 C68 28 74 18 81 23 C89 30 75 39 81 45 C87 50 95 51 91 60 C88 69 76 64 71 70 C66 75 73 86 62 89 C52 92 49 78 42 79 C35 79 28 91 20 84 C12 77 26 66 21 60 C17 55 7 57 8 47 C9 37 22 41 27 38 Q34 37 34 29Z" fill="#e0262b"/>',
+  // o símbolo da ONU, a mais (pedido do Bruno): a cadeira de rodas segue em ACESSIBILIDADE
+  'acessibilidade-onu':
+    '<path d="M14 29 A42 42 0 0 1 86 29 M92 49 A42 42 0 0 1 81 78 M63 90 A42 42 0 0 1 37 90 M19 78 A42 42 0 0 1 8 49"/> <path d="M13 42 Q50 61 87 42 M30 81 L50 52 L70 81"/> <circle cx="50" cy="30" r="10.8"/> <circle cx="10" cy="39" r="4.9" stroke-width="3.6"/> <circle cx="90" cy="39" r="4.9" stroke-width="3.6"/> <circle cx="28" cy="85" r="4.9" stroke-width="3.6"/> <circle cx="72" cy="85" r="4.9" stroke-width="3.6"/>',
 };
 
 /** Os seis jogos da tela Jogos: entram em ICONES_DOS_JOGOS. */

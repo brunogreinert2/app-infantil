@@ -244,7 +244,8 @@ export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
   agricultor: 'agricultor', bola: 'bola', pipa: 'pipa', boneca: 'boneca', carrinho: 'carrinho', peteca: 'peteca',
   ioio: 'ioiô', piao: 'pião', balanco: 'balanço', exclusao: 'exclusão', segregacao: 'segregação',
   integracao: 'integração', inclusao: 'inclusão', igualdade: 'igualdade', diversidade: 'diversidade',
-  equidade: 'equidade', acessibilidade: 'acessibilidade', pertencimento: 'pertencimento',
+  equidade: 'equidade', acessibilidade: 'acessibilidade', 'acessibilidade-onu': 'acessibilidade (símbolo da ONU)',
+  pertencimento: 'pertencimento',
 };
 
 /** O desenho como SVG pronto, em traço da cor do texto (`currentColor`). */
