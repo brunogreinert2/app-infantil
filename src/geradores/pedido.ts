@@ -35,6 +35,7 @@ import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTe
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
+import { TODOS, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
 import type { Contexto } from '../conteudo/lerOMundo';
 import { folhasDaRotina, lerPassos, type ModeloRotina } from './rotina';
@@ -91,6 +92,12 @@ export type ModeloContas = 'armadas' | 'tabuada' | 'tabua';
 export type ModeloMotora = 'tesoura' | 'tracar';
 export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas';
 export type ModeloBraille = 'alfabeto' | 'molde';
+export type ModeloPictogramas = 'cartas' | 'prancha';
+
+export const NOMES_DOS_PICTOGRAMAS_DA_FOLHA: Record<ModeloPictogramas, string> = {
+  cartas: 'Cartas para recortar (jogo de montar frases)',
+  prancha: 'Prancha inteira (uma folha por assunto)',
+};
 
 export const NOMES_DO_BRAILLE: Record<ModeloBraille, string> = {
   alfabeto: 'Alfabeto braille (letras, acentos, números e sinais)',
@@ -172,6 +179,8 @@ export type PedidoDoTipo =
   | { tipo: 'motora'; modelo: ModeloMotora }
   | { tipo: 'cartoes'; modelo: ModeloCartoes; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
   | { tipo: 'braille'; modelo: ModeloBraille; palavras: string }
+  /** `folha`: o grupo da prancha (inicio, sinto…, rotina) ou «todos» */
+  | { tipo: 'pictogramas'; modelo: ModeloPictogramas; folha: string; cores: boolean; verso: boolean }
   | { tipo: 'rotina'; modelo: ModeloRotina; titulo: string; passos: string; maiusculas: boolean; hora: boolean }
   | { tipo: 'sequencia'; livro: string; partes: Partial<Record<ParteDaSequencia, boolean>>; palavras: string }
   | {
@@ -262,6 +271,7 @@ export const TIPOS: TipoNaOficina[] = (<TipoNaOficina[]>[
   { tipo: 'capa', nome: 'Capas: caderno, trabalho escolar (ABNT), lista de leituras', secao: 'papeis' },
   { tipo: 'cartoes', nome: 'Quadrinhos, crachás, marcadores, etiquetas', secao: 'papeis' },
   { tipo: 'braille', nome: 'Braille: alfabeto e molde de palavras', secao: 'atividades', tambem: ['papeis'] },
+  { tipo: 'pictogramas', nome: 'Pictogramas da prancha: cartas e prancha inteira', secao: 'jogos', tambem: ['planejar'] },
   { tipo: 'sequencia', nome: 'Sequência didática de um livro da estante', secao: 'planejar' },
   { tipo: 'rotina', nome: 'Rotina visual: agenda do dia, passo a passo, primeiro → depois', secao: 'planejar' },
   // os cadernos prontos dos livros (2026-11-20)
@@ -370,6 +380,8 @@ export function pedidoInicial(tipo: TipoDeFolha, hoje: Date = new Date()): Pedid
       return { tipo, modelo: 'dourado', ordens: 4 };
     case 'motora':
       return { tipo, modelo: 'tesoura' };
+    case 'pictogramas':
+      return { tipo, modelo: 'cartas', folha: 'todos', cores: true, verso: false };
     case 'braille':
       return { tipo, modelo: 'alfabeto', palavras: 'bola\ncasa\nágua\neu quero pão\nTheo\nDavi' };
     case 'cartoes':
@@ -728,6 +740,13 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       avisos.push('Imprima em tamanho real (escala 100%): as peças têm medida de verdade.');
       if (p.modelo === 'tangram') avisos.push('As figuras para montar (silhuetas) ainda não estão no app.');
       return { titulo: NOMES_DO_RECORTAR[p.modelo] ?? 'Recortar', folhas: folhasDeRecortar(p.modelo, p.ordens), avisos };
+    }
+    case 'pictogramas': {
+      const op = { cores: p.cores, verso: p.verso };
+      const grupo = p.folha || TODOS;
+      if (p.modelo === 'prancha') return { titulo: 'Prancha de pictogramas', folhas: svgPranchaDePictogramasA4(grupo, op), avisos };
+      avisos.push('Para o jogo: recorte, vire as cartas para baixo, desvire de 5 a 10 e monte uma frase na ordem que quiser.');
+      return { titulo: 'Cartas de pictogramas', folhas: svgCartasDePictogramasA4(grupo, op), avisos };
     }
     case 'braille': {
       if (p.modelo === 'molde') {

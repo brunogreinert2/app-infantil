@@ -33,7 +33,7 @@ export const TIPOS_NO_CODIGO: TipoDeFolha[] = [
   // 2026-11-20: os cadernos prontos dos livros
   'alfabetos', 'numeros', 'lerOMundo',
   // 2026-12-02
-  'braille',
+  'braille', 'pictogramas',
 ];
 
 /** A ordem é o número no código. SÓ ACRESCENTAR NO FIM. */
@@ -45,7 +45,7 @@ export const CAMPOS_NO_CODIGO: string[] = [
   'passos', 'maiusculas', 'hora', 'livro', 'partes', 'familias', 'proprias', 'estilos', 'materia', 'aspecto',
   'zoom', 'posX', 'posY', 'pronta', 'ampliada', 'caderno', 'folha', 'palavra', 'silabas', 'contexto',
   // 2026-12-02
-  'braille',
+  'braille', 'cores',
 ];
 
 const LETRAS_NO_CODIGO: Letra[] = ['atkinson', 'cardo', 'opendyslexic'];

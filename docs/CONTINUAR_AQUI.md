@@ -21,6 +21,9 @@ Para a apresentação de «Intervenção» (brincadeira inclusiva, baixa visão)
 - Tipo novo «Braille»: alfabeto braille (2 folhas) e molde de palavras.
 - Folha ampliada: as cartas da memória e de frase ficam 78 mm (6 por folha).
 - Prancha impressa (Montar pranchas → Imprimir): caixa «A palavra também em braille».
+- Tipo novo «Pictogramas da prancha» (Jogos e Planejar): as figuras do Essencial
+  como cartas de recortar (pseudo-memória: desvirar 5 a 10 e montar uma frase)
+  ou como prancha inteira por assunto; colorido pela categoria ou P&B; verso.
 
 ## ACESSIBILIDADE VISUAL — a frente de agora (2026-11-20)
 

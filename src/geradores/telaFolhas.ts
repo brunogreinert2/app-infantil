@@ -10,6 +10,7 @@ import { corpoCadernoA4, cssCadernoA4, imprimirDocumento } from '../impressao/mo
 import { barraTopo, el } from '../telas/comum';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
+import { nomesDosGrupos } from './pictogramasFolha';
 import { MODELOS as MODELOS_DE_ROTINA } from './rotina';
 import { NOMES_DAS_PARTES, sugerirPalavras, type ParteDaSequencia } from './sequencia';
 import { obterLivro } from '../conteudo/catalogo';
@@ -29,6 +30,7 @@ import {
   NOMES_DA_MATEMATICA,
   NOMES_DOS_JOGOS,
   NOMES_DO_BRAILLE,
+  NOMES_DOS_PICTOGRAMAS_DA_FOLHA,
   PALAVRAS_DE_FRASE,
   NOMES_DAS_PAUTAS,
   TIPOS,
@@ -748,6 +750,25 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           if (p.modelo === 'etiquetas') {
             campos.appendChild(rotulado('Matéria', campoTexto(p.materia ?? '', (v) => ((p.materia = v), atualizar()), 40), 'Vazia, fica a linha para escrever.'));
           }
+        }
+        break;
+      }
+      case 'pictogramas': {
+        campos.appendChild(
+          rotulado('Qual folha?', lista(opcoes(NOMES_DOS_PICTOGRAMAS_DA_FOLHA), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))),
+        );
+        const grupos = nomesDosGrupos();
+        campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
+        campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
+        if (p.modelo === 'cartas') {
+          campos.appendChild(marcar('Folha de verso (para imprimir atrás)', p.verso, (v) => ((p.verso = v), atualizar(true))));
+          campos.appendChild(
+            el(
+              'p',
+              'texto-sobre',
+              'Brincadeira: recorte, vire as cartas para baixo, desvire de 5 a 10 e monte uma frase engraçada na ordem que quiser. Depois, diga a frase na prancha do app.',
+            ),
+          );
         }
         break;
       }

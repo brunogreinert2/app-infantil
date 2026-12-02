@@ -112,3 +112,23 @@ describe('braille nas folhas', () => {
     expect(htmlDoConjunto(c, { cores: true, recortar: false, braille: true }).corpo).toContain('class="braille"');
   });
 });
+
+describe('pictogramas da prancha na oficina', () => {
+  it('cartas coloridas e em preto e branco, com verso; prancha por assunto', async () => {
+    const { gruposDePictogramas } = await import('./pictogramasFolha');
+    const grupos = gruposDePictogramas();
+    expect(grupos.map((g) => g.id)).toEqual(['inicio', 'sinto', 'lugares', 'comida', 'escola', 'rotina']);
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const cor = fazerFolhas(base);
+    expect(cor.folhas[0].svg).toContain('#fff1a8');
+    const pb = fazerFolhas({ ...base, cores: false, verso: true });
+    expect(pb.folhas[0].svg).not.toContain('#fff1a8');
+    expect(pb.folhas.at(-1)!.titulo).toBe('Pictogramas — verso');
+    const prancha = fazerFolhas({ ...base, modelo: 'prancha' });
+    expect(prancha.folhas.length).toBeGreaterThanOrEqual(grupos.length);
+    for (const f of [...cor.folhas, ...prancha.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    const r = codificar({ ...base, modelo: 'prancha', folha: 'sinto', cores: false });
+    const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
+    expect('pedido' in d && d.pedido.tipo === 'pictogramas' && d.pedido.folha).toBe('sinto');
+  });
+});

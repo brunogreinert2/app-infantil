@@ -143,6 +143,25 @@ export function gradeDeCartas(): { lado: number; colunas: number; porFolha: numb
   return { lado, colunas, porFolha: grande ? 6 : 12, x0: (800 - lado * colunas) / 2, y0: 112 };
 }
 
+/** O verso das cartas: um desenho só, igual em todas, alinhado com a frente. */
+export function versoDasCartas(): string {
+  const { lado, colunas, porFolha, x0, y0 } = gradeDeCartas();
+  let corpo = cabecalho('Verso das cartas', 'Imprima esta folha atrás de cada folha de cartas.');
+  for (let k = 0; k < porFolha; k++) {
+    const x = x0 + (k % colunas) * lado;
+    const y = y0 + Math.floor(k / colunas) * lado;
+    let d = '';
+    for (let t = 30; t < lado * 2 - 30; t += 22) {
+      const a = Math.max(18, t - lado + 18);
+      const b = Math.min(t - 18, lado - 18);
+      if (b > a) d += `M${n(x + a)} ${n(y + t - a)}L${n(x + b)} ${n(y + t - b)}`;
+    }
+    corpo += `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`;
+    corpo += `<rect x="${n(x + 14)}" y="${n(y + 14)}" width="${n(lado - 28)}" height="${n(lado - 28)}" rx="16" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
+  }
+  return folhaNua('Verso das cartas', corpo);
+}
+
 /** 12 cartas por folha (6 pares), de 55 mm (6 de 78 mm na ampliada). No máximo 24 pares. */
 export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
   const leitura = op.par === 'leitura';
@@ -170,23 +189,7 @@ export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
     corpo += recorte(x0, y0, lado, lado, colunas, Math.ceil(pagina.length / colunas));
     return { titulo: `Memória ${i + 1} de ${paginas.length}`, svg: folhaNua('Jogo da memória', corpo) };
   });
-  if (op.verso && folhas.length) {
-    // um desenho só, igual em todas as cartas, alinhado com a frente
-    let corpo = cabecalho('Verso das cartas', 'Imprima esta folha atrás de cada folha de cartas.');
-    for (let k = 0; k < porFolha; k++) {
-      const x = x0 + (k % colunas) * lado;
-      const y = y0 + Math.floor(k / colunas) * lado;
-      let d = '';
-      for (let t = 30; t < lado * 2 - 30; t += 22) {
-        const a = Math.max(18, t - lado + 18);
-        const b = Math.min(t - 18, lado - 18);
-        if (b > a) d += `M${n(x + a)} ${n(y + t - a)}L${n(x + b)} ${n(y + t - b)}`;
-      }
-      corpo += `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`;
-      corpo += `<rect x="${n(x + 14)}" y="${n(y + 14)}" width="${n(lado - 28)}" height="${n(lado - 28)}" rx="16" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
-    }
-    folhas.push({ titulo: 'Memória — verso', svg: folhaNua('Verso das cartas', corpo) });
-  }
+  if (op.verso && folhas.length) folhas.push({ titulo: 'Memória — verso', svg: versoDasCartas() });
   return folhas;
 }
 
