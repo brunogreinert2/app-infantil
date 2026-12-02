@@ -123,7 +123,7 @@ describe('pictogramas da prancha na oficina', () => {
     expect(cor.folhas[0].svg).toContain('#fff1a8');
     const pb = fazerFolhas({ ...base, cores: false, verso: true });
     expect(pb.folhas[0].svg).not.toContain('#fff1a8');
-    expect(pb.folhas.at(-1)!.titulo).toBe('Pictogramas — verso');
+    expect(pb.folhas[pb.folhas.length - 1].titulo).toBe('Pictogramas — verso');
     const prancha = fazerFolhas({ ...base, modelo: 'prancha' });
     expect(prancha.folhas.length).toBeGreaterThanOrEqual(grupos.length);
     for (const f of [...cor.folhas, ...prancha.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
