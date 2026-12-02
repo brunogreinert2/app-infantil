@@ -132,3 +132,20 @@ describe('pictogramas da prancha na oficina', () => {
     expect('pedido' in d && d.pedido.tipo === 'pictogramas' && d.pedido.folha).toBe('sinto');
   });
 });
+
+describe('jogo completo: cartas e caixinha', () => {
+  it('cada assunto sai com as cartas e a caixa; a caixa é um cubo para as cartas de 55 mm', async () => {
+    const { medidasDaCaixa, gruposDePictogramas } = await import('./pictogramasFolha');
+    expect(medidasDaCaixa(55)).toMatchObject({ lado: 58, altura: 58 });
+    const grande = medidasDaCaixa(78);
+    // cabe no A4 (269 mm úteis)
+    expect(10 + grande.lingueta + grande.lado * 2 + grande.altura * 2).toBeLessThanOrEqual(259);
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const r = fazerFolhas({ ...base, modelo: 'jogo', folha: 'sinto', braille: true });
+    expect(r.folhas.map((f) => f.titulo)).toEqual(['Sinto — Pictogramas 1 de 1', 'Sinto — caixinha']);
+    expect(r.folhas[1].svg).toContain('data-braille');
+    const todos = fazerFolhas({ ...base, modelo: 'jogo', ampliada: true, cores: false });
+    expect(todos.folhas.filter((f) => f.titulo.endsWith('caixinha')).length).toBe(gruposDePictogramas().length);
+    for (const f of todos.folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});

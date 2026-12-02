@@ -12,7 +12,7 @@ import { CORES_CAA } from '../caa/cores';
 import type { CategoriaCaa } from '../caa/modelo';
 import { conjuntoEssencial } from '../caa/padrao';
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
-import { TINTA, ampliada, escrever, folhaNua, n } from './comum';
+import { TINTA, ampliada, escrever, folhaNua, mm, n } from './comum';
 import { cabecalho, face, gradeDeCartas, paginar, recorte, versoDasCartas, type Folha, type Peca } from './jogosDeMesa';
 
 export interface Pictograma extends Peca {
@@ -113,6 +113,125 @@ export function svgPranchaDePictogramasA4(grupo: string, op: OpcoesPictogramas):
       const nome = todas.length > 1 ? `${g.nome} (${i + 1})` : g.nome;
       folhas.push({ titulo: `Prancha — ${nome}`, svg: folhaNua(`Prancha ${nome}`, corpo) });
     });
+  }
+  return folhas;
+}
+
+// ---------------------------------------------------------------------------
+// O JOGO COMPLETO (pedido do Bruno, 2026-12-02): as cartas de um assunto e a
+// caixinha para guardá-las, planificada em cruz numa folha A4, como o molde
+// de um dado. A caixa nasce da medida da carta (55 mm, ou 78 mm na folha
+// ampliada) com 3 mm de folga: com as cartas de 55 mm ela é um cubo, um dado
+// de verdade; com as grandes, fica mais baixa para caber na folha.
+//
+// A cruz, de cima para baixo: lingueta · tampa · fundo da caixa (parede de
+// trás) · base, com as paredes dos lados · parede da frente. Linha cheia é
+// corte; tracejada é dobra; as abas se colam por dentro das paredes dos lados.
+// ---------------------------------------------------------------------------
+
+/** A cor da caixa: a da categoria que mais aparece no assunto. */
+function corDoGrupo(g: GrupoDePictogramas): string {
+  const conta = new Map<CategoriaCaa, number>();
+  for (const p of g.itens) conta.set(p.categoria, (conta.get(p.categoria) ?? 0) + 1);
+  const [cat] = [...conta.entries()].sort((a, b) => b[1] - a[1])[0] ?? ['coisa'];
+  return CORES_CAA[cat as CategoriaCaa];
+}
+
+export interface MedidasDaCaixa {
+  /** lado da base e da tampa, em mm */
+  lado: number;
+  /** altura das paredes, em mm */
+  altura: number;
+  lingueta: number;
+  aba: number;
+}
+
+/** A caixa para cartas de `carta` mm: lado com folga e a altura que couber no A4. */
+export function medidasDaCaixa(carta: number): MedidasDaCaixa {
+  const lado = carta + 3;
+  const lingueta = 12;
+  // A4 útil: 269 mm de altura; 10 mm de respiro em cima e embaixo
+  const altura = Math.min(lado, Math.floor((269 - 20 - lingueta - lado * 2) / 2));
+  return { lado, altura, lingueta, aba: Math.min(10, altura * 0.4) };
+}
+
+/** A caixinha de um assunto, numa folha. */
+export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string {
+  const { lado: W, altura: H, lingueta: T, aba: G } = medidasDaCaixa(ampliada() ? 78 : 55);
+  const x0 = (190 - W) / 2;
+  const y0 = 10;
+  const yTampa = y0 + T;
+  const yTras = yTampa + W;
+  const yBase = yTras + H;
+  const yFrente = yBase + W;
+  const u = (v: number) => n(mm(v));
+  const cor = op.cores ? corDoGrupo(g) : '#ffffff';
+  const painel = (x: number, y: number, w: number, h: number) =>
+    `<rect x="${u(x)}" y="${u(y)}" width="${u(w)}" height="${u(h)}" fill="${cor}" stroke="none"/>`;
+
+  let fundo = '';
+  fundo += painel(x0, yTampa, W, W) + painel(x0, yTras, W, H) + painel(x0, yBase, W, W) + painel(x0, yFrente, W, H);
+  fundo += painel(x0 - H, yBase, H, W) + painel(x0 + W, yBase, H, W);
+
+  // o contorno de corte, uma volta só (sentido horário, a partir da lingueta)
+  const P: Array<[number, number]> = [
+    [x0, yTampa], [x0 + 3, y0], [x0 + W - 3, y0], [x0 + W, yTampa],
+    [x0 + W, yTras], [x0 + W + G, yTras + 2], [x0 + W + G, yBase - 2], [x0 + W, yBase],
+    [x0 + W + H, yBase], [x0 + W + H, yFrente], [x0 + W, yFrente],
+    [x0 + W + G, yFrente + 2], [x0 + W + G, yFrente + H - 2], [x0 + W, yFrente + H],
+    [x0, yFrente + H],
+    [x0 - G, yFrente + H - 2], [x0 - G, yFrente + 2], [x0, yFrente],
+    [x0 - H, yFrente], [x0 - H, yBase], [x0, yBase],
+    [x0 - G, yBase - 2], [x0 - G, yTras + 2], [x0, yTras],
+  ];
+  const corte = `<path d="M${P.map(([x, y]) => `${u(x)} ${u(y)}`).join('L')}Z" fill="none" stroke="${TINTA}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const dobras: Array<[number, number, number, number]> = [
+    [x0, yTampa, x0 + W, yTampa], // lingueta
+    [x0, yTras, x0 + W, yTras], // tampa
+    [x0, yBase, x0 + W, yBase], // trás
+    [x0, yFrente, x0 + W, yFrente], // frente
+    [x0, yBase, x0, yFrente], // lado esquerdo
+    [x0 + W, yBase, x0 + W, yFrente], // lado direito
+    [x0, yTras, x0, yBase], // abas de trás
+    [x0 + W, yTras, x0 + W, yBase],
+    [x0, yFrente, x0, yFrente + H], // abas da frente
+    [x0 + W, yFrente, x0 + W, yFrente + H],
+  ];
+  const dobra = `<path d="${dobras.map(([a, b, c, d]) => `M${u(a)} ${u(b)}L${u(c)} ${u(d)}`).join('')}" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="8 6"/>`;
+
+  // o que vai em cada face, girado para ficar de pé depois de montada
+  const nome = g.nome.toLocaleUpperCase('pt-BR');
+  const [p1, p2, p3, p4] = [0, 1, 2, 3].map((i) => g.itens[i % Math.max(1, g.itens.length)]);
+  const giro = (cx: number, cy: number, graus: number, conteudo: string) =>
+    graus ? `<g transform="rotate(${graus} ${u(cx)} ${u(cy)})">${conteudo}</g>` : conteudo;
+  /** conteúdo numa face de w × h (já de pé), centrada em (cx, cy) */
+  const naFace = (cx: number, cy: number, w: number, h: number, graus: number, p: Peca, mostrar: 'ambos' | 'figura' | 'palavra') =>
+    giro(cx, cy, graus, face(p, mm(cx - w / 2), mm(cy - h / 2), mm(w), mm(h), mostrar));
+  let faces = '';
+  // tampa: o pictograma e o nome do assunto (com braille, se ligado); lida de frente
+  faces += naFace(x0 + W / 2, yTampa + W / 2, W, W, 180, { texto: nome, figura: p1?.figura }, 'ambos');
+  // frente: o nome; trás e lados: mais figuras do assunto
+  faces += naFace(x0 + W / 2, yFrente + H / 2, W, H, 180, { texto: nome }, 'palavra');
+  if (p2) faces += naFace(x0 + W / 2, yTras + H / 2, W, H, 0, p2, 'figura');
+  if (p3) faces += naFace(x0 - H / 2, yBase + W / 2, W, H, -90, p3, 'figura');
+  if (p4) faces += naFace(x0 + W + H / 2, yBase + W / 2, W, H, 90, p4, 'figura');
+
+  // como montar, no canto livre ao lado da tampa
+  const livre = x0 - 6;
+  let como = escrever(`Caixinha: ${g.nome}`, mm(4), mm(y0 + 8), 22, 'start', mm(livre));
+  const passos = ['1. Recorte na linha cheia.', '2. Dobre no tracejado.', '3. Cole as abas por dentro', 'das paredes dos lados.', '4. A lingueta fecha a tampa.'];
+  passos.forEach((t, i) => (como += escrever(t, mm(4), mm(y0 + 18 + i * 6.5), 15, 'start', mm(livre))));
+  como += escrever(`Cabem as cartas de ${ampliada() ? 78 : 55} mm.`, mm(4), mm(y0 + 18 + passos.length * 6.5 + 3), 14, 'start', mm(livre));
+
+  return folhaNua(`Caixinha ${g.nome}`, fundo + faces + dobra + corte + como);
+}
+
+/** O jogo completo: por assunto, as cartas e a caixinha. */
+export function folhasDoJogoDePictogramas(grupo: string, op: OpcoesPictogramas): Folha[] {
+  const folhas: Folha[] = [];
+  for (const g of escolhidos(grupo)) {
+    const cartas = svgCartasDePictogramasA4(g.id, op).map((f) => ({ ...f, titulo: `${g.nome} — ${f.titulo}` }));
+    folhas.push(...cartas, { titulo: `${g.nome} — caixinha`, svg: svgCaixaA4(g, op) });
   }
   return folhas;
 }
