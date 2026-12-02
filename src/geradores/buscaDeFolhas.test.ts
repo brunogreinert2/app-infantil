@@ -25,7 +25,9 @@ describe('pesquisa em Fazer uma folha', () => {
 
   it('acha pelos sinônimos de quem ensina', () => {
     expect(buscarFolhas('bhaskara')[0].tipo).toBe('plano');
-    expect(buscarFolhas('geometria')[0].nome).toBe('Tangram');
+    // As folhas de geometria vêm primeiro; o Tangram continua aparecendo.
+    expect(buscarFolhas('geometria')[0].nome).toMatch(/^Geometria/);
+    expect(buscarFolhas('geometria').some((a) => a.nome === 'Tangram')).toBe(true);
     expect(buscarFolhas('tabuada').some((a) => a.tipo === 'contas')).toBe(true);
   });
 
