@@ -2399,8 +2399,8 @@ button {
   min-height: 100vh;
 }
 /* casas maiores que a tela: a prancha rola PARA BAIXO; para os lados, não
-   (iPhone com A+, 2026-12-02). Quando a fileira não cabe na largura, ela se
-   dobra na mesma ordem (ajustarLado em telaPrancha.ts) — a memória de onde
+   (iPhone com A+, 2026-12-02). Quando as casas não cabem na largura, a grade
+   perde colunas, na mesma ordem (src/caa/medidas.ts) — a memória de onde
    fica cada palavra é o que faz a CAA ficar rápida. O overflow-x fica só de
    rede de segurança. */
 .caa-rolagem { overflow-x: auto; padding-bottom: 4px; }
@@ -2441,8 +2441,10 @@ button {
 .caa-grade {
   --lado: 96px;
   display: grid;
-  grid-template-columns: repeat(var(--colunas, 4), var(--lado));
-  grid-auto-rows: var(--lado);
+  /* a prancha dá a casa em largura × altura (--casa-l × --casa-a, ver
+     src/caa/medidas.ts); o editor só dá --lado, e a casa fica quadrada */
+  grid-template-columns: repeat(var(--colunas, 4), var(--casa-l, var(--lado)));
+  grid-auto-rows: var(--casa-a, var(--lado));
   gap: 8px;
   /* largura do conteúdo e margem automática: centrada quando cabe, encostada
      à esquerda (e rolando) quando não cabe — nunca cortada dos dois lados */
@@ -2452,7 +2454,7 @@ button {
 .casa-caa {
   position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%;
-  width: var(--lado); height: var(--lado); padding: 6% 4%;
+  width: var(--casa-l, var(--lado)); height: var(--casa-a, var(--lado)); padding: 6% 4%;
   background: var(--cor-casa, #ffffff); color: #111111;
   border: 2px solid #2b2b2b; border-radius: 12px;
   font: inherit; cursor: pointer; overflow: hidden;
@@ -2485,7 +2487,7 @@ button.casa-caa.vazia { cursor: pointer; }
   font-weight: 700; line-height: 1.05; text-align: center; word-break: keep-all; overflow-wrap: normal;
   max-width: 100%;
   /* a palavra mais longa cabe na largura da casa: ~0,7 em por letra */
-  font-size: max(8px, min(calc(var(--lado) * 0.16), calc(var(--lado) * 1.3 / var(--letras, 6))));
+  font-size: max(8px, min(calc(var(--casa-a, var(--lado)) * 0.19), calc(var(--casa-l, var(--lado)) * 1.3 / var(--letras, 6))));
 }
 .casa-caa.varrendo { outline: 6px solid var(--caa-foco, #0047ab); outline-offset: 2px; z-index: 1; }
 .caa-botao.varrendo { outline: 6px solid var(--caa-foco); outline-offset: 2px; }

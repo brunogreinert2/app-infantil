@@ -9,15 +9,16 @@
 // Ordem da tela, de cima para baixo:
 //   barra (Sair · nome · montar) → frase (casas tocadas + Falar/Apagar/Limpar)
 //   → caminho (Início, quando se está numa prancha-filha) → a grade.
-// A grade tem colunas FIXAS: em tela pequena as casas encolhem, e só quando
-// nem encolhidas (ou com o A+) cabem na largura cada fileira se dobra, na
-// mesma ordem (ver ajustarLado e a regra 1 em modelo.ts). Nunca rola de lado.
+// A grade tem as colunas da prancha: em tela pequena as casas encolhem, em
+// tela grande elas alargam. Só com o A+ (ou numa tela estreita demais) a
+// grade perde colunas, por igual e na mesma ordem (medidas.ts e a regra 1 em
+// modelo.ts). Nunca rola de lado.
 
 import { el } from '../telas/comum';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { falar, pararFala, suportaTTS } from '../tts';
 import { CORES_CAA } from './cores';
-import { dobrarFileiras } from './dobra';
+import { MINIMO, medirGrade } from './medidas';
 import {
   acharPrancha,
   entraNaFrase,
@@ -267,58 +268,29 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
     ajustarLado();
   }
 
-  // As casas ocupam a tela que sobra, sem rolar, enquanto couberem com pelo
-  // menos 56 px; abaixo disso a página rola PARA BAIXO (casa minúscula
-  // ninguém acerta). Para os lados, nunca (iPhone com A+, 2026-12-02: a
-  // grade de 5 ficava larga demais e pedia rolagem lateral).
-  //
-  // Quando a casa no tamanho pedido não cabe na largura, cada FILEIRA se
-  // DOBRA em duas ou três, sem trocar a ordem: a fileira 1 continua sendo a
-  // de cima, cada casa continua depois da mesma vizinha, e cada fileira
-  // recomeça na margem esquerda. É o mínimo de mudança de lugar que o
-  // tamanho permite (regra 1 em modelo.ts); no tamanho que cabe, nada muda.
-  let ladoNoZoom1 = 0;
+  // As casas ocupam a tela que sobra, sem rolar, e a tela TODA: no notebook
+  // e na TV a casa alarga (medidas.ts). Abaixo de 48 px a página rola PARA
+  // BAIXO; para os lados, nunca. Com o A+, quando as casas não cabem na
+  // largura, a grade perde colunas por igual, na mesma ordem de leitura.
+  let alturaNoZoom1 = 0;
   function ajustarLado(medirDeNovo = false): void {
     if (!grade.isConnected) return;
-    const folga = 8;
-    const colunas = atual.colunas;
-    const fileiras = Math.max(1, Math.ceil(atual.casas.length / colunas));
     // a sombra da casa-pasta passa 6 px da casa: sem esta margem ela já
     // empurrava a rolagem para o lado
-    const largura = Math.max(56, rolagem.clientWidth - 8);
+    const largura = Math.max(MINIMO, rolagem.clientWidth - 8);
     const topo = grade.getBoundingClientRect().top + window.scrollY;
     const altura = window.innerHeight - topo - 12;
-    const porLargura = (largura - folga * (colunas - 1)) / colunas;
-    const porAltura = (altura - folga * (fileiras - 1)) / fileiras;
-    // no zoom 1, cabe na tela; acima disso, cresce a partir desse tamanho
-    // (guardado: com o zoom a frase cresce e encolheria a conta da altura,
-    // e as casas diminuiriam justamente quando se pediu maiores)
+    const espaco = { colunas: atual.colunas, casas: atual.casas.length, largura, altura, folga: 8, zoom: 1 };
+    // a altura no zoom 1 fica guardada: com o zoom a frase cresce e
+    // encolheria a conta da altura, e as casas diminuiriam justamente quando
+    // se pediu maiores
     const zoom = ZOOMS[nivelZoom];
-    const cabe = Math.min(porLargura, porAltura, 220);
-    if (zoom === 1 || ladoNoZoom1 === 0 || medirDeNovo) ladoNoZoom1 = cabe;
-    // no tamanho normal, antes de dobrar a fileira a casa pode ir a 48 px
-    // (o mínimo de alvo de toque): no iPhone SE a fileira de 5 cabe assim
-    const minimo = zoom === 1 && porLargura < 56 ? 48 : 56;
-    const pedido = zoom === 1 ? cabe : Math.max(56, ladoNoZoom1) * zoom;
-    const lado = Math.floor(Math.min(largura, Math.max(minimo, pedido)));
-    grade.style.setProperty('--lado', `${lado}px`);
-    const { porLinha, dobras } = dobrarFileiras(colunas, largura, lado, folga);
-    grade.style.setProperty('--colunas', String(porLinha));
-    grade.classList.toggle('dobrada', dobras > 1);
-    let i = 0;
-    for (const no of grade.children) {
-      const casa = no as HTMLElement;
-      if (dobras > 1) {
-        const fileira = Math.floor(i / colunas);
-        const coluna = i % colunas;
-        casa.style.gridRow = String(fileira * dobras + Math.floor(coluna / porLinha) + 1);
-        casa.style.gridColumn = String((coluna % porLinha) + 1);
-      } else {
-        casa.style.removeProperty('grid-row');
-        casa.style.removeProperty('grid-column');
-      }
-      i++;
-    }
+    if (zoom === 1 || alturaNoZoom1 === 0 || medirDeNovo) alturaNoZoom1 = medirGrade(espaco).altura;
+    const m = medirGrade({ ...espaco, zoom, alturaNoZoom1 });
+    grade.style.setProperty('--colunas', String(m.colunas));
+    grade.style.setProperty('--casa-l', `${m.largura}px`);
+    grade.style.setProperty('--casa-a', `${m.altura}px`);
+    grade.style.setProperty('--lado', `${Math.min(m.largura, m.altura)}px`);
   }
   const aoRedimensionar = () => {
     if (viva()) ajustarLado(true);
