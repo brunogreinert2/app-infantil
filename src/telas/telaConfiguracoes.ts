@@ -14,9 +14,25 @@ import {
 } from '../perfis/perfis';
 import { barraTopo, el } from './comum';
 import { formularioPerfil } from './formularioPerfil';
+import {
+  apagarSenha,
+  gravarSenha,
+  lerSenha,
+  problemaDaSenha,
+  senhaConfere,
+  senhaDisponivel,
+  TAMANHO_MINIMO,
+  type SenhaGuardada,
+} from '../armazenamento/senhaAdultos';
 
-// Desafio de multiplicação: uma criança de 7 anos não resolve de cabeça
-// na hora, um adulto sim. Proporcional ao risco (spec 8.5).
+// A porta da área dos adultos. Sem senha criada, um desafio de
+// multiplicação: uma criança de 7 anos não resolve de cabeça na hora, um
+// adulto sim. Proporcional ao risco (spec 8.5). Com senha criada nos Ajustes
+// (2026-12-02), a porta pede a senha — e "Esqueci a senha" leva a uma conta
+// mais difícil que, resolvida, APAGA a senha: quem entra por ali não passa
+// despercebido, porque da próxima vez a porta volta a ser a conta.
+// Todas as portas (Ajustes, 🖨️ Para quem ensina, ✏️ da prancha, #folhas)
+// passam por aqui: mudou a porta, mudou para todas.
 export function montarTravaParental(
   raiz: HTMLElement,
   aoPassar: () => void,
@@ -27,12 +43,35 @@ export function montarTravaParental(
   // a barra de sempre também aqui: dá para voltar e aumentar a letra da conta
   raiz.appendChild(barraTopo({ titulo: '🔒 Área dos adultos', aoVoltar: aoCancelar, aoTrocarPerfil: aoCancelar }));
 
-  const a = 6 + Math.floor(Math.random() * 4); // 6..9
-  const b = 6 + Math.floor(Math.random() * 4);
-
   const caixa = el('div', 'caixa-trava');
+  raiz.appendChild(caixa);
+
+  // a mesma tela pode ter sido trocada enquanto a senha era lida
+  void lerSenha().then((senha) => {
+    if (!caixa.isConnected) return;
+    if (senha) portaComSenha(caixa, senha, aoPassar, aoCancelar);
+    else portaComConta(caixa, { minimo: 6, maximo: 9 }, aoPassar, aoCancelar);
+  });
+}
+
+function sortear(minimo: number, maximo: number): number {
+  return minimo + Math.floor(Math.random() * (maximo - minimo + 1));
+}
+
+function portaComConta(
+  caixa: HTMLElement,
+  faixa: { minimo: number; maximo: number },
+  aoPassar: () => void,
+  aoCancelar: () => void,
+  explicacao?: string,
+): void {
+  caixa.innerHTML = '';
+  const a = sortear(faixa.minimo, faixa.maximo);
+  const b = sortear(faixa.minimo, faixa.maximo);
+
   // o título da tela (<h1>) agora está na barra; aqui, o da caixa
   caixa.appendChild(el('h2', 'titulo-trava', '🔒 Área dos adultos'));
+  if (explicacao) caixa.appendChild(el('p', 'texto-trava', explicacao));
   caixa.appendChild(el('p', undefined, `Quanto é ${a} × ${b}?`));
 
   const campo = el('input', 'campo-trava') as HTMLInputElement;
@@ -42,6 +81,7 @@ export function montarTravaParental(
   caixa.appendChild(campo);
 
   const aviso = el('p', 'aviso-trava', '');
+  aviso.setAttribute('role', 'status');
   caixa.appendChild(aviso);
 
   const linha = el('div', 'botoes-imagem');
@@ -62,9 +102,181 @@ export function montarTravaParental(
   voltar.addEventListener('click', aoCancelar);
   linha.append(entrar, voltar);
   caixa.appendChild(linha);
-
-  raiz.appendChild(caixa);
   campo.focus();
+}
+
+function portaComSenha(
+  caixa: HTMLElement,
+  senha: SenhaGuardada,
+  aoPassar: () => void,
+  aoCancelar: () => void,
+): void {
+  caixa.innerHTML = '';
+  caixa.appendChild(el('h2', 'titulo-trava', '🔒 Área dos adultos'));
+  caixa.appendChild(el('p', undefined, 'Digite a senha dos adultos'));
+
+  const campo = campoDeSenha('Senha dos adultos', 'current-password');
+  campo.input.placeholder = 'Senha';
+  caixa.appendChild(campo.linha);
+
+  const aviso = el('p', 'aviso-trava', '');
+  aviso.setAttribute('role', 'status');
+  caixa.appendChild(aviso);
+
+  const linha = el('div', 'botoes-imagem');
+  const entrar = el('button', 'botao-grande', 'Entrar');
+  let conferindo = false;
+  const conferir = async () => {
+    if (conferindo) return;
+    conferindo = true;
+    const ok = await senhaConfere(campo.input.value, senha);
+    conferindo = false;
+    if (ok) aoPassar();
+    else {
+      aviso.textContent = 'Senha errada. Tente de novo.';
+      campo.input.value = '';
+      campo.input.focus();
+    }
+  };
+  entrar.addEventListener('click', () => void conferir());
+  campo.input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') void conferir();
+  });
+  const voltar = el('button', 'botao-extra', 'Voltar');
+  voltar.addEventListener('click', aoCancelar);
+  linha.append(entrar, voltar);
+  caixa.appendChild(linha);
+
+  const ajuda = el('div', 'ajuda-trava');
+  if (senha.dica) {
+    const verDica = el('button', 'botao-link', 'Ver a dica');
+    verDica.addEventListener('click', () => {
+      verDica.replaceWith(el('p', 'texto-trava', `Dica: ${senha.dica}`));
+    });
+    ajuda.appendChild(verDica);
+  }
+  const esqueci = el('button', 'botao-link', 'Esqueci a senha');
+  esqueci.addEventListener('click', () => {
+    portaComConta(
+      caixa,
+      { minimo: 12, maximo: 29 },
+      async () => {
+        await apagarSenha();
+        aoPassar();
+      },
+      aoCancelar,
+      'Sem a senha, resolva esta conta. Ao entrar, a senha é apagada e a porta volta a ser uma conta; crie outra senha em ⚙️ Ajustes.',
+    );
+  });
+  ajuda.appendChild(esqueci);
+  caixa.appendChild(ajuda);
+
+  campo.input.focus();
+}
+
+/** Campo de senha com o botão 👁 para mostrar o que se digitou. */
+function campoDeSenha(rotulo: string, autocompletar: 'current-password' | 'new-password'): { linha: HTMLElement; input: HTMLInputElement } {
+  const linha = el('div', 'linha-senha');
+  const input = el('input', 'campo-trava') as HTMLInputElement;
+  input.type = 'password';
+  input.autocomplete = autocompletar;
+  input.setAttribute('aria-label', rotulo);
+  input.placeholder = rotulo;
+  const mostrar = el('button', 'botao-olho', '👁');
+  mostrar.type = 'button';
+  mostrar.setAttribute('aria-label', 'Mostrar a senha');
+  mostrar.setAttribute('aria-pressed', 'false');
+  mostrar.addEventListener('click', () => {
+    const visivel = input.type === 'password';
+    input.type = visivel ? 'text' : 'password';
+    mostrar.setAttribute('aria-pressed', String(visivel));
+    mostrar.setAttribute('aria-label', visivel ? 'Esconder a senha' : 'Mostrar a senha');
+    input.focus();
+  });
+  linha.append(input, mostrar);
+  return { linha, input };
+}
+
+// ---------- seção "Senha dos adultos" dos Ajustes ----------
+async function secaoSenha(recarregar: () => void): Promise<HTMLElement> {
+  const secao = el('div', 'secao-senha');
+  const senha = await lerSenha();
+
+  const status = el('p', 'texto-sobre');
+  status.setAttribute('role', 'status');
+
+  const mostrarResumo = () => {
+    secao.innerHTML = '';
+    secao.appendChild(
+      el(
+        'p',
+        'texto-sobre',
+        senha
+          ? '🔑 A porta dos adultos pede a sua senha. Esqueceu? Na própria porta há o "Esqueci a senha": uma conta mais difícil, que apaga a senha ao entrar.'
+          : 'Hoje a porta dos adultos pede uma conta de multiplicação. Se as crianças já sabem a tabuada, crie uma senha só sua (pai, mãe ou professor). Ela fica só neste aparelho.',
+      ),
+    );
+    if (!senhaDisponivel()) {
+      secao.appendChild(el('p', 'texto-sobre', '⚠ Este endereço não deixa guardar senha (só em https). A porta continua sendo a conta.'));
+      return;
+    }
+    const criar = el('button', 'botao-grande', senha ? '🔑 Trocar a senha' : '🔑 Criar uma senha');
+    criar.addEventListener('click', mostrarFormulario);
+    secao.appendChild(criar);
+    if (senha) {
+      const tirar = el('button', 'botao-opcao', 'Tirar a senha (a porta volta a ser a conta)');
+      tirar.addEventListener('click', async () => {
+        await apagarSenha();
+        recarregar();
+      });
+      secao.appendChild(tirar);
+    }
+    secao.appendChild(status);
+  };
+
+  const mostrarFormulario = () => {
+    secao.innerHTML = '';
+    const form = el('div', 'form-perfil');
+    const nova = campoDeSenha('Senha nova', 'new-password');
+    const repetida = campoDeSenha('Repita a senha', 'new-password');
+    const dica = el('input', 'campo-nome') as HTMLInputElement;
+    dica.maxLength = 60;
+    dica.placeholder = 'Dica para lembrar (opcional)';
+    dica.setAttribute('aria-label', 'Dica para lembrar (opcional)');
+    form.appendChild(nova.linha);
+    form.appendChild(repetida.linha);
+    form.appendChild(dica);
+    form.appendChild(el('p', 'texto-sobre', `Pelo menos ${TAMANHO_MINIMO} letras ou números. A dica aparece na porta, para qualquer um: não escreva a própria senha nela.`));
+
+    const aviso = el('p', 'aviso-trava', '');
+    aviso.setAttribute('role', 'status');
+    form.appendChild(aviso);
+
+    const linha = el('div', 'botoes-imagem');
+    const salvar = el('button', 'botao-grande', 'Salvar a senha');
+    salvar.addEventListener('click', async () => {
+      const problema = problemaDaSenha(nova.input.value, repetida.input.value);
+      if (problema) {
+        aviso.textContent = problema;
+        return;
+      }
+      if (dica.value.trim() && dica.value.includes(nova.input.value)) {
+        aviso.textContent = 'A dica tem a própria senha dentro. Escreva outra dica.';
+        return;
+      }
+      await gravarSenha(nova.input.value, dica.value);
+      recarregar();
+    });
+    const cancelar = el('button', 'botao-extra', 'Cancelar');
+    cancelar.addEventListener('click', mostrarResumo);
+    linha.append(salvar, cancelar);
+    form.appendChild(linha);
+    secao.appendChild(form);
+    nova.input.focus();
+  };
+
+  mostrarResumo();
+  return secao;
 }
 
 export async function montarTelaConfiguracoes(
@@ -127,6 +339,10 @@ export async function montarTelaConfiguracoes(
     );
   });
   corpo.appendChild(novo);
+
+  // ---------- senha dos adultos ----------
+  corpo.appendChild(el('h2', 'titulo-secao', 'Senha dos adultos'));
+  corpo.appendChild(await secaoSenha(recarregar));
 
   // ---------- cópia de segurança ----------
   corpo.appendChild(el('h2', 'titulo-secao', 'Cópia de segurança'));

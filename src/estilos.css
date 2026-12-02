@@ -1980,6 +1980,63 @@ button {
   margin: 0;
 }
 
+/* senha dos adultos (2026-12-02): campo + 👁, e os links discretos da porta */
+.linha-senha {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.linha-senha .campo-trava {
+  flex: 1;
+  min-width: 0;
+}
+
+.botao-olho {
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 12px;
+  background: var(--cartao);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+  font-size: 1.1em;
+}
+
+.botao-olho[aria-pressed='true'] {
+  border-color: var(--texto);
+}
+
+.caixa-trava { max-width: calc(100vw - 32px); text-align: center; }
+
+.texto-trava {
+  margin: 0;
+  max-width: 22em;
+  color: var(--texto);
+}
+
+.ajuda-trava {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: center;
+}
+
+.botao-link {
+  min-height: 44px;
+  padding: 0 6px;
+  background: transparent;
+  border: none;
+  color: var(--texto);
+  text-decoration: underline;
+  font-size: 0.95em;
+}
+
+.secao-senha {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .botao-ajustes {
   margin: 0 auto 26px;
   padding: 10px 22px;
