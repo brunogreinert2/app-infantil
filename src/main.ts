@@ -37,7 +37,7 @@ import {
 } from './telas/painelLateral';
 import { pararFala } from './tts';
 import { montarTelaPrancha } from './caa/telaPrancha';
-import { montarTelaPranchasAdultos } from './caa/telaMontar';
+import { montarEditor, montarTelaPranchasAdultos, type NavMontar } from './caa/telaMontar';
 import { FOLHAS_LIGADAS } from './geradores/ligado';
 import type { AbasDaEstante } from './telas/abasDaEstante';
 import { conjuntoAtivo } from './caa/guardar';
@@ -88,16 +88,24 @@ async function irPrancha(conjunto?: ConjuntoCaa, voltar: () => void = irPerfis):
   montarTelaPrancha(raiz, c, {
     sair: voltar,
     rotuloSair: voltar === irPerfis ? 'Sair' : 'Voltar a montar',
-    montar: conjunto ? undefined : () => montarTravaParental(raiz, irPranchasAdultos, () => void irPrancha()),
+    // ✏️ leva direto ao editor DESTA prancha (passando pela trava), não à lista
+    montar: conjunto ? undefined : () => montarTravaParental(raiz, () => irEditorDaPrancha(c), () => void irPrancha()),
   });
 }
 
+const navPranchas: NavMontar = {
+  voltar: abrirAjustes,
+  experimentar: (c, voltar) => void irPrancha(c, voltar),
+};
+
 function irPranchasAdultos(): void {
   removerPainel();
-  void montarTelaPranchasAdultos(raiz, {
-    voltar: abrirAjustes,
-    experimentar: (c, voltar) => void irPrancha(c, voltar),
-  });
+  void montarTelaPranchasAdultos(raiz, navPranchas);
+}
+
+function irEditorDaPrancha(c: ConjuntoCaa): void {
+  removerPainel();
+  montarEditor(raiz, c, navPranchas);
 }
 
 // ---------- fazer uma folha (geradores) ----------
