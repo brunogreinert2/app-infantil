@@ -14,6 +14,7 @@
   -Velocidade  ex.: 0.9 para falar um pouco mais devagar (padrão 1.0)
   -Instrucao  estilo para a voz clonada (VoxCPM2), em inglês, ex.: 'cheerful, playful storytelling'
   -Limite     no máximo N falas nesta rodada (bom para testar)
+  -SoConverter  refaz só os MP3 a partir dos WAV guardados (depois de mudar o corte)
   -Refazer    grava de novo mesmo o que já existe
   -SemConferir  não transcreve para conferir (mais rápido, sem rede de segurança)
   -Simular    só mostra o que faria
@@ -32,6 +33,7 @@ param(
   [int]$Limite = 0,
   [switch]$Refazer,
   [switch]$SemConferir,
+  [switch]$SoConverter,
   [switch]$Simular
 )
 
@@ -68,10 +70,10 @@ if ($Simular) {
   if ($faltam.Count -gt 15) { Write-Host "  ... e mais $($faltam.Count - 15)" }
   return
 }
-if ($faltam.Count -eq 0) { Write-Host 'Nada a gravar.' }
+if ($faltam.Count -eq 0 -and -not $SoConverter) { Write-Host 'Nada a gravar.' }
 
 function Test-Backend { try { (Invoke-WebRequest "$api/health" -UseBasicParsing -TimeoutSec 5).StatusCode -eq 200 } catch { $false } }
-if ($faltam.Count -gt 0 -and -not (Test-Backend)) {
+if ($faltam.Count -gt 0 -and -not $SoConverter -and -not (Test-Backend)) {
   Write-Host 'VoiceStudio fechado: abrindo...'
   Start-Process $appVS
   for ($i = 0; $i -lt 40 -and -not (Test-Backend); $i++) { Start-Sleep 5 }
@@ -80,9 +82,73 @@ if ($faltam.Count -gt 0 -and -not (Test-Backend)) {
 
 New-Item -ItemType Directory -Force $destino, $matriz | Out-Null
 $tmpTexto = Join-Path $env:TEMP 'historinhas-narracao.txt'
-$filtro = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,adelay=60,apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5:LRA=11'
 $relogio = [Diagnostics.Stopwatch]::StartNew()
 $feitas = 0; $falhas = 0
+
+# Do WAV da voz ao MP3 do app. O modelo às vezes solta um ruído curto
+# ("tss", "tsi", um "pã") separado da fala por um silêncio, antes ou depois
+# dela. Aqui se acham os trechos de som (silencedetect), se jogam fora os
+# pedacinhos soltos nas pontas (< 0,25 s, isolados por silêncio) e se corta
+# com uma rampa curta (sem estalo). Palavra solta fica só com o trecho mais longo. Depois: respiro de 60 ms, volume igualado.
+function Convert-Fala([string]$wav, [string]$mp3, [string]$texto) {
+  $ErrorActionPreference = 'Continue'  # o ffmpeg escreve o relatório no stderr
+  $dur = [double](& ffprobe -v error -show_entries format=duration -of csv=p=0 $wav)
+  $linhas = & ffmpeg -hide_banner -i $wav -af 'silencedetect=noise=-42dB:d=0.1' -f null - 2>&1 | Out-String
+  $ini = @([regex]::Matches($linhas, 'silence_start: ([\d.]+)') | ForEach-Object { [double]$_.Groups[1].Value })
+  $fim = @([regex]::Matches($linhas, 'silence_end: ([\d.]+)') | ForEach-Object { [double]$_.Groups[1].Value })
+  # trechos de som = o que fica entre os silêncios
+  $sons = [Collections.Generic.List[object]]::new(); $cursor = 0.0
+  for ($i = 0; $i -lt @($ini).Count; $i++) {
+    if ($ini[$i] - $cursor -gt 0.02) { $sons.Add(@($cursor, $ini[$i])) }
+    $cursor = if ($i -lt @($fim).Count) { $fim[$i] } else { $dur }
+  }
+  if ($dur - $cursor -gt 0.02) { $sons.Add(@($cursor, $dur)) }
+  while ($sons.Count -gt 1 -and ($sons[0][1] - $sons[0][0]) -lt 0.25) { $sons.RemoveAt(0) }
+  while ($sons.Count -gt 1 -and ($sons[$sons.Count - 1][1] - $sons[$sons.Count - 1][0]) -lt 0.25) { $sons.RemoveAt($sons.Count - 1) }
+  $a = 0.0; $b = $dur
+  if ($sons.Count -gt 0) { $a = [Math]::Max(0.0, $sons[0][0] - 0.03); $b = [Math]::Min($dur, $sons[$sons.Count - 1][1] + 0.06) }
+  if ($texto -notmatch '\s') {
+    # Palavra solta: o respiro e o "tss" do modelo às vezes colam nela, quase
+    # sem silêncio no meio. Então se mede o volume de 10 em 10 ms, acha-se o
+    # ponto mais forte da palavra e se cresce para os lados enquanto o som
+    # fica a menos de 18 dB dele, aceitando buracos de até 80 ms (o "t" de
+    # "porta"). O que está além disso fica de fora.
+    $rms = @(& ffmpeg -hide_banner -i $wav -af 'asetnsamples=240,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-' -f null - 2>$null |
+      Select-String 'RMS_level=' | ForEach-Object { $v = $_.Line -replace '.*=', ''; if ($v -match 'inf') { -120.0 } else { [double]::Parse($v, [Globalization.CultureInfo]::InvariantCulture) } })
+    if ($rms.Count -gt 5) {
+      # o centro da palavra: a janela de 200 ms com mais energia (um estalo
+      # curto e forte não ganha de uma vogal comprida)
+      $pot = @($rms | ForEach-Object { [Math]::Pow(10, $_ / 10) })
+      $janela = [Math]::Min(20, $pot.Count); $soma = 0.0
+      for ($k = 0; $k -lt $janela; $k++) { $soma += $pot[$k] }
+      $melhor = $soma; $inicio = 0
+      for ($k = $janela; $k -lt $pot.Count; $k++) { $soma += $pot[$k] - $pot[$k - $janela]; if ($soma -gt $melhor) { $melhor = $soma; $inicio = $k - $janela + 1 } }
+      $pico = $inicio; for ($k = $inicio; $k -lt $inicio + $janela; $k++) { if ($rms[$k] -gt $rms[$pico]) { $pico = $k } }
+      $limiar = $rms[$pico] - 18
+      $esq = $pico; $buraco = 0
+      for ($k = $pico - 1; $k -ge 0; $k--) { if ($rms[$k] -gt $limiar) { $esq = $k; $buraco = 0 } elseif (++$buraco -gt 8) { break } }
+      $dir = $pico; $buraco = 0
+      for ($k = $pico + 1; $k -lt $rms.Count; $k++) { if ($rms[$k] -gt $limiar) { $dir = $k; $buraco = 0 } elseif (++$buraco -gt 8) { break } }
+      $a = [Math]::Max(0.0, $esq * 0.01 - 0.03); $b = [Math]::Min($dur, ($dir + 1) * 0.01 + 0.08)
+    }
+  }
+  $len = $b - $a
+  $cult = [Globalization.CultureInfo]::InvariantCulture
+  $filtro = ('afade=t=in:d=0.015,afade=t=out:st={0}:d=0.04,adelay=60,apad=pad_dur=0.12,loudnorm=I=-16:TP=-1.5:LRA=11' -f ([Math]::Max(0.0, $len - 0.04)).ToString('0.000', $cult))
+  & ffmpeg -hide_banner -loglevel error -y -ss $a.ToString('0.000', $cult) -t $len.ToString('0.000', $cult) -i $wav -af $filtro -ac 1 -ar 24000 -c:a libmp3lame -b:a 48k $mp3
+  return ($LASTEXITCODE -eq 0)
+}
+
+if ($SoConverter) {
+  # refaz só os MP3 a partir dos WAV guardados (nada é gerado de novo)
+  $n = 0
+  foreach ($f in $escolhidas) {
+    $wav = Join-Path $matriz ($f.arquivo -replace '\.mp3$', '.wav')
+    if ((Test-Path $wav) -and (Test-Path (Join-Path $destino $f.arquivo))) { if (Convert-Fala $wav (Join-Path $destino $f.arquivo) $f.texto) { $n++ } }
+  }
+  Write-Host "Reconvertidas: $n."
+  $faltam = @()
+}
 
 # A conferência: o próprio VoiceStudio transcreve a gravação e compara com o
 # texto. Palavra solta tem de bater exata; frase longa, 85% das palavras
@@ -127,8 +193,7 @@ foreach ($f in $faltam) {
     [IO.File]::AppendAllText($revisar, ("{0}`t{1}`t{2}`t{3}`n" -f $f.grupo, $f.arquivo, $f.texto, $ouvido), $utf8)
     continue
   }
-  & ffmpeg -hide_banner -loglevel error -y -i $wav -af $filtro -ac 1 -ar 24000 -c:a libmp3lame -b:a 48k $mp3
-  if ($LASTEXITCODE -ne 0) { $falhas++; Write-Warning "ffmpeg falhou em $wav"; continue }
+  if (-not (Convert-Fala $wav $mp3 $f.texto)) { $falhas++; Write-Warning "ffmpeg falhou em $wav"; continue }
   $feitas++
   $media = $relogio.Elapsed.TotalSeconds / ($feitas + $falhas)
   $resta = [TimeSpan]::FromSeconds($media * ($faltam.Count - $feitas - $falhas))
