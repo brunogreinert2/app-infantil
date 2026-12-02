@@ -2,10 +2,24 @@
 // a barra de ferramentas e a persistência por perfil (spec 8.2/8.4).
 
 import { armazenamento } from '../armazenamento/armazenamento';
-import { CamadaBase, criarCamadaLinhas } from '../canvas/camadaBase';
+import { CamadaBase, criarCamadaLinhas, refazerCamadaLinhas } from '../canvas/camadaBase';
 import { CamadaEscrita, escritasValidas, type Escrita } from '../canvas/camadaEscrita';
 import { soltarConfetes } from '../efeitos/confete';
 import { CamadaPincel, type Traco } from '../canvas/camadaPincel';
+import {
+  MOLDES,
+  ORDEM_DAS_FORMAS,
+  caixaDoArrasto,
+  caixaNoPonto,
+  caminhoDaForma,
+  colocarFormas,
+  formasValidas,
+  grossuraDaForma,
+  iconeDaForma,
+  proximoIdDeForma,
+  type Forma,
+  type TipoDeForma,
+} from '../canvas/formas';
 import { MATIZES, matizDe, nomeDaCor, tintaSobre, type Matiz } from '../canvas/cores';
 import { nomeDaParte } from '../canvas/partes';
 import { RoteadorFerramenta, type Ferramenta } from '../canvas/roteadorFerramenta';
@@ -23,6 +37,8 @@ interface EstadoColorir {
   tracos: Traco[];
   /** o que a criança escreveu no desenho (campo novo, 2026-11-15: opcional) */
   escritas?: Escrita[];
+  /** as formas geométricas que a criança pôs no desenho (2026-12-02: opcional) */
+  formas?: Forma[];
 }
 
 type Acao =
@@ -30,7 +46,9 @@ type Acao =
   // o balde em todas as partes da mesma cor: um toque, um desfazer
   | { tipo: 'baldeTodas'; anteriores: Array<{ regiaoId: string; cor: string }> }
   | { tipo: 'traco' }
-  | { tipo: 'escrita'; antes: Escrita[] };
+  | { tipo: 'escrita'; antes: Escrita[] }
+  // pôr ou tirar formas: guarda a lista de antes (e as cores delas)
+  | { tipo: 'forma'; antes: Forma[]; cores: Record<string, string> };
 
 // As cores (nomes, tons, ordem) moram em ../canvas/cores.ts.
 // Toque longo num poço abre os tons — e o botão «Tons» faz o mesmo com um
@@ -87,7 +105,17 @@ export async function montarTelaColorir(
   const lente = el('div', 'lente-zoom');
   tela.appendChild(lente);
 
-  const base = new CamadaBase(lente, svgFonte);
+  // --- estado + persistência (antes das camadas: as formas geométricas
+  // fazem parte da arte que elas desenham) ---
+  const chave = fonte.chave;
+  const estado: EstadoColorir = (await armazenamento.obter<EstadoColorir>(chave)) ?? {
+    regioes: {},
+    tracos: [],
+  };
+  let formas = formasValidas(estado.formas);
+  const arteAtual = () => colocarFormas(svgFonte, formas);
+
+  const base = new CamadaBase(lente, arteAtual());
 
   // proporção da tela segue o viewBox da arte (pôsteres são retrato,
   // cenas são paisagem) — o CSS fixo 4:3 vale só como fallback
@@ -99,7 +127,7 @@ export async function montarTelaColorir(
   let roteador: RoteadorFerramenta;
   const pincel = new CamadaPincel(lente, () => roteador.estiloPincel());
   roteador = new RoteadorFerramenta(pincel);
-  const camadaLinhas = criarCamadaLinhas(lente, svgFonte);
+  let camadaLinhas = criarCamadaLinhas(lente, arteAtual());
   // a de cima de todas: o que a criança escreve no desenho
   const caixa = base.svg.viewBox.baseVal;
   const escrita = new CamadaEscrita(
@@ -109,14 +137,27 @@ export async function montarTelaColorir(
     () => roteador.cor,
     (texto) => avisar(texto),
   );
-  const zoom = instalarZoomPinca(tela, lente, () => pincel.cancelarTracoAtivo());
+  // a camada das formas geométricas: só recebe toque com a ferramenta de
+  // formas; enquanto a criança arrasta, mostra a forma tracejada
+  const larguraArte = caixa && caixa.width > 0 ? caixa.width : 800;
+  const alturaArte = caixa && caixa.height > 0 ? caixa.height : 600;
+  const camadaFormas = el('div', 'camada-formas');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgPrevia = document.createElementNS(NS, 'svg');
+  svgPrevia.setAttribute('viewBox', `0 0 ${larguraArte} ${alturaArte}`);
+  svgPrevia.setAttribute('aria-hidden', 'true');
+  const previa = document.createElementNS(NS, 'path');
+  previa.setAttribute('class', 'previa-forma');
+  previa.setAttribute('stroke-width', String(grossuraDaForma(larguraArte, alturaArte) * 1.5));
+  svgPrevia.appendChild(previa);
+  camadaFormas.appendChild(svgPrevia);
+  lente.appendChild(camadaFormas);
 
-  // --- estado + persistência ---
-  const chave = fonte.chave;
-  const estado: EstadoColorir = (await armazenamento.obter<EstadoColorir>(chave)) ?? {
-    regioes: {},
-    tracos: [],
-  };
+  const zoom = instalarZoomPinca(tela, lente, () => {
+    pincel.cancelarTracoAtivo();
+    cancelarArrastoDeForma();
+  });
+
   base.aplicarEstado(estado.regioes);
   pincel.carregar(estado.tracos);
   escrita.carregar(escritasValidas(estado.escritas));
@@ -128,6 +169,8 @@ export async function montarTelaColorir(
     salvarAgendado = window.setTimeout(() => {
       estado.tracos = pincel.obterTracos();
       estado.escritas = escrita.obter();
+      if (formas.length) estado.formas = formas;
+      else delete estado.formas;
       armazenamento.definir(chave, estado);
     }, 300);
   };
@@ -200,6 +243,12 @@ export async function montarTelaColorir(
       }
     } else if (acao.tipo === 'escrita') {
       escrita.carregar(acao.antes);
+    } else if (acao.tipo === 'forma') {
+      // as formas que saem levam a cor junto; as que voltam, a cor de antes
+      for (const f of formas) delete estado.regioes[f.id];
+      Object.assign(estado.regioes, acao.cores);
+      formas = acao.antes;
+      refazerArte();
     } else {
       desfazendo = true;
       pincel.desfazerUltimo();
@@ -226,6 +275,21 @@ export async function montarTelaColorir(
     b.addEventListener('click', () => roteador.definirFerramenta(f.id));
     grupoFerr.appendChild(b);
   }
+  // FORMAS GEOMÉTRICAS (2026-12-02): o desenho do botão são as três formas
+  // da escola, em traço — sem emoji, que muda de aparelho para aparelho
+  const botaoFormas = el('button', 'botao-ferramenta botao-formas');
+  botaoFormas.dataset.ferramenta = 'forma';
+  botaoFormas.setAttribute('aria-label', 'Formas geométricas: círculo, quadrado, triângulo e outras');
+  botaoFormas.setAttribute('aria-controls', 'painel-formas');
+  botaoFormas.innerHTML =
+    '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">' +
+    '<circle cx="11" cy="11" r="8"/><path d="M29 3L38 19H20Z"/><rect x="13" y="23" width="14" height="14"/></svg>';
+  botaoFormas.addEventListener('click', () => {
+    roteador.definirFerramenta('forma');
+    painelFormas.querySelector<HTMLButtonElement>('.botao-forma.ativa')?.focus();
+  });
+  grupoFerr.appendChild(botaoFormas);
+
   // o balde em todas as partes da mesma cor: liga e desliga
   const todas = el('button', 'botao-ferramenta botao-todas', '🪣🪣');
   todas.setAttribute('aria-label', 'Balde em todas as partes da mesma cor');
@@ -340,7 +404,7 @@ export async function montarTelaColorir(
   };
   document.addEventListener('keydown', aoTeclar);
 
-  const idsDasPartes = base.regioes();
+  let idsDasPartes = base.regioes();
   const nomeVisivel = (id: string) => base.svg.querySelector(`#${CSS.escape(id)}`)?.getAttribute('aria-label') || nomeDaParte(id);
   let parteAtual = 0;
   let partesAbertas = false;
@@ -357,11 +421,16 @@ export async function montarTelaColorir(
   parteDepois.setAttribute('aria-label', 'Próxima parte');
   const seletor = el('select', 'seletor-partes');
   seletor.setAttribute('aria-label', 'Parte do desenho');
-  idsDasPartes.forEach((id, i) => {
-    const opcao = el('option', undefined, `${i + 1} de ${idsDasPartes.length} · ${nomeVisivel(id)}`);
-    opcao.value = String(i);
-    seletor.appendChild(opcao);
-  });
+  // a lista das partes (refeita quando entra ou sai uma forma geométrica)
+  const preencherPartes = () => {
+    seletor.innerHTML = '';
+    idsDasPartes.forEach((id, i) => {
+      const opcao = el('option', undefined, `${i + 1} de ${idsDasPartes.length} · ${nomeVisivel(id)}`);
+      opcao.value = String(i);
+      seletor.appendChild(opcao);
+    });
+  };
+  preencherPartes();
   linhaPartes.append(parteAntes, seletor, parteDepois);
   const corDaParte = el('p', 'cor-da-parte');
   const pintarParte = el('button', 'botao-grande botao-pintar-parte');
@@ -428,6 +497,162 @@ export async function montarTelaColorir(
   });
   if (!idsDasPartes.length) botaoPartes.hidden = true;
 
+  // a arte com as formas de agora: refaz a base e as linhas no mesmo lugar
+  // da pilha, devolve as cores e atualiza a lista das partes
+  function refazerArte(): void {
+    const arte = arteAtual();
+    base.trocarArte(arte);
+    camadaLinhas = refazerCamadaLinhas(camadaLinhas, arte);
+    base.aplicarEstado(estado.regioes);
+    idsDasPartes = base.regioes();
+    if (parteAtual >= idsDasPartes.length) parteAtual = 0;
+    preencherPartes();
+    botaoPartes.hidden = !idsDasPartes.length;
+    salvar();
+    atualizarPartes();
+  }
+
+  // --- o painel das formas ---
+  let formaEscolhida: TipoDeForma = 'circulo';
+  let formaNaFrente = false;
+  const painelFormas = el('div', 'painel-partes painel-formas');
+  painelFormas.id = 'painel-formas';
+  painelFormas.setAttribute('role', 'group');
+  painelFormas.setAttribute('aria-label', 'Formas geométricas');
+  painelFormas.appendChild(el('p', 'rotulo-tons', 'Escolha a forma. Arraste no desenho para fazer do tamanho que quiser, ou toque onde ela vai ficar.'));
+  const gradeFormas = el('div', 'grade-formas');
+  const sobreForma = el('p', 'sobre-forma');
+  sobreForma.setAttribute('aria-live', 'polite');
+  for (const tipo of ORDEM_DAS_FORMAS) {
+    const b = el('button', 'botao-forma');
+    b.dataset.forma = tipo;
+    b.innerHTML = iconeDaForma(tipo);
+    b.appendChild(el('span', 'nome-forma', MOLDES[tipo].nome));
+    b.addEventListener('click', () => {
+      formaEscolhida = tipo;
+      atualizarFormas();
+      if (falarCores) falar(`${MOLDES[tipo].nome}: ${MOLDES[tipo].sobre}`);
+    });
+    gradeFormas.appendChild(b);
+  }
+  // atrás (pinta o em torno do que está no desenho) ou na frente (cobre)
+  const linhaLugar = el('div', 'linha-lugar-forma');
+  linhaLugar.setAttribute('role', 'group');
+  linhaLugar.setAttribute('aria-label', 'Onde a forma fica');
+  const atrasBotao = el('button', 'botao-opcao', 'Atrás do desenho');
+  atrasBotao.title = 'Pintar a forma colore só o em torno: o desenho continua por cima';
+  const frenteBotao = el('button', 'botao-opcao', 'Na frente do desenho');
+  frenteBotao.title = 'Pintar a forma cobre o que estiver embaixo dela';
+  atrasBotao.addEventListener('click', () => ((formaNaFrente = false), atualizarFormas()));
+  frenteBotao.addEventListener('click', () => ((formaNaFrente = true), atualizarFormas()));
+  linhaLugar.append(atrasBotao, frenteBotao);
+  const noMeio = el('button', 'botao-opcao', 'Pôr no meio do desenho');
+  const tirarTodas = el('button', 'botao-opcao', 'Tirar todas as formas');
+  painelFormas.append(gradeFormas, sobreForma, linhaLugar, noMeio, tirarTodas);
+  barra.appendChild(painelFormas);
+
+  function atualizarFormas(): void {
+    painelFormas.hidden = roteador.ferramenta !== 'forma';
+    camadaFormas.classList.toggle('ativa', roteador.ferramenta === 'forma');
+    botaoFormas.setAttribute('aria-expanded', String(roteador.ferramenta === 'forma'));
+    gradeFormas.querySelectorAll<HTMLButtonElement>('.botao-forma').forEach((b) => {
+      const ativa = b.dataset.forma === formaEscolhida;
+      b.classList.toggle('ativa', ativa);
+      b.setAttribute('aria-pressed', String(ativa));
+    });
+    const molde = MOLDES[formaEscolhida];
+    sobreForma.textContent = `${molde.nome}: ${molde.sobre}.`;
+    for (const [b, ligado] of [[atrasBotao, !formaNaFrente], [frenteBotao, formaNaFrente]] as const) {
+      b.classList.toggle('ativa', ligado);
+      b.setAttribute('aria-pressed', String(ligado));
+    }
+    tirarTodas.hidden = !formas.length;
+  }
+
+  const porForma = (caixaDaForma: { x: number; y: number; w: number; h: number }) => {
+    acoes.push({
+      tipo: 'forma',
+      antes: formas,
+      cores: Object.fromEntries(formas.filter((f) => estado.regioes[f.id]).map((f) => [f.id, estado.regioes[f.id]])),
+    });
+    const nova: Forma = { id: proximoIdDeForma(formas), tipo: formaEscolhida, ...caixaDaForma, ...(formaNaFrente ? { frente: true } : {}) };
+    formas = [...formas, nova];
+    refazerArte();
+    atualizarFormas();
+    avisar(`${MOLDES[nova.tipo].nome} ${formaNaFrente ? 'na frente do' : 'atrás do'} desenho. Pegue o balde para pintar.`);
+  };
+  noMeio.addEventListener('click', () => porForma(caixaNoPonto(formaEscolhida, larguraArte / 2, alturaArte / 2, larguraArte, alturaArte)));
+  tirarTodas.addEventListener('click', () => {
+    if (!formas.length) return;
+    acoes.push({
+      tipo: 'forma',
+      antes: formas,
+      cores: Object.fromEntries(formas.filter((f) => estado.regioes[f.id]).map((f) => [f.id, estado.regioes[f.id]])),
+    });
+    for (const f of formas) delete estado.regioes[f.id];
+    formas = [];
+    refazerArte();
+    atualizarFormas();
+    avisar('Tirou as formas. O desfazer traz de volta.');
+  });
+  painelFormas.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+      roteador.definirFerramenta('balde');
+      botaoFormas.focus();
+    }
+  });
+
+  // arrastar no desenho: de um canto ao outro da forma
+  let arrastoForma: { id: number; x0: number; y0: number; x1: number; y1: number } | null = null;
+  const pontoNaArte = (ev: PointerEvent) => {
+    const r = camadaFormas.getBoundingClientRect();
+    return [((ev.clientX - r.left) / r.width) * larguraArte, ((ev.clientY - r.top) / r.height) * alturaArte] as const;
+  };
+  const arrastoPequeno = (a: { x0: number; y0: number; x1: number; y1: number }) =>
+    Math.max(Math.abs(a.x1 - a.x0), Math.abs(a.y1 - a.y0)) < Math.min(larguraArte, alturaArte) * 0.04;
+  function cancelarArrastoDeForma(): void {
+    arrastoForma = null;
+    previa.removeAttribute('d');
+  }
+  camadaFormas.addEventListener('pointerdown', (ev) => {
+    // o segundo dedo é a pinça do zoom: a forma pela metade sai
+    if (!ev.isPrimary) {
+      cancelarArrastoDeForma();
+      return;
+    }
+    const [x, y] = pontoNaArte(ev);
+    arrastoForma = { id: ev.pointerId, x0: x, y0: y, x1: x, y1: y };
+    try {
+      camadaFormas.setPointerCapture(ev.pointerId);
+    } catch {
+      /* ponteiro sintético (testes) */
+    }
+    ev.preventDefault();
+  });
+  camadaFormas.addEventListener('pointermove', (ev) => {
+    const a = arrastoForma;
+    if (!a || ev.pointerId !== a.id) return;
+    [a.x1, a.y1] = pontoNaArte(ev);
+    if (arrastoPequeno(a)) {
+      previa.removeAttribute('d');
+      return;
+    }
+    const c = caixaDoArrasto(formaEscolhida, a.x0, a.y0, a.x1, a.y1);
+    previa.setAttribute('d', caminhoDaForma(formaEscolhida, c.x, c.y, c.w, c.h));
+  });
+  camadaFormas.addEventListener('pointerup', (ev) => {
+    const a = arrastoForma;
+    if (!a || ev.pointerId !== a.id) return;
+    [a.x1, a.y1] = pontoNaArte(ev);
+    cancelarArrastoDeForma();
+    porForma(
+      arrastoPequeno(a)
+        ? caixaNoPonto(formaEscolhida, a.x0, a.y0, larguraArte, alturaArte)
+        : caixaDoArrasto(formaEscolhida, a.x0, a.y0, a.x1, a.y1),
+    );
+  });
+  camadaFormas.addEventListener('pointercancel', cancelarArrastoDeForma);
+
   const escolhaImpressao = el('div', 'escolha-impressao');
   escolhaImpressao.id = 'escolha-impressao';
   escolhaImpressao.setAttribute('role', 'group');
@@ -443,7 +668,7 @@ export async function montarTelaColorir(
     b.addEventListener('click', () => {
       abrirImpressao(false);
       imprimirParaColorir(
-        svgFonte,
+        arteAtual(),
         fonte.titulo,
         comPintura ? { regioes: estado.regioes, tracos: pincel.obterTracos(), escritas: escrita.obter() } : undefined,
       );
@@ -591,6 +816,8 @@ export async function montarTelaColorir(
 
   function atualizarSelecao(): void {
     escrita.ativa(roteador.ferramenta === 'texto');
+    if (roteador.ferramenta !== 'forma') cancelarArrastoDeForma();
+    atualizarFormas();
     grupoFerr.querySelectorAll<HTMLButtonElement>('[data-ferramenta]').forEach((b) => {
       const ativa = b.dataset.ferramenta === roteador.ferramenta;
       b.classList.toggle('ativa', ativa);

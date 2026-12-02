@@ -1560,6 +1560,87 @@ button {
   pointer-events: auto;
 }
 
+/* ---------- formas geométricas na pintura (2026-12-02) ---------- */
+.camada-formas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* só recebe toque com a ferramenta de formas */
+}
+
+.camada-formas.ativa {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* a forma enquanto se arrasta: tracejada, preta com halo branco, para
+   aparecer sobre qualquer cor */
+.previa-forma {
+  fill: none;
+  stroke: #000000;
+  stroke-dasharray: 16 10;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff);
+}
+
+.botao-formas {
+  color: var(--texto);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grade-formas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.botao-forma {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 80px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 3px solid var(--borda);
+  font-weight: 700;
+  font-size: 0.78em;
+  /* o nome inteiro numa linha: «Retângul-o» quebrado ninguém lê */
+  overflow-wrap: normal;
+  word-break: keep-all;
+  letter-spacing: 0;
+}
+
+.botao-forma.ativa {
+  border-color: var(--destaque);
+  background: var(--cartao);
+  box-shadow: 0 0 0 2px var(--destaque);
+}
+
+.botao-forma svg {
+  flex: none;
+}
+
+.sobre-forma {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.linha-lugar-forma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linha-lugar-forma .botao-opcao {
+  flex: 1 1 140px;
+}
+
 /* ---------- pintar por partes ---------- */
 .painel-partes {
   display: flex;

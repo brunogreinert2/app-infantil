@@ -4,7 +4,7 @@
 
 import type { CamadaPincel } from './camadaPincel';
 
-export type Ferramenta = 'balde' | 'pincel' | 'borracha' | 'texto';
+export type Ferramenta = 'balde' | 'pincel' | 'borracha' | 'texto' | 'forma';
 
 export class RoteadorFerramenta {
   private _ferramenta: Ferramenta = 'balde';

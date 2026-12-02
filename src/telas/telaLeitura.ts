@@ -17,6 +17,7 @@ import { armazenamento } from '../armazenamento/armazenamento';
 import { registrarLivroConcluido, listarConquistas } from '../conquistas/insignias';
 import { arquivosAssets, arquivosImagens } from '../conteudo/catalogo';
 import { derivarContornoPB } from '../canvas/camadaBase';
+import { colocarFormas, formasValidas } from '../canvas/formas';
 import { soltarConfetes } from '../efeitos/confete';
 import type { Livro, PerguntaQuiz } from '../motor/tipos';
 import { perfilAtivo } from '../perfis/perfis';
@@ -354,7 +355,7 @@ function cartaoImagem(
     atalho.appendChild(moldura);
     atalho.addEventListener('click', () => nav.colorir(assetId));
     cartao.appendChild(atalho);
-    aplicarCoresSalvas(moldura, livro.id, assetId);
+    aplicarCoresSalvas(moldura, livro.id, assetId, svg);
 
     const botoes = el('div', 'botoes-imagem');
     const pintar = el('button', 'botao-grande', '🎨 Pintar');
@@ -397,10 +398,24 @@ async function aplicarCoresSalvas(
   moldura: HTMLElement,
   livroId: string,
   assetId: string,
+  svgFonte: string,
 ): Promise<void> {
   const chave = `${perfilAtivo().id}:colorir:${livroId}:${assetId}`;
-  const estado = await armazenamento.obter<{ regioes: Record<string, string> }>(chave);
+  const estado = await armazenamento.obter<{ regioes: Record<string, string>; formas?: unknown }>(chave);
   if (!estado) return;
+  // as formas geométricas que a criança pôs aparecem também aqui; sem cor,
+  // a forma é só o contorno (não tapa o desenho)
+  const formas = formasValidas(estado.formas);
+  const atual = moldura.querySelector('svg');
+  if (formas.length && atual) {
+    const molde = document.createElement('div');
+    molde.innerHTML = derivarContornoPB(colocarFormas(svgFonte, formas));
+    const nova = molde.querySelector('svg');
+    if (nova) {
+      nova.querySelectorAll<SVGElement>('.colorir-alvo').forEach((r) => r.setAttribute('fill', r.hasAttribute('data-forma') ? 'none' : '#ffffff'));
+      atual.replaceWith(nova);
+    }
+  }
   for (const [regiaoId, cor] of Object.entries(estado.regioes)) {
     moldura.querySelector(`#${CSS.escape(regiaoId)}`)?.setAttribute('fill', cor);
   }

@@ -55,8 +55,10 @@ export function aplicarPintura(svg: string, regioes: Record<string, string>): st
 /** Só o contorno preto: nenhuma região preenchida. */
 export function contornoPreto(svg: string): string {
   // casa de grade de folha gerada: sem contorno (a grade já está desenhada)
+  // forma geométrica de trás: o contorno é o dela, na arte pintada, por baixo
+  // do desenho — como na tela
   return mudarRegioes(svg, (_id, atributos): Record<string, string> =>
-    /\sdata-casa="1"/.test(atributos)
+    /\sdata-casa="1"/.test(atributos) || /\sdata-forma="atras"/.test(atributos)
       ? { fill: 'none', stroke: 'none' }
       : // parte de desenho de folha gerada: o traço é o do próprio desenho
         /\sdata-parte="1"/.test(atributos)

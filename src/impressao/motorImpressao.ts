@@ -88,6 +88,8 @@ export interface Pintura {
   regioes: Record<string, string>;
   tracos: Traco[];
   escritas?: Escrita[];
+  /** as formas geométricas (só lidas; quem as desenha é `colocarFormas`) */
+  formas?: unknown;
 }
 
 export function corpoCadernoA4(

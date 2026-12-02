@@ -4,18 +4,35 @@
 // matemática de ponto-em-polígono (ESPECIFICACAO.md 8.2).
 
 export class CamadaBase {
-  readonly svg: SVGSVGElement;
+  svg: SVGSVGElement;
   private aoTocar: ((regiaoId: string) => void) | null = null;
 
   constructor(container: HTMLElement, svgFonte: string) {
     container.insertAdjacentHTML('beforeend', svgFonte);
     this.svg = container.querySelector('svg:last-of-type') as SVGSVGElement;
-    this.svg.classList.add('camada-base');
+    this.preparar();
+  }
 
+  private preparar(): void {
+    this.svg.classList.add('camada-base');
     this.svg.addEventListener('click', (ev) => {
       const alvo = (ev.target as Element).closest('.colorir-alvo');
       if (alvo && alvo.id && this.aoTocar) this.aoTocar(alvo.id);
     });
+  }
+
+  /**
+   * Troca a arte no mesmo lugar da pilha (as formas geométricas entram e
+   * saem assim). As cores voltam com `aplicarEstado`.
+   */
+  trocarArte(svgFonte: string): void {
+    const molde = document.createElement('div');
+    molde.innerHTML = svgFonte;
+    const nova = molde.querySelector('svg');
+    if (!nova) return;
+    this.svg.replaceWith(nova);
+    this.svg = nova;
+    this.preparar();
   }
 
   aoTocarRegiao(cb: (regiaoId: string) => void): void {
@@ -51,8 +68,10 @@ export function criarCamadaLinhas(container: HTMLElement, svgFonte: string): SVG
   svg.style.pointerEvents = 'none';
   for (const el of svg.querySelectorAll<SVGElement>('.colorir-alvo')) {
     el.setAttribute('fill', 'none');
-    // casa de grade de folha gerada: a linha da grade já está desenhada
-    if (el.hasAttribute('data-casa')) {
+    // casa de grade de folha gerada: a linha da grade já está desenhada.
+    // Forma geométrica de TRÁS: o contorno é o dela, na camada base, e fica
+    // por baixo do desenho (o gato tapa o quadrado, não o contrário)
+    if (el.hasAttribute('data-casa') || el.getAttribute('data-forma') === 'atras') {
       el.setAttribute('stroke', 'none');
       continue;
     }
@@ -63,6 +82,14 @@ export function criarCamadaLinhas(container: HTMLElement, svgFonte: string): SVG
     el.setAttribute('stroke-linejoin', 'round');
   }
   return svg;
+}
+
+/** Refaz a camada de linhas no mesmo lugar da pilha, a partir de outra arte. */
+export function refazerCamadaLinhas(antiga: SVGSVGElement, svgFonte: string): SVGSVGElement {
+  const molde = document.createElement('div');
+  const nova = criarCamadaLinhas(molde, svgFonte);
+  antiga.replaceWith(nova);
+  return nova;
 }
 
 // Versão P&B para impressão em papel (usada pelo motorImpressao).
