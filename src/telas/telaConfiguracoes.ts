@@ -24,6 +24,7 @@ import {
   TAMANHO_MINIMO,
   type SenhaGuardada,
 } from '../armazenamento/senhaAdultos';
+import { secaoVoz } from './secaoVoz';
 
 // A porta da área dos adultos. Sem senha criada, um desafio de
 // multiplicação: uma criança de 7 anos não resolve de cabeça na hora, um
@@ -320,6 +321,9 @@ export async function montarTelaConfiguracoes(
     abrirFolhas.addEventListener('click', nav.folhas);
     corpo.appendChild(abrirFolhas);
   }
+
+  // ---------- voz ----------
+  corpo.appendChild(secaoVoz());
 
   // ---------- perfis ----------
   corpo.appendChild(el('h2', 'titulo-secao', 'Perfis'));

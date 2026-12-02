@@ -2977,3 +2977,12 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
   .caa-editor-folha { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; border-bottom: 0; }
 }
 .caa-editor-folha .aviso-trava:empty { display: none; }
+/* ---------- 🔊 Voz (Ajustes) ---------- */
+.secao-voz { display: flex; flex-direction: column; gap: 12px; }
+.campo-voz-rotulo { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.campo-voz { max-width: 100%; width: 100%; }
+.campo-voz-velocidade { width: 100%; min-height: 44px; accent-color: var(--destaque); }
+.campo-voz-marcar { display: flex; gap: 10px; align-items: flex-start; }
+.campo-voz-marcar input { width: 1.4em; height: 1.4em; flex: none; margin-top: 0.1em; accent-color: var(--destaque); }
+.jogo-lista-falante li::before { content: '🔊 '; font-size: 0.8em; }
+.campo-voz-rotulo[hidden] { display: none; }
