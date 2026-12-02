@@ -86,11 +86,11 @@ export const DESENHOS_DOS_TEMAS: Record<string, string> = {
   igualdade:
     '<path d="M18 16 q6 0 12 4 q4 2 8 -2 l7 -5 q6 10 17 15 l14 4 q8 2 8 11 H17 v-21 q0 -6 1 -6Z"/> <path d="M18 59 q6 0 12 4 q4 2 8 -2 l7 -5 q6 10 17 15 l14 4 q8 2 8 11 H17 v-21 q0 -6 1 -6Z"/>',
   inclusao:
-    '<circle cx="50" cy="50" r="39"/> <circle cx="35" cy="32" r="6" fill="currentColor" stroke="none"/> <circle cx="67" cy="39" r="6" fill="currentColor" stroke="none"/> <circle cx="34" cy="63" r="6" fill="currentColor" stroke="none"/> <circle cx="56" cy="71" r="6" fill="currentColor" stroke="none"/> <circle cx="52" cy="47" r="4.6" stroke-width="3.4"/> <circle cx="60" cy="27" r="4.6" stroke-width="3.4"/>',
+    '<circle cx="50" cy="50" r="40"/> <circle cx="36" cy="30" r="7" fill="currentColor" stroke="none"/> <circle cx="50" cy="50" r="7" fill="currentColor" stroke="none"/> <circle cx="71" cy="55" r="7" fill="currentColor" stroke="none"/> <circle cx="45" cy="73" r="7" fill="currentColor" stroke="none"/> <circle cx="61" cy="31" r="8.3" stroke-width="5.6"/> <circle cx="28" cy="53" r="8.3" stroke-width="5.6"/>',
   integracao:
     '<circle cx="50" cy="50" r="41"/> <circle cx="34" cy="32" r="6" fill="currentColor" stroke="none"/> <circle cx="54" cy="27" r="6" fill="currentColor" stroke="none"/> <circle cx="27" cy="52" r="6" fill="currentColor" stroke="none"/> <circle cx="36" cy="72" r="6" fill="currentColor" stroke="none"/> <circle cx="62" cy="56" r="18"/> <circle cx="55" cy="53" r="4.6" stroke-width="3.4"/> <circle cx="69" cy="59" r="4.6" stroke-width="3.4"/>',
   ioio:
-    '<circle cx="52" cy="60" r="26"/> <circle cx="52" cy="60" r="7"/> <path d="M58 34 C46 32 44 29 42 21 L40 15 C37 7 25 8 26 15 C27 22 36 23 42 21 M69 39 C82 45 87 64 77 78 Q66 90 53 86 M17 48 Q12 55 14 63"/>',
+    '<path d="M33 9 V40"/> <path d="M51 35 C34 31 21 44 21 61 C21 79 33 90 48 87"/> <ellipse cx="56" cy="61" rx="24" ry="27"/> <circle cx="56" cy="61" r="6.5" fill="currentColor" stroke="none"/>',
   janela:
     '<rect x="15" y="15" width="70" height="67" rx="3"/> <path d="M50 16 V81 M16 49 H84 M9 87 H91"/>',
   joelho:
@@ -134,7 +134,7 @@ export const DESENHOS_DOS_TEMAS: Record<string, string> = {
   pertencimento:
     '<path d="M50 89 C33 78 9 59 9 36 C9 16 32 7 45 23 L50 29 L55 23 C68 7 91 16 91 36 C91 59 67 78 50 89Z"/> <circle cx="39" cy="44" r="7"/> <circle cx="61" cy="44" r="7"/> <path d="M28 63 Q29 55 39 55 Q46 55 50 60 Q54 55 61 55 Q71 55 72 63"/>',
   peteca:
-    '<path d="M38 65 Q20 54 16 30 Q31 33 40 47 M44 64 C36 48 34 26 42 10 Q58 20 60 42 M51 63 Q55 34 78 22 Q82 45 59 65 M60 54 L70 36"/> <path d="M32 65 Q49 61 67 65 L65 78 Q62 90 50 90 Q36 90 34 78Z M35 76 Q50 72 65 76"/>',
+    '<path d="M28 56 Q22 44 22 30 L27 32 L25 18 Q37 23 42 34"/> <path d="M36 58 Q31 39 45 21 L46 29 Q52 15 66 9 Q69 25 62 37 L57 37 L57 44"/> <path d="M42 62 Q48 45 61 38 L60 45 Q73 32 89 32 Q83 48 75 51 L68 50 L70 55 Q61 61 49 66Z"/> <path d="M28 55 L53 71 L47 79 L22 64Z"/> <path d="M22 64 L47 80 C39 94 25 94 16 84 Q10 74 22 64Z" fill="currentColor" stroke="none"/>',
   piao:
     '<path d="M44 29 V18 Q44 13 50 13 Q56 13 56 18 V29 M20 47 C21 35 35 28 50 28 C67 28 80 36 81 47 C79 59 64 72 54 80 L52 87 Q50 92 47 87 L45 80 Q24 62 20 47Z M21 47 Q50 60 80 47 M29 62 Q50 70 72 61"/>',
   pipa:
@@ -152,7 +152,7 @@ export const DESENHOS_DOS_TEMAS: Record<string, string> = {
   sofa:
     '<path d="M16 52 V39 Q16 23 32 23 H68 Q84 23 84 39 V52 M50 25 V53"/> <path d="M25 55 Q25 44 16 44 Q8 44 8 54 V68 Q8 75 16 75 H84 Q92 75 92 68 V54 Q92 44 84 44 Q75 44 75 55 V61 H25Z M18 76 V84 M82 76 V84"/>',
   telhado:
-    '<path d="M8 52 L48 16 Q50 14 52 16 L70 32 V20 H80 V41 L92 52 L85 60 L50 29 L15 60Z"/> <path d="M21 56 V82 H79 V56 M42 82 V65 H58 V82"/>',
+    '<path d="M25 34 H75 L92 71 Q86 80 77 71 Q68 80 59 71 Q50 80 41 71 Q32 80 23 71 Q15 79 8 71Z"/> <path d="M55 33 V16 H69 V33 M34 45 L23 71 M44 45 L41 71 M56 45 L59 71 M66 45 L77 71"/>',
   temas:
     '<rect x="13" y="13" width="32" height="32" rx="5"/> <rect x="55" y="13" width="32" height="32" rx="5"/> <rect x="13" y="55" width="32" height="32" rx="5"/> <rect x="55" y="55" width="32" height="32" rx="5"/> <circle cx="29" cy="29" r="6" fill="currentColor" stroke="none"/> <path d="M71 21 L79 35 H63Z" fill="currentColor" stroke="none"/> <rect x="23" y="65" width="12" height="12" rx="2" fill="currentColor" stroke="none"/> <path d="M71 81 C54 71 64 61 71 68 C78 61 88 71 71 81Z" fill="currentColor" stroke="none"/>',
   trem:
