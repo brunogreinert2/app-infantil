@@ -2875,3 +2875,4 @@ button.casa-caa.vazia { cursor: pointer; }
 .campo-voz-marcar { display: flex; gap: 10px; align-items: flex-start; }
 .campo-voz-marcar input { width: 1.4em; height: 1.4em; flex: none; margin-top: 0.1em; accent-color: var(--destaque); }
 .jogo-lista-falante li::before { content: '🔊 '; font-size: 0.8em; }
+.campo-voz-rotulo[hidden] { display: none; }

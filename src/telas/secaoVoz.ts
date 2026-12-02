@@ -13,6 +13,13 @@ import {
   vozEmUso,
   vozesDoAparelho,
 } from '../tts';
+import {
+  aoMudarNarracao,
+  escolherNarrador,
+  narradorEscolhido,
+  narradores,
+  quantasGravadas,
+} from '../narracao';
 import { el } from './comum';
 
 const EXEMPLO = 'Olá! Eu sou a voz das historinhas. Vamos ler juntos?';
@@ -107,6 +114,43 @@ export function secaoVoz(): HTMLElement {
   gravada.addEventListener('change', () => void definirAjusteDeVoz({ gravada: gravada.checked }));
   rotuloGravada.append(gravada, ' Usar a narração gravada (voz de príncipe e de princesa) quando houver');
   secao.appendChild(rotuloGravada);
+
+  // ---------- quem narra (só aparece quando o pacote de gravações chegou) ----------
+  const rotuloNarrador = el('label', 'campo-voz-rotulo', 'Quem narra');
+  const narrador = el('select', 'campo-faixa campo-voz');
+  rotuloNarrador.appendChild(narrador);
+  secao.appendChild(rotuloNarrador);
+  const NOMES: Record<string, string> = { princesa: '👸 Princesa', principe: '🤴 Príncipe' };
+  const nomeDe = (v: string) => NOMES[v] ?? v.charAt(0).toLocaleUpperCase('pt-BR') + v.slice(1);
+  const preencherNarrador = () => {
+    const vozes = narradores();
+    rotuloNarrador.hidden = vozes.length === 0;
+    narrador.disabled = !gravada.checked;
+    narrador.innerHTML = '';
+    const qualquer = el('option', undefined, '✨ Qualquer uma');
+    qualquer.value = '';
+    narrador.appendChild(qualquer);
+    for (const v of vozes) {
+      const op = el('option', undefined, `${nomeDe(v)} (${quantasGravadas(v)} ${quantasGravadas(v) === 1 ? "fala gravada" : "falas gravadas"})`);
+      op.value = v;
+      narrador.appendChild(op);
+    }
+    const escolhido = narradorEscolhido();
+    narrador.value = escolhido && vozes.includes(escolhido) ? escolhido : '';
+  };
+  preencherNarrador();
+  let narradorNaTela = false;
+  const desligarNarracao = aoMudarNarracao(() => {
+    if (secao.isConnected) {
+      narradorNaTela = true;
+      preencherNarrador();
+    } else if (narradorNaTela) desligarNarracao();
+  });
+  narrador.addEventListener('change', async () => {
+    await escolherNarrador(narrador.value || null);
+    falar(EXEMPLO);
+  });
+  gravada.addEventListener('change', () => (narrador.disabled = !gravada.checked));
 
   // ---------- dicas do aparelho ----------
   if (ehIphone()) {
