@@ -16,6 +16,7 @@
 //   menos, vezes, dividido, vírgula… Assim erra menos e fica leve.
 
 import type { Model } from 'vosk-browser';
+import { avisarMicrofone } from '../tts';
 
 /** O endereço do modelo, no próprio site (o Worker resolve a partir da página). */
 export const URL_DO_MODELO = `${import.meta.env.BASE_URL}voz/vosk-model-small-pt-0.3.tar.gz`;
@@ -93,10 +94,18 @@ export async function ouvirUmaConta(
   aoParcial: (texto: string) => void,
   aoOuvir: (textos: string[]) => void,
 ): Promise<Escuta> {
-  const microfone = await navigator.mediaDevices.getUserMedia({
-    video: false,
-    audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
-  });
+  // a voz do app espera o microfone soltar (ver avisarMicrofone em tts.ts)
+  avisarMicrofone(true);
+  let microfone: MediaStream;
+  try {
+    microfone = await navigator.mediaDevices.getUserMedia({
+      video: false,
+      audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+    });
+  } catch (e) {
+    avisarMicrofone(false);
+    throw e;
+  }
   const audio = new AudioContext();
   const livre = new modelo.KaldiRecognizer(audio.sampleRate);
   const fechado = new modelo.KaldiRecognizer(audio.sampleRate, JSON.stringify(VOCABULARIO));
@@ -114,6 +123,7 @@ export async function ouvirUmaConta(
     fonte.disconnect();
     microfone.getTracks().forEach((t) => t.stop());
     void audio.close();
+    avisarMicrofone(false);
     // dá tempo do último resultado chegar antes de soltar os ouvidos
     setTimeout(() => ouvidos.forEach((o) => o.remove()), 1500);
   };
