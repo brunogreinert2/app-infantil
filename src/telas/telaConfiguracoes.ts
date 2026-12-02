@@ -14,6 +14,7 @@ import {
 } from '../perfis/perfis';
 import { barraTopo, el } from './comum';
 import { formularioPerfil } from './formularioPerfil';
+import { secaoVoz } from './secaoVoz';
 
 // Desafio de multiplicação: uma criança de 7 anos não resolve de cabeça
 // na hora, um adulto sim. Proporcional ao risco (spec 8.5).
@@ -108,6 +109,9 @@ export async function montarTelaConfiguracoes(
     abrirFolhas.addEventListener('click', nav.folhas);
     corpo.appendChild(abrirFolhas);
   }
+
+  // ---------- voz ----------
+  corpo.appendChild(secaoVoz());
 
   // ---------- perfis ----------
   corpo.appendChild(el('h2', 'titulo-secao', 'Perfis'));

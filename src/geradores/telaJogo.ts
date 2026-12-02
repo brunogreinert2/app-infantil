@@ -131,11 +131,20 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
   corpo.appendChild(grade);
   corpo.appendChild(aviso);
 
-  const lista = el('ul', 'jogo-lista');
+  // cada palavra da lista fala quando tocada (🔊 marca que ela fala)
+  const lista = el('ul', 'jogo-lista jogo-lista-falante');
   const itens = new Map<string, HTMLLIElement>();
   jogo.achados.forEach((a) => {
     const li = el('li', undefined, a.palavra);
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-label', `Ouvir: ${a.palavra}`);
     li.addEventListener('click', () => falar(a.palavra));
+    li.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      ev.preventDefault();
+      falar(a.palavra);
+    });
     lista.appendChild(li);
     itens.set(a.letras, li);
   });

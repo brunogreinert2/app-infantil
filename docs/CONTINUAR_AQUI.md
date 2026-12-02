@@ -1,5 +1,21 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
+## 🔊 Seletor de voz e narração gravada (2026-12-02, branch `claude/project-thread-wokj7z`)
+
+- **Ajustes → 🔊 Voz**: escolher a voz do aparelho (pt-BR primeiro, 🌐 marca as
+  online), velocidade, «Ouvir um exemplo» e «Usar a narração gravada quando
+  houver». Guardado em `aparelho:voz` (a voz é do aparelho, não da criança).
+  Dicas na tela: no iPhone, baixar a Luciana (Melhorada); no Windows, o Edge
+  traz as vozes online (Francisca, Antonio).
+- **`falar()` em `src/tts.ts` é a porta única de toda fala.** Antes do TTS ela
+  pergunta a `registrarNarracao(procura)` se há gravação daquele texto (bloco
+  inteiro, depois frase a frase). `procura` é SÍNCRONA (o iPhone só toca áudio
+  dentro do toque) e `chaveDaFala()` é a normalização do índice. Gravação que
+  falha cai no TTS sem a criança perceber. Ninguém registra pacote ainda: é a
+  frente da narração com voz de príncipe e de princesa.
+- Caça-palavras: a palavra já era falada ao ser achada; a lista agora mostra 🔊
+  e responde ao teclado.
+
 ## O retrato do app (2026-11-20)
 
 **`docs/HISTORINHAS_POR_DENTRO.md`**: o que o Historinhas é, para quem, o que
