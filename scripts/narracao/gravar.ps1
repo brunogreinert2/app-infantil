@@ -111,7 +111,7 @@ function Convert-Fala([string]$wav, [string]$mp3, [string]$texto) {
     # Palavra solta: o respiro e o "tss" do modelo às vezes colam nela, quase
     # sem silêncio no meio. Então se mede o volume de 10 em 10 ms, acha-se o
     # ponto mais forte da palavra e se cresce para os lados enquanto o som
-    # fica a menos de 18 dB dele, aceitando buracos de até 80 ms (o "t" de
+    # fica a menos de 30 dB dele (o "f" de "sofá" é fraco), aceitando buracos de até 150 ms (o "t" de
     # "porta"). O que está além disso fica de fora.
     $rms = @(& ffmpeg -hide_banner -i $wav -af 'asetnsamples=240,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-' -f null - 2>$null |
       Select-String 'RMS_level=' | ForEach-Object { $v = $_.Line -replace '.*=', ''; if ($v -match 'inf') { -120.0 } else { [double]::Parse($v, [Globalization.CultureInfo]::InvariantCulture) } })
@@ -124,11 +124,19 @@ function Convert-Fala([string]$wav, [string]$mp3, [string]$texto) {
       $melhor = $soma; $inicio = 0
       for ($k = $janela; $k -lt $pot.Count; $k++) { $soma += $pot[$k] - $pot[$k - $janela]; if ($soma -gt $melhor) { $melhor = $soma; $inicio = $k - $janela + 1 } }
       $pico = $inicio; for ($k = $inicio; $k -lt $inicio + $janela; $k++) { if ($rms[$k] -gt $rms[$pico]) { $pico = $k } }
-      $limiar = $rms[$pico] - 18
-      $esq = $pico; $buraco = 0
-      for ($k = $pico - 1; $k -ge 0; $k--) { if ($rms[$k] -gt $limiar) { $esq = $k; $buraco = 0 } elseif (++$buraco -gt 8) { break } }
-      $dir = $pico; $buraco = 0
-      for ($k = $pico + 1; $k -lt $rms.Count; $k++) { if ($rms[$k] -gt $limiar) { $dir = $k; $buraco = 0 } elseif (++$buraco -gt 8) { break } }
+      $limiar = $rms[$pico] - 30
+      # trechos acima do limiar (com o máximo de cada um)
+      $trechos = [Collections.Generic.List[object]]::new(); $k = 0
+      while ($k -lt $rms.Count) {
+        if ($rms[$k] -gt $limiar) { $s = $k; $mx = -200.0; while ($k -lt $rms.Count -and $rms[$k] -gt $limiar) { if ($rms[$k] -gt $mx) { $mx = $rms[$k] }; $k++ }; $trechos.Add(@($s, ($k - 1), $mx)) } else { $k++ }
+      }
+      $central = 0; for ($j = 0; $j -lt $trechos.Count; $j++) { if ($pico -ge $trechos[$j][0] -and $pico -le $trechos[$j][1]) { $central = $j } }
+      # junta um vizinho se o buraco é curto (até 150 ms) e o vizinho é forte como a
+      # palavra (a sílaba depois do "t" de "porta"). Respiro e "tss", mais fracos, ficam fora.
+      $junta = { param($buraco, $vizinho) if ($buraco.Count -gt 15) { return $false }; return ($vizinho[2] -ge $rms[$pico] - 12) }
+      $e = $central; while ($e -gt 0 -and (& $junta @($rms[($trechos[$e - 1][1] + 1)..($trechos[$e][0] - 1)]) $trechos[$e - 1])) { $e-- }
+      $d = $central; while ($d -lt $trechos.Count - 1 -and (& $junta @($rms[($trechos[$d][1] + 1)..($trechos[$d + 1][0] - 1)]) $trechos[$d + 1])) { $d++ }
+      $esq = $trechos[$e][0]; $dir = $trechos[$d][1]
       $a = [Math]::Max(0.0, $esq * 0.01 - 0.03); $b = [Math]::Min($dur, ($dir + 1) * 0.01 + 0.08)
     }
   }
