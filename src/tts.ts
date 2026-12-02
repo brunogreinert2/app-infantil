@@ -4,7 +4,9 @@
 //
 // O Chrome/Windows tem TRÊS bugs conhecidos aqui, todos contornados:
 //   1. speak() imediatamente após cancel() trava a fila de voz
-//      → atraso de 120ms entre cancel e o primeiro speak.
+//      → atraso de 120ms entre cancel e o primeiro speak (só quando havia
+//      fala para cancelar: sem nada tocando, a voz sai na hora, dentro do
+//      toque da criança — antes o cancel() vazio e a espera vinham sempre).
 //   2. O utterance é coletado pelo garbage collector no meio da fala se
 //      ninguém guardar referência → a voz "morre" sem erro. Guardamos a
 //      referência viva em `falaViva` até o fim.
@@ -37,6 +39,11 @@ let tiqueResume: number | undefined;
 let atrasoPendente: number | undefined;
 let vozPt: SpeechSynthesisVoice | null = null;
 let audioVivo: HTMLAudioElement | null = null;
+// o microfone da calculadora (ver `avisarMicrofone`)
+let microfoneAberto = false;
+let microfoneDesde = 0;
+let respiroAte = 0;
+let esperandoMicrofone = false;
 // quem quer saber o que está sendo dito agora (o realce da leitura)
 let ouvinte: ((pedaco: string | null) => void) | null = null;
 
@@ -236,7 +243,55 @@ export function fatiar(texto: string): string[] {
 export function textoFalando(): string | null {
   if (!suportaTTS()) return null;
   const tocando = audioVivo !== null && !audioVivo.paused;
-  return window.speechSynthesis.speaking || tocando || atrasoPendente !== undefined ? textoAtual : null;
+  const esperando = atrasoPendente !== undefined || esperandoMicrofone;
+  return window.speechSynthesis.speaking || tocando || esperando ? textoAtual : null;
+}
+
+// ---------------------------------------------------------------------------
+// Microfone → voz (2026-12-02). Na calculadora, a resposta da conta falada
+// saía sem a primeira palavra («vezes 7 igual a 35»). Causa: a voz começava
+// enquanto o aparelho ainda trocava o som do modo «microfone» para o modo
+// «tocar» — o iPhone/iPad muda a sessão de áudio, o fone/caixa Bluetooth troca
+// de perfil, o Windows desfaz o «modo de chamada». Nessa troca o começo do som
+// se perde, sem erro nenhum. Agora quem abre o microfone avisa aqui; a fala
+// pedida com o microfone aberto espera ele fechar, e depois um respiro.
+// ---------------------------------------------------------------------------
+
+/** Quanto a voz espera depois que o microfone fecha (ms). */
+export const RESPIRO_DEPOIS_DO_MICROFONE = 700;
+// trava de segurança: um microfone que «nunca fecha» não cala o app para sempre
+const MICROFONE_ESQUECIDO = 20_000;
+
+/** Quem liga o microfone chama com `true`; quando ele solta, com `false`. */
+export function avisarMicrofone(aberto: boolean): void {
+  if (aberto) {
+    microfoneAberto = true;
+    microfoneDesde = Date.now();
+    return;
+  }
+  if (!microfoneAberto) return;
+  microfoneAberto = false;
+  respiroAte = Date.now() + RESPIRO_DEPOIS_DO_MICROFONE;
+  if (esperandoMicrofone) {
+    esperandoMicrofone = false;
+    agendarComeco(RESPIRO_DEPOIS_DO_MICROFONE);
+  }
+}
+
+/**
+ * Quanto esperar antes do primeiro som (exportada para a prova em tts.test.ts).
+ * `'microfone'` = segurar até o microfone fechar.
+ */
+export function esperaAntesDoSom(
+  agora: number,
+  m: { aberto: boolean; desde: number; respiroAte: number },
+  cancelouVozSintetica: boolean,
+  comecaSintetico: boolean,
+): number | 'microfone' {
+  if (m.aberto && agora - m.desde < MICROFONE_ESQUECIDO) return 'microfone';
+  const respiro = m.aberto ? 0 : Math.max(0, m.respiroAte - agora);
+  const contraTrava = cancelouVozSintetica && comecaSintetico ? 120 : 0;
+  return Math.max(respiro, contraTrava);
 }
 
 /**
@@ -249,33 +304,48 @@ export function falar(texto: string, aoTerminar?: () => void, partes?: string[])
   const temAudio = typeof Audio !== 'undefined';
   if (!suportaTTS() && !(temAudio && procurarNarracao)) return;
 
+  // só cancela se havia voz sintética: o cancel() à toa, seguido de speak(),
+  // é o que embaralha a fila no Chrome e no Safari
+  const sintese = suportaTTS() ? window.speechSynthesis : null;
+  const havia = !!sintese && (sintese.speaking || sintese.pending || atrasoPendente !== undefined);
   limparEstado();
-  if (suportaTTS()) window.speechSynthesis.cancel();
+  if (sintese && havia) sintese.cancel();
   textoAtual = texto;
   fila = montarFila(texto, partes);
   indice = 0;
   aoTerminarAtual = aoTerminar;
 
-  // gravação logo de saída: toca AGORA, dentro do toque (o iPhone exige)
-  if (fila[0]?.gravacao) {
-    proximoPedaco();
+  const espera = esperaAntesDoSom(
+    Date.now(),
+    { aberto: microfoneAberto, desde: microfoneDesde, respiroAte },
+    havia,
+    !fila[0]?.gravacao && !!sintese,
+  );
+  if (espera === 'microfone') {
+    esperandoMicrofone = true;
     return;
   }
-  if (!suportaTTS()) {
-    // sem voz sintética e sem gravação para o começo: pula até a próxima gravação
-    proximoPedaco();
-    return;
-  }
-  const sintese = window.speechSynthesis;
+  // sem espera: o som sai AGORA, dentro do toque (o iPhone prefere assim)
+  if (espera === 0) comecar();
+  else agendarComeco(espera);
+}
 
+function agendarComeco(ms: number): void {
+  clearTimeout(atrasoPendente);
   atrasoPendente = window.setTimeout(() => {
     atrasoPendente = undefined;
-    proximoPedaco();
-    clearInterval(tiqueResume);
-    tiqueResume = window.setInterval(() => {
-      if (sintese.speaking) sintese.resume();
-    }, 5_000);
-  }, 120);
+    comecar();
+  }, ms);
+}
+
+function comecar(): void {
+  proximoPedaco();
+  if (!suportaTTS() || textoAtual === null) return;
+  const sintese = window.speechSynthesis;
+  clearInterval(tiqueResume);
+  tiqueResume = window.setInterval(() => {
+    if (sintese.speaking) sintese.resume();
+  }, 5_000);
 }
 
 function proximoPedaco(): void {
@@ -369,4 +439,5 @@ function limparEstado(): void {
   clearInterval(tiqueResume);
   clearTimeout(atrasoPendente);
   atrasoPendente = undefined;
+  esperandoMicrofone = false;
 }

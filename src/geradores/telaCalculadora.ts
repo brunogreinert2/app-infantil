@@ -9,7 +9,7 @@ import { armazenamento } from '../armazenamento/armazenamento';
 import { abasDaEstante, type AbasDaEstante } from '../telas/abasDaEstante';
 import { barraTopo, el } from '../telas/comum';
 import { dono } from '../telas/preferencias';
-import { falar, pararFala } from '../tts';
+import { avisarMicrofone, falar, pararFala } from '../tts';
 import { contaFalada } from './contaFalada';
 import { carregarModelo, modeloJaBaixado, ouvirUmaConta, vozCabeAqui, type Escuta } from './vozNoAparelho';
 import {
@@ -316,10 +316,14 @@ async function montarMicrofone(lugar: HTMLElement, corpo: HTMLElement, aoEntende
       r.onend = () => {
         ouvindo = undefined;
         mostrar('pronta');
+        // a resposta (pedida no onresult, que vem ANTES) só sai agora,
+        // depois do respiro: senão o começo dela some na troca do som
+        avisarMicrofone(false);
       };
       ouvindo = r;
       mostrar('ouvindo');
       ouvi.textContent = 'Pode falar a conta.';
+      avisarMicrofone(true);
       try {
         r.start();
       } catch {
