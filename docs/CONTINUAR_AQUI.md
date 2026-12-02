@@ -1,5 +1,24 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
+## 🔺 Formas geométricas na pintura e folhas de geometria (2026-12-02, branch `claude/project-thread-wgy7sz`)
+
+- Ferramenta nova na tela de pintura (botão com círculo, triângulo e quadrado):
+  11 formas (círculo, quadrado, triângulo, retângulo, oval, losango, trapézio,
+  pentágono, hexágono, estrela, coração). Arrastar faz do tamanho que quiser;
+  um toque põe uma de bom tamanho ali; «Pôr no meio» serve ao teclado.
+- Cada forma é uma REGIÃO (`forma-N`) e mora no estado da pintura (`formas`),
+  não na arte: `colocarFormas()` (`src/canvas/formas.ts`) a põe na arte da tela,
+  do papel, da galeria e da prévia do livro — texto para texto, uma receita só.
+- **Atrás** (padrão): entra logo acima da última região que a contém inteira
+  (`depoisDe`, medido na hora): o quadrado em volta do leão pinta só o em torno
+  do leão; na moldura branca de uma folha, fica por cima da moldura. Sem
+  contorno na camada de linhas (`data-forma="atras"`). **Na frente**: no fim do
+  SVG, cobre o que estiver embaixo; o contorno do desenho continua por cima.
+- Oficina, Atividades → «Geometria: formas, lados e vértices» (`geometria.ts`,
+  tipo `geometria` no fim do código das folhas): conhecer as formas, contar
+  lados e vértices (com respostas), pinte pela forma, desenhe com formas. As
+  formas são as mesmas da ferramenta.
+
 ## 🔎 Caça-palavras com letra grande e 🔊 falas que desligam (2026-12-02)
 
 - A grade do caça-palavras cresce com o A+ (a casa nunca fica menor que 1,6

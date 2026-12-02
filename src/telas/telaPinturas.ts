@@ -7,6 +7,7 @@
 
 import { armazenamento } from '../armazenamento/armazenamento';
 import { arquivosAssets, livros } from '../conteudo/catalogo';
+import { colocarFormas, formasValidas } from '../canvas/formas';
 import { desenhoPintadoParaTela, type Pintura } from '../impressao/motorImpressao';
 import type { Livro } from '../motor/tipos';
 import { perfilAtivo } from '../perfis/perfis';
@@ -40,14 +41,16 @@ export async function listarPinturas(): Promise<PinturaGuardada[]> {
         pintura &&
         (Object.keys(pintura.regioes ?? {}).length > 0 ||
           (pintura.tracos ?? []).length > 0 ||
-          (pintura.escritas ?? []).length > 0);
+          (pintura.escritas ?? []).length > 0 ||
+          formasValidas(pintura.formas).length > 0);
       if (!temAlgo || !svgFonte) continue;
       achadas.push({
         livro,
         assetId: asset.id,
         ordem: i + 1,
         total: desenhos.length,
-        svgFonte,
+        // as formas geométricas que a criança pôs entram na arte da miniatura
+        svgFonte: colocarFormas(svgFonte, formasValidas(pintura.formas)),
         pintura: { regioes: pintura.regioes ?? {}, tracos: pintura.tracos ?? [], escritas: pintura.escritas ?? [] },
       });
     }

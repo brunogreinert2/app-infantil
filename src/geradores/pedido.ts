@@ -31,6 +31,7 @@ import { emSilabas, lerFamilias, pecasDeSilabas, svgFamiliasA4, svgSilabasMoveis
 import { folhasDeLogica, gerarLabirinto, gerarSudoku, type NivelLabirinto } from './logica';
 import { gerarContas, lerContas, svgContasA4, svgTabuaA4, svgTabuadaA4, type Conta, type Operacao } from './contas';
 import { folhasDeRecortar, type ModeloRecortar } from './recortar';
+import { folhasDeGeometria, type ModeloGeometria } from './geometria';
 import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTesouraA4, svgTracarA4 } from './cartoes';
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
@@ -130,6 +131,12 @@ export const NOMES_DO_RECORTAR: Record<ModeloRecortar, string> = {
   posicional: 'Quadro de valor posicional',
   tangram: 'Tangram',
 };
+export const NOMES_DA_GEOMETRIA: Record<ModeloGeometria, string> = {
+  conhecer: 'As formas: nome, lados e vértices',
+  contar: 'Conte os lados e os vértices',
+  pintar: 'Pinte pela forma (casa, árvore e trem feitos de formas)',
+  desenhar: 'Desenhe com formas (quadro em branco)',
+};
 export const NOMES_DA_MOTORA: Record<ModeloMotora, string> = {
   tesoura: 'Treino de tesoura',
   tracar: 'Siga o caminho (lápis)',
@@ -179,6 +186,7 @@ export type PedidoDoTipo =
     }
   | { tipo: 'recortar'; modelo: ModeloRecortar; ordens: 3 | 4 | 6 }
   | { tipo: 'motora'; modelo: ModeloMotora }
+  | { tipo: 'geometria'; modelo: ModeloGeometria; respostas: boolean }
   | { tipo: 'cartoes'; modelo: ModeloCartoes; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
   | { tipo: 'braille'; modelo: ModeloBraille; palavras: string }
   /** `folha`: o grupo da prancha (inicio, sinto…, rotina) ou «todos» */
@@ -265,6 +273,7 @@ export const TIPOS: TipoNaOficina[] = (<TipoNaOficina[]>[
   { tipo: 'matematica', nome: 'Relógio e reta numérica', secao: 'atividades' },
   { tipo: 'recortar', nome: 'Matemática de recortar: material dourado, frações, tangram', secao: 'atividades' },
   { tipo: 'motora', nome: 'Coordenação: tesoura e caminhos', secao: 'atividades' },
+  { tipo: 'geometria', nome: 'Geometria: formas, lados e vértices', secao: 'atividades', tambem: ['jogos'] },
   { tipo: 'pauta', nome: 'Folha pautada', secao: 'papeis' },
   { tipo: 'grade', nome: 'Quadriculado, milimetrado, pontilhado', secao: 'papeis' },
   { tipo: 'reguas', nome: 'Réguas de recortar', secao: 'papeis' },
@@ -382,6 +391,8 @@ export function pedidoInicial(tipo: TipoDeFolha, hoje: Date = new Date()): Pedid
       return { tipo, modelo: 'dourado', ordens: 4 };
     case 'motora':
       return { tipo, modelo: 'tesoura' };
+    case 'geometria':
+      return { tipo, modelo: 'conhecer', respostas: true };
     case 'pictogramas':
       return { tipo, modelo: 'cartas', folha: 'todos', cores: true, verso: false };
     case 'braille':
@@ -768,6 +779,8 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       }
       return { titulo: 'Alfabeto braille', folhas: svgAlfabetoBrailleA4(), avisos };
     }
+    case 'geometria':
+      return { titulo: NOMES_DA_GEOMETRIA[p.modelo] ?? 'Geometria', folhas: folhasDeGeometria(p.modelo, p.respostas), avisos };
     case 'motora':
       return p.modelo === 'tracar'
         ? { titulo: 'Siga o caminho', folhas: [{ titulo: 'Siga o caminho', svg: svgTracarA4() }], avisos }
