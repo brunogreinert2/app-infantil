@@ -132,22 +132,6 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
 
   const corpo = el('div', 'corpo-config');
   raiz.appendChild(corpo);
-  corpo.appendChild(
-    el(
-      'p',
-      'texto-sobre',
-      'Monte uma prancha para cada pessoa: comece pela essencial e troque, tire ou acrescente casas, com desenho ou com foto. ' +
-        'Ela fica guardada neste aparelho. Para levar a outro (o tablet do aluno, o celular da família), use "Guardar arquivo" aqui e "Trazer de um arquivo" lá.',
-    ),
-  );
-  corpo.appendChild(
-    el(
-      'p',
-      'texto-sobre',
-      'A essencial é ponto de partida, não receita: prancha de comunicação se monta para a pessoa, de preferência com quem a acompanha (família, fonoaudióloga).',
-    ),
-  );
-
   // ---- criar ----
   const criar = el('div', 'caa-criar');
   const nome = el('input');
@@ -207,13 +191,11 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
     const casas = conjunto.pranchas.reduce((n, p) => n + p.casas.filter((c) => c.rotulo).length, 0);
     const cab = el('h3', 'caa-cartao-nome', conjunto.nome);
     cartao.appendChild(cab);
-    cartao.appendChild(
-      el(
-        'p',
-        'texto-sobre',
-        `${conjunto.pranchas.length} ${conjunto.pranchas.length === 1 ? 'prancha' : 'pranchas'}, ${casas} casas` +
-          (conjunto.id === ativo ? ' · é a que abre no botão "Prancha de comunicação"' : ''),
-      ),
+    const resumo = el(
+      'p',
+      'texto-sobre',
+      `${conjunto.pranchas.length} ${conjunto.pranchas.length === 1 ? 'prancha' : 'pranchas'}, ${casas} casas` +
+        (conjunto.id === ativo ? ' · é a que abre no botão "Prancha de comunicação"' : ''),
     );
     const botoes = el('div', 'caa-cartao-botoes');
     const botao = (rotulo: string, classe: string, acao: () => void) => {
@@ -257,8 +239,28 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
       });
     }
     cartao.appendChild(botoes);
+    cartao.appendChild(resumo);
     corpo.appendChild(cartao);
   }
+
+  // as explicações vêm DEPOIS dos botões (pedido do Bruno, 2026-12-02: texto
+  // demais antes deles); quem já sabe usar não precisa passar por elas
+  corpo.appendChild(el('h2', 'titulo-secao', 'Como funciona'));
+  corpo.appendChild(
+    el(
+      'p',
+      'texto-sobre',
+      'Monte uma prancha para cada pessoa: comece pela essencial e troque, tire ou acrescente casas, com desenho ou com foto. ' +
+        'Ela fica guardada neste aparelho. Para levar a outro (o tablet do aluno, o celular da família), use "Guardar arquivo" aqui e "Trazer de um arquivo" lá.',
+    ),
+  );
+  corpo.appendChild(
+    el(
+      'p',
+      'texto-sobre',
+      'A essencial é ponto de partida, não receita: prancha de comunicação se monta para a pessoa, de preferência com quem a acompanha (família, fonoaudióloga).',
+    ),
+  );
 }
 
 // ------------------------------------------------------------------- montar --
