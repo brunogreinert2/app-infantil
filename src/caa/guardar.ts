@@ -9,7 +9,7 @@
 
 import { armazenamento } from '../armazenamento/armazenamento';
 import { copiar, idLivre, validarConjunto, type ConjuntoCaa } from './modelo';
-import { conjuntoEmBranco, conjuntoEssencial } from './padrao';
+import { acrescentarNovidades, conjuntoEmBranco, conjuntoEssencial } from './padrao';
 import { PICTOGRAMAS } from './pictogramas';
 
 const CHAVE_CONJUNTOS = 'caa:conjuntos';
@@ -26,10 +26,16 @@ export async function listarConjuntos(): Promise<ConjuntoCaa[]> {
   }
   // o que está guardado também passa pela validação (pode ser de versão antiga)
   const lista: ConjuntoCaa[] = [];
+  let mudou = false;
   for (const b of brutos) {
     const v = validarConjunto(b, PICTOGRAMAS_CONHECIDOS);
-    if (v.ok && !lista.some((x) => x.id === v.conjunto.id)) lista.push(v.conjunto);
+    if (v.ok && !lista.some((x) => x.id === v.conjunto.id)) {
+      // o Essencial guardado antes dos temas recebe o que falta, uma vez só
+      if (acrescentarNovidades(v.conjunto)) mudou = true;
+      lista.push(v.conjunto);
+    }
   }
+  if (mudou) await gravar(lista);
   return lista.length ? lista : [conjuntoEssencial()];
 }
 

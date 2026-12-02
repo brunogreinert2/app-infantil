@@ -117,7 +117,12 @@ describe('pictogramas da prancha na oficina', () => {
   it('cartas coloridas e em preto e branco, com verso; prancha por assunto', async () => {
     const { gruposDePictogramas } = await import('./pictogramasFolha');
     const grupos = gruposDePictogramas();
-    expect(grupos.map((g) => g.id)).toEqual(['inicio', 'sinto', 'lugares', 'comida', 'escola', 'rotina']);
+    expect(grupos.map((g) => g.id)).toEqual([
+      'inicio', 'sinto', 'lugares', 'comida', 'escola',
+      // os temas de sempre (2026-12-02), na ordem da lista
+      'bichos', 'frutas', 'corpo', 'casa', 'transporte', 'natureza', 'cores', 'profissoes', 'brinquedos', 'inclusao',
+      'rotina',
+    ]);
     const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
     const cor = fazerFolhas(base);
     expect(cor.folhas[0].svg).toContain('#fff1a8');

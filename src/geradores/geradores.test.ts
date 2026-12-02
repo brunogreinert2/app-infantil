@@ -1223,22 +1223,23 @@ describe('a oficina em seções e os Jogos da criança (2026-11-19)', () => {
     expect(tiposDaSecao('atividades').map((t) => t.tipo)).toContain('silabas');
   });
 
-  it('todo tema pronto vira caça-palavras com as 8 palavras, nos dois níveis', async () => {
+  it('todo tema pronto vira caça-palavras com todas as palavras, nos dois níveis', async () => {
     const { CRUZADINHAS_PRONTAS } = await import('./cruzadinhasProntas');
     const { jogoDoTema } = await import('./jogosDaCrianca');
+    const { PICTOGRAMAS } = await import('../caa/pictogramas');
     for (const pronta of CRUZADINHAS_PRONTAS) {
-      expect(pronta.emoji).toBeTruthy();
+      expect(PICTOGRAMAS[pronta.pictograma], pronta.id).toBeTruthy();
       for (const nivel of ['facil', 'medio'] as const) {
         const alvo = jogoDoTema('caca', pronta, nivel);
         expect(alvo.tipo).toBe('caca');
         if (alvo.tipo !== 'caca') continue;
         expect(alvo.jogo.fora, `${pronta.id} ${nivel}`).toEqual([]);
-        expect(alvo.jogo.achados).toHaveLength(8);
+        expect(alvo.jogo.achados).toHaveLength(pronta.itens.length);
         // a mesma grade, sempre
         expect(JSON.stringify(jogoDoTema('caca', pronta, nivel))).toBe(JSON.stringify(alvo));
       }
       const cruz = jogoDoTema('cruzadinha', pronta);
-      expect(cruz.tipo === 'cruzadinha' && cruz.jogo.entradas.length).toBe(8);
+      expect(cruz.tipo === 'cruzadinha' && cruz.jogo.entradas.length).toBe(pronta.itens.length);
     }
   });
 

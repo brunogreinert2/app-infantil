@@ -3,6 +3,7 @@
 
 import { TINTA, ampliada, escrever, folha, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel } from './comum';
 import type { Identidade } from '../conteudo/alfabetoArte';
+import { temaComum } from '../conteudo/assuntos';
 
 /**
  * fácil: só → e ↓ · médio: mais a diagonal ↘ · difícil: as oito direções
@@ -237,5 +238,7 @@ export function svgCacaPalavrasA4(jogo: CacaPalavras, op: OpcoesFolhaCaca = {}):
   return folha(op.gabarito ? `${titulo} — respostas` : titulo, 'Caça-palavras', corpo, {
     nome: !op.gabarito,
     identidade: op.identidade,
+    // tema dos de sempre (Bichos, Inclusão…): o desenho da prancha no canto
+    icone: temaComum(op.titulo)?.pictograma,
   });
 }

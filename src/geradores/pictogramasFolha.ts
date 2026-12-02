@@ -45,7 +45,8 @@ export function gruposDePictogramas(): GrupoDePictogramas[] {
     .filter((k) => !usados.has(k) && !pastas.has(k))
     .map((k): Pictograma => ({ texto: (NOMES_DOS_PICTOGRAMAS[k] ?? k).toLocaleUpperCase('pt-BR'), figura: k, categoria: 'acao' }));
   if (rotina.length) grupos.push({ id: 'rotina', nome: 'Rotina e casa', itens: rotina });
-  return grupos;
+  // a prancha Temas só tem pastas: no papel não vira grupo
+  return grupos.filter((g) => g.itens.length > 0);
 }
 
 export const TODOS = 'todos';

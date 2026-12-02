@@ -3,6 +3,7 @@
 
 import { TINTA, escrever, folha, n, quebrar, soLetras, textoSeguro } from './comum';
 import type { Identidade } from '../conteudo/alfabetoArte';
+import { temaComum } from '../conteudo/assuntos';
 
 export interface ItemCruzadinha {
   palavra: string;
@@ -238,7 +239,7 @@ function svgDicasGrandesA4(jogo: Cruzadinha, titulo: string): string {
     }
     y += 30;
   }
-  return folha(`${titulo} — dicas`, 'Cruzadinha', corpo, { nome: false });
+  return folha(`${titulo} — dicas`, 'Cruzadinha', corpo, { nome: false, icone: temaComum(titulo)?.pictograma });
 }
 
 /** A folha A4: grade no alto, dicas em duas colunas (deitadas e em pé). */
@@ -299,5 +300,7 @@ export function svgCruzadinhaA4(jogo: Cruzadinha, op: OpcoesFolhaCruzadinha = {}
   return folha(op.gabarito ? `${titulo} — respostas` : titulo, 'Cruzadinha', corpo, {
     nome: !op.gabarito,
     identidade: op.identidade,
+    // tema dos de sempre (Bichos, Inclusão…): o desenho da prancha no canto
+    icone: temaComum(op.titulo)?.pictograma,
   });
 }
