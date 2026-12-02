@@ -17,7 +17,9 @@ import { formularioPerfil } from './formularioPerfil';
 import {
   apagarSenha,
   gravarSenha,
+  definirPortaAberta,
   lerSenha,
+  portaAberta,
   problemaDaSenha,
   senhaConfere,
   senhaDisponivel,
@@ -48,9 +50,11 @@ export function montarTravaParental(
   raiz.appendChild(caixa);
 
   // a mesma tela pode ter sido trocada enquanto a senha era lida
-  void lerSenha().then((senha) => {
+  void Promise.all([portaAberta(), lerSenha()]).then(([aberta, senha]) => {
     if (!caixa.isConnected) return;
-    if (senha) portaComSenha(caixa, senha, aoPassar, aoCancelar);
+    // porta aberta nos Ajustes: entra direto, sem conta nem senha
+    if (aberta) aoPassar();
+    else if (senha) portaComSenha(caixa, senha, aoPassar, aoCancelar);
     else portaComConta(caixa, { minimo: 6, maximo: 9 }, aoPassar, aoCancelar);
   });
 }
@@ -202,12 +206,29 @@ function campoDeSenha(rotulo: string, autocompletar: 'current-password' | 'new-p
 async function secaoSenha(recarregar: () => void): Promise<HTMLElement> {
   const secao = el('div', 'secao-senha');
   const senha = await lerSenha();
+  const aberta = await portaAberta();
 
   const status = el('p', 'texto-sobre');
   status.setAttribute('role', 'status');
 
   const mostrarResumo = () => {
     secao.innerHTML = '';
+    if (aberta) {
+      secao.appendChild(
+        el(
+          'p',
+          'texto-sobre',
+          '🔓 A porta está aberta: neste aparelho, os Ajustes, o Para quem ensina e o ✏️ da prancha abrem sem conta nem senha. Qualquer pessoa entra, inclusive as crianças.',
+        ),
+      );
+      const fechar = el('button', 'botao-grande', senha ? '🔒 Voltar a pedir a senha' : '🔒 Voltar a pedir a conta');
+      fechar.addEventListener('click', async () => {
+        await definirPortaAberta(false);
+        recarregar();
+      });
+      secao.appendChild(fechar);
+      return;
+    }
     secao.appendChild(
       el(
         'p',
@@ -217,13 +238,13 @@ async function secaoSenha(recarregar: () => void): Promise<HTMLElement> {
           : 'Hoje a porta dos adultos pede uma conta de multiplicação. Se as crianças já sabem a tabuada, crie uma senha só sua (pai, mãe ou professor). Ela fica só neste aparelho.',
       ),
     );
-    if (!senhaDisponivel()) {
+    const semCripto = !senhaDisponivel();
+    if (semCripto) {
       secao.appendChild(el('p', 'texto-sobre', '⚠ Este endereço não deixa guardar senha (só em https). A porta continua sendo a conta.'));
-      return;
     }
     const criar = el('button', 'botao-grande', senha ? '🔑 Trocar a senha' : '🔑 Criar uma senha');
     criar.addEventListener('click', mostrarFormulario);
-    secao.appendChild(criar);
+    if (!semCripto) secao.appendChild(criar);
     if (senha) {
       const tirar = el('button', 'botao-opcao', 'Tirar a senha (a porta volta a ser a conta)');
       tirar.addEventListener('click', async () => {
@@ -232,6 +253,13 @@ async function secaoSenha(recarregar: () => void): Promise<HTMLElement> {
       });
       secao.appendChild(tirar);
     }
+    // para o aparelho que é só do adulto: nem conta, nem senha
+    const abrir = el('button', 'botao-opcao', '🔓 Tirar a trava neste aparelho');
+    abrir.addEventListener('click', async () => {
+      await definirPortaAberta(true);
+      recarregar();
+    });
+    secao.appendChild(abrir);
     secao.appendChild(status);
   };
 
@@ -345,7 +373,7 @@ export async function montarTelaConfiguracoes(
   corpo.appendChild(novo);
 
   // ---------- senha dos adultos ----------
-  corpo.appendChild(el('h2', 'titulo-secao', 'Senha dos adultos'));
+  corpo.appendChild(el('h2', 'titulo-secao', 'Porta dos adultos'));
   corpo.appendChild(await secaoSenha(recarregar));
 
   // ---------- cópia de segurança ----------
