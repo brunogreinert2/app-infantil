@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-maca" class="colorir-alvo" data-parte="1" aria-label="maçã" fill="#ffffff" d="M50 32Q58.619 30.769 64.374 27.011C74.77 26.886 83 34.78 83 48C84 66 69 91 55 85Q50 82 44 85C31 88 17 69 17 49C17 28 35 20 50 32Z"/>
+  <path id="regiao-folha" class="colorir-alvo" data-parte="1" aria-label="folha" fill="#ffffff" d="M50 32Q53 11 75 11Q71 29 50 32Z"/>
+</svg>

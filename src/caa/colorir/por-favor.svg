@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-mao-esquerda" class="colorir-alvo" data-parte="1" aria-label="mão esquerda" fill="#ffffff" d="M20.82 67.499 24 65Q30 56 36 36L41 19Q42.092 15.177 44.079 14.635Q45.731 14.185 48 16Q49.5 17 50 19.5Q49.5 22 50 26V62Q47 70 38 75L34.528 78.788L20.82 67.499Z"/>
+  <path id="regiao-mao-direita" class="colorir-alvo" data-parte="1" aria-label="mão direita" fill="#ffffff" d="M79.18 67.499 65.472 78.788 62 75Q53 70 50 62V26Q49 18 52 16Q54.269 14.185 55.921 14.635Q57.908 15.177 59 19L64 36Q70 56 76 65L79.18 67.499Z"/>
+  <path id="regiao-punho-esquerdo" class="colorir-alvo" data-parte="1" aria-label="punho esquerdo" fill="#ffffff" d="M10 76 19 66 36 80 27 87Z"/>
+  <path id="regiao-punho-direito" class="colorir-alvo" data-parte="1" aria-label="punho direito" fill="#ffffff" d="M90 76 73 87 64 80 81 66 90 76Z"/>
+</svg>

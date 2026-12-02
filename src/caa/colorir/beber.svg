@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pessoa" class="colorir-alvo" data-parte="1" aria-label="pessoa" fill="#ffffff" d="M14 82Q18 72 25 69L26 61Q14 57 14 42C14 24 23 15 37 15C48 15 54 22 54 31L60 40L54 42V47L61 49L54 52Q54.453 56.533 52.441 59.217Q50.013 62.453 44 63V72Q50 75 55 83Z"/>
+  <path id="regiao-copo" class="colorir-alvo" data-parte="1" aria-label="copo" fill="#ffffff" d="M61 48 73 41 78.597 49.23 65 57Z"/>
+  <path id="regiao-bebida" class="colorir-alvo" data-parte="1" aria-label="bebida" fill="#ffffff" d="M65 57 79 49 90 66 73 75 65 57Z"/>
+  <path d="M43.3 34.0 A2.7 2.7 0 1 1 48.7 34.0 A2.7 2.7 0 1 1 43.3 34.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

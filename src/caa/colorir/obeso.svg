@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M41 17C41 12.029 45.029 8 50 8C54.971 8 59 12.029 59 17C59 21.971 54.971 26 50 26C45.029 26 41 21.971 41 17Z"/>
+  <path id="regiao-calca" class="colorir-alvo" data-parte="1" aria-label="calça" fill="#ffffff" d="M36.295 76.389Q43.101 78.354 49.542 78.49L46 90H38L37 78L36.295 76.389ZM50.462 78.5Q56.894 78.505 62.958 76.673L62 79L61 90H54L50.462 78.5Z"/>
+  <path id="regiao-tronco-e-bracos" class="colorir-alvo" data-parte="1" aria-label="tronco e braços" fill="#ffffff" d="M40 30Q48 33 60 30Q74 32 79 46Q85 61 80 67Q78.75 67.75 77.5 67.75Q73.75 67.75 70 61Q73.15 69.191 70.346 73.015Q68.699 75.26 65 76Q51 81 35 76Q31 75.2 29.4 72.8Q27 69.2 30 62Q27.48 67.671 24.166 68.18Q22.22 68.48 20 67Q15 64 20 48Q26 33 40 30Z"/>
+  <path d="M36 40 Q35 47 31 55 M64 40 Q65 47 69 55" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

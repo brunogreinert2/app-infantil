@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-parede" class="colorir-alvo" data-parte="1" aria-label="parede" fill="#ffffff" d="M41 60V87H19V48.973L50 23L81 48.973V87H59V60Z"/>
+  <path id="regiao-porta" class="colorir-alvo" data-parte="1" aria-label="porta" fill="#ffffff" d="M41 60H59V87H41Z"/>
+  <path id="regiao-telhado" class="colorir-alvo" data-parte="1" aria-label="telhado" fill="#ffffff" d="M7 47 50 10 93 47 87 54 50 23 13 54Z"/>
+</svg>

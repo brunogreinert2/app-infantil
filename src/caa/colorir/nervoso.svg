@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M12 50C12 29.013 29.013 12 50 12C70.987 12 88 29.013 88 50C88 70.987 70.987 88 50 88C29.013 88 12 70.987 12 50Z"/>
+  <path d="M32.2 43.0 A3.8 3.8 0 1 1 39.8 43.0 A3.8 3.8 0 1 1 32.2 43.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M60.2 43.0 A3.8 3.8 0 1 1 67.8 43.0 A3.8 3.8 0 1 1 60.2 43.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M30 66 L38 60 L47 68 L55 60 L64 68 L70 63" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M26 33 L37 30 M63 30 L74 33" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

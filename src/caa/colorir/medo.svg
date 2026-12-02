@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M12 50C12 29.013 29.013 12 50 12C70.987 12 88 29.013 88 50C88 70.987 70.987 88 50 88C29.013 88 12 70.987 12 50ZM43 65C42 80 59 80 58 66C58 51 42 51 43 65ZM30 40C30 43.314 32.686 46 36 46C39.314 46 42 43.314 42 40C42 36.686 39.314 34 36 34C32.686 34 30 36.686 30 40ZM58 40C58 43.314 60.686 46 64 46C67.314 46 70 43.314 70 40C70 36.686 67.314 34 64 34C60.686 34 58 36.686 58 40Z"/>
+  <path id="regiao-boca" class="colorir-alvo" data-parte="1" aria-label="boca" fill="#ffffff" d="M43 65C42 51 58 51 58 66C59 80 42 80 43 65Z"/>
+  <path id="regiao-olho-esquerdo" class="colorir-alvo" data-parte="1" aria-label="olho esquerdo" fill="#ffffff" d="M30 40C30 36.686 32.686 34 36 34C39.314 34 42 36.686 42 40C42 43.314 39.314 46 36 46C32.686 46 30 43.314 30 40Z"/>
+  <path id="regiao-olho-direito" class="colorir-alvo" data-parte="1" aria-label="olho direito" fill="#ffffff" d="M58 40C58 36.686 60.686 34 64 34C67.314 34 70 36.686 70 40C70 43.314 67.314 46 64 46C60.686 46 58 43.314 58 40Z"/>
+  <path d="M28 28 L37 24 M63 24 L72 28" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

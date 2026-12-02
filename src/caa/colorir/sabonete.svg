@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-sabonete" class="colorir-alvo" data-parte="1" aria-label="sabonete" fill="#ffffff" d="M26 47H69Q82 47 82 60V67Q82 80 69 80H26Q13 80 13 67V60Q13 47 26 47Z"/>
+  <path id="regiao-bolha-maior" class="colorir-alvo" data-parte="1" aria-label="bolha maior" fill="#ffffff" d="M58 31C58 26.582 61.582 23 66 23C70.418 23 74 26.582 74 31C74 35.418 70.418 39 66 39C61.582 39 58 35.418 58 31Z"/>
+  <path id="regiao-bolha-de-cima" class="colorir-alvo" data-parte="1" aria-label="bolha de cima" fill="#ffffff" d="M78 17C78 14.239 80.239 12 83 12C85.761 12 88 14.239 88 17C88 19.761 85.761 22 83 22C80.239 22 78 19.761 78 17Z"/>
+  <path id="regiao-bolha-menor" class="colorir-alvo" data-parte="1" aria-label="bolha menor" fill="#ffffff" d="M42 29C42 26.791 43.791 25 46 25C48.209 25 50 26.791 50 29C50 31.209 48.209 33 46 33C43.791 33 42 31.209 42 29Z"/>
+  <path d="M21 60 Q29 52 43 54" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

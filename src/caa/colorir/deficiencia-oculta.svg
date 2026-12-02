@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-caule" class="colorir-alvo" data-parte="1" aria-label="caule" fill="#ffffff" d="M48 80Q47.049 78.218 46 76.675V61.146L50 68L54 61.146V69.904Q52.944 71.348 52 73V75Q53.019 74.943 54 74.845V90Q54 90.796 53.696 91.531Q53.391 92.266 52.828 92.828Q52.266 93.391 51.531 93.696Q50.796 94 50 94Q49.204 94 48.469 93.696Q47.734 93.391 47.172 92.828Q46.609 92.266 46.304 91.531Q46 90.796 46 90V80.186Q46.982 80.127 48 80Z"/>
+  <path id="regiao-folha-esquerda" class="colorir-alvo" data-parte="1" aria-label="folha esquerda" fill="#ffffff" d="M48 80Q32 82 25 67Q40 65 48 80Z"/>
+  <path id="regiao-folha-direita" class="colorir-alvo" data-parte="1" aria-label="folha direita" fill="#ffffff" d="M52 73Q56.273 65.523 62.827 62.324L65.5 63.85L65.514 61.225Q70.238 59.64 76 60Q70 74 52 75Z"/>
+  <path id="regiao-petalas" class="colorir-alvo" data-parte="1" aria-label="pétalas" fill="#ffffff" d="M44.31 15.75 50 6 55.69 15.75 65.5 10.15 65.56 21.44 76.85 21.5 71.25 31.31 81 37 71.25 42.69 76.85 52.5 65.56 52.56 65.5 63.85 55.69 58.25 50 68 44.31 58.25 34.5 63.85 34.44 52.56 23.15 52.5 28.75 42.69 19 37 28.75 31.31 23.15 21.5 34.44 21.44 34.5 10.15ZM35 37C35 45.284 41.716 52 50 52C58.284 52 65 45.284 65 37C65 28.716 58.284 22 50 22C41.716 22 35 28.716 35 37Z"/>
+  <path id="regiao-miolo" class="colorir-alvo" data-parte="1" aria-label="miolo" fill="#ffffff" d="M35 37C35 28.716 41.716 22 50 22C58.284 22 65 28.716 65 37C65 45.284 58.284 52 50 52C41.716 52 35 45.284 35 37Z"/>
+  <path d="M43.7 33.0 A2.3 2.3 0 1 1 48.3 33.0 A2.3 2.3 0 1 1 43.7 33.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M52.7 37.0 A2.3 2.3 0 1 1 57.3 37.0 A2.3 2.3 0 1 1 52.7 37.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M44.7 43.0 A2.3 2.3 0 1 1 49.3 43.0 A2.3 2.3 0 1 1 44.7 43.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-mao" class="colorir-alvo" data-parte="1" aria-label="mão" fill="#ffffff" d="M39.889 69.615 27.764 48.614C24.369 42.734 30.12 37.174 35.325 44.249L29.99 35.009C26.11 28.288 34.51 23.438 38.39 30.159L39.845 32.679C35.965 25.959 44.365 21.109 48.245 27.829L52.61 35.389C49.215 29.509 56.776 25.144 60.171 31.024L73.266 53.706C82.481 69.666 79.155 79.427 69.075 85.247C59.834 90.582 51.399 87.611 43.319 83.316L29.454 76.76C22.698 72.82 26.154 65.225 33.264 67.84Z"/>
+  <path d="M35.325 44.249 41.145 54.33M39.845 32.679 48.575 47.8M52.61 35.389 57.46 43.79M37.239 68.905 44.349 71.521" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M16 22 Q24 12 36 10 M64 15 Q81 20 87 34 M77 12 Q88 17 93 24" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

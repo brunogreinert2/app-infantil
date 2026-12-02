@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-corpo-do-lapis" class="colorir-alvo" data-parte="1" aria-label="corpo do lápis" fill="#ffffff" d="M61 21 78.937 38.937 37 80 19 63Z"/>
+  <path id="regiao-madeira" class="colorir-alvo" data-parte="1" aria-label="madeira" fill="#ffffff" d="M14 84 19 63 37 80Z"/>
+  <path id="regiao-borracha" class="colorir-alvo" data-parte="1" aria-label="borracha" fill="#ffffff" d="M61 21 67 15Q71 11 75 15L85 25Q89 29 85 33L79 39L61 21Z"/>
+  <path d="M14 84 L17 73 L24 81Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

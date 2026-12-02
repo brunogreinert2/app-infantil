@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-frente-da-caixa" class="colorir-alvo" data-parte="1" aria-label="frente da caixa" fill="#ffffff" d="M26 34H58V88H26Z"/>
+  <path id="regiao-lado-da-caixa" class="colorir-alvo" data-parte="1" aria-label="lado da caixa" fill="#ffffff" d="M58 34H75V88H58V34Z"/>
+  <path id="regiao-topo" class="colorir-alvo" data-parte="1" aria-label="topo" fill="#ffffff" d="M26 34 37 14H64L75 34H26Z"/>
+  <path d="M61 16 L58 34" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M34 53 H49 M34 64 H46" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

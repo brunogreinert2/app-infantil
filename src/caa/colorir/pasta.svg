@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-tubo" class="colorir-alvo" data-parte="1" aria-label="tubo" fill="#ffffff" d="M13 16H56L68 24V36L56 43H13Z"/>
+  <path id="regiao-tampa" class="colorir-alvo" data-parte="1" aria-label="tampa" fill="#ffffff" d="M68 25H79V36H68Z"/>
+  <path id="regiao-cabo-da-escova" class="colorir-alvo" data-parte="1" aria-label="cabo da escova" fill="#ffffff" d="M11 76H56Q56.036 76 56.072 76.001Q56 76.464 56 77V81Q56 82.9 56.903 83.898Q56.462 84 56 84H11Q10.204 84 9.469 83.696Q8.734 83.391 8.172 82.828Q7.609 82.266 7.304 81.531Q7 80.796 7 80Q7 79.204 7.304 78.469Q7.609 77.734 8.172 77.172Q8.734 76.609 9.469 76.304Q10.204 76 11 76Z"/>
+  <path id="regiao-pasta-de-dentes" class="colorir-alvo" data-parte="1" aria-label="pasta de dentes" fill="#ffffff" d="M59 72Q59 66.044 61.628 64.468Q62.971 63.662 65 64Q67.818 57.801 70.953 57.636Q73.381 57.508 76 61Q80.615 59.741 83.293 61.475Q87 63.873 87 72Z"/>
+  <path id="regiao-cabeca-da-escova" class="colorir-alvo" data-parte="1" aria-label="cabeça da escova" fill="#ffffff" d="M60 73H85Q89 73 89 77V81Q89 85 85 85H60Q56 85 56 81V77Q56 73 60 73Z"/>
+</svg>

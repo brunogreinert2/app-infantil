@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pagina-esquerda" class="colorir-alvo" data-parte="1" aria-label="página esquerda" fill="#ffffff" d="M50 29V85Q31 73 9 78V22Q34 18 50 29Z"/>
+  <path id="regiao-pagina-direita" class="colorir-alvo" data-parte="1" aria-label="página direita" fill="#ffffff" d="M50 29Q66 18 91 22V78Q68 73 50 85Z"/>
+</svg>

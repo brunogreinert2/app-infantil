@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-suporte" class="colorir-alvo" data-parte="1" aria-label="suporte" fill="#ffffff" d="M41.357 69H58.643L61 80H70V88H30V80H39L41.357 69Z"/>
+  <path id="regiao-moldura" class="colorir-alvo" data-parte="1" aria-label="moldura" fill="#ffffff" d="M15 19H85Q90 19 90 24V64Q90 69 85 69H15Q10 69 10 64V24Q10 19 15 19ZM19 26Q17 26 17 28V56Q17 58 19 58H81Q83 58 83 56V28Q83 26 81 26Z"/>
+  <path id="regiao-tela" class="colorir-alvo" data-parte="1" aria-label="tela" fill="#ffffff" d="M19 26H81Q83 26 83 28V56Q83 58 81 58H19Q17 58 17 56V28Q17 26 19 26Z"/>
+</svg>

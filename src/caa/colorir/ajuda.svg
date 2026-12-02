@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-boia-superior" class="colorir-alvo" data-parte="1" aria-label="boia superior" fill="#ffffff" d="M23.84 23.84C38.289 9.395 61.711 9.395 76.16 23.84L62.73 37.27C55.7 30.238 44.3 30.238 37.27 37.27Z"/>
+  <path id="regiao-boia-direita" class="colorir-alvo" data-parte="1" aria-label="boia direita" fill="#ffffff" d="M76.16 23.84C90.605 38.289 90.605 61.711 76.16 76.16L62.73 62.73C69.762 55.7 69.762 44.3 62.73 37.27Z"/>
+  <path id="regiao-boia-inferior" class="colorir-alvo" data-parte="1" aria-label="boia inferior" fill="#ffffff" d="M76.16 76.16C61.711 90.605 38.289 90.605 23.84 76.16L37.27 62.73C44.3 69.762 55.7 69.762 62.73 62.73Z"/>
+  <path id="regiao-boia-esquerda" class="colorir-alvo" data-parte="1" aria-label="boia esquerda" fill="#ffffff" d="M23.84 76.16C9.395 61.711 9.395 38.289 23.84 23.84L37.27 37.27C30.238 44.3 30.238 55.7 37.27 62.73Z"/>
+</svg>

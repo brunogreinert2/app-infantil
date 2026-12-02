@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-ponta-esquerda" class="colorir-alvo" data-parte="1" aria-label="ponta esquerda" fill="#ffffff" d="M18 58 30 46 54 69 42 81C26 97 3 74 18 58Z"/>
+  <path id="regiao-gaze" class="colorir-alvo" data-parte="1" aria-label="gaze" fill="#ffffff" d="M30 46 46 30 70 53 54 69Z"/>
+  <path id="regiao-ponta-direita" class="colorir-alvo" data-parte="1" aria-label="ponta direita" fill="#ffffff" d="M46 30 57 19C73 4 96 27 81 42L70 53L46 30Z"/>
+  <path d="M23.0 66.0 A3.0 3.0 0 1 1 29.0 66.0 A3.0 3.0 0 1 1 23.0 66.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M70.0 33.0 A3.0 3.0 0 1 1 76.0 33.0 A3.0 3.0 0 1 1 70.0 33.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

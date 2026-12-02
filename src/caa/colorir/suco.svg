@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-canudo" class="colorir-alvo" data-parte="1" aria-label="canudo" fill="#ffffff" d="M51.262 30.576 59.262 9.576Q59.705 8.413 60.73 7.706Q61.755 7 63 7H78Q78.796 7 79.531 7.304Q80.266 7.609 80.828 8.172Q81.391 8.734 81.696 9.469Q82 10.204 82 11Q82 11.796 81.696 12.531Q81.391 13.266 80.828 13.828Q80.266 14.391 79.531 14.696Q78.796 15 78 15H65.757L59.281 32H51Q51 31.266 51.262 30.576Z"/>
+  <path id="regiao-copo" class="colorir-alvo" data-parte="1" aria-label="copo" fill="#ffffff" d="M25 32H76L73.781 49.118Q62.871 54.95 50 50Q38.172 45.072 27.315 49.859Z"/>
+  <path id="regiao-suco" class="colorir-alvo" data-parte="1" aria-label="suco" fill="#ffffff" d="M27 50Q38 45 50 50Q63 55 74 49L69 86H32Z"/>
+</svg>

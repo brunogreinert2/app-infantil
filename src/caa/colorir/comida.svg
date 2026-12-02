@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-cabinho" class="colorir-alvo" data-parte="1" aria-label="cabinho" fill="#ffffff" d="M50 32C48.663 30.931 47.303 30.02 45.933 29.263Q46.252 14.994 59.904 6.593Q60.581 6.176 61.367 6.05Q62.152 5.924 62.926 6.109Q63.7 6.293 64.345 6.76Q64.99 7.226 65.407 7.904Q65.824 8.581 65.95 9.367Q66.076 10.152 65.891 10.926Q65.707 11.7 65.24 12.345Q64.774 12.99 64.096 13.407Q54.143 19.532 53.936 29.678C52.624 30.328 51.309 31.1 50 32Z"/>
+  <path id="regiao-maca" class="colorir-alvo" data-parte="1" aria-label="maçã" fill="#ffffff" d="M50 32C66 21 83 29 83 48C84 66 69 91 55 85Q50 82 44 85C31 88 17 69 17 49C17 28 35 20 50 32Z"/>
+</svg>

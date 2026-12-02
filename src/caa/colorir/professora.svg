@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-quadro" class="colorir-alvo" data-parte="1" aria-label="quadro" fill="#ffffff" d="M50 13H88Q90 13 90 15V45Q90 47 88 47H50Q48 47 48 45V15Q48 13 50 13Z"/>
+  <path id="regiao-cabelo" class="colorir-alvo" data-parte="1" aria-label="cabelo" fill="#ffffff" d="M17 54Q14 31 24 24Q31.751 18.316 37.632 19.841Q43.134 21.267 47 29L48 52H37.803C42.04 50.147 45 45.919 45 41C45 34.373 39.627 29 33 29C26.373 29 21 34.373 21 41C21 45.919 23.96 50.147 28.197 52H17Z"/>
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M21 41C21 34.373 26.373 29 33 29C39.627 29 45 34.373 45 41C45 47.627 39.627 53 33 53C26.373 53 21 47.627 21 41Z"/>
+  <path id="regiao-roupa" class="colorir-alvo" data-parte="1" aria-label="roupa" fill="#ffffff" d="M16 85Q17 60 31 59Q41 57 51 64L65 53L71 60L52 77L43 72V85Z"/>
+  <path d="M58 24 H79 M70 53 L79 39" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pao" class="colorir-alvo" data-parte="1" aria-label="pão" fill="#ffffff" d="M11 66C11 45 24 26 49 25C74 23 89 40 90 60Q91 73 79 75H22Q12 75 11 66Z"/>
+  <path d="M26 37 Q32 43 33 52 M42 30 Q49 39 49 48 M61 31 Q66 37 67 47" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

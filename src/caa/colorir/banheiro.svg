@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-caixa-de-descarga" class="colorir-alvo" data-parte="1" aria-label="caixa de descarga" fill="#ffffff" d="M20 15H36Q39 15 39 18V52Q39 55 36 55H20Q17 55 17 52V18Q17 15 20 15Z"/>
+  <path id="regiao-base" class="colorir-alvo" data-parte="1" aria-label="base" fill="#ffffff" d="M46 73 65 72 69 86H43Z"/>
+  <path id="regiao-vaso" class="colorir-alvo" data-parte="1" aria-label="vaso" fill="#ffffff" d="M39 48H86Q86 70 64 72H39V48Z"/>
+</svg>

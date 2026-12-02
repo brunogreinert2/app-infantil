@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto-a-esquerda" class="colorir-alvo" data-parte="1" aria-label="rosto à esquerda" fill="#ffffff" d="M18 35C18 28.373 23.373 23 30 23C36.627 23 42 28.373 42 35C42 41.627 36.627 47 30 47C23.373 47 18 41.627 18 35Z"/>
+  <path id="regiao-rosto-a-direita" class="colorir-alvo" data-parte="1" aria-label="rosto à direita" fill="#ffffff" d="M58 35C58 28.373 63.373 23 70 23C76.627 23 82 28.373 82 35C82 41.627 76.627 47 70 47C63.373 47 58 41.627 58 35Z"/>
+  <path id="regiao-corpo-a-esquerda" class="colorir-alvo" data-parte="1" aria-label="corpo à esquerda" fill="#ffffff" d="M8 79Q8 56 29 55Q49 55 50 79Z"/>
+  <path id="regiao-corpo-a-direita" class="colorir-alvo" data-parte="1" aria-label="corpo à direita" fill="#ffffff" d="M52 79Q52 55 70 55Q91 55 92 79H52Z"/>
+</svg>

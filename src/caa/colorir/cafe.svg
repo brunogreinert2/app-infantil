@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-alca" class="colorir-alvo" data-parte="1" aria-label="alça" fill="#ffffff" d="M69 44H75Q83.157 44 87.078 47.922Q91.31 52.154 89.935 59.716Q89.922 59.792 89.905 59.868Q87.209 72 68 72Q67.204 72 66.469 71.696Q65.886 71.454 65.411 71.049Q67.259 68.034 67.81 64.004Q67.904 64 68 64Q80.715 64 82.079 58.202Q82.674 54.831 81.422 53.578Q79.843 52 75 52H69Q68.487 52 68 51.874V44.126Q68.487 44 69 44Z"/>
+  <path id="regiao-xicara" class="colorir-alvo" data-parte="1" aria-label="xícara" fill="#ffffff" d="M16 43H68V62Q67 80 43 80Q17 80 16 63Z"/>
+  <path id="regiao-pires" class="colorir-alvo" data-parte="1" aria-label="pires" fill="#ffffff" d="M11 84H85Q85.796 84 86.531 84.304Q87.266 84.609 87.828 85.172Q88.391 85.734 88.696 86.469Q89 87.204 89 88Q89 88.796 88.696 89.531Q88.391 90.266 87.828 90.828Q87.266 91.391 86.531 91.696Q85.796 92 85 92H11Q10.204 92 9.469 91.696Q8.734 91.391 8.172 90.828Q7.609 90.266 7.304 89.531Q7 88.796 7 88Q7 87.204 7.304 86.469Q7.609 85.734 8.172 85.172Q8.734 84.609 9.469 84.304Q10.204 84 11 84Z"/>
+  <path d="M32 33 C24 24 39 22 33 12 M48 32 C40 23 55 21 49 10" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-mao" class="colorir-alvo" data-parte="1" aria-label="mão" fill="#ffffff" d="M35 58V33C35 26 43 24 44 33V22C44 14 54 14 54 22V25C54 17 64 17 64 25V34C64 27 73 27 73 34V61C73 80 65 87 53 87C42 87 36 80 31 72L22 59C18 52 25 47 30 53Z"/>
+  <path d="M44 33V45M54 25V43M64 34V44M33 56 38 62" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M12 31 Q5 43 10 56 M87 30 Q95 44 89 57" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-predio" class="colorir-alvo" data-parte="1" aria-label="prédio" fill="#ffffff" d="M41 86H12V44H88V86H59V63H41ZM22 49V57H30V49ZM70 49V57H78V49Z"/>
+  <path id="regiao-telhado" class="colorir-alvo" data-parte="1" aria-label="telhado" fill="#ffffff" d="M12 44 50 20V21H51.583L88 44Z"/>
+  <path id="regiao-porta" class="colorir-alvo" data-parte="1" aria-label="porta" fill="#ffffff" d="M41 86V63H59V86Z"/>
+  <path id="regiao-janela-esquerda" class="colorir-alvo" data-parte="1" aria-label="janela esquerda" fill="#ffffff" d="M22 49H30V57H22Z"/>
+  <path id="regiao-janela-direita" class="colorir-alvo" data-parte="1" aria-label="janela direita" fill="#ffffff" d="M70 49H78V57H70Z"/>
+  <path id="regiao-bandeira" class="colorir-alvo" data-parte="1" aria-label="bandeira" fill="#ffffff" d="M50 7H72L67 14L72 21H50Z"/>
+  <path d="M50 21 V25" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

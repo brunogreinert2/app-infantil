@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-copo" class="colorir-alvo" data-parte="1" aria-label="copo" fill="#ffffff" d="M24 17H76L69 84L73 44Q62 50 50 45Q38.015 40.006 27.028 45.985Z"/>
+  <path id="regiao-agua" class="colorir-alvo" data-parte="1" aria-label="água" fill="#ffffff" d="M27 46Q38 40 50 45Q62 50 73 44L69 84H31Z"/>
+</svg>

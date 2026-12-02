@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-mao-de-tras" class="colorir-alvo" data-parte="1" aria-label="mão de trás" fill="#ffffff" d="M52 32 68 26Q74 24 80 28L91 35L82 47L74 43H65L59.083 41.386Q60 40.285 60 39Q59 34 53 35L52.771 35.084Z"/>
+  <path id="regiao-mao-da-frente" class="colorir-alvo" data-parte="1" aria-label="mão da frente" fill="#ffffff" d="M12 62 23 48Q27 43 34 42L53 35Q59 34 60 39Q60 42 55 44L43 50L67 46Q74 46 74 52Q74 55 69 56L52 62L62 60Q65.73 60.533 66.337 62.201Q66.869 63.664 65 66L45 76Q37 80 28 77L23 82Z"/>
+  <path id="regiao-bolha-maior" class="colorir-alvo" data-parte="1" aria-label="bolha maior" fill="#ffffff" d="M19 28C19 24.686 21.686 22 25 22C28.314 22 31 24.686 31 28C31 31.314 28.314 34 25 34C21.686 34 19 31.314 19 28Z"/>
+  <path id="regiao-bolha-menor" class="colorir-alvo" data-parte="1" aria-label="bolha menor" fill="#ffffff" d="M39 18C39 15.791 40.791 14 43 14C45.209 14 47 15.791 47 18C47 20.209 45.209 22 43 22C40.791 22 39 20.209 39 18Z"/>
+  <path d="M13 86 Q19 90 27 87 M68 76 Q76 74 82 66" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

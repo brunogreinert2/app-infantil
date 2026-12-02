@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-base-da-pia" class="colorir-alvo" data-parte="1" aria-label="base da pia" fill="#ffffff" d="M42 78.455Q46.228 79 51 79Q54.672 79 58 78.678V90H42V78.455Z"/>
+  <path id="regiao-torneira" class="colorir-alvo" data-parte="1" aria-label="torneira" fill="#ffffff" d="M43.5 47V28Q43.5 20.52 47.959 16.433Q52.25 12.5 60 12.5H72Q72.895 12.5 73.722 12.843Q74.549 13.185 75.182 13.818Q75.815 14.451 76.157 15.278Q76.5 16.105 76.5 17Q76.5 17.895 76.157 18.722Q75.815 19.549 75.182 20.182Q74.549 20.815 73.722 21.157Q72.895 21.5 72 21.5H60Q55.75 21.5 54.041 23.067Q52.5 24.48 52.5 28V47Q52.5 47.511 52.388 48H43.612Q43.5 47.511 43.5 47Z"/>
+  <path id="regiao-cuba" class="colorir-alvo" data-parte="1" aria-label="cuba" fill="#ffffff" d="M10 48H90Q87 79 51 79Q15 79 10 48ZM45.2 60C45.2 62.651 47.349 64.8 50 64.8C52.651 64.8 54.8 62.651 54.8 60C54.8 57.349 52.651 55.2 50 55.2C47.349 55.2 45.2 57.349 45.2 60Z"/>
+  <path id="regiao-ralo" class="colorir-alvo" data-parte="1" aria-label="ralo" fill="#ffffff" d="M45.2 60C45.2 57.349 47.349 55.2 50 55.2C52.651 55.2 54.8 57.349 54.8 60C54.8 62.651 52.651 64.8 50 64.8C47.349 64.8 45.2 62.651 45.2 60Z"/>
+</svg>

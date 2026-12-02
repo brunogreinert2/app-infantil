@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-mastro" class="colorir-alvo" data-parte="1" aria-label="mastro" fill="#ffffff" d="M20 10V19.273C19.333 19.511 18.667 19.754 18 20V59C18.667 58.754 19.333 58.511 20 58.273V90Q20 90.796 19.696 91.531Q19.391 92.266 18.828 92.828Q18.266 93.391 17.531 93.696Q16.796 94 16 94Q15.204 94 14.469 93.696Q13.734 93.391 13.172 92.828Q12.609 92.266 12.304 91.531Q12 90.796 12 90V10Q12 9.204 12.304 8.469Q12.609 7.734 13.172 7.172Q13.734 6.609 14.469 6.304Q15.204 6 16 6Q16.796 6 17.531 6.304Q18.266 6.609 18.828 7.172Q19.391 7.734 19.696 8.469Q20 9.204 20 10Z"/>
+  <path id="regiao-bandeira-linha-1-coluna-1" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 1 coluna 1" fill="#ffffff" d="M18 20C23.67 17.91 29.33 16 35 16V29C29.33 29 23.67 30.91 18 33Z"/>
+  <path d="M19 21.0 l8 0 l-8 7Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-bandeira-linha-1-coluna-2" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 1 coluna 2" fill="#ffffff" d="M35 16C40.67 16 46.33 17.91 52 20V33C46.33 30.91 40.67 29 35 29Z"/>
+  <path id="regiao-bandeira-linha-1-coluna-3" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 1 coluna 3" fill="#ffffff" d="M52 20C57.67 22.09 63.33 24 69 24V37C63.33 37 57.67 35.09 52 33Z"/>
+  <path d="M53 21.0 l8 0 l-8 7Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-bandeira-linha-1-coluna-4" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 1 coluna 4" fill="#ffffff" d="M69 24C74.67 24 80.33 22.09 86 20V33C80.33 35.09 74.67 37 69 37Z"/>
+  <path id="regiao-bandeira-linha-2-coluna-1" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 2 coluna 1" fill="#ffffff" d="M18 33C23.67 30.91 29.33 29 35 29V42C29.33 42 23.67 43.91 18 46Z"/>
+  <path id="regiao-bandeira-linha-2-coluna-2" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 2 coluna 2" fill="#ffffff" d="M35 29C40.67 29 46.33 30.91 52 33V46C46.33 43.91 40.67 42 35 42Z"/>
+  <path d="M36 30.0 l8 0 l-8 7Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-bandeira-linha-2-coluna-3" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 2 coluna 3" fill="#ffffff" d="M52 33C57.67 35.09 63.33 37 69 37V50C63.33 50 57.67 48.09 52 46Z"/>
+  <path id="regiao-bandeira-linha-2-coluna-4" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 2 coluna 4" fill="#ffffff" d="M69 37C74.67 37 80.33 35.09 86 33V46C80.33 48.09 74.67 50 69 50Z"/>
+  <path d="M70 38.0 l8 0 l-8 7Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-bandeira-linha-3-coluna-1" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 3 coluna 1" fill="#ffffff" d="M18 46C23.67 43.91 29.33 42 35 42V55C29.33 55 23.67 56.91 18 59Z"/>
+  <path d="M19 47.0 l8 0 l-8 7Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-bandeira-linha-3-coluna-2" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 3 coluna 2" fill="#ffffff" d="M35 42C40.67 42 46.33 43.91 52 46V59C46.33 56.91 40.67 55 35 55Z"/>
+  <path id="regiao-bandeira-linha-3-coluna-3" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 3 coluna 3" fill="#ffffff" d="M52 46C57.67 48.09 63.33 50 69 50V63C63.33 63 57.67 61.09 52 59Z"/>
+  <path d="M53 47.0 l8 0 l-8 7Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-bandeira-linha-3-coluna-4" class="colorir-alvo" data-parte="1" aria-label="bandeira linha 3 coluna 4" fill="#ffffff" d="M69 50C74.67 50 80.33 48.09 86 46V59C80.33 61.09 74.67 63 69 63Z"/>
+</svg>

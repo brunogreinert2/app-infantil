@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pe-esquerdo" class="colorir-alvo" data-parte="1" aria-label="pé esquerdo" fill="#ffffff" d="M14 62H22V84Q22 84.796 21.696 85.531Q21.391 86.266 20.828 86.828Q20.266 87.391 19.531 87.696Q18.796 88 18 88Q17.204 88 16.469 87.696Q15.734 87.391 15.172 86.828Q14.609 86.266 14.304 85.531Q14 84.796 14 84V62Z"/>
+  <path id="regiao-pe-direito" class="colorir-alvo" data-parte="1" aria-label="pé direito" fill="#ffffff" d="M78 62H86V84Q86 84.796 85.696 85.531Q85.391 86.266 84.828 86.828Q84.266 87.391 83.531 87.696Q82.796 88 82 88Q81.204 88 80.469 87.696Q79.734 87.391 79.172 86.828Q78.609 86.266 78.304 85.531Q78 84.796 78 84V62Z"/>
+  <path id="regiao-tampo" class="colorir-alvo" data-parte="1" aria-label="tampo" fill="#ffffff" d="M11 52H89Q92 52 92 55V59Q92 62 89 62H11Q8 62 8 59V55Q8 52 11 52Z"/>
+  <path id="regiao-tampa-da-travessa" class="colorir-alvo" data-parte="1" aria-label="tampa da travessa" fill="#ffffff" d="M24 50Q26 26 50 26Q74 26 76 50Z"/>
+  <path id="regiao-pegador" class="colorir-alvo" data-parte="1" aria-label="pegador" fill="#ffffff" d="M45 19C45 16.239 47.239 14 50 14C52.761 14 55 16.239 55 19C55 21.761 52.761 24 50 24C47.239 24 45 21.761 45 19Z"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M50 51Q40.325 43.744 28.457 41.972Q23.883 31.486 30 21Q36 11 50 11Q66 11 72 24Q76.237 33.322 71.856 41.927Q59.802 43.648 50 51Z"/>
+  <path id="regiao-pagina-esquerda" class="colorir-alvo" data-parte="1" aria-label="página esquerda" fill="#ffffff" d="M50 51V88Q31 76 12 78V42Q34 39 50 51Z"/>
+  <path id="regiao-pagina-direita" class="colorir-alvo" data-parte="1" aria-label="página direita" fill="#ffffff" d="M50 51Q66 39 88 42V78Q69 76 50 88Z"/>
+  <path d="M20 54 Q31 53 40 58 M60 58 Q69 53 80 54" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M37.1 34.0 A2.9 2.9 0 1 1 42.9 34.0 A2.9 2.9 0 1 1 37.1 34.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M57.1 34.0 A2.9 2.9 0 1 1 62.9 34.0 A2.9 2.9 0 1 1 57.1 34.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

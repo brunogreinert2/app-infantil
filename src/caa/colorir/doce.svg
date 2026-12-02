@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-forminha" class="colorir-alvo" data-parte="1" aria-label="forminha" fill="#ffffff" d="M22.267 49.268Q24.947 49.349 27.757 48H34.138Q40.143 51 46.576 48H53.424Q59.857 51 65.862 48H72.243Q75.053 49.349 77.733 49.268L70 86H30L22.267 49.268Z"/>
+  <path id="regiao-cobertura" class="colorir-alvo" data-parte="1" aria-label="cobertura" fill="#ffffff" d="M16 47Q13 37 21 33Q20.615 29.149 22.306 26.781Q25.007 23 33 23Q38.168 17.094 44.971 18.273C46.041 19.915 47.894 21 50 21C52.072 21 53.899 19.949 54.977 18.352Q62.436 16.914 67 23Q74.518 22.422 77.688 25.856Q80 28.361 80 33Q85.147 35.574 86.055 39.207Q86.912 42.632 84 47Q77 52 69 46Q60 53 50 46Q40 53 31 46Q23 52 16 47Z"/>
+  <path id="regiao-cereja" class="colorir-alvo" data-parte="1" aria-label="cereja" fill="#ffffff" d="M44 15C44 11.686 46.686 9 50 9C53.314 9 56 11.686 56 15C56 18.314 53.314 21 50 21C46.686 21 44 18.314 44 15Z"/>
+  <path d="M37 58 L40 75 M62 58 L59 75" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pe-esquerdo" class="colorir-alvo" data-parte="1" aria-label="pé esquerdo" fill="#ffffff" d="M34.823 62.176 26.823 88.176Q26.589 88.937 26.082 89.55Q25.575 90.163 24.872 90.535Q24.168 90.907 23.376 90.982Q22.584 91.057 21.824 90.823Q21.063 90.589 20.45 90.082Q19.837 89.575 19.465 88.872Q19.093 88.168 19.018 87.376Q18.943 86.584 19.177 85.824L26.815 61H35Q35.001 61.597 34.823 62.176Z"/>
+  <path id="regiao-pe-direito" class="colorir-alvo" data-parte="1" aria-label="pé direito" fill="#ffffff" d="M65 61H73.185L80.823 85.824Q81.057 86.584 80.982 87.376Q80.907 88.168 80.535 88.872Q80.163 89.575 79.55 90.082Q78.937 90.589 78.176 90.823Q77.416 91.057 76.624 90.982Q75.832 90.907 75.128 90.535Q74.425 90.163 73.918 89.55Q73.411 88.937 73.177 88.176L65.177 62.176Q64.999 61.597 65 61Z"/>
+  <path id="regiao-quadro" class="colorir-alvo" data-parte="1" aria-label="quadro" fill="#ffffff" d="M15 15H85Q88 15 88 18V58Q88 61 85 61H15Q12 61 12 58V18Q12 15 15 15ZM68 50Q66 50 66 52V56Q66 58 68 58H81Q83 58 83 56V52Q83 50 81 50Z"/>
+  <path id="regiao-apagador" class="colorir-alvo" data-parte="1" aria-label="apagador" fill="#ffffff" d="M68 50H81Q83 50 83 52V56Q83 58 81 58H68Q66 58 66 56V52Q66 50 68 50Z"/>
+  <path d="M23 31 H57 M23 44 H46" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

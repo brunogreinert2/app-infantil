@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-alca" class="colorir-alvo" data-parte="1" aria-label="alça" fill="#ffffff" d="M33 22Q33 6 50 6Q67 6 67 22Q67 22.537 66.862 23.046Q63.814 22.201 60 22H59Q59 14 50 14Q41 14 41 22H39Q35.756 22.18 33.097 22.88Q33 22.45 33 22Z"/>
+  <path id="regiao-mochila" class="colorir-alvo" data-parte="1" aria-label="mochila" fill="#ffffff" d="M21 84V40Q21 23 39 22H60Q79 23 79 40V84Q50 91 21 84ZM31 55V70Q31 75 36 75H64Q69 75 69 70V55Q69 50 64 50H36Q31 50 31 55Z"/>
+  <path id="regiao-bolso" class="colorir-alvo" data-parte="1" aria-label="bolso" fill="#ffffff" d="M31 61H69V70Q69 75 64 75H36Q31 75 31 70V61Z"/>
+  <path id="regiao-aba-do-bolso" class="colorir-alvo" data-parte="1" aria-label="aba do bolso" fill="#ffffff" d="M31 55Q31 50 36 50H64Q69 50 69 55V61H31V55Z"/>
+</svg>

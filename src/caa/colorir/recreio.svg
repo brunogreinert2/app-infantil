@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-bola" class="colorir-alvo" data-parte="1" aria-label="bola" fill="#ffffff" d="M12 50C12 29.013 29.013 12 50 12C70.987 12 88 29.013 88 50C88 70.987 70.987 88 50 88C29.013 88 12 70.987 12 50ZM13.35 40Q50 60 86.65 40C82.127 23.488 67.121 12.039 50 12.039C32.879 12.039 17.873 23.488 13.35 40ZM13.7 61C18.627 76.912 33.342 87.761 50 87.761C66.658 87.761 81.373 76.912 86.3 61Q50 41 13.7 61Z"/>
+  <path id="regiao-gomo-superior" class="colorir-alvo" data-parte="1" aria-label="gomo superior" fill="#ffffff" d="M13.35 40C17.873 23.488 32.879 12.039 50 12.039C67.121 12.039 82.127 23.488 86.65 40Q50 60 13.35 40Z"/>
+  <path id="regiao-gomo-inferior" class="colorir-alvo" data-parte="1" aria-label="gomo inferior" fill="#ffffff" d="M13.7 61Q50 41 86.3 61C81.373 76.912 66.658 87.761 50 87.761C33.342 87.761 18.627 76.912 13.7 61Z"/>
+</svg>

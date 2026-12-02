@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-carroceria" class="colorir-alvo" data-parte="1" aria-label="carroceria" fill="#ffffff" d="M16 21H84Q92 21 92 29V65Q92 73 84 73H81.777C80.868 68.992 77.283 66 73 66C68.717 66 65.132 68.992 64.223 73H35.777C34.868 68.992 31.283 66 27 66C22.717 66 19.132 68.992 18.223 73H16Q8 73 8 65V29Q8 21 16 21ZM19 30Q17 30 17 32V49Q17 51 19 51H33Q35 51 35 49V32Q35 30 33 30ZM43 30Q41 30 41 32V49Q41 51 43 51H57Q59 51 59 49V32Q59 30 57 30ZM67 30Q65 30 65 32V49Q65 51 67 51H81Q83 51 83 49V32Q83 30 81 30Z"/>
+  <path id="regiao-janela-traseira" class="colorir-alvo" data-parte="1" aria-label="janela traseira" fill="#ffffff" d="M19 30H33Q35 30 35 32V49Q35 51 33 51H19Q17 51 17 49V32Q17 30 19 30Z"/>
+  <path id="regiao-janela-central" class="colorir-alvo" data-parte="1" aria-label="janela central" fill="#ffffff" d="M43 30H57Q59 30 59 32V49Q59 51 57 51H43Q41 51 41 49V32Q41 30 43 30Z"/>
+  <path id="regiao-janela-dianteira" class="colorir-alvo" data-parte="1" aria-label="janela dianteira" fill="#ffffff" d="M67 30H81Q83 30 83 32V49Q83 51 81 51H67Q65 51 65 49V32Q65 30 67 30Z"/>
+  <path id="regiao-roda-traseira" class="colorir-alvo" data-parte="1" aria-label="roda traseira" fill="#ffffff" d="M18 75C18 70.029 22.029 66 27 66C31.971 66 36 70.029 36 75C36 79.971 31.971 84 27 84C22.029 84 18 79.971 18 75Z"/>
+  <path id="regiao-roda-dianteira" class="colorir-alvo" data-parte="1" aria-label="roda dianteira" fill="#ffffff" d="M64 75C64 70.029 68.029 66 73 66C77.971 66 82 70.029 82 75C82 79.971 77.971 84 73 84C68.029 84 64 79.971 64 75Z"/>
+</svg>
