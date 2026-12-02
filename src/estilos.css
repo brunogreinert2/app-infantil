@@ -2988,3 +2988,49 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
 .campo-voz-marcar input { width: 1.4em; height: 1.4em; flex: none; margin-top: 0.1em; accent-color: var(--destaque); }
 .jogo-lista-falante li::before { content: '🔊 '; font-size: 0.8em; }
 .campo-voz-rotulo[hidden] { display: none; }
+
+/* ---------- caça-palavras: a grade cresce com a letra e rola dentro do quadro (2026-12-02) ---------- */
+/* a casa nunca fica menor que 1,6 letra da base: com o A+, a grade passa da
+   tela e o quadro rola — a grade não se rearranja */
+.jogo-grade-caca {
+  --lado: max(min(94vw, max(620px, calc(var(--tamanho-base) * 26))), calc(var(--colunas) * var(--tamanho-base) * 1.6));
+  flex: none;
+}
+.jogo-quadro {
+  --trilho: 40px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: 'janela trilhoY' 'trilhoX canto' 'dica dica';
+  gap: 6px;
+  max-width: 100%;
+  justify-content: center;
+}
+.jogo-quadro-janela {
+  grid-area: janela;
+  overflow: auto;
+  scrollbar-width: none;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  max-height: 72vh;
+  max-height: 72dvh;
+  border-radius: 10px;
+}
+.jogo-quadro-janela::-webkit-scrollbar { display: none; }
+.jogo-quadro.rola-y .jogo-quadro-janela { max-width: calc(100vw - 24px - var(--trilho) - 6px); }
+.jogo-trilho {
+  display: none; position: relative; touch-action: none; cursor: grab;
+  background: color-mix(in srgb, var(--jogo-tinta) 10%, var(--jogo-papel));
+  border: 2px solid var(--jogo-tinta); border-radius: 999px;
+}
+.jogo-trilho-x { grid-area: trilhoX; height: var(--trilho); }
+.jogo-trilho-y { grid-area: trilhoY; width: var(--trilho); }
+.jogo-quadro.rola-x .jogo-trilho-x, .jogo-quadro.rola-y .jogo-trilho-y { display: block; }
+.jogo-puxador { position: absolute; background: var(--jogo-marca); border-radius: 999px; min-width: 28px; min-height: 28px; }
+.jogo-trilho-x .jogo-puxador { top: 4px; bottom: 4px; }
+.jogo-trilho-y .jogo-puxador { left: 4px; right: 4px; }
+.jogo-quadro-dica { grid-area: dica; margin: 0; text-align: center; font-size: 0.9em; }
+.jogo-quadro-dica[hidden] { display: none; }
+
+/* 🔊 falas dos jogos: desligadas, a lista do caça-palavras não promete som */
+.jogo-falas { align-self: center; }
+.jogo-mudo .jogo-lista-falante li::before { content: none; }

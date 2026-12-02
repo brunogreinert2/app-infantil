@@ -1,5 +1,16 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
+## 🔎 Caça-palavras com letra grande e 🔊 falas que desligam (2026-12-02)
+
+- A grade do caça-palavras cresce com o A+ (a casa nunca fica menor que 1,6
+  letra da base) e não se rearranja: quando passa da tela, mora num quadro
+  que rola só por dentro (`quadroQueRola` em `telaJogo.ts`). Rolam: os
+  TRILHOS largos embaixo e à direita (arrastar a beira, ideia do Bruno), dois
+  dedos sobre as letras, a rodinha do mouse e o próprio dedo marcando, quando
+  chega perto da beira. Um dedo sobre as letras continua sendo marcar.
+- Botão «🔊 Falas ligadas / 🔇 Falas desligadas» no alto de cada jogo que fala
+  (todos menos o labirinto). Lembrado por criança em `<perfil>:falasDosJogos`.
+
 ## 🔊 Seletor de voz e narração gravada (2026-12-02, branch `claude/project-thread-wokj7z`)
 
 - **Ajustes → 🔊 Voz**: escolher a voz do aparelho (pt-BR primeiro, 🌐 marca as
