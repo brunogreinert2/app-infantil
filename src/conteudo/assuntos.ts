@@ -350,6 +350,30 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('PARAR', 'parar', 'Não andar mais.'),
     ],
   },
+  {
+    // AS PLACAS DO ATENDIMENTO PREFERENCIAL (2026-12-02, pedido do Bruno): as
+    // de bancos, filas e ônibus, desenhadas no ChatGPT no traço da prancha.
+    // Quem tem prioridade e por quê, para conversar sobre inclusão.
+    id: 'preferencial',
+    nome: 'Atendimento preferencial',
+    pictograma: 'idoso',
+    categoria: 'pessoa',
+    prancha: { id: 'preferencial', titulo: 'Atendimento preferencial', pasta: 'PREFERENCIAL' },
+    palavras: [
+      p('IDOSO', 'idoso', 'Pessoa com 60 anos ou mais.'),
+      p('GESTANTE', 'gestante', 'Mulher que espera um bebê.'),
+      p('COLO', 'crianca-de-colo', 'Quem carrega uma criança pequena no ___.', { rotulo: 'CRIANÇA DE COLO' }),
+      p('LACTANTE', 'lactante', 'Mãe que dá de mamar ao bebê.'),
+      p('OBESO', 'obeso', 'Pessoa com obesidade: também tem a vez dela.'),
+      p('CADEIRANTE', 'cadeirante', 'Quem anda de cadeira de rodas.'),
+      p('MOBILIDADE', 'mobilidade-reduzida', 'Quem anda com dificuldade tem ___ reduzida.', { rotulo: 'MOBILIDADE REDUZIDA' }),
+      p('CEGO', 'cego', 'Quem não enxerga e anda com a bengala.'),
+      p('VISÃO', 'baixa-visao', 'Baixa ___: quem enxerga pouco, mesmo de óculos.', { rotulo: 'BAIXA VISÃO' }),
+      p('SURDO', 'surdo', 'Quem não ouve.'),
+      p('AUTISMO', 'autismo', 'Um jeito diferente de sentir e se comunicar; a placa tem a fita de quebra-cabeça.'),
+      p('OCULTA', 'deficiencia-oculta', 'Deficiência que não se vê; a placa tem um girassol.', { rotulo: 'DEFICIÊNCIA OCULTA' }),
+    ],
+  },
 ];
 
 /** O tema pelo nome (o título da folha impressa) ou pelo id. */

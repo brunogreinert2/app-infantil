@@ -9,6 +9,7 @@
 // guardada. Chave publicada não se renomeia — prancha de alguém aponta para ela.
 
 import { DESENHOS_DOS_JOGOS, DESENHOS_DOS_TEMAS } from './pictogramasDosTemas';
+import { DESENHOS_DAS_PLACAS, DESENHOS_REFEITOS } from './pictogramasRefeitos';
 
 const busto = (cx: number) =>
   `<circle cx="${cx}" cy="30" r="16"/><path d="M${cx - 32} 90 Q${cx - 32} 56 ${cx} 56 Q${cx + 32} 56 ${cx + 32} 90 Z"/>`;
@@ -254,10 +255,18 @@ export const PICTOGRAMAS: Record<string, string> = {
   // pictogramasDosTemas.ts (refeitos no Codex/GPT). Uma palavra, um desenho:
   // SOL é o mesmo sol de CALOR, MAÇÃ a mesma fruta de FRUTA, CAMA a mesma
   // cama de QUARTO.
-  maca: FRUTA,
-  cama: QUARTO,
-  sol: SOL,
   ...DESENHOS_DOS_TEMAS,
+
+  // --- RODADA 2 DO CHATGPT (2026-12-02): os desenhos acima, da Início à
+  // rotina, refeitos no traço dos temas, valem POR CIMA dos de cima (que ficam
+  // como o histórico do piloto). Uma palavra, um desenho: MAÇÃ continua a
+  // mesma fruta de FRUTA, CAMA a de QUARTO, SOL o de CALOR.
+  ...DESENHOS_REFEITOS,
+  maca: DESENHOS_REFEITOS.fruta,
+  cama: DESENHOS_REFEITOS.quarto,
+  sol: DESENHOS_REFEITOS.calor,
+  // as placas de atendimento preferencial (tema Atendimento preferencial)
+  ...DESENHOS_DAS_PLACAS,
 };
 
 /**
@@ -303,6 +312,9 @@ export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
   pertencimento: 'pertencimento',
   tu: 'tu', ele: 'ele', ela: 'ela', nos: 'nós', voces: 'vocês', eles: 'eles', elas: 'elas', familia: 'família',
   beber: 'beber', brincar: 'brincar', ler: 'ler',
+  idoso: 'idoso', gestante: 'gestante', 'crianca-de-colo': 'criança de colo', lactante: 'lactante', obeso: 'obeso',
+  cadeirante: 'cadeirante', 'mobilidade-reduzida': 'mobilidade reduzida', cego: 'cego', 'baixa-visao': 'baixa visão',
+  surdo: 'surdo', autismo: 'autismo', 'deficiencia-oculta': 'deficiência oculta',
 };
 
 /** O desenho como SVG pronto, em traço da cor do texto (`currentColor`). */

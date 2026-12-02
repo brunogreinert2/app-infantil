@@ -48,7 +48,7 @@ const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUN
  * A versão do padrão. Sobe quando o Essencial ganha pranchas novas que
  * devem chegar também ao Essencial já guardado num aparelho
  * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02);
- * 2 = Pessoas e Ações, os temas de quem e do que faz (2026-12-02).
+ * 2 = Pessoas e Ações (quem e o que faz) e Atendimento preferencial (2026-12-02).
  */
 export const VERSAO_DO_PADRAO = 2;
 

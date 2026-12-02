@@ -43,17 +43,32 @@ describe('montar frase: quem + o que faz + o quê (2026-12-02)', () => {
 describe('Pessoas e Ações chegam ao Essencial já guardado (padrão 2)', () => {
   it('as pranchas novas e as pastas delas no fim da Temas, uma vez', () => {
     const c = conjuntoEssencial();
-    c.pranchas = c.pranchas.filter((p) => p.id !== 'pessoas' && p.id !== 'acoes');
+    const novos = ['pessoas', 'acoes', 'preferencial'];
+    c.pranchas = c.pranchas.filter((p) => !novos.includes(p.id));
     const temas = c.pranchas.find((p) => p.id === 'temas')!;
-    temas.casas = temas.casas.filter((x) => x.abre !== 'pessoas' && x.abre !== 'acoes' && x.abre !== 'bichos');
+    temas.casas = temas.casas.filter((x) => !novos.includes(x.abre!) && x.abre !== 'bichos');
     c.padrao = 1;
     expect(acrescentarNovidades(c)).toBe(true);
     expect(c.padrao).toBe(VERSAO_DO_PADRAO);
-    expect(c.pranchas.map((p) => p.id)).toEqual(expect.arrayContaining(['pessoas', 'acoes']));
+    expect(c.pranchas.map((p) => p.id)).toEqual(expect.arrayContaining(novos));
     const abre = c.pranchas.find((p) => p.id === 'temas')!.casas.map((x) => x.abre);
-    expect(abre.slice(-2)).toEqual(['pessoas', 'acoes']);
+    expect(abre.slice(-3)).toEqual(novos);
     // a pasta que a professora tirou de um tema antigo não volta
     expect(abre).not.toContain('bichos');
     expect(acrescentarNovidades(c)).toBe(false);
+  });
+});
+
+describe('rodada 2 do ChatGPT (2026-12-02)', () => {
+  it('os refeitos trocam só chaves que já existiam; as placas têm nome', async () => {
+    const { DESENHOS_REFEITOS, DESENHOS_DAS_PLACAS } = await import('../caa/pictogramasRefeitos');
+    const { NOMES_DOS_PICTOGRAMAS } = await import('../caa/pictogramas');
+    expect(Object.keys(DESENHOS_REFEITOS)).toHaveLength(87);
+    for (const k of Object.keys(DESENHOS_REFEITOS)) expect(PICTOGRAMAS[k], k).toBe(DESENHOS_REFEITOS[k]);
+    expect(PICTOGRAMAS.maca).toBe(DESENHOS_REFEITOS.fruta);
+    for (const k of Object.keys(DESENHOS_DAS_PLACAS)) expect(NOMES_DOS_PICTOGRAMAS[k], k).toBeTruthy();
+    for (const d of [...Object.values(DESENHOS_REFEITOS), ...Object.values(DESENHOS_DAS_PLACAS)]) {
+      expect(d).not.toMatch(/<(text|image|script|svg)\b/);
+    }
   });
 });
