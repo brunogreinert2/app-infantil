@@ -11,6 +11,7 @@
   -Pasta      a pasta no app (public/narracao/<pasta>); padrão: o nome da voz em minúsculas, sem acento
   -Grupos     quais grupos do roteiro (aceita *): 'jogos-*', 'historia-*', 'cores', 'ler-o-mundo-*'...
   -Motor     omnivoice (padrão do VoiceStudio, ~5 s por fala) ou voxcpm2 (mais fiel à voz desenhada, ~4 min por fala)
+  -Velocidade  ex.: 0.9 para falar um pouco mais devagar (padrão 1.0)
   -Instrucao  estilo para a voz clonada (VoxCPM2), em inglês, ex.: 'cheerful, playful storytelling'
   -Limite     no máximo N falas nesta rodada (bom para testar)
   -Refazer    grava de novo mesmo o que já existe
@@ -27,6 +28,7 @@ param(
   [string[]]$Grupos = @('*'),
   [string]$Instrucao,
   [string]$Motor,
+  [string]$Velocidade,
   [int]$Limite = 0,
   [switch]$Refazer,
   [switch]$SemConferir,
@@ -110,6 +112,7 @@ foreach ($f in $faltam) {
     $argumentos = @('speak', '--voice', $Voz, '--language', 'Portuguese', '--text-file', $tmpTexto, '-o', $wav, '--overwrite', '--seed', "$tentativa")
     if ($Instrucao) { $argumentos += @('--instruct', $Instrucao) }
     if ($Motor) { $argumentos += @('--engine', $Motor) }
+    if ($Velocidade) { $argumentos += @('--speed', $Velocidade) }
     & $cli @argumentos | Out-Null
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $wav)) { continue }
     if ($SemConferir) { $ok = $true; break }
