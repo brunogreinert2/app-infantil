@@ -40,6 +40,10 @@ Para a apresentação de «Intervenção» (brincadeira inclusiva, baixa visão)
 - Tipo novo «Pictogramas da prancha» (Jogos e Planejar): as figuras do Essencial
   como cartas de recortar (pseudo-memória: desvirar 5 a 10 e montar uma frase)
   ou como prancha inteira por assunto; colorido pela categoria ou P&B; verso.
+- «Jogo completo» (2026-12-02, PR novo): por assunto, as cartas e a CAIXINHA
+  planificada em cruz (molde de dado; `svgCaixaA4`). Cubo de 58 mm para as
+  cartas de 55; na ampliada (78 mm), a caixa fica mais baixa para caber no A4.
+  Tampa com pictograma, nome e braille (se ligado), girada para ler de frente.
 
 ## ACESSIBILIDADE VISUAL — a frente de agora (2026-11-20)
 
