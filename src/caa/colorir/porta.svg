@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-batente" class="colorir-alvo" data-parte="1" aria-label="batente" fill="#ffffff" d="M20 9H80Q82 9 82 11V88Q82 90 80 90H20Q18 90 18 88V11Q18 9 20 9ZM30 19Q29 19 29 20V88Q29 89 30 89H70Q71 89 71 88V20Q71 19 70 19Z"/>
+  <path id="regiao-folha-da-porta" class="colorir-alvo" data-parte="1" aria-label="folha da porta" fill="#ffffff" d="M30 19H70Q71 19 71 20V88Q71 89 70 89H30Q29 89 29 88V20Q29 19 30 19ZM55 56C55 58.761 57.239 61 60 61C62.761 61 65 58.761 65 56C65 53.239 62.761 51 60 51C57.239 51 55 53.239 55 56Z"/>
+  <path id="regiao-macaneta" class="colorir-alvo" data-parte="1" aria-label="maçaneta" fill="#ffffff" d="M55 56C55 53.239 57.239 51 60 51C62.761 51 65 53.239 65 56C65 58.761 62.761 61 60 61C57.239 61 55 58.761 55 56Z"/>
+</svg>

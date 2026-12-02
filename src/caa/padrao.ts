@@ -12,7 +12,8 @@
 // Ids publicados não se renomeiam depois que forem ao ar: são o que liga a
 // prancha guardada de alguém às casas deste padrão.
 
-import { AJUSTES_PADRAO, copiar, type CasaCaa, type CategoriaCaa, type ConjuntoCaa } from './modelo';
+import { TEMAS_COMUNS, type TemaComum } from '../conteudo/assuntos';
+import { AJUSTES_PADRAO, LIMITES, copiar, type CasaCaa, type CategoriaCaa, type ConjuntoCaa, type PranchaCaa } from './modelo';
 
 function c(
   rotulo: string,
@@ -27,9 +28,33 @@ function c(
 const pasta = (rotulo: string, pictograma: string, abre: string): CasaCaa =>
   c(rotulo, 'coisa', pictograma, { id: `pasta-${abre}`, abre });
 
+/** Uma prancha-filha a partir de um tema (8 casas em 4 colunas; 9 em 3). */
+function pranchaDoTema(t: TemaComum): PranchaCaa {
+  return {
+    id: t.prancha.id,
+    titulo: t.prancha.titulo,
+    colunas: t.palavras.length % 4 === 0 ? 4 : 3,
+    casas: t.palavras.map((x) => {
+      const { rotulo, categoria, ...resto } = x.casa ?? {};
+      return c(rotulo ?? x.palavra, categoria ?? t.categoria, x.pictograma, resto);
+    }),
+  };
+}
+
+/** As quatro pranchas de assunto de antes (16/11), na ordem de antes. */
+const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUNS.find((t) => t.prancha.id === id)!);
+
+/**
+ * A versão do padrão. Sobe quando o Essencial ganha pranchas novas que
+ * devem chegar também ao Essencial já guardado num aparelho
+ * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02).
+ */
+export const VERSAO_DO_PADRAO = 1;
+
 const ESSENCIAL: ConjuntoCaa = {
   id: 'essencial',
   nome: 'Essencial',
+  padrao: VERSAO_DO_PADRAO,
   inicial: 'inicio',
   ajustes: { ...AJUSTES_PADRAO },
   pranchas: [
@@ -73,74 +98,58 @@ const ESSENCIAL: ConjuntoCaa = {
         pasta('LUGARES', 'lugares', 'lugares'),
         pasta('COMIDA', 'comida', 'comida'),
         pasta('ESCOLA', 'escola', 'escola'),
+        // 2026-12-02: os temas de sempre, os mesmos dos jogos
+        pasta('TEMAS', 'temas', 'temas'),
       ],
     },
+    // as pranchas de assunto saem da lista dos temas (src/conteudo/assuntos.ts):
+    // as mesmas palavras e desenhos dos jogos. Sinto, Lugares, Comida e Escola
+    // primeiro (já eram pranchas), depois a Temas e as que vieram com ela.
+    ...ANTIGAS.map(pranchaDoTema),
     {
-      id: 'sinto',
-      titulo: 'Sinto',
+      id: 'temas',
+      titulo: 'Temas',
       colunas: 4,
-      casas: [
-        c('FELIZ', 'estado', 'feliz'),
-        c('TRISTE', 'estado', 'triste'),
-        c('BRAVO', 'estado', 'bravo'),
-        c('CANSADO', 'estado', 'cansado'),
-        c('COM MEDO', 'estado', 'medo'),
-        c('NERVOSO', 'estado', 'nervoso'),
-        c('CALOR', 'estado', 'calor', { fala: 'estou com calor', naFrase: 'com calor' }),
-        c('FRIO', 'estado', 'frio', { fala: 'estou com frio', naFrase: 'com frio' }),
-      ],
+      casas: TEMAS_COMUNS.map((t) => pasta(t.prancha.pasta, t.pictograma, t.prancha.id)),
     },
-    {
-      id: 'lugares',
-      titulo: 'Lugares',
-      colunas: 4,
-      casas: [
-        c('CASA', 'lugar', 'casa'),
-        c('ESCOLA', 'lugar', 'escola', { id: 'escola-lugar' }),
-        c('SALA', 'lugar', 'sala'),
-        c('PÁTIO', 'lugar', 'patio'),
-        c('REFEITÓRIO', 'lugar', 'refeitorio'),
-        c('ÔNIBUS', 'lugar', 'onibus'),
-        c('RUA', 'lugar', 'rua'),
-        c('MÉDICO', 'lugar', 'medico'),
-      ],
-    },
-    {
-      id: 'comida',
-      titulo: 'Comida',
-      colunas: 4,
-      casas: [
-        c('ÁGUA', 'coisa', 'agua', { id: 'agua-comida' }),
-        c('SUCO', 'coisa', 'suco'),
-        c('LEITE', 'coisa', 'leite'),
-        c('LANCHE', 'coisa', 'lanche'),
-        c('FRUTA', 'coisa', 'fruta'),
-        c('PÃO', 'coisa', 'pao'),
-        c('ALMOÇO', 'coisa', 'comer', { id: 'almoco' }),
-        c('DOCE', 'coisa', 'doce'),
-      ],
-    },
-    {
-      id: 'escola',
-      titulo: 'Escola',
-      colunas: 4,
-      casas: [
-        c('PROFESSORA', 'pessoa', 'professora'),
-        c('COLEGA', 'pessoa', 'colega'),
-        c('LÁPIS', 'coisa', 'lapis'),
-        c('CADERNO', 'coisa', 'caderno'),
-        c('LIVRO', 'coisa', 'livro'),
-        c('COMPUTADOR', 'coisa', 'computador'),
-        c('RECREIO', 'coisa', 'recreio'),
-        c('MÚSICA', 'coisa', 'musica'),
-      ],
-    },
+    ...TEMAS_COMUNS.filter((t) => !ANTIGAS.includes(t)).map(pranchaDoTema),
   ],
 };
 
 /** Um conjunto novo, cópia da essencial, com o nome e o id dados. */
 export function conjuntoEssencial(id = 'essencial', nome = 'Essencial'): ConjuntoCaa {
   return { ...copiar(ESSENCIAL), id, nome };
+}
+
+/**
+ * O Essencial JÁ GUARDADO num aparelho (o da Luiza, o do Bruno) nasceu antes
+ * dos temas: o padrão novo não chegaria nunca. Uma vez por versão, isto
+ * ACRESCENTA o que falta — pranchas que o conjunto não tem e a pasta TEMAS no
+ * fim da Início — sem tirar, mexer ou trocar de lugar nada do que já está lá
+ * (a casa não muda de lugar sozinha). Só o conjunto de id `essencial`: os que
+ * a professora montou são dela. Devolve true quando mudou algo.
+ */
+export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
+  if (conjunto.id !== 'essencial' || (conjunto.padrao ?? 0) >= VERSAO_DO_PADRAO) return false;
+  const novo = conjuntoEssencial();
+  const ids = new Set(conjunto.pranchas.map((p) => p.id));
+  for (const p of novo.pranchas) {
+    if (ids.has(p.id) || conjunto.pranchas.length >= LIMITES.pranchas) continue;
+    conjunto.pranchas.push(copiar(p));
+    ids.add(p.id);
+  }
+  const inicio = conjunto.pranchas.find((p) => p.id === 'inicio');
+  const pastaTemas = novo.pranchas.find((p) => p.id === 'inicio')!.casas.find((x) => x.abre === 'temas')!;
+  if (
+    inicio &&
+    ids.has('temas') &&
+    !inicio.casas.some((x) => x.abre === 'temas' || x.id === pastaTemas.id) &&
+    inicio.casas.length < LIMITES.casasPorPrancha
+  ) {
+    inicio.casas.push(copiar(pastaTemas));
+  }
+  conjunto.padrao = VERSAO_DO_PADRAO;
+  return true;
 }
 
 /** Um conjunto novo de uma prancha só, com `casas` casas vazias. */

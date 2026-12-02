@@ -8,6 +8,8 @@
 // conhece a CHAVE. Trocar o desenho de "quero" não mexe em nenhuma prancha
 // guardada. Chave publicada não se renomeia — prancha de alguém aponta para ela.
 
+import { DESENHOS_DOS_JOGOS, DESENHOS_DOS_TEMAS } from './pictogramasDosTemas';
+
 const busto = (cx: number) =>
   `<circle cx="${cx}" cy="30" r="16"/><path d="M${cx - 32} 90 Q${cx - 32} 56 ${cx} 56 Q${cx + 32} 56 ${cx + 32} 90 Z"/>`;
 const olhos = '<circle cx="36" cy="40" r="4" fill="currentColor"/><circle cx="64" cy="40" r="4" fill="currentColor"/>';
@@ -26,6 +28,17 @@ const maoAberta = (giro: number) =>
   '<path d="M30 50 V74 Q30 92 50 92 Q73 92 73 74 V50 Z"/><path d="M30 70 L16 56 Q12 50 18 47 L30 56" />' +
   '</g>';
 const alfinete = '<path d="M50 92 C30 64 22 50 22 38 A28 28 0 0 1 78 38 C78 50 70 64 50 92 Z"/>';
+
+const FRUTA = '<path d="M50 32 C28 20 12 40 18 62 C24 84 40 92 50 86 C60 92 76 84 82 62 C88 40 72 20 50 32 Z"/>' + '<path d="M50 30 Q56 10 74 12 Q70 28 50 30 Z" fill="currentColor"/>';
+const QUARTO = grosso('M10 30 V86 M90 58 V86', 7) + '<path d="M10 62 H90 V76 H10 Z"/><path d="M14 62 Q14 44 32 44 H44 V62"/>';
+const SOL = '<circle cx="50" cy="50" r="18"/>' + grosso('M50 6 V20 M50 80 V94 M6 50 H20 M80 50 H94 M19 19 L29 29 M71 71 L81 81 M81 19 L71 29 M29 71 L19 81', 6);
+const CARRO =
+    '<path d="M8 66 V52 Q8 46 14 44 L26 42 L36 26 Q38 22 44 22 H66 Q72 22 75 27 L84 42 Q92 44 92 52 V66 Z"/>' +
+    '<path d="M32 42 L41 30 H54 V42 Z"/><path d="M60 42 V30 H70 L77 42 Z"/>' +
+    '<circle cx="28" cy="68" r="10"/><circle cx="72" cy="68" r="10"/>' +
+    '<circle cx="28" cy="68" r="3" fill="currentColor"/><circle cx="72" cy="68" r="3" fill="currentColor"/>' +
+    grosso('M86 52 H92 M8 54 H12', 4);
+const DENTE = 'M28 26 Q28 10 42 12 Q50 16 58 12 Q72 10 72 26 Q72 42 66 56 Q62 66 58 56 L54 44 Q50 40 46 44 L42 56 Q38 66 34 56 Q28 42 28 26 Z';
 
 export const PICTOGRAMAS: Record<string, string> = {
   // ---- essenciais (o piloto do Fable, 16/11/2026) ----
@@ -83,7 +96,7 @@ export const PICTOGRAMAS: Record<string, string> = {
   cansado: rosto('M38 66 Q50 72 62 66', grosso('M28 42 Q36 48 44 42 M56 42 Q64 48 72 42', 5), false),
   medo: rosto('', '<circle cx="36" cy="40" r="8"/><circle cx="64" cy="40" r="8"/><circle cx="36" cy="40" r="3" fill="currentColor"/><circle cx="64" cy="40" r="3" fill="currentColor"/><ellipse cx="50" cy="68" rx="9" ry="12"/>', false),
   nervoso: rosto('M28 66 L36 60 L44 68 L52 60 L60 68 L68 60 L72 64'),
-  calor: '<circle cx="50" cy="50" r="18"/>' + grosso('M50 6 V20 M50 80 V94 M6 50 H20 M80 50 H94 M19 19 L29 29 M71 71 L81 81 M81 19 L71 29 M29 71 L19 81', 6),
+  calor: SOL,
   frio: grosso('M50 8 V92 M14 29 L86 71 M86 29 L14 71', 6) + grosso('M40 14 L50 24 L60 14 M40 86 L50 76 L60 86', 4),
 
   // ---- lugares ----
@@ -97,12 +110,12 @@ export const PICTOGRAMAS: Record<string, string> = {
     '<circle cx="26" cy="80" r="9" fill="currentColor"/><circle cx="74" cy="80" r="9" fill="currentColor"/>',
   rua: '<path d="M30 8 L8 92 M70 8 L92 92"/>' + grosso('M50 12 V24 M50 38 V52 M50 66 V82', 6),
   medico: '<rect x="10" y="10" width="80" height="80" rx="14"/>' + grosso('M50 26 V74 M26 50 H74', 13),
-  quarto: grosso('M10 30 V86 M90 58 V86', 7) + '<path d="M10 62 H90 V76 H10 Z"/><path d="M14 62 Q14 44 32 44 H44 V62"/>',
+  quarto: QUARTO,
 
   // ---- comida ----
   suco: '<path d="M28 30 H72 L66 90 H34 Z"/>' + grosso('M56 30 L64 6 H76', 5) + '<path d="M31 48 H69"/>',
   lanche: '<path d="M12 40 Q12 18 50 18 Q88 18 88 40 Z"/><path d="M10 52 H90"/><path d="M12 64 H88 Q88 84 50 84 Q12 84 12 64 Z"/>',
-  fruta: '<path d="M50 32 C28 20 12 40 18 62 C24 84 40 92 50 86 C60 92 76 84 82 62 C88 40 72 20 50 32 Z"/>' + '<path d="M50 30 Q56 10 74 12 Q70 28 50 30 Z" fill="currentColor"/>',
+  fruta: FRUTA,
   pao: '<path d="M10 70 Q10 30 50 30 Q90 30 90 70 Z"/>' + grosso('M32 40 L40 56 M50 36 L56 54 M66 40 L70 56', 4),
   leite: '<path d="M32 30 L40 12 H60 L68 30 V90 H32 Z"/><path d="M32 30 H68"/>' + grosso('M42 52 H58 M42 64 H58', 4),
   doce: '<path d="M20 44 H80 L70 90 H30 Z"/><path d="M14 44 Q14 22 50 22 Q86 22 86 44 Z"/><circle cx="50" cy="14" r="6" fill="currentColor"/>',
@@ -128,7 +141,7 @@ export const PICTOGRAMAS: Record<string, string> = {
     '<path d="M38 24 H66 L74 38 H30 Z"/>' +
     grosso('M36 50 L33 60 M52 50 V60 M68 50 L71 60 M42 70 L39 80 M60 70 L63 80', 4),
   'escovar-dentes':
-    '<path d="M28 26 Q28 10 42 12 Q50 16 58 12 Q72 10 72 26 Q72 42 66 56 Q62 66 58 56 L54 44 Q50 40 46 44 L42 56 Q38 66 34 56 Q28 42 28 26 Z"/>' +
+    `<path d="${DENTE}"/>` +
     grosso('M10 84 H58', 8) +
     '<rect x="58" y="76" width="32" height="14" rx="4"/>' +
     grosso('M64 76 V68 M71 76 V68 M78 76 V68 M85 76 V68', 3),
@@ -174,17 +187,29 @@ export const PICTOGRAMAS: Record<string, string> = {
     grosso('M10 86 H56', 8) +
     '<rect x="56" y="78" width="34" height="14" rx="4"/>' +
     '<path d="M60 78 Q60 66 70 68 Q78 60 86 70 Q90 74 88 78" fill="currentColor"/>',
-  carro:
-    '<path d="M8 66 V52 Q8 46 14 44 L26 42 L36 26 Q38 22 44 22 H66 Q72 22 75 27 L84 42 Q92 44 92 52 V66 Z"/>' +
-    '<path d="M32 42 L41 30 H54 V42 Z"/><path d="M60 42 V30 H70 L77 42 Z"/>' +
-    '<circle cx="28" cy="68" r="10"/><circle cx="72" cy="68" r="10"/>' +
-    '<circle cx="28" cy="68" r="3" fill="currentColor"/><circle cx="72" cy="68" r="3" fill="currentColor"/>' +
-    grosso('M86 52 H92 M8 54 H12', 4),
+  carro: CARRO,
   pia:
     '<path d="M8 44 H92 Q92 84 50 84 Q8 84 8 44 Z"/>' +
     '<circle cx="50" cy="68" r="4" fill="currentColor"/>' +
     grosso('M50 44 V20 Q50 12 60 12 H70', 6) +
     grosso('M50 96 V84', 6),
+
+  // --- os TEMAS de sempre (2026-12-02): os mesmos assuntos nos jogos e na
+  // prancha (src/conteudo/assuntos.ts). Os desenhos novos moram em
+  // pictogramasDosTemas.ts (refeitos no Codex/GPT). Uma palavra, um desenho:
+  // SOL é o mesmo sol de CALOR, MAÇÃ a mesma fruta de FRUTA, CAMA a mesma
+  // cama de QUARTO.
+  maca: FRUTA,
+  cama: QUARTO,
+  sol: SOL,
+  ...DESENHOS_DOS_TEMAS,
+};
+
+/**
+ * Os JOGOS da tela Jogos, no mesmo traço. Ficam FORA de PICTOGRAMAS de
+ * propósito: não são palavra de prancha (não aparecem no editor nem nas cartas).
+ */
+export const ICONES_DOS_JOGOS: Record<string, string> = { ...DESENHOS_DOS_JOGOS
 };
 
 /** Nome que aparece no seletor do editor (a professora lê isto). */
@@ -205,11 +230,27 @@ export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
   'fechar-torneira': 'fechar a torneira', sabonete: 'sabonete', esfregar: 'esfregar as mãos',
   enxaguar: 'enxaguar as mãos', toalha: 'secar com a toalha', pasta: 'pasta na escova', pia: 'cuspir na pia',
   carro: 'carro',
+  temas: 'temas',
+  gato: 'gato', cachorro: 'cachorro', pato: 'pato', vaca: 'vaca', leao: 'leão', coelho: 'coelho', peixe: 'peixe',
+  cavalo: 'cavalo', banana: 'banana', maca: 'maçã', uva: 'uva', laranja: 'laranja', melancia: 'melancia',
+  morango: 'morango', abacaxi: 'abacaxi', limao: 'limão', mao: 'mão', olho: 'olho', nariz: 'nariz', boca: 'boca',
+  orelha: 'orelha', joelho: 'joelho', cabeca: 'cabeça', barriga: 'barriga', cama: 'cama', mesa: 'mesa',
+  cadeira: 'cadeira', porta: 'porta', janela: 'janela', sofa: 'sofá', telhado: 'telhado', cozinha: 'cozinha',
+  bicicleta: 'bicicleta', aviao: 'avião', barco: 'barco', trem: 'trem', moto: 'moto', caminhao: 'caminhão',
+  sol: 'sol', lua: 'lua', chuva: 'chuva', arvore: 'árvore', flor: 'flor', rio: 'rio', nuvem: 'nuvem',
+  estrela: 'estrela', cores: 'cores', azul: 'azul', verde: 'verde', amarelo: 'amarelo', vermelho: 'vermelho',
+  branco: 'branco', preto: 'preto', rosa: 'rosa', marrom: 'marrom', bombeiro: 'bombeiro', padeiro: 'padeiro',
+  motorista: 'motorista', dentista: 'dentista', carteiro: 'carteiro', cozinheiro: 'cozinheiro',
+  agricultor: 'agricultor', bola: 'bola', pipa: 'pipa', boneca: 'boneca', carrinho: 'carrinho', peteca: 'peteca',
+  ioio: 'ioiô', piao: 'pião', balanco: 'balanço', exclusao: 'exclusão', segregacao: 'segregação',
+  integracao: 'integração', inclusao: 'inclusão', igualdade: 'igualdade', diversidade: 'diversidade',
+  equidade: 'equidade', acessibilidade: 'acessibilidade', 'acessibilidade-onu': 'acessibilidade (símbolo da ONU)',
+  pertencimento: 'pertencimento',
 };
 
 /** O desenho como SVG pronto, em traço da cor do texto (`currentColor`). */
 export function svgDoPictograma(chave: string, traco = 5): string {
-  const desenho = PICTOGRAMAS[chave];
+  const desenho = PICTOGRAMAS[chave] ?? ICONES_DOS_JOGOS[chave];
   if (!desenho) return '';
   return (
     `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" ` +

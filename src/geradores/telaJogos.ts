@@ -12,6 +12,7 @@
 import { armazenamento } from '../armazenamento/armazenamento';
 import { perfilAtivo } from '../perfis/perfis';
 import { abasDaEstante, type AbasDaEstante } from '../telas/abasDaEstante';
+import { iconePicto } from '../caa/iconePicto';
 import { barraTopo, el } from '../telas/comum';
 import { CRUZADINHAS_PRONTAS, proximaPronta, type CruzadinhaPronta } from './cruzadinhasProntas';
 import {
@@ -64,13 +65,19 @@ function escolhas<T extends string>(nomes: Record<T, string>, atual: T, rotulo: 
   return grupo;
 }
 
-/** O botão de um tema ou de um sudoku, com o ✓ quando já foi terminado. */
-async function botaoDeEscolha(emoji: string, nome: string, alvo: JogoNaTela, chave: string, abrir: () => void): Promise<HTMLLIElement> {
+/**
+ * O botão de um tema ou de um sudoku, com o ✓ quando já foi terminado. A marca
+ * é o número (sudoku 1, 2…) ou o desenho do tema, o mesmo da pasta na prancha.
+ */
+async function botaoDeEscolha(marcaDoBotao: string | HTMLElement, nome: string, alvo: JogoNaTela, chave: string, abrir: () => void): Promise<HTMLLIElement> {
   const li = el('li');
   const b = el('button', 'jogos-tema');
   b.type = 'button';
-  const marca = el('span', 'jogos-tema-emoji', emoji);
-  marca.setAttribute('aria-hidden', 'true');
+  let marca: HTMLElement;
+  if (typeof marcaDoBotao === 'string') {
+    marca = el('span', 'jogos-tema-emoji', marcaDoBotao);
+    marca.setAttribute('aria-hidden', 'true');
+  } else marca = marcaDoBotao;
   b.append(marca, el('span', 'jogos-tema-nome', nome));
   if (terminado(alvo, await armazenamento.obter<unknown>(chave))) {
     const feito = el('span', 'jogos-tema-feito', '✓');
@@ -99,8 +106,7 @@ export async function montarTelaJogos(raiz: HTMLElement, tipo: JogoDaCrianca | u
       const li = el('li');
       const b = el('button', 'jogos-tema');
       b.type = 'button';
-      const marca = el('span', 'jogos-tema-emoji', JOGOS_DA_CRIANCA[t].emoji);
-      marca.setAttribute('aria-hidden', 'true');
+      const marca = iconePicto(JOGOS_DA_CRIANCA[t].icone, 'acao', 'jogos-tema-icone');
       b.append(marca, el('span', 'jogos-tema-nome', JOGOS_DA_CRIANCA[t].nome));
       b.addEventListener('click', () => void montarTelaJogos(raiz, t, nav));
       li.appendChild(b);
@@ -109,9 +115,9 @@ export async function montarTelaJogos(raiz: HTMLElement, tipo: JogoDaCrianca | u
     corpo.appendChild(lista);
     return;
   }
-  const { nome, emoji } = JOGOS_DA_CRIANCA[tipo];
+  const { nome } = JOGOS_DA_CRIANCA[tipo];
   // voltar leva à tela de todos os jogos (e de lá, à estante)
-  raiz.appendChild(barraTopo({ titulo: `${emoji} ${nome}`, aoVoltar: () => void montarTelaJogos(raiz, undefined, nav), aoTrocarPerfil: nav.perfis }));
+  raiz.appendChild(barraTopo({ titulo: nome, aoVoltar: () => void montarTelaJogos(raiz, undefined, nav), aoTrocarPerfil: nav.perfis }));
   if (nav.abas) raiz.appendChild(abasDaEstante('jogos', nav.abas));
   const corpo = el('main', 'jogos-corpo');
   raiz.appendChild(corpo);
@@ -145,7 +151,7 @@ async function escolherTema(raiz: HTMLElement, corpo: HTMLElement, tipo: JogoDeT
   const temas = el('ul', 'jogos-temas');
   for (const pronta of CRUZADINHAS_PRONTAS) {
     temas.appendChild(
-      await botaoDeEscolha(pronta.emoji, pronta.tema, jogoDoTema(tipo, pronta, nivel), chaveDoJogo(perfil.id, tipo, pronta.id, nivel), () =>
+      await botaoDeEscolha(iconePicto(pronta.pictograma, 'pasta', 'jogos-tema-icone'), pronta.tema, jogoDoTema(tipo, pronta, nivel), chaveDoJogo(perfil.id, tipo, pronta.id, nivel), () =>
         abrir(pronta),
       ),
     );

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-fogao" class="colorir-alvo" data-parte="1" aria-label="fogão" fill="#ffffff" d="M16 51Q16 55 20 55H80Q84 55 84 51V84Q84 89 79 89H21Q16 89 16 84V51ZM29 61Q26 61 26 64V77Q26 80 29 80H71Q74 80 74 77V64Q74 61 71 61Z"/>
+  <path id="regiao-porta-do-forno" class="colorir-alvo" data-parte="1" aria-label="porta do forno" fill="#ffffff" d="M29 61H71Q74 61 74 64V77Q74 80 71 80H29Q26 80 26 77V64Q26 61 29 61Z"/>
+  <path id="regiao-painel" class="colorir-alvo" data-parte="1" aria-label="painel" fill="#ffffff" d="M20 39H80Q84 39 84 43V51Q84 55 80 55H20Q16 55 16 51V43Q16 39 20 39Z"/>
+  <path id="regiao-panela" class="colorir-alvo" data-parte="1" aria-label="panela" fill="#ffffff" d="M30 23H68L64 39H35L30 23Z"/>
+  <path d="M28 23 H70 M42 16 Q38 12 42 6 M55 16 Q51 12 55 6" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M26.7 47.0 A2.3 2.3 0 1 1 31.3 47.0 A2.3 2.3 0 1 1 26.7 47.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M37.7 47.0 A2.3 2.3 0 1 1 42.3 47.0 A2.3 2.3 0 1 1 37.7 47.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

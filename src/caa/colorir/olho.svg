@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-parte-branca" class="colorir-alvo" data-parte="1" aria-label="parte branca" fill="#ffffff" d="M7 50Q25 25 50 25Q75 25 93 50Q75 75 50 75Q25 75 7 50ZM32 50C32 59.941 40.059 68 50 68C59.941 68 68 59.941 68 50C68 40.059 59.941 32 50 32C40.059 32 32 40.059 32 50Z"/>
+  <path id="regiao-iris" class="colorir-alvo" data-parte="1" aria-label="íris" fill="#ffffff" d="M32 50C32 40.059 40.059 32 50 32C59.941 32 68 40.059 68 50C68 59.941 59.941 68 50 68C40.059 68 32 59.941 32 50ZM42 50C42 54.418 45.582 58 50 58C54.418 58 58 54.418 58 50C58 45.582 54.418 42 50 42C45.582 42 42 45.582 42 50Z"/>
+  <path id="regiao-pupila" class="colorir-alvo" data-parte="1" aria-label="pupila" fill="#ffffff" d="M42 50C42 45.582 45.582 42 50 42C54.418 42 58 45.582 58 50C58 54.418 54.418 58 50 58C45.582 58 42 54.418 42 50Z"/>
+</svg>

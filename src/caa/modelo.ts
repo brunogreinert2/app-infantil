@@ -91,6 +91,8 @@ export interface ConjuntoCaa {
   inicial: string;
   pranchas: PranchaCaa[];
   ajustes: AjustesCaa;
+  /** a versão do Essencial que este conjunto já recebeu (ver acrescentarNovidades) */
+  padrao?: number;
 }
 
 export const AJUSTES_PADRAO: AjustesCaa = {
@@ -270,11 +272,10 @@ export function validarConjunto(bruto: unknown, pictogramasConhecidos: ReadonlyS
 
   const inicial = typeof bruto.inicial === 'string' && idsPrancha.has(bruto.inicial) ? bruto.inicial : pranchas[0].id;
   const id = typeof bruto.id === 'string' && ID_SEGURO.test(bruto.id) ? bruto.id : 'conjunto';
-  return {
-    ok: true,
-    conjunto: { id, nome: texto(bruto.nome, LIMITES.nome) || 'Prancha', inicial, pranchas, ajustes },
-    avisos,
-  };
+  const conjunto: ConjuntoCaa = { id, nome: texto(bruto.nome, LIMITES.nome) || 'Prancha', inicial, pranchas, ajustes };
+  const padrao = Number(bruto.padrao);
+  if (Number.isInteger(padrao) && padrao > 0 && padrao < 1000) conjunto.padrao = padrao;
+  return { ok: true, conjunto, avisos };
 }
 
 // ------------------------------------------------------------------ arquivo ---

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-fuselagem" class="colorir-alvo" data-parte="1" aria-label="fuselagem" fill="#ffffff" d="M44 70V21C44 13 47 7 50 7C54 7 57 14 57 21V70Z"/>
+  <path id="regiao-asa-esquerda" class="colorir-alvo" data-parte="1" aria-label="asa esquerda" fill="#ffffff" d="M44 35V53L10 66V56Z"/>
+  <path id="regiao-asa-direita" class="colorir-alvo" data-parte="1" aria-label="asa direita" fill="#ffffff" d="M57 35 90 56V66L57 53Z"/>
+  <path id="regiao-cauda" class="colorir-alvo" data-parte="1" aria-label="cauda" fill="#ffffff" d="M44 70H57L69 81V88L50 82L31 88V81Z"/>
+</svg>

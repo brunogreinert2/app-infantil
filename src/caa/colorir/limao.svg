@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-folha" class="colorir-alvo" data-parte="1" aria-label="folha" fill="#ffffff" d="M45.63 26.778Q45.741 20.823 48.587 16.805Q53.002 10.571 64 9Q64.72 19.793 59.226 26.444C54.818 25.801 50.155 25.946 45.63 26.778Z"/>
+  <path id="regiao-casca" class="colorir-alvo" data-parte="1" aria-label="casca" fill="#ffffff" d="M22 41C30 28 53 22 68 29Q75 33 81 30C88 27 92 34 88 40Q85 44 85 50C83 67 61 79 44 77Q32 77 24 69Q20 65 15 67C7 69 5 59 11 55Q17 52 22 41Z"/>
+  <path d="M28 49 Q34 40 43 39" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

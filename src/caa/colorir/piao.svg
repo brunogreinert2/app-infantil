@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pino" class="colorir-alvo" data-parte="1" aria-label="pino" fill="#ffffff" d="M48 12H52Q57 12 57 17V27.204Q53.271 26.853 49 27Q45.834 27.113 43 27.469V17Q43 12 48 12Z"/>
+  <path id="regiao-metade-superior" class="colorir-alvo" data-parte="1" aria-label="metade superior" fill="#ffffff" d="M19 48Q21 28 49 27Q78 26 82 48Q50 63 19 48Z"/>
+  <path id="regiao-faixa" class="colorir-alvo" data-parte="1" aria-label="faixa" fill="#ffffff" d="M19 48Q50 63 82 48L71 64Q51 76 29 63Z"/>
+  <path id="regiao-ponta" class="colorir-alvo" data-parte="1" aria-label="ponta" fill="#ffffff" d="M29 63Q51 76 71 64L54 82Q53 91 50 92Q46 91 45 82Z"/>
+</svg>

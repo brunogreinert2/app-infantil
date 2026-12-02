@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-casa-de-cima" class="colorir-alvo" data-parte="1" aria-label="casa de cima" fill="#ffffff" d="M46 9H65V28H46Z"/>
+  <path id="regiao-casa-superior" class="colorir-alvo" data-parte="1" aria-label="casa superior" fill="#ffffff" d="M46 28H65V47H46Z"/>
+  <path id="regiao-casa-central" class="colorir-alvo" data-parte="1" aria-label="casa central" fill="#ffffff" d="M46 47H65V66H46Z"/>
+  <path id="regiao-casa-de-baixo" class="colorir-alvo" data-parte="1" aria-label="casa de baixo" fill="#ffffff" d="M46 66H65V85H46V66Z"/>
+  <path id="regiao-primeira-casa" class="colorir-alvo" data-parte="1" aria-label="primeira casa" fill="#ffffff" d="M8 47H27V66H8Z"/>
+  <path id="regiao-segunda-casa" class="colorir-alvo" data-parte="1" aria-label="segunda casa" fill="#ffffff" d="M27 47H46V66H27Z"/>
+  <path id="regiao-ultima-casa" class="colorir-alvo" data-parte="1" aria-label="última casa" fill="#ffffff" d="M65 47H84Q84 47 84 47V66Q84 66 84 66H65Q65 66 65 66V47Q65 47 65 47Z"/>
+</svg>

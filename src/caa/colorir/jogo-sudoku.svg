@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-linha-1-coluna-1" class="colorir-alvo" data-parte="1" aria-label="linha 1 coluna 1" fill="#ffffff" d="M11 11H37V37H11ZM18 24C18 27.314 20.686 30 24 30C27.314 30 30 27.314 30 24C30 20.686 27.314 18 24 18C20.686 18 18 20.686 18 24Z"/>
+  <path id="regiao-linha-1-coluna-2" class="colorir-alvo" data-parte="1" aria-label="linha 1 coluna 2" fill="#ffffff" d="M37 11H63V37H37Z"/>
+  <path id="regiao-linha-1-coluna-3" class="colorir-alvo" data-parte="1" aria-label="linha 1 coluna 3" fill="#ffffff" d="M63 11H89V37H63Z"/>
+  <path id="regiao-linha-2-coluna-1" class="colorir-alvo" data-parte="1" aria-label="linha 2 coluna 1" fill="#ffffff" d="M11 37H37V63H11Z"/>
+  <path id="regiao-linha-2-coluna-2" class="colorir-alvo" data-parte="1" aria-label="linha 2 coluna 2" fill="#ffffff" d="M37 37H63V63H37ZM50 43 43 56H57Z"/>
+  <path id="regiao-linha-2-coluna-3" class="colorir-alvo" data-parte="1" aria-label="linha 2 coluna 3" fill="#ffffff" d="M63 37H89V63H63Z"/>
+  <path id="regiao-linha-3-coluna-1" class="colorir-alvo" data-parte="1" aria-label="linha 3 coluna 1" fill="#ffffff" d="M11 63H37V89H11Z"/>
+  <path id="regiao-linha-3-coluna-2" class="colorir-alvo" data-parte="1" aria-label="linha 3 coluna 2" fill="#ffffff" d="M37 63H63V89H37Z"/>
+  <path id="regiao-linha-3-coluna-3" class="colorir-alvo" data-parte="1" aria-label="linha 3 coluna 3" fill="#ffffff" d="M63 63H89V89H63ZM71 70Q70 70 70 71V81Q70 82 71 82H81Q82 82 82 81V71Q82 70 81 70Z"/>
+  <path id="regiao-circulo" class="colorir-alvo" data-parte="1" aria-label="círculo" fill="#ffffff" d="M18 24C18 20.686 20.686 18 24 18C27.314 18 30 20.686 30 24C30 27.314 27.314 30 24 30C20.686 30 18 27.314 18 24Z"/>
+  <path id="regiao-triangulo" class="colorir-alvo" data-parte="1" aria-label="triângulo" fill="#ffffff" d="M50 43 57 56H43Z"/>
+  <path id="regiao-quadrado" class="colorir-alvo" data-parte="1" aria-label="quadrado" fill="#ffffff" d="M71 70H81Q82 70 82 71V81Q82 82 81 82H71Q70 82 70 81V71Q70 70 71 70Z"/>
+</svg>

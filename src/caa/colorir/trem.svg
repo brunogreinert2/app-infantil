@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-chamine" class="colorir-alvo" data-parte="1" aria-label="chaminé" fill="#ffffff" d="M20 22H30Q32 22 32 24V39H18V24Q18 22 20 22Z"/>
+  <path id="regiao-caldeira" class="colorir-alvo" data-parte="1" aria-label="caldeira" fill="#ffffff" d="M14 39H51V61Q51 64 54 64H14Q10 64 10 60V43Q10 39 14 39Z"/>
+  <path id="regiao-cabine" class="colorir-alvo" data-parte="1" aria-label="cabine" fill="#ffffff" d="M54 17H82Q85 17 85 20V61Q85 64 82 64H54Q51 64 51 61V20Q51 17 54 17ZM61 26Q59 26 59 28V42Q59 44 61 44H74Q76 44 76 42V28Q76 26 74 26Z"/>
+  <path id="regiao-janela" class="colorir-alvo" data-parte="1" aria-label="janela" fill="#ffffff" d="M61 26H74Q76 26 76 28V42Q76 44 74 44H61Q59 44 59 42V28Q59 26 61 26Z"/>
+  <path id="regiao-roda-1" class="colorir-alvo" data-parte="1" aria-label="roda 1" fill="#ffffff" d="M16 73C16 68.582 19.582 65 24 65C28.418 65 32 68.582 32 73C32 77.418 28.418 81 24 81C19.582 81 16 77.418 16 73Z"/>
+  <path id="regiao-roda-2" class="colorir-alvo" data-parte="1" aria-label="roda 2" fill="#ffffff" d="M40 73C40 68.582 43.582 65 48 65C52.418 65 56 68.582 56 73C56 77.418 52.418 81 48 81C43.582 81 40 77.418 40 73Z"/>
+  <path id="regiao-roda-3" class="colorir-alvo" data-parte="1" aria-label="roda 3" fill="#ffffff" d="M65 73C65 68.582 68.582 65 73 65C77.418 65 81 68.582 81 73C81 77.418 77.418 81 73 81C68.582 81 65 77.418 65 73Z"/>
+  <path d="M8 87 H91" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

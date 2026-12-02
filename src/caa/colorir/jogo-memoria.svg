@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-carta-de-tras" class="colorir-alvo" data-parte="1" aria-label="carta de trás" fill="#ffffff" d="M23 78Q22.1 78.3 21.38 78.06Q19.7 77.5 19 74L9 29Q8 24 13 23L42 16Q47 15 49 20L50.674 27H47Q42 27 42 32V35.382C38.825 34.337 35.132 35.907 34 41C31 35 23 36 23 43Q22 51 36 58Q39.575 55.14 42 52.28V73.97Z"/>
+  <path id="regiao-coracao-de-tras" class="colorir-alvo" data-parte="1" aria-label="coração de trás" fill="#ffffff" d="M36 58Q22 51 23 43C23 36 31 35 34 41C35.132 35.907 38.825 34.337 42 35.382V52.28Q39.575 55.14 36 58Z"/>
+  <path id="regiao-carta-da-frente" class="colorir-alvo" data-parte="1" aria-label="carta da frente" fill="#ffffff" d="M47 27H84Q89 27 89 32V79Q89 84 84 84H47Q42 84 42 79V32Q42 27 47 27ZM65 68Q79 58 79 51C79 44 70 42 65 50C61 42 51 44 52 52Q53 60 65 68Z"/>
+  <path id="regiao-coracao-da-frente" class="colorir-alvo" data-parte="1" aria-label="coração da frente" fill="#ffffff" d="M65 68Q53 60 52 52C51 44 61 42 65 50C70 42 79 44 79 51Q79 58 65 68Z"/>
+</svg>

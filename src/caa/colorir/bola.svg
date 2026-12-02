@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-couro" class="colorir-alvo" data-parte="1" aria-label="couro" fill="#ffffff" d="M50 11C65.919 11 79.611 20.538 85.672 34.211L72 43L78 56L88.794 54.038C87.724 64.433 82.572 73.618 74.967 79.962L67 71L55 77V88.682C53.363 88.892 51.694 89 50 89C47.96 89 45.956 88.843 44 88.541V77L33 71L24.495 79.505C17.185 73.181 12.25 64.186 11.206 54.038L22 56L28 43L15 34Q13.435 36.504 12.458 39.4C16.004 26.815 25.708 16.81 38.112 12.845Q34.748 14.037 32 16L41 25L55 24L62 13Q55 11 50 11ZM50 35 35 45 41 63H59L65 45Z"/>
+  <path id="regiao-gomo-central" class="colorir-alvo" data-parte="1" aria-label="gomo central" fill="#ffffff" d="M50 35 65 45 59 63H41L35 45Z"/>
+  <path id="regiao-gomo-de-cima" class="colorir-alvo" data-parte="1" aria-label="gomo de cima" fill="#ffffff" d="M50 11Q55 11 62 13L55 24L41 25L32 16Q39 11 50 11Z"/>
+  <path id="regiao-gomo-direito" class="colorir-alvo" data-parte="1" aria-label="gomo direito" fill="#ffffff" d="M86 34Q90 42 89 54L78 56L72 43Z"/>
+  <path id="regiao-gomo-inferior-direito" class="colorir-alvo" data-parte="1" aria-label="gomo inferior direito" fill="#ffffff" d="M75 80Q66 88 55 89V77L67 71Z"/>
+  <path id="regiao-gomo-inferior-esquerdo" class="colorir-alvo" data-parte="1" aria-label="gomo inferior esquerdo" fill="#ffffff" d="M44 89Q32 88 24 80L33 71L44 77Z"/>
+  <path id="regiao-gomo-esquerdo" class="colorir-alvo" data-parte="1" aria-label="gomo esquerdo" fill="#ffffff" d="M11 54Q10 42 15 34L28 43L22 56L11 54Z"/>
+</svg>

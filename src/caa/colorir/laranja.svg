@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-casca" class="colorir-alvo" data-parte="1" aria-label="casca" fill="#ffffff" d="M17 58C17 40.327 31.327 26 49 26C49.116 26 49.232 26.001 49.347 26.002Q49.169 26.493 49 27Q53.404 27.367 57.201 27.061C70.901 30.682 81 43.162 81 58C81 75.673 66.673 90 49 90C31.327 90 17 75.673 17 58Z"/>
+  <path id="regiao-folha" class="colorir-alvo" data-parte="1" aria-label="folha" fill="#ffffff" d="M49 27Q56 6 79 11Q73 29 49 27Z"/>
+  <path d="M48 26 L44 12" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M25.3 59.0 A2.7 2.7 0 1 1 30.7 59.0 A2.7 2.7 0 1 1 25.3 59.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M31.3 69.0 A2.7 2.7 0 1 1 36.7 69.0 A2.7 2.7 0 1 1 31.3 69.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M36.3 56.0 A2.7 2.7 0 1 1 41.7 56.0 A2.7 2.7 0 1 1 36.3 56.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

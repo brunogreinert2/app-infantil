@@ -12,7 +12,9 @@ import {
   validarConjunto,
   type CasaCaa,
 } from './modelo';
-import { conjuntoEmBranco, conjuntoEssencial } from './padrao';
+import { acrescentarNovidades, conjuntoEmBranco, conjuntoEssencial, VERSAO_DO_PADRAO } from './padrao';
+import { TEMAS_COMUNS } from '../conteudo/assuntos';
+import { CRUZADINHAS_PRONTAS } from '../geradores/cruzadinhasProntas';
 import { PICTOGRAMAS, NOMES_DOS_PICTOGRAMAS, svgDoPictograma } from './pictogramas';
 
 const CONHECIDOS = new Set(Object.keys(PICTOGRAMAS));
@@ -48,11 +50,11 @@ describe('conjunto essencial', () => {
       expect(v.conjunto).toEqual(ess);
     }
   });
-  it('inicial 5 × 6 e quatro pastas que abrem pranchas que existem', () => {
+  it('inicial 5 × 6 (mais a pasta TEMAS no fim) e pastas que abrem pranchas que existem', () => {
     const inicio = ess.pranchas.find((p) => p.id === ess.inicial)!;
-    expect(inicio.casas).toHaveLength(30);
+    expect(inicio.casas).toHaveLength(31);
     const pastas = inicio.casas.filter((c) => c.abre);
-    expect(pastas.map((c) => c.abre)).toEqual(['sinto', 'lugares', 'comida', 'escola']);
+    expect(pastas.map((c) => c.abre)).toEqual(['sinto', 'lugares', 'comida', 'escola', 'temas']);
     for (const p of pastas) expect(ess.pranchas.some((x) => x.id === p.abre)).toBe(true);
   });
   it('ids únicos por prancha, todo desenho existe e tem nome', () => {
@@ -65,6 +67,50 @@ describe('conjunto essencial', () => {
       }
     }
     for (const k of Object.keys(PICTOGRAMAS)) expect(NOMES_DOS_PICTOGRAMAS[k], k).toBeTruthy();
+  });
+  it('os temas são os mesmos dos jogos: mesmas palavras, mesmos desenhos, pasta na Temas', () => {
+    const temas = ess.pranchas.find((p) => p.id === 'temas')!;
+    expect(temas.casas.map((c) => c.abre)).toEqual(TEMAS_COMUNS.map((t) => t.prancha.id));
+    for (const t of TEMAS_COMUNS) {
+      const prancha = ess.pranchas.find((p) => p.id === t.prancha.id)!;
+      expect(prancha, t.id).toBeTruthy();
+      expect(prancha.casas.map((c) => c.pictograma)).toEqual(t.palavras.map((x) => x.pictograma));
+      const jogo = CRUZADINHAS_PRONTAS.find((x) => x.id === t.id)!;
+      expect(jogo.pictograma).toBe(t.pictograma);
+      expect(jogo.itens.map((x) => x.palavra)).toEqual(t.palavras.map((x) => x.palavra));
+      // a casa diz a mesma palavra (COM MEDO é o MEDO da grade)
+      prancha.casas.forEach((c, i) => expect(c.rotulo, c.id).toContain(t.palavras[i].palavra));
+      expect(temas.casas.find((c) => c.abre === t.prancha.id)!.pictograma).toBe(t.pictograma);
+    }
+    // a pasta da Início e a da Temas abrem a mesma prancha com o mesmo desenho
+    const inicio = ess.pranchas.find((p) => p.id === 'inicio')!;
+    for (const pasta of inicio.casas.filter((c) => c.abre && c.abre !== 'temas')) {
+      expect(temas.casas.find((c) => c.abre === pasta.abre)?.pictograma, pasta.abre).toBe(pasta.pictograma);
+    }
+  });
+  it('o Essencial guardado antes dos temas recebe o que falta, uma vez, sem mexer no resto', () => {
+    const antigo = conjuntoEssencial();
+    antigo.pranchas = antigo.pranchas.filter((p) => ['inicio', 'sinto', 'lugares', 'comida', 'escola'].includes(p.id));
+    antigo.pranchas[0].casas = antigo.pranchas[0].casas.filter((c) => c.abre !== 'temas');
+    delete antigo.padrao;
+    antigo.pranchas[1].casas[0].rotulo = 'ALEGRE'; // o que a professora mudou fica
+    const v = validarConjunto(JSON.parse(JSON.stringify(antigo)), new Set(Object.keys(PICTOGRAMAS)));
+    if (!v.ok) throw new Error(v.motivo);
+    const c = v.conjunto;
+    expect(acrescentarNovidades(c)).toBe(true);
+    expect(c.pranchas.map((p) => p.id)).toEqual(conjuntoEssencial().pranchas.map((p) => p.id));
+    expect(c.pranchas[0].casas.slice(0, 30)).toEqual(conjuntoEssencial().pranchas[0].casas.slice(0, 30));
+    expect(c.pranchas[0].casas[30].abre).toBe('temas');
+    expect(c.pranchas[1].casas[0].rotulo).toBe('ALEGRE');
+    // uma vez só: tirar a Temas depois não faz ela voltar
+    c.pranchas = c.pranchas.filter((p) => p.id !== 'temas');
+    expect(acrescentarNovidades(c)).toBe(false);
+    // o número da versão sobrevive à validação (guardado e lido de novo)
+    const relido = validarConjunto(JSON.parse(JSON.stringify(c)), new Set(Object.keys(PICTOGRAMAS)));
+    expect(relido.ok && relido.conjunto.padrao).toBe(VERSAO_DO_PADRAO);
+    // conjunto montado pela professora não é tocado
+    const dela = { ...antigo, id: 'turma-a' };
+    expect(acrescentarNovidades(dela)).toBe(false);
   });
   it('cópias são independentes', () => {
     const a = conjuntoEssencial();
@@ -144,7 +190,7 @@ describe('papel', () => {
     expect(corpo).not.toContain('<script>');
     expect(corpo).toContain('&lt;b&gt;Turma');
     const ess = htmlDoConjunto(conjuntoEssencial(), { cores: false, recortar: true });
-    expect(ess.corpo.match(/class="folha-caa"/g)).toHaveLength(5);
+    expect(ess.corpo.match(/class="folha-caa"/g)).toHaveLength(conjuntoEssencial().pranchas.length);
     expect(ess.corpo.indexOf('Início')).toBeLessThan(ess.corpo.indexOf('Sinto'));
     expect(ess.css).toContain('dashed');
   });

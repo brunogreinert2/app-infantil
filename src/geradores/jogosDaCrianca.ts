@@ -8,7 +8,7 @@ import { cartasDaMemoria, pecasDaMemoria } from './jogosDeMesa';
 import { jogoDoPedido, type JogoNaTela } from './pedido';
 
 export type JogoDaCrianca = 'caca' | 'cruzadinha' | 'sudoku' | 'labirinto' | 'contas' | 'memoria';
-/** os jogos que se escolhem por TEMA (os 12 das cruzadinhas prontas) */
+/** os jogos que se escolhem por TEMA (os mesmos temas da prancha: src/conteudo/assuntos.ts) */
 export type JogoDeTema = 'caca' | 'cruzadinha';
 export type NivelDoCaca = 'facil' | 'medio';
 export type ModeloDoSudoku = 'sudokuFiguras' | 'sudoku4' | 'sudoku6';
@@ -18,13 +18,14 @@ export type TamanhoDasContas = 'pequenas' | 'medias' | 'grandes';
 export type ModoDaMemoria = 'iguais' | 'leitura';
 export type TamanhoDaMemoria = '6' | '10';
 
-export const JOGOS_DA_CRIANCA: Record<JogoDaCrianca, { nome: string; emoji: string }> = {
-  caca: { nome: 'Caça-palavras', emoji: '🔎' },
-  cruzadinha: { nome: 'Cruzadinha', emoji: '✏️' },
-  sudoku: { nome: 'Sudoku', emoji: '🔢' },
-  labirinto: { nome: 'Labirinto', emoji: '🌀' },
-  contas: { nome: 'Contas', emoji: '🧮' },
-  memoria: { nome: 'Memória', emoji: '🃏' },
+/** O nome e o desenho de cada jogo (ICONES_DOS_JOGOS, no traço da prancha). */
+export const JOGOS_DA_CRIANCA: Record<JogoDaCrianca, { nome: string; icone: string }> = {
+  caca: { nome: 'Caça-palavras', icone: 'jogo-caca' },
+  cruzadinha: { nome: 'Cruzadinha', icone: 'jogo-cruzadinha' },
+  sudoku: { nome: 'Sudoku', icone: 'jogo-sudoku' },
+  labirinto: { nome: 'Labirinto', icone: 'jogo-labirinto' },
+  contas: { nome: 'Contas', icone: 'jogo-contas' },
+  memoria: { nome: 'Memória', icone: 'jogo-memoria' },
 };
 
 export const NOMES_DO_NIVEL: Record<NivelDoCaca, string> = {

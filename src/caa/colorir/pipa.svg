@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-painel-superior-esquerdo" class="colorir-alvo" data-parte="1" aria-label="painel superior esquerdo" fill="#ffffff" d="M44 9 46 35 16 36Z"/>
+  <path id="regiao-painel-superior-direito" class="colorir-alvo" data-parte="1" aria-label="painel superior direito" fill="#ffffff" d="M44 9 77 34 46 35Z"/>
+  <path id="regiao-painel-inferior-esquerdo" class="colorir-alvo" data-parte="1" aria-label="painel inferior esquerdo" fill="#ffffff" d="M16 36 46 35 48 74Z"/>
+  <path id="regiao-painel-inferior-direito" class="colorir-alvo" data-parte="1" aria-label="painel inferior direito" fill="#ffffff" d="M46 35 77 34 48 74 46 35Z"/>
+  <path d="M48 74 Q55 83 64 79 Q74 74 83 88" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M58 81 L52 89 L51 81Z M71 78 L74 68 L78 75Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pe-esquerdo" class="colorir-alvo" data-parte="1" aria-label="pé esquerdo" fill="#ffffff" d="M17 42H27V54H28V84H17V42Z"/>
+  <path id="regiao-pe-direito" class="colorir-alvo" data-parte="1" aria-label="pé direito" fill="#ffffff" d="M72 54H73V42H83V84H72V54Z"/>
+  <path id="regiao-travessa" class="colorir-alvo" data-parte="1" aria-label="travessa" fill="#ffffff" d="M27 42H73V54H27V42Z"/>
+  <path id="regiao-tampo" class="colorir-alvo" data-parte="1" aria-label="tampo" fill="#ffffff" d="M12 30H88Q91 30 91 33V39Q91 42 88 42H12Q9 42 9 39V33Q9 30 12 30Z"/>
+</svg>

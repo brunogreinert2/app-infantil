@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M19 49Q16 35 17 15Q29 20 38 30Q50 26 62 30Q72 20 83 15Q84 34 81 49C88 67 74 84 50 85C26 84 12 67 19 49ZM23 23 24 40 37 33ZM77 23 63 33 76 40ZM43 58Q45 63 50 66Q55 63 57 58Q50 55 43 58Z"/>
+  <path id="regiao-orelha-esquerda" class="colorir-alvo" data-parte="1" aria-label="orelha esquerda" fill="#ffffff" d="M23 23 37 33 24 40Z"/>
+  <path id="regiao-orelha-direita" class="colorir-alvo" data-parte="1" aria-label="orelha direita" fill="#ffffff" d="M77 23 76 40 63 33Z"/>
+  <path id="regiao-nariz" class="colorir-alvo" data-parte="1" aria-label="nariz" fill="#ffffff" d="M43 58Q50 55 57 58Q55 63 50 66Q45 63 43 58Z"/>
+  <path d="M33.0 48.0 A4.0 4.0 0 1 1 41.0 48.0 A4.0 4.0 0 1 1 33.0 48.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M59.0 48.0 A4.0 4.0 0 1 1 67.0 48.0 A4.0 4.0 0 1 1 59.0 48.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M50 65 V70 M40 71 Q45 75 50 70 Q55 75 60 71" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M8 55 L28 59 M8 71 L28 66 M92 55 L72 59 M92 71 L72 66" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

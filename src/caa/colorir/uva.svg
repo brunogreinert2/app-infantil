@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-folha" class="colorir-alvo" data-parte="1" aria-label="folha" fill="#ffffff" d="M50 26Q59 6 82 12Q74 32 50 26Z"/>
+  <path d="M46 36 Q47 21 56 12" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-uva-1" class="colorir-alvo" data-parte="1" aria-label="uva 1" fill="#ffffff" d="M37 79C37 75.828 38.23 72.944 40.24 70.798C41.569 70.152 42.761 69.268 43.76 68.202C45.343 67.432 47.121 67 49 67C50.29 67 51.532 67.204 52.697 67.58C54.141 69.35 56.08 70.701 58.303 71.42C59.989 73.486 61 76.125 61 79C61 85.627 55.627 91 49 91C42.373 91 37 85.627 37 79Z"/>
+  <path id="regiao-uva-2" class="colorir-alvo" data-parte="1" aria-label="uva 2" fill="#ffffff" d="M9 39C9 32.373 14.373 27 21 27C27.627 27 33 32.373 33 39C33 45.627 27.627 51 21 51C14.373 51 9 45.627 9 39Z"/>
+  <path id="regiao-uva-3" class="colorir-alvo" data-parte="1" aria-label="uva 3" fill="#ffffff" d="M63 39C63 32.373 68.373 27 75 27C81.627 27 87 32.373 87 39C87 45.627 81.627 51 75 51C68.373 51 63 45.627 63 39Z"/>
+  <path id="regiao-uva-4" class="colorir-alvo" data-parte="1" aria-label="uva 4" fill="#ffffff" d="M23 60C23 53.373 28.373 48 35 48C41.627 48 47 53.373 47 60C47 66.627 41.627 72 35 72C28.373 72 23 66.627 23 60Z"/>
+  <path id="regiao-uva-5" class="colorir-alvo" data-parte="1" aria-label="uva 5" fill="#ffffff" d="M50 60C50 53.373 55.373 48 62 48C68.627 48 74 53.373 74 60C74 66.627 68.627 72 62 72C55.373 72 50 66.627 50 60Z"/>
+  <path id="regiao-uva-6" class="colorir-alvo" data-parte="1" aria-label="uva 6" fill="#ffffff" d="M36 38C36 31.373 41.373 26 48 26C54.627 26 60 31.373 60 38C60 44.627 54.627 50 48 50C41.373 50 36 44.627 36 38Z"/>
+</svg>

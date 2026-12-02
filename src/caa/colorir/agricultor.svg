@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-copa-do-chapeu" class="colorir-alvo" data-parte="1" aria-label="copa do chapéu" fill="#ffffff" d="M27.638 42.528 31 31Q32.108 26.013 35.059 24.403Q37.433 23.108 41 24L49 28L58 24Q62.211 22.596 64.89 24.039Q67.936 25.679 69 31L72.28 42.246Q50.41 49.61 27.638 42.528Z"/>
+  <path id="regiao-fita" class="colorir-alvo" data-parte="1" aria-label="fita" fill="#ffffff" d="M26 42Q50 50 73 42L75.784 54.066Q49.966 61.944 24.147 54.045Z"/>
+  <path id="regiao-aba" class="colorir-alvo" data-parte="1" aria-label="aba" fill="#ffffff" d="M24 54Q50 62 76 54C84 49 92 50 92 57Q90 72 50 73Q13 73 8 59Q7.066 54.795 8.751 52.773Q10.672 50.467 16 51Z"/>
+</svg>

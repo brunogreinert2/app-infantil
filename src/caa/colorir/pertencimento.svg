@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-coracao" class="colorir-alvo" data-parte="1" aria-label="coração" fill="#ffffff" d="M50 89C33 78 9 59 9 36C9 16 32 7 45 23L50 29L55 23C68 7 91 16 91 36C91 59 67 78 50 89ZM50 61Q47 54 38 54Q26 54 25 63V69H75V63Q73 54 63 54Q54 54 50 61ZM32 44C32 47.866 35.134 51 39 51C42.866 51 46 47.866 46 44C46 40.134 42.866 37 39 37C35.134 37 32 40.134 32 44ZM54 44C54 47.866 57.134 51 61 51C64.866 51 68 47.866 68 44C68 40.134 64.866 37 61 37C57.134 37 54 40.134 54 44Z"/>
+  <path id="regiao-corpo-a-esquerda" class="colorir-alvo" data-parte="1" aria-label="corpo à esquerda" fill="#ffffff" d="M25 63Q26 54 38 54Q47 54 50 61V69H25Z"/>
+  <path id="regiao-corpo-a-direita" class="colorir-alvo" data-parte="1" aria-label="corpo à direita" fill="#ffffff" d="M50 61Q54 54 63 54Q73 54 75 63V69H50Z"/>
+  <path id="regiao-rosto-a-esquerda" class="colorir-alvo" data-parte="1" aria-label="rosto à esquerda" fill="#ffffff" d="M32 44C32 40.134 35.134 37 39 37C42.866 37 46 40.134 46 44C46 47.866 42.866 51 39 51C35.134 51 32 47.866 32 44Z"/>
+  <path id="regiao-rosto-a-direita" class="colorir-alvo" data-parte="1" aria-label="rosto à direita" fill="#ffffff" d="M54 44C54 40.134 57.134 37 61 37C64.866 37 68 40.134 68 44C68 47.866 64.866 51 61 51C57.134 51 54 47.866 54 44Z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-chamine" class="colorir-alvo" data-parte="1" aria-label="chaminé" fill="#ffffff" d="M54 14H70V34H54Z"/>
+  <path id="regiao-telha-esquerda" class="colorir-alvo" data-parte="1" aria-label="telha esquerda" fill="#ffffff" d="M25 34H38L25 72Q20.525 76.475 16.297 76.253Q12.022 76.028 8 71Z"/>
+  <path id="regiao-telha-central-esquerda" class="colorir-alvo" data-parte="1" aria-label="telha central esquerda" fill="#ffffff" d="M38 34H50V72Q38 82 25 72Z"/>
+  <path id="regiao-telha-central-direita" class="colorir-alvo" data-parte="1" aria-label="telha central direita" fill="#ffffff" d="M50 34H62L75 72Q62 82 50 72Z"/>
+  <path id="regiao-telha-direita" class="colorir-alvo" data-parte="1" aria-label="telha direita" fill="#ffffff" d="M62 34H75L92 71Q84 81 75 72L62 34Z"/>
+</svg>

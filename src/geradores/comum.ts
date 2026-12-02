@@ -11,6 +11,7 @@
 export const TINTA = '#000000';
 export const FOLHA = { largura: 800, altura: 1131, esquerda: 48, direita: 752 };
 
+import { PICTOGRAMAS } from '../caa/pictogramas';
 import { linha, quadro, type Identidade } from '../conteudo/alfabetoArte';
 import legendas from '../conteudo/glifos-legendas.json';
 import outras from './letras.json';
@@ -86,6 +87,11 @@ export function casaD(d: string, cor = 'none'): string {
 
 /** As casas estão ligadas? (O tabuleiro troca as casas escuras por casas pintáveis.) */
 export const pintando = (): boolean => casasLigadas;
+
+/** A conversão para pintura escolhe a segunda arte depois de montar a folha. */
+export function marcarPictograma(chave: string, desenho: string): string {
+  return casasLigadas ? `<!--picto:${chave}-->${desenho}<!--/picto-->` : desenho;
+}
 
 // ---------------------------------------------------------------------------
 // FOLHA AMPLIADA (pedido do Bruno, 2026-11-20): um liga/desliga a mais, para
@@ -298,16 +304,23 @@ export function folha(
   titulo: string,
   categoria: string,
   corpo: string,
-  op: { nome?: boolean; identidade?: Identidade } = {},
+  op: { nome?: boolean; identidade?: Identidade; icone?: string } = {},
 ): string {
   const id = op.identidade ?? IDENTIDADE_NEUTRA;
   const t = textoSeguro(titulo) || categoria;
   const nome = op.nome ?? true;
+  // o desenho do tema (o mesmo da prancha e dos jogos), no canto do título,
+  // em traço preto: no papel não se gasta tinta com o fundo da pasta
+  const desenho = op.icone ? PICTOGRAMAS[op.icone] : undefined;
+  const icone = desenho
+    ? `<g transform="translate(688 64)"><rect width="64" height="64" rx="10" fill="none" stroke="${TINTA}" stroke-width="3"/>` +
+      `<g transform="translate(7 7) scale(0.5)" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="7">${marcarPictograma(op.icone!, desenho)}</g></g>`
+    : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1131" data-folha-a4="true" role="img" aria-label="${esc(t)}" stroke-linecap="round" stroke-linejoin="round">
 <title>${esc(t)}</title><desc>${esc(id.descricao.replace('{categoria}', categoria))}</desc>
 ${quadro('regiao-fundo', 0, 0, 800, 1131, 0)}
 ${id.marca ? texto(id.marca, 48, 43, 17) : ''}${escrever(categoria, 752, 43, 15, 'end')}
-${linha(48, 58, 752, 58)}${escrever(t, 48, 108, 38, 'start', 704)}
+${linha(48, 58, 752, 58)}${escrever(t, 48, 108, 38, 'start', icone ? 624 : 704)}${icone}
 ${nome ? texto('Nome:', 48, 147, 18) + linha(112, 148, 515, 148) + texto('Data:', 540, 147, 18) + linha(594, 148, 752, 148) : ''}
 ${corpo}
 ${id.rodapeEsquerda ? texto(id.rodapeEsquerda, 48, 1096, 16) : ''}${id.rodapeDireita ? texto(id.rodapeDireita, 752, 1096, 16, 'end') : ''}

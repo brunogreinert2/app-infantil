@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-roda-traseira" class="colorir-alvo" data-parte="1" aria-label="roda traseira" fill="#ffffff" d="M8 68C8 60.82 13.82 55 21 55C28.18 55 34 60.82 34 68C34 75.18 28.18 81 21 81C13.82 81 8 75.18 8 68Z"/>
+  <path id="regiao-roda-dianteira" class="colorir-alvo" data-parte="1" aria-label="roda dianteira" fill="#ffffff" d="M66 68C66 60.82 71.82 55 79 55C86.18 55 92 60.82 92 68C92 75.18 86.18 81 79 81C71.82 81 66 75.18 66 68Z"/>
+  <path id="regiao-banco" class="colorir-alvo" data-parte="1" aria-label="banco" fill="#ffffff" d="M16 38H37Q39.739 38 40.602 39.875Q37.591 43.493 35 49H16Q12 49 12 45V42Q12 38 16 38Z"/>
+  <path id="regiao-tanque" class="colorir-alvo" data-parte="1" aria-label="tanque" fill="#ffffff" d="M35 49Q43 32 55 33Q65 33 69 43L59 53H37Z"/>
+  <path id="regiao-motor" class="colorir-alvo" data-parte="1" aria-label="motor" fill="#ffffff" d="M35 53H61L55 66H42Z"/>
+  <path id="regiao-farol" class="colorir-alvo" data-parte="1" aria-label="farol" fill="#ffffff" d="M66 32Q75 25 83 29V44Q74 45 67 39L66 32Z"/>
+  <path d="M22 68 L37 54 M29 73 H56 Q61 73 65 66 M79 68 L64 30 L59 22 H50" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

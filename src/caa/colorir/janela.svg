@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-moldura" class="colorir-alvo" data-parte="1" aria-label="moldura" fill="#ffffff" d="M13 12H87Q89 12 89 14V80H11V14Q11 12 13 12ZM22 22Q21 22 21 23V42Q21 43 22 43H44Q45 43 45 42V23Q45 22 44 22ZM56 22Q55 22 55 23V42Q55 43 56 43H78Q79 43 79 42V23Q79 22 78 22ZM22 54Q21 54 21 55V74Q21 75 22 75H44Q45 75 45 74V55Q45 54 44 54ZM56 54Q55 54 55 55V74Q55 75 56 75H78Q79 75 79 74V55Q79 54 78 54Z"/>
+  <path id="regiao-vidro-superior-esquerdo" class="colorir-alvo" data-parte="1" aria-label="vidro superior esquerdo" fill="#ffffff" d="M22 22H44Q45 22 45 23V42Q45 43 44 43H22Q21 43 21 42V23Q21 22 22 22Z"/>
+  <path id="regiao-vidro-superior-direito" class="colorir-alvo" data-parte="1" aria-label="vidro superior direito" fill="#ffffff" d="M56 22H78Q79 22 79 23V42Q79 43 78 43H56Q55 43 55 42V23Q55 22 56 22Z"/>
+  <path id="regiao-vidro-inferior-esquerdo" class="colorir-alvo" data-parte="1" aria-label="vidro inferior esquerdo" fill="#ffffff" d="M22 54H44Q45 54 45 55V74Q45 75 44 75H22Q21 75 21 74V55Q21 54 22 54Z"/>
+  <path id="regiao-vidro-inferior-direito" class="colorir-alvo" data-parte="1" aria-label="vidro inferior direito" fill="#ffffff" d="M56 54H78Q79 54 79 55V74Q79 75 78 75H56Q55 75 55 74V55Q55 54 56 54Z"/>
+  <path id="regiao-peitoril" class="colorir-alvo" data-parte="1" aria-label="peitoril" fill="#ffffff" d="M9 80H91Q94 80 94 83V89Q94 92 91 92H9Q6 92 6 89V83Q6 80 9 80Z"/>
+</svg>

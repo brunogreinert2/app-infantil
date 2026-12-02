@@ -25,6 +25,8 @@ import { armazenamento } from '../armazenamento/armazenamento';
 import { livros } from '../conteudo/catalogo';
 import { EMOJIS_CAPA } from '../conteudo/capas';
 import { PASTAS, contarLivros, secoesDaPasta, type Pasta } from '../conteudo/pastas';
+import { iconePicto } from '../caa/iconePicto';
+import { JOGOS_DA_CRIANCA, type JogoDaCrianca } from '../geradores/jogosDaCrianca';
 import { perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
 import { listarTextos } from '../armazenamento/textos';
 import { combina, nomeParaMostrar, type TextoProprio } from '../conteudo/textosProprios';
@@ -60,14 +62,12 @@ const PASTA_ANOTACOES = 'pasta-anotacoes';
 const PASTA_JOGOS = 'pasta-jogos';
 /** onde a criança está quando escolhe o tema de um jogo */
 export const localDoJogo = (tipo: string) => `jogos:${tipo}`;
-const JOGOS_NO_MENU: Array<{ tipo: 'caca' | 'cruzadinha' | 'sudoku' | 'labirinto' | 'contas' | 'memoria'; rotulo: string; emoji: string }> = [
-  { tipo: 'caca', rotulo: 'Caça-palavras', emoji: '🔎' },
-  { tipo: 'cruzadinha', rotulo: 'Cruzadinha', emoji: '✏️' },
-  { tipo: 'sudoku', rotulo: 'Sudoku', emoji: '🔢' },
-  { tipo: 'labirinto', rotulo: 'Labirinto', emoji: '🌀' },
-  { tipo: 'contas', rotulo: 'Contas', emoji: '🧮' },
-  { tipo: 'memoria', rotulo: 'Memória', emoji: '🃏' },
-];
+// o mesmo nome e o mesmo desenho da tela Jogos (jogosDaCrianca.ts)
+const JOGOS_NO_MENU = (Object.keys(JOGOS_DA_CRIANCA) as JogoDaCrianca[]).map((tipo) => ({
+  tipo,
+  rotulo: JOGOS_DA_CRIANCA[tipo].nome,
+  icone: JOGOS_DA_CRIANCA[tipo].icone,
+}));
 /** onde a criança está quando lê/edita um texto próprio */
 export const localDoTexto = (id: string) => `texto:${id}`;
 
@@ -290,7 +290,7 @@ function ir(acao: () => void): void {
 
 function item(
   rotulo: string,
-  emoji: string,
+  emoji: string | HTMLElement,
   id: string,
   nivel: number,
   aoTocar: () => void,
@@ -302,7 +302,7 @@ function item(
   botao.setAttribute('role', 'treeitem');
   botao.setAttribute('aria-level', String(nivel));
   if (id === local) botao.setAttribute('aria-current', 'page');
-  const marca = el('span', 'emoji-painel', emoji);
+  const marca = typeof emoji === 'string' ? el('span', 'emoji-painel', emoji) : emoji;
   marca.setAttribute('aria-hidden', 'true');
   botao.append(marca, el('span', 'rotulo-painel', rotulo));
   botao.addEventListener('click', aoTocar);
@@ -372,7 +372,7 @@ function ramoDosJogos(abrirJogo: (tipo: 'caca' | 'cruzadinha' | 'sudoku' | 'labi
     const ul = el('ul');
     ul.setAttribute('role', 'group');
     for (const j of JOGOS_NO_MENU) {
-      ul.appendChild(item(j.rotulo, j.emoji, localDoJogo(j.tipo), 2, () => ir(() => abrirJogo(j.tipo))).li);
+      ul.appendChild(item(j.rotulo, iconePicto(j.icone, 'acao', 'emoji-painel'), localDoJogo(j.tipo), 2, () => ir(() => abrirJogo(j.tipo))).li);
     }
     li.appendChild(ul);
   }

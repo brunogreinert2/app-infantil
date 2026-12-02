@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-circulo" class="colorir-alvo" data-parte="1" aria-label="círculo" fill="#ffffff" d="M12 28C12 19.163 19.163 12 28 12C36.837 12 44 19.163 44 28C44 36.837 36.837 44 28 44C19.163 44 12 36.837 12 28Z"/>
+  <path id="regiao-triangulo" class="colorir-alvo" data-parte="1" aria-label="triângulo" fill="#ffffff" d="M72 11 89 43H55Z"/>
+  <path id="regiao-quadrado" class="colorir-alvo" data-parte="1" aria-label="quadrado" fill="#ffffff" d="M13 58H44V88H13Z"/>
+  <path id="regiao-estrela" class="colorir-alvo" data-parte="1" aria-label="estrela" fill="#ffffff" d="M72 54 78 66 91 68 81 77 83 90 72 84 60 90 62 77 52 68 66 66Z"/>
+</svg>

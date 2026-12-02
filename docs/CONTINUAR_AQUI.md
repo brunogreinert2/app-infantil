@@ -34,6 +34,26 @@ faz, a pedagogia, a acessibilidade visual, o motor e o que mudou desde a SAFIL
 — escrito para qualquer leitor (pessoa ou IA). Atualizar quando o app mudar
 de forma.
 
+## 🎨 UMA IDENTIDADE SÓ: os temas e os desenhos da prancha (2026-12-02, branch `claude/project-thread-1f13wb`)
+
+Pedido do Bruno: «quem vê o SINTO na prancha vê o Sentimentos nos jogos».
+- **`src/conteudo/assuntos.ts` é a lista única dos TEMAS** (14): Bichos, Frutas,
+  O corpo, A casa, A escola, Transporte, Natureza, Cores, Profissões, Comida,
+  Brinquedos, Sentimentos (SINTO), Lugares e **Inclusão** (exclusão, segregação,
+  integração, inclusão, igualdade, diversidade, equidade, acessibilidade,
+  pertencimento; dicas da ONU e da analogia dos sapatos). Dela saem as
+  cruzadinhas/caça-palavras (`cruzadinhasProntas.ts`) e as pranchas-filhas do
+  Essencial (`padrao.ts`). Mesmas palavras, mesmos desenhos. Só acrescentar no fim.
+- Prancha: pasta **TEMAS** no fim da Início abre a prancha Temas (uma pasta por
+  tema). Essencial já guardado no aparelho recebe as novidades UMA vez
+  (`acrescentarNovidades`, campo `padrao` do conjunto), sem mexer no que existe.
+- Nos jogos, menu e folhas, sai o emoji e entra o pictograma: tema = pasta da
+  prancha (azul-marinho, traço branco, `iconePicto`); jogo = casa verde
+  (`ICONES_DOS_JOGOS`, fora do editor). Folha de caça-palavras/cruzadinha de um
+  tema leva o desenho no canto do título (preto, sem gastar tinta).
+- ~80 pictogramas novos no traço da prancha (`pictogramas.ts`). Uma palavra, um
+  desenho: SOL = CALOR, MAÇÃ = FRUTA, CAMA = QUARTO, MÉDICO = o mesmo nos dois.
+
 ## BRAILLE COMO MOLDE (2026-12-02, branch `claude/project-thread-5l90n9`, PR aberto)
 
 Para a apresentação de «Intervenção» (brincadeira inclusiva, baixa visão):

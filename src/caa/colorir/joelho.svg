@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-coxa" class="colorir-alvo" data-parte="1" aria-label="coxa" fill="#ffffff" d="M25 11H51L49 40Q48.535 42.325 49.8 44.65C47.626 41.836 44.047 40 40 40C33.373 40 28 44.925 28 51C28 53.588 28.975 55.967 30.606 57.846Q22.771 50.989 24 43ZM44 66Q38.38 63.446 34.326 60.695C36.016 61.528 37.948 62 40 62C46.627 62 52 57.075 52 51C52 49.221 51.54 47.541 50.722 46.055Q52.238 48.027 55 50Z"/>
+  <path id="regiao-perna" class="colorir-alvo" data-parte="1" aria-label="perna" fill="#ffffff" d="M44 66 55 50 89 70 75 90Z"/>
+  <path id="regiao-joelho" class="colorir-alvo" data-parte="1" aria-label="joelho" fill="#ffffff" d="M28 51C28 44.925 33.373 40 40 40C46.627 40 52 44.925 52 51C52 57.075 46.627 62 40 62C33.373 62 28 57.075 28 51Z"/>
+</svg>

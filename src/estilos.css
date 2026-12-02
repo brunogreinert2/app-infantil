@@ -1618,6 +1618,11 @@ button {
   filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 3px #ffffff);
 }
 
+.camada-linhas [data-pictograma-colorir] .parte-escolhida {
+  stroke-width: 3.5;
+  stroke-dasharray: 5 3;
+}
+
 /* ---------- lupa, setas do zoom e escolha de impressão ---------- */
 .botao-lupa {
   padding: 0 12px;
@@ -2653,6 +2658,20 @@ button.casa-caa.vazia { cursor: pointer; }
   box-shadow: var(--sombra); font: inherit; font-weight: 700; cursor: pointer;
 }
 .jogos-tema-emoji { font-size: 2.4em; line-height: 1; }
+/* O PICTOGRAMA DA PRANCHA COMO ÍCONE (2026-12-02): o tema nos jogos tem a
+   cara da pasta que o abre na prancha (fundo azul-marinho, traço branco,
+   ≈14:1); o jogo, a de uma casa de ação (verde claro, traço #111). As cores
+   são fixas, como na prancha: não seguem o tema do app. */
+.icone-picto {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 2.6em; height: 2.6em; padding: 0.28em; box-sizing: border-box;
+  background: var(--cor-icone, #ffffff); color: var(--tinta-icone, #111111);
+  border: 2px solid #2b2b2b; border-radius: 0.45em;
+}
+.icone-picto.pasta { background: #1d2b4f; color: #ffffff; border-color: #1d2b4f; }
+.icone-picto svg { width: 100%; height: 100%; display: block; }
+.jogos-tema-icone { width: 3.2em; height: 3.2em; }
+.item-painel .icone-picto { width: 1.9em; height: 1.9em; padding: 0.18em; border-radius: 0.35em; }
 .jogos-tema-nome { font-size: 1.05em; text-align: center; }
 .jogos-tema-feito {
   position: absolute; top: 6px; right: 8px; font-size: 1.1em;

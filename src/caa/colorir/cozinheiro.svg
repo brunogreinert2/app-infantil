@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="rosto" fill="#ffffff" d="M32 48H69Q69.586 48 70 47.828V57C79 54 78 68 70 68C68 80 62 88 51 89C43 89 35 82 32 68C24 69 23 53 32 57V48Z"/>
+  <path id="regiao-chapeu" class="colorir-alvo" data-parte="1" aria-label="chapéu" fill="#ffffff" d="M30 36C14 35 15 17 28 15Q33 14 37 17C41 6 57 5 63 16C81 8 91 31 71 36H70.828Q70.414 35 69 35H32Q30.586 35 30.172 36Z"/>
+  <path id="regiao-faixa" class="colorir-alvo" data-parte="1" aria-label="faixa" fill="#ffffff" d="M32 35H69Q71 35 71 37V46Q71 48 69 48H32Q30 48 30 46V37Q30 35 32 35Z"/>
+  <path d="M38.8 59.0 A3.2 3.2 0 1 1 45.2 59.0 A3.2 3.2 0 1 1 38.8 59.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M55.8 59.0 A3.2 3.2 0 1 1 62.2 59.0 A3.2 3.2 0 1 1 55.8 59.0Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M43 74 Q50 79 58 74" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>
