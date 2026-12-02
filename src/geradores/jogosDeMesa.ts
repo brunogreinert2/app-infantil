@@ -9,7 +9,8 @@
 // bingo é de papel (as fichas de chamar vão para um saquinho).
 
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
-import { TINTA, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando } from './comum';
+import { TINTA, ampliada, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando } from './comum';
+import { braille, desenharBraille, textoDaPeca } from './braille';
 
 export interface Peca {
   /** em maiúsculas, como nas placas e na prancha */
@@ -45,11 +46,24 @@ export function lerPecas(texto: string): Peca[] {
 export type Face = 'ambos' | 'figura' | 'palavra';
 
 /** O conteúdo de uma peça, centrado na caixa (sem a borda). */
-export function face(p: Peca, x: number, y: number, w: number, h: number, mostrar: Face = 'ambos'): string {
+export function face(p: Peca, x: number, y: number, w: number, hInteira: number, mostrar: Face = 'ambos'): string {
   const temFigura = Boolean(p.figura && PICTOGRAMAS[p.figura]) && mostrar !== 'palavra';
   const temPalavra = mostrar !== 'figura' || !temFigura;
-  const folga = Math.min(w, h) * 0.08;
+  const folga = Math.min(w, hInteira) * 0.08;
   let s = '';
+  // BRAILLE (2026-12-02): a palavra também em braille, numa faixa no pé da
+  // peça — no tamanho de verdade quando cabe (molde para colar ou furar)
+  let h = hInteira;
+  if (braille() && temPalavra && p.texto.trim()) {
+    const faixa = Math.min(hInteira * 0.24, mm(9.5));
+    h = hInteira - faixa;
+    const b = desenharBraille(textoDaPeca(p.texto), 0, 0, { max: w - folga * 2, maxAltura: faixa * 0.8 });
+    s += desenharBraille(textoDaPeca(p.texto), x + w / 2, y + h + (faixa - b.altura) / 2 - folga * 0.3, {
+      ancora: 'middle',
+      max: w - folga * 2,
+      maxAltura: faixa * 0.8,
+    }).svg;
+  }
   const alturaPalavra = temPalavra ? (temFigura ? h * 0.24 : h) : 0;
   if (temFigura) {
     const lado = Math.min(w - folga * 2, h - alturaPalavra - folga * 1.5);
@@ -102,42 +116,66 @@ export interface OpcoesMemoria {
   /**
    * 'igual': as duas cartas do par são iguais (figura e palavra).
    * 'leitura': uma carta tem a figura, a outra só a palavra — achar o par é ler.
+   * 'braille': uma carta tem a figura e a palavra, a outra só o braille, grande
+   * (2026-12-02: brincadeira inclusiva — quem enxerga aprende o braille jogando).
    */
-  par?: 'igual' | 'leitura';
+  par?: 'igual' | 'leitura' | 'braille';
   /** junta uma folha de verso (para imprimir atrás e a carta não ficar transparente) */
   verso?: boolean;
 }
 
-/** 12 cartas por folha (6 pares), de 55 mm. No máximo 24 pares. */
+/** A carta que é só braille: o maior que couber, até 2,5× o tamanho real. */
+export function faceBraille(p: Peca, x: number, y: number, w: number, h: number): string {
+  const folga = Math.min(w, h) * 0.12;
+  const texto = textoDaPeca(p.texto);
+  const medida = desenharBraille(texto, 0, 0, { escala: 2.5, max: w - folga * 2, maxAltura: h * 0.4 });
+  return desenharBraille(texto, x + w / 2, y + (h - medida.altura) / 2, { escala: 2.5, ancora: 'middle', max: w - folga * 2, maxAltura: h * 0.4 }).svg;
+}
+
+/**
+ * A grade das cartas de recortar: 3 × 4 de 55 mm; na folha ampliada
+ * (2026-12-02, baixa visão), 2 × 3 de 78 mm — figura e letra bem maiores.
+ */
+export function gradeDeCartas(): { lado: number; colunas: number; porFolha: number; x0: number; y0: number } {
+  const grande = ampliada();
+  const lado = grande ? mm(78) : 232;
+  const colunas = grande ? 2 : 3;
+  return { lado, colunas, porFolha: grande ? 6 : 12, x0: (800 - lado * colunas) / 2, y0: 112 };
+}
+
+/** 12 cartas por folha (6 pares), de 55 mm (6 de 78 mm na ampliada). No máximo 24 pares. */
 export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
   const leitura = op.par === 'leitura';
-  const cartas: Array<{ p: Peca; mostrar: Face }> = [];
+  const comBraille = op.par === 'braille';
+  const cartas: Array<{ p: Peca; mostrar: Face | 'braille' }> = [];
   for (const p of pecas.slice(0, 24)) {
     const comFigura = Boolean(p.figura);
     cartas.push({ p, mostrar: leitura && comFigura ? 'figura' : 'ambos' });
-    cartas.push({ p, mostrar: leitura ? 'palavra' : 'ambos' });
+    cartas.push({ p, mostrar: comBraille ? 'braille' : leitura ? 'palavra' : 'ambos' });
   }
-  const lado = 232;
-  const x0 = (800 - lado * 3) / 2;
-  const y0 = 112;
-  const paginas = paginar(cartas, 12);
+  const { lado, colunas, porFolha, x0, y0 } = gradeDeCartas();
+  const paginas = paginar(cartas, porFolha);
+  const como = comBraille
+    ? 'Recorte no tracejado. O par é a figura com a sua palavra em braille.'
+    : leitura
+      ? 'Recorte no tracejado. O par é a figura com a sua palavra.'
+      : 'Recorte no tracejado. O par são duas cartas iguais.';
   const folhas = paginas.map((pagina, i): Folha => {
-    let corpo = cabecalho(
-      'Jogo da memória',
-      leitura ? 'Recorte no tracejado. O par é a figura com a sua palavra.' : 'Recorte no tracejado. O par são duas cartas iguais.',
-    );
+    let corpo = cabecalho('Jogo da memória', como);
     pagina.forEach((c, k) => {
-      corpo += face(c.p, x0 + (k % 3) * lado, y0 + Math.floor(k / 3) * lado, lado, lado, c.mostrar);
+      const x = x0 + (k % colunas) * lado;
+      const y = y0 + Math.floor(k / colunas) * lado;
+      corpo += c.mostrar === 'braille' ? faceBraille(c.p, x, y, lado, lado) : face(c.p, x, y, lado, lado, c.mostrar);
     });
-    corpo += recorte(x0, y0, lado, lado, 3, Math.ceil(pagina.length / 3));
+    corpo += recorte(x0, y0, lado, lado, colunas, Math.ceil(pagina.length / colunas));
     return { titulo: `Memória ${i + 1} de ${paginas.length}`, svg: folhaNua('Jogo da memória', corpo) };
   });
   if (op.verso && folhas.length) {
     // um desenho só, igual em todas as cartas, alinhado com a frente
     let corpo = cabecalho('Verso das cartas', 'Imprima esta folha atrás de cada folha de cartas.');
-    for (let k = 0; k < 12; k++) {
-      const x = x0 + (k % 3) * lado;
-      const y = y0 + Math.floor(k / 3) * lado;
+    for (let k = 0; k < porFolha; k++) {
+      const x = x0 + (k % colunas) * lado;
+      const y = y0 + Math.floor(k / colunas) * lado;
       let d = '';
       for (let t = 30; t < lado * 2 - 30; t += 22) {
         const a = Math.max(18, t - lado + 18);
@@ -145,10 +183,49 @@ export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
         if (b > a) d += `M${n(x + a)} ${n(y + t - a)}L${n(x + b)} ${n(y + t - b)}`;
       }
       corpo += `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="3" stroke-linecap="round"/>`;
-      corpo += `<rect x="${n(x + 14)}" y="${n(y + 14)}" width="${lado - 28}" height="${lado - 28}" rx="16" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
+      corpo += `<rect x="${n(x + 14)}" y="${n(y + 14)}" width="${n(lado - 28)}" height="${n(lado - 28)}" rx="16" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
     }
     folhas.push({ titulo: 'Memória — verso', svg: folhaNua('Verso das cartas', corpo) });
   }
+  return folhas;
+}
+
+// ---------------------------------------------------------------------------
+// Cartões para montar frases (2026-12-02): uma carta por palavra, com o
+// desenho da prancha quando há, e a tira onde a frase se monta, da esquerda
+// para a direita (EU · QUERO · ÁGUA). O mesmo tamanho das cartas da memória.
+// ---------------------------------------------------------------------------
+
+export function svgCartoesDeFraseA4(pecas: Peca[]): Folha[] {
+  const { lado, colunas, porFolha, x0, y0 } = gradeDeCartas();
+  const paginas = paginar(pecas.slice(0, 60), porFolha);
+  const folhas = paginas.map((pagina, i): Folha => {
+    let corpo = cabecalho('Cartões para montar frases', 'Recorte no tracejado. Ponha as cartas na tira, uma ao lado da outra, e leia a frase.');
+    pagina.forEach((p, k) => {
+      corpo += face(p, x0 + (k % colunas) * lado, y0 + Math.floor(k / colunas) * lado, lado, lado, 'ambos');
+    });
+    corpo += recorte(x0, y0, lado, lado, colunas, Math.ceil(pagina.length / colunas));
+    return { titulo: `Cartões de frase ${i + 1} de ${paginas.length}`, svg: folhaNua('Cartões para montar frases', corpo) };
+  });
+  if (!folhas.length) return folhas;
+  // a tira: casas um pouco maiores que a carta, com a seta da leitura embaixo
+  const casa = lado + mm(3);
+  const porTira = Math.max(2, Math.floor(704 / casa));
+  const largura = casa * porTira;
+  const xt = (800 - largura) / 2;
+  const alturaTira = casa + 90;
+  const tiras = Math.max(1, Math.floor((1060 - 112) / alturaTira));
+  let corpo = cabecalho('Tira da frase', 'Recorte a tira (ou cole na mesa). As cartas entram da esquerda para a direita.');
+  for (let t = 0; t < tiras; t++) {
+    const y = 112 + t * alturaTira;
+    for (let c = 0; c < porTira; c++) {
+      corpo += `<rect x="${n(xt + c * casa + 6)}" y="${n(y)}" width="${n(casa - 12)}" height="${n(casa)}" rx="14" fill="none" stroke="${TINTA}" stroke-width="4"/>`;
+    }
+    const ys = y + casa + 30;
+    corpo += `<path d="M${n(xt + 20)} ${n(ys)}H${n(xt + largura - 30)}M${n(xt + largura - 52)} ${n(ys - 16)}L${n(xt + largura - 28)} ${n(ys)}L${n(xt + largura - 52)} ${n(ys + 16)}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    corpo += `<path d="M${n(xt - 10)} ${n(y - 10)}H${n(xt + largura + 10)}V${n(ys + 24)}H${n(xt - 10)}Z" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
+  }
+  folhas.push({ titulo: 'Tira da frase', svg: folhaNua('Tira da frase', corpo) });
   return folhas;
 }
 

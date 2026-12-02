@@ -21,6 +21,7 @@ import {
   type CartaDaMemoria,
   svgBingoA4,
   svgDominoA4,
+  svgCartoesDeFraseA4,
   svgMemoriaA4,
   svgPecasDamasA4,
   svgPecasXadrezA4,
@@ -32,6 +33,8 @@ import { gerarContas, lerContas, svgContasA4, svgTabuaA4, svgTabuadaA4, type Con
 import { folhasDeRecortar, type ModeloRecortar } from './recortar';
 import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTesouraA4, svgTracarA4 } from './cartoes';
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
+import { comBraille } from './braille';
+import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
 import type { Contexto } from '../conteudo/lerOMundo';
 import { folhasDaRotina, lerPassos, type ModeloRotina } from './rotina';
@@ -57,16 +60,21 @@ export { FOLHAS_LIGADAS } from './ligado';
 export type ModeloPauta = keyof typeof PAUTAS | 'caligrafia';
 export type ModeloGrade = 'q5' | 'q10' | 'q20' | 'milimetrado' | 'pontilhado';
 
-export type JogoDeMesa = 'memoria' | 'memoria-leitura' | 'domino' | 'bingo' | 'damas' | 'xadrez';
+export type JogoDeMesa = 'memoria' | 'memoria-leitura' | 'memoria-braille' | 'frases' | 'domino' | 'bingo' | 'damas' | 'xadrez';
 
 export const NOMES_DOS_JOGOS: Record<JogoDeMesa, string> = {
   memoria: 'Memória: pares iguais',
   'memoria-leitura': 'Memória de leitura: figura com palavra',
+  'memoria-braille': 'Memória braille: figura com a palavra em braille',
+  frases: 'Cartões para montar frases (com a tira da frase)',
   domino: 'Dominó',
   bingo: 'Bingo',
   damas: 'Damas: tabuleiro e peças',
   xadrez: 'Xadrez: tabuleiro e peças',
 };
+
+/** As palavras de partida dos cartões de frase: quem, o que quer, o quê (todas têm desenho). */
+export const PALAVRAS_DE_FRASE = 'EU\nVOCÊ\nQUERO\nGOSTO\nIR\nCOMER\nÁGUA\nSUCO\nPÃO\nFRUTA\nESCOLA\nCASA\nRECREIO\nFELIZ\nSIM\nNÃO\nMAIS\nACABOU';
 
 export type ModeloMatematica = 'ler' | 'marcar' | 'montar' | 'reta';
 
@@ -82,6 +90,12 @@ export type ModeloLogica = 'labirinto' | 'sudoku4' | 'sudoku6' | 'sudokuFiguras'
 export type ModeloContas = 'armadas' | 'tabuada' | 'tabua';
 export type ModeloMotora = 'tesoura' | 'tracar';
 export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas';
+export type ModeloBraille = 'alfabeto' | 'molde';
+
+export const NOMES_DO_BRAILLE: Record<ModeloBraille, string> = {
+  alfabeto: 'Alfabeto braille (letras, acentos, números e sinais)',
+  molde: 'Molde de palavras em braille (ampliado e tamanho real)',
+};
 
 export const NOMES_DAS_SILABAS: Record<ModeloSilabas, string> = {
   familias: 'Famílias silábicas (BA BE BI BO BU)',
@@ -157,6 +171,7 @@ export type PedidoDoTipo =
   | { tipo: 'recortar'; modelo: ModeloRecortar; ordens: 3 | 4 | 6 }
   | { tipo: 'motora'; modelo: ModeloMotora }
   | { tipo: 'cartoes'; modelo: ModeloCartoes; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
+  | { tipo: 'braille'; modelo: ModeloBraille; palavras: string }
   | { tipo: 'rotina'; modelo: ModeloRotina; titulo: string; passos: string; maiusculas: boolean; hora: boolean }
   | { tipo: 'sequencia'; livro: string; partes: Partial<Record<ParteDaSequencia, boolean>>; palavras: string }
   | {
@@ -197,7 +212,15 @@ export type PedidoDoTipo =
  * enxergar melhor, 2026-11-20). Opcional e fora do pedido de partida: o código
  * das folhas comuns não muda.
  */
-export type Pedido = PedidoDoTipo & { ampliada?: boolean };
+export type Pedido = PedidoDoTipo & {
+  ampliada?: boolean;
+  /**
+   * Braille como molde (2026-12-02): as palavras das peças (memória, dominó,
+   * bingo, cartões, crachás, rotina) também em braille. Opcional, como a
+   * ampliada: desligado, a folha e o código dela não mudam.
+   */
+  braille?: boolean;
+};
 
 export type TipoDeFolha = Pedido['tipo'];
 
@@ -238,6 +261,7 @@ export const TIPOS: TipoNaOficina[] = (<TipoNaOficina[]>[
   { tipo: 'calendario', nome: 'Calendário', secao: 'papeis' },
   { tipo: 'capa', nome: 'Capas: caderno, trabalho escolar (ABNT), lista de leituras', secao: 'papeis' },
   { tipo: 'cartoes', nome: 'Quadrinhos, crachás, marcadores, etiquetas', secao: 'papeis' },
+  { tipo: 'braille', nome: 'Braille: alfabeto e molde de palavras', secao: 'atividades', tambem: ['papeis'] },
   { tipo: 'sequencia', nome: 'Sequência didática de um livro da estante', secao: 'planejar' },
   { tipo: 'rotina', nome: 'Rotina visual: agenda do dia, passo a passo, primeiro → depois', secao: 'planejar' },
   // os cadernos prontos dos livros (2026-11-20)
@@ -346,6 +370,8 @@ export function pedidoInicial(tipo: TipoDeFolha, hoje: Date = new Date()): Pedid
       return { tipo, modelo: 'dourado', ordens: 4 };
     case 'motora':
       return { tipo, modelo: 'tesoura' };
+    case 'braille':
+      return { tipo, modelo: 'alfabeto', palavras: 'bola\ncasa\nágua\neu quero pão\nTheo\nDavi' };
     case 'cartoes':
       return { tipo, modelo: 'hq', quadros: 4, linhas: true, nomes: '', linha2: '' };
     case 'pauta':
@@ -477,9 +503,11 @@ const numeroOu = (v: number, padrao: number): number => (Number.isFinite(v) ? v 
 
 /** As folhas do pedido, com a letra escolhida (Atkinson, se nada for dito). */
 export function fazerFolhas(p: Pedido, letra?: Letra): Resultado {
-  if (!p.ampliada) return comLetra(letra, () => fazerNaLetraAtual(p));
-  const r = comAmpliada(true, () => comLetra(letra, () => fazerNaLetraAtual(p)));
-  return { ...r, folhas: r.folhas.map((f) => ({ ...f, svg: ampliarFolha(f.svg) })) };
+  return comBraille(p.braille, () => {
+    if (!p.ampliada) return comLetra(letra, () => fazerNaLetraAtual(p));
+    const r = comAmpliada(true, () => comLetra(letra, () => fazerNaLetraAtual(p)));
+    return { ...r, folhas: r.folhas.map((f) => ({ ...f, svg: ampliarFolha(f.svg) })) };
+  });
 }
 
 function fazerNaLetraAtual(p: Pedido): Resultado {
@@ -548,9 +576,15 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
         const folhas = svgBingoA4(pecas, { cartelas: pedidas, lado, semente: numeroOu(p.semente, 0) });
         return { titulo: 'Bingo', folhas, avisos };
       }
+      if (p.jogo === 'frases') {
+        if (!pecas.length) avisos.push('Escreva as palavras da frase, uma por linha: EU, QUERO, ÁGUA.');
+        if (pecas.length > 60) avisos.push('Saem as 60 primeiras palavras.');
+        return { titulo: 'Cartões para montar frases', folhas: svgCartoesDeFraseA4(pecas), avisos };
+      }
       if (pecas.length < 2) avisos.push('A memória precisa de pelo menos 2 palavras.');
       if (pecas.length > 24) avisos.push('A memória usa as 24 primeiras palavras.');
-      const folhas = pecas.length < 2 ? [] : svgMemoriaA4(pecas, { par: p.jogo === 'memoria-leitura' ? 'leitura' : 'igual', verso: p.verso });
+      const par = p.jogo === 'memoria-leitura' ? 'leitura' : p.jogo === 'memoria-braille' ? 'braille' : 'igual';
+      const folhas = pecas.length < 2 ? [] : svgMemoriaA4(pecas, { par, verso: p.verso });
       return { titulo: 'Jogo da memória', folhas, avisos };
     }
     case 'matematica': {
@@ -694,6 +728,15 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       avisos.push('Imprima em tamanho real (escala 100%): as peças têm medida de verdade.');
       if (p.modelo === 'tangram') avisos.push('As figuras para montar (silhuetas) ainda não estão no app.');
       return { titulo: NOMES_DO_RECORTAR[p.modelo] ?? 'Recortar', folhas: folhasDeRecortar(p.modelo, p.ordens), avisos };
+    }
+    case 'braille': {
+      if (p.modelo === 'molde') {
+        const palavras = lerFrases(p.palavras);
+        if (!palavras.length) avisos.push('Escreva as palavras, uma por linha.');
+        avisos.push('Para o braille sair no tamanho de verdade, imprima em tamanho real (escala 100%).');
+        return { titulo: 'Molde em braille', folhas: svgMoldeBrailleA4(palavras), avisos };
+      }
+      return { titulo: 'Alfabeto braille', folhas: svgAlfabetoBrailleA4(), avisos };
     }
     case 'motora':
       return p.modelo === 'tracar'

@@ -53,9 +53,9 @@ const barra = (titulo: string, aoVoltar: () => void): HTMLElement => barraTopo({
 
 // ----------------------------------------------------------------- imprimir --
 
-export function imprimirConjunto(conjunto: ConjuntoCaa, cores: boolean, recortar: boolean): void {
+export function imprimirConjunto(conjunto: ConjuntoCaa, cores: boolean, recortar: boolean, braille = false): void {
   const fator = fatorDoPapel(navigator.userAgent, navigator.maxTouchPoints ?? 0);
-  const { corpo, css } = htmlDoConjunto(conjunto, { cores, recortar, fator });
+  const { corpo, css } = htmlDoConjunto(conjunto, { cores, recortar, fator, braille });
   // cssCadernoA4 traz o @page e a cor fiel; o resto é da prancha
   imprimirDocumento(`Prancha - ${conjunto.nome}`, corpo, cssCadernoA4(fator) + css);
 }
@@ -64,9 +64,16 @@ function opcoesDeImpressao(conjunto: ConjuntoCaa): HTMLElement {
   const caixa = el('div', 'caa-imprimir');
   const cores = caixa.appendChild(caixaDeMarcar('Com as cores das categorias', conjunto.ajustes.cores));
   const recortar = caixa.appendChild(caixaDeMarcar('Casas tracejadas, para recortar (velcro, chaveiro)', false));
+  // braille como molde (2026-12-02): pontinho preto não se lê com o dedo, mas mostra como se faz
+  const braille = caixa.appendChild(caixaDeMarcar('⠃ A palavra também em braille (molde para colar ou furar)', false));
   const ir = el('button', 'botao-grande', '🖨️ Imprimir');
   ir.addEventListener('click', () =>
-    imprimirConjunto(conjunto, cores.querySelector('input')!.checked, recortar.querySelector('input')!.checked),
+    imprimirConjunto(
+      conjunto,
+      cores.querySelector('input')!.checked,
+      recortar.querySelector('input')!.checked,
+      braille.querySelector('input')!.checked,
+    ),
   );
   caixa.appendChild(ir);
   caixa.appendChild(

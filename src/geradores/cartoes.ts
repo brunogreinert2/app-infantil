@@ -3,6 +3,7 @@
 
 import { TINTA, escrever, folha, folhaNua, mm, n, negrito, textoSeguro } from './comum';
 import { cabecalho, face, paginar, type Folha } from './jogosDeMesa';
+import { braille, desenharBraille, textoDaPeca } from './braille';
 
 // ---------------------------------------------------------------------------
 // Tesoura: faixas com um tipo de corte cada, do mais fácil ao mais difícil
@@ -126,7 +127,11 @@ export function svgCrachasA4(nomes: string[], linha2 = ''): Folha[] {
       const x = x0 + (k % 2) * w;
       const y = y0 + Math.floor(k / 2) * h;
       corpo += moldura(x, y, w, h);
-      if (nome) corpo += negrito(escrever(nome, x + w / 2, y + h / 2 + (linha2 ? 4 : 18), 54, 'middle', w - 48), 22);
+      // com braille, o nome sobe um pouco e o braille vem logo embaixo dele
+      const comBraille = braille() && Boolean(nome);
+      const yNome = y + h / 2 + (linha2 ? 4 : 18) - (comBraille ? 22 : 0);
+      if (nome) corpo += negrito(escrever(nome, x + w / 2, yNome, 54, 'middle', w - 48), 22);
+      if (comBraille) corpo += desenharBraille(textoDaPeca(nome), x + w / 2, yNome + 18, { ancora: 'middle', max: w - 60 }).svg;
       else corpo += `<path d="M${n(x + 30)} ${n(y + h / 2 + 20)}H${n(x + w - 30)}" stroke="${TINTA}" stroke-width="1.6"/>`;
       if (linha2) corpo += escrever(linha2, x + w / 2, y + h - 34, 22, 'middle', w - 48);
     });

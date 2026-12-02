@@ -10,6 +10,7 @@
 import { CORES_CAA } from './cores';
 import { falaDaCasa, type ConjuntoCaa, type PranchaCaa } from './modelo';
 import { svgDoPictograma } from './pictogramas';
+import { ALTURA_EM_MM, svgBrailleSolto, textoDaPeca } from '../geradores/braille';
 
 export interface OpcoesImpressao {
   /** fundo de cada casa pela cor da categoria */
@@ -18,6 +19,8 @@ export interface OpcoesImpressao {
   recortar: boolean;
   /** encolhe as medidas (o iPhone imprime em papel menor que o CSS pede) */
   fator?: number;
+  /** a palavra também em braille, embaixo (molde para quem enxerga; 2026-12-02) */
+  braille?: boolean;
 }
 
 const esc = (s: string) =>
@@ -65,13 +68,16 @@ function folha(conjunto: ConjuntoCaa, prancha: PranchaCaa, op: OpcoesImpressao):
       let miolo = '';
       if (casa.imagem) miolo = `<img src="${esc(casa.imagem)}" alt="">`;
       else if (casa.pictograma) miolo = svgDoPictograma(casa.pictograma, 6);
-      const { letra, figura, linhas } = medidasDaCasa(casa.rotulo, lado, casa.abre ? altura - 4.6 : altura);
+      // o braille pede uma faixa no pé da casa: a figura encolhe para ela
+      const faixa = op.braille && casa.rotulo.trim() ? ALTURA_EM_MM + 2 : 0;
+      const { letra, figura, linhas } = medidasDaCasa(casa.rotulo, lado, (casa.abre ? altura - 4.6 : altura) - faixa);
+      const braille = faixa ? `<div class="braille-linha">${svgBrailleSolto(textoDaPeca(casa.rotulo), { max: lado * 0.9, fator: f })}</div>` : '';
       // a aba preta da pasta diz para onde ela leva (no papel não há toque)
       const destino = casa.abre ? `<span class="aba">→ ${esc(titulos.get(casa.abre) ?? '')}</span>` : '';
       return (
         `<div class="${classes}" style="background:${cor}" title="${esc(falaDaCasa(casa))}">${destino}` +
         `<div class="figura" style="width:${mm(figura)};height:${mm(figura)}">${miolo}</div>` +
-        `<div class="rotulo" style="font-size:${mm(letra)}${linhas === 1 ? ';white-space:nowrap' : ''}">${esc(casa.rotulo)}</div></div>`
+        `<div class="rotulo" style="font-size:${mm(letra)}${linhas === 1 ? ';white-space:nowrap' : ''}">${esc(casa.rotulo)}</div>${braille}</div>`
       );
     })
     .join('');
@@ -113,6 +119,8 @@ export function htmlDoConjunto(conjunto: ConjuntoCaa, op: OpcoesImpressao): { co
     .casa.vazia { border-style: dashed; }
     .figura { display: flex; align-items: center; justify-content: center; }
     .figura svg, .figura img { width: 100%; height: 100%; object-fit: contain; }
+    .braille-linha { display: flex; justify-content: center; line-height: 0; margin-top: ${mm(0.8)}; }
+    .braille-linha svg { display: block; }
     .rotulo { font-weight: 700; line-height: 1.05; text-align: center; padding: 0 ${mm(1)}; }
     .folha-caa footer { margin-top: ${mm(3)}; font-size: ${mm(3)}; }
   `;
