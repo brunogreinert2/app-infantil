@@ -1,0 +1,799 @@
+grupo	arquivo	texto
+jogos-bichos	gato-07vgtj8.mp3	Gato.
+jogos-bichos	cachorro-02utax4.mp3	Cachorro.
+jogos-bichos	pato-11lr9in.mp3	Pato.
+jogos-bichos	vaca-0801yu8.mp3	Vaca.
+jogos-bichos	leao-040ttfw.mp3	Leão.
+jogos-bichos	coelho-1h6ndqv.mp3	Coelho.
+jogos-bichos	peixe-0nhsceu.mp3	Peixe.
+jogos-bichos	cavalo-067azo5.mp3	Cavalo.
+jogos-frutas	banana-1ocvsr4.mp3	Banana.
+jogos-frutas	maca-0t3rv3p.mp3	Maçã.
+jogos-frutas	uva-0jv7gjt.mp3	Uva.
+jogos-frutas	laranja-08kqwpq.mp3	Laranja.
+jogos-frutas	melancia-08x6xsl.mp3	Melancia.
+jogos-frutas	morango-0d9rn78.mp3	Morango.
+jogos-frutas	abacaxi-17uquje.mp3	Abacaxi.
+jogos-frutas	limao-0gsw1h7.mp3	Limão.
+jogos-corpo	mao-1k0pjqi.mp3	Mão.
+jogos-corpo	olho-10u615b.mp3	Olho.
+jogos-corpo	nariz-0w3palh.mp3	Nariz.
+jogos-corpo	boca-1iapj76.mp3	Boca.
+jogos-corpo	orelha-02hbwoq.mp3	Orelha.
+jogos-corpo	joelho-1cj0upa.mp3	Joelho.
+jogos-corpo	cabeca-047znmo.mp3	Cabeça.
+jogos-corpo	barriga-0iz3rsn.mp3	Barriga.
+jogos-casa	cama-16zlcqf.mp3	Cama.
+jogos-casa	mesa-1b643jb.mp3	Mesa.
+jogos-casa	cadeira-1crsa1w.mp3	Cadeira.
+jogos-casa	porta-1lg1dmt.mp3	Porta.
+jogos-casa	janela-0yht9yq.mp3	Janela.
+jogos-casa	sofa-0qfrrc6.mp3	Sofá.
+jogos-casa	telhado-1w90i5g.mp3	Telhado.
+jogos-casa	cozinha-07a9d87.mp3	Cozinha.
+jogos-escola	caderno-0bfajd7.mp3	Caderno.
+jogos-escola	lapis-0be4m4e.mp3	Lápis.
+jogos-escola	recreio-0ael6k0.mp3	Recreio.
+jogos-escola	merenda-18gfpmv.mp3	Merenda.
+jogos-escola	professora-0fmlpcx.mp3	Professora.
+jogos-escola	borracha-1eignjd.mp3	Borracha.
+jogos-escola	mochila-197aqtq.mp3	Mochila.
+jogos-escola	livro-0hf0z63.mp3	Livro.
+jogos-transporte	onibus-09kxorg.mp3	Ônibus.
+jogos-transporte	carro-0sbmd0y.mp3	Carro.
+jogos-transporte	bicicleta-1jkysf5.mp3	Bicicleta.
+jogos-transporte	aviao-1n2sxs7.mp3	Avião.
+jogos-transporte	barco-1c011mk.mp3	Barco.
+jogos-transporte	trem-0wm43n1.mp3	Trem.
+jogos-transporte	moto-052joms.mp3	Moto.
+jogos-transporte	caminhao-1xn43ob.mp3	Caminhão.
+jogos-natureza	sol-1qrkfc1.mp3	Sol.
+jogos-natureza	lua-0pynjdt.mp3	Lua.
+jogos-natureza	chuva-0wyw2bg.mp3	Chuva.
+jogos-natureza	arvore-1nrpa5w.mp3	Árvore.
+jogos-natureza	flor-1f9qawm.mp3	Flor.
+jogos-natureza	rio-0l3vcch.mp3	Rio.
+jogos-natureza	nuvem-0osv6z8.mp3	Nuvem.
+jogos-natureza	estrela-0hyji2d.mp3	Estrela.
+jogos-cores	azul-0k98ly3.mp3	Azul.
+jogos-cores	verde-1mg2uz9.mp3	Verde.
+jogos-cores	amarelo-1ahedry.mp3	Amarelo.
+jogos-cores	vermelho-1ow2gt5.mp3	Vermelho.
+jogos-cores	branco-1cpats0.mp3	Branco.
+jogos-cores	preto-01nhohn.mp3	Preto.
+jogos-cores	rosa-05mcr4i.mp3	Rosa.
+jogos-cores	marrom-0p0dhs3.mp3	Marrom.
+jogos-profissoes	medico-1i50vvi.mp3	Médico.
+jogos-profissoes	bombeiro-0xw5leg.mp3	Bombeiro.
+jogos-profissoes	padeiro-0jv6twf.mp3	Padeiro.
+jogos-profissoes	motorista-0y2y2it.mp3	Motorista.
+jogos-profissoes	dentista-1mji0db.mp3	Dentista.
+jogos-profissoes	carteiro-0u6fxtq.mp3	Carteiro.
+jogos-profissoes	cozinheiro-0p7ruax.mp3	Cozinheiro.
+jogos-profissoes	agricultor-0gjudvt.mp3	Agricultor.
+jogos-comidas	arroz-14bnful.mp3	Arroz.
+jogos-comidas	feijao-1tcjpwp.mp3	Feijão.
+jogos-comidas	pao-0lxu5e9.mp3	Pão.
+jogos-comidas	leite-049fz9y.mp3	Leite.
+jogos-comidas	ovo-1iejzsl.mp3	Ovo.
+jogos-comidas	sopa-1r1dkb0.mp3	Sopa.
+jogos-comidas	bolo-1rpb4or.mp3	Bolo.
+jogos-comidas	queijo-0k00nsi.mp3	Queijo.
+jogos-brinquedos	bola-1r5bxat.mp3	Bola.
+jogos-brinquedos	pipa-1xyalad.mp3	Pipa.
+jogos-brinquedos	boneca-0jokbcv.mp3	Boneca.
+jogos-brinquedos	carrinho-1xq3vl7.mp3	Carrinho.
+jogos-brinquedos	peteca-147ajfp.mp3	Peteca.
+jogos-brinquedos	ioio-04qxn3o.mp3	Ioiô.
+jogos-brinquedos	piao-1y7bxz8.mp3	Pião.
+jogos-brinquedos	balanco-14blehp.mp3	Balanço.
+jogos-sentimentos	feliz-1ng812j.mp3	Feliz.
+jogos-sentimentos	triste-0psh6b8.mp3	Triste.
+jogos-sentimentos	bravo-18yodhf.mp3	Bravo.
+jogos-sentimentos	medo-18cjuaq.mp3	Medo.
+jogos-sentimentos	calmo-0bzgq63.mp3	Calmo.
+jogos-sentimentos	cansado-1n7k4m0.mp3	Cansado.
+jogos-sentimentos	surpreso-12cjgow.mp3	Surpreso.
+jogos-sentimentos	saudade-0yj9low.mp3	Saudade.
+jogos-memoria	casa-185nrb1.mp3	casa.
+jogos-memoria	escola-1ocb1as.mp3	escola.
+jogos-memoria	rua-089oi1f.mp3	rua.
+jogos-memoria	agua-0vhonw7.mp3	água.
+jogos-memoria	suco-0bev5zr.mp3	suco.
+jogos-memoria	fruta-1gvuv6z.mp3	fruta.
+jogos-memoria	doce-0e4m64w.mp3	doce.
+jogos-memoria	lanche-0gzwesi.mp3	lanche.
+jogos-memoria	computador-1y5cgir.mp3	computador.
+jogos-memoria	musica-12bmu06.mp3	música.
+jogos-memoria	sabonete-0u9bge0.mp3	sabonete.
+jogos-memoria	toalha-0ij7l06.mp3	toalha.
+jogos-memoria	quarto-16cazcd.mp3	quarto.
+jogos-memoria	frio-0w44jmt.mp3	frio.
+jogos-memoria	calor-03xjqg6.mp3	calor.
+jogos-memoria	comida-1o9ffl2.mp3	comida.
+ler-o-mundo-seguranca	pare-0udggvr.mp3	pare.
+ler-o-mundo-silabas	pa-0ma5kei.mp3	pa.
+ler-o-mundo-silabas	re-0oiawk0.mp3	re.
+ler-o-mundo-seguranca	atencao-0bgu9fy.mp3	atenção.
+ler-o-mundo-silabas	a-1r9wi7g.mp3	a.
+ler-o-mundo-silabas	ten-1gfy05w.mp3	ten.
+ler-o-mundo-silabas	cao-1si5nlc.mp3	ção.
+ler-o-mundo-seguranca	cuidado-0z5nwby.mp3	cuidado.
+ler-o-mundo-silabas	cui-1uyn5k4.mp3	cui.
+ler-o-mundo-silabas	da-0og4p5i.mp3	da.
+ler-o-mundo-silabas	do-0r80q38.mp3	do.
+ler-o-mundo-seguranca	perigo-1e50899.mp3	perigo.
+ler-o-mundo-silabas	pe-0l675mm.mp3	pe.
+ler-o-mundo-silabas	ri-0ru64vo.mp3	ri.
+ler-o-mundo-silabas	go-0iciszv.mp3	go.
+ler-o-mundo-seguranca	proibido-00dkpur.mp3	proibido.
+ler-o-mundo-silabas	pro-0mbvy3c.mp3	pro.
+ler-o-mundo-silabas	i-1thtbr8.mp3	i.
+ler-o-mundo-silabas	bi-0iwxrvo.mp3	bi.
+ler-o-mundo-seguranca	emergencia-083le0o.mp3	emergência.
+ler-o-mundo-silabas	e-1q5y3fk.mp3	e.
+ler-o-mundo-silabas	mer-1nad4cv.mp3	mer.
+ler-o-mundo-silabas	gen-0h13kgu.mp3	gên.
+ler-o-mundo-silabas	cia-1qkr79c.mp3	cia.
+ler-o-mundo-seguranca	saida-0w3kuej.mp3	saída.
+ler-o-mundo-silabas	sa-0fmkgux.mp3	sa.
+ler-o-mundo-silabas	i-0sv9s6w.mp3	í.
+ler-o-mundo-seguranca	entrada-1p76gtg.mp3	entrada.
+ler-o-mundo-silabas	en-0i2aop6.mp3	en.
+ler-o-mundo-silabas	tra-153hefa.mp3	tra.
+ler-o-mundo-lugares	banheiro-0uijcrj.mp3	banheiro.
+ler-o-mundo-silabas	ba-0gp0ybw.mp3	ba.
+ler-o-mundo-silabas	nhei-11hftxl.mp3	nhei.
+ler-o-mundo-silabas	ro-0ra6xhq.mp3	ro.
+ler-o-mundo-lugares	masculino-0nzqmsg.mp3	masculino.
+ler-o-mundo-silabas	mas-1p7vim0.mp3	mas.
+ler-o-mundo-silabas	cu-0l4rfxh.mp3	cu.
+ler-o-mundo-silabas	li-0ht7vpi.mp3	li.
+ler-o-mundo-silabas	no-0r90oai.mp3	no.
+ler-o-mundo-lugares	feminino-0ivc1nc.mp3	feminino.
+ler-o-mundo-silabas	fe-0sw6uus.mp3	fe.
+ler-o-mundo-silabas	mi-0pkre0z.mp3	mi.
+ler-o-mundo-silabas	ni-0pl324o.mp3	ni.
+ler-o-mundo-lugares	elevador-1r7se2v.mp3	elevador.
+ler-o-mundo-silabas	le-0l53416.mp3	le.
+ler-o-mundo-silabas	va-0iy412w.mp3	va.
+ler-o-mundo-silabas	dor-1obmweq.mp3	dor.
+ler-o-mundo-lugares	escada-1b5fxum.mp3	escada.
+ler-o-mundo-silabas	es-0jg8p61.mp3	es.
+ler-o-mundo-silabas	ca-0ogmo95.mp3	ca.
+ler-o-mundo-lugares	farmacia-1yum7m3.mp3	farmácia.
+ler-o-mundo-silabas	far-1gfk5wu.mp3	far.
+ler-o-mundo-silabas	ma-1rb9cd7.mp3	má.
+ler-o-mundo-lugares	hospital-0m388fn.mp3	hospital.
+ler-o-mundo-silabas	hos-1yes3ep.mp3	hos.
+ler-o-mundo-silabas	pi-0k28quq.mp3	pi.
+ler-o-mundo-silabas	tal-183v3r2.mp3	tal.
+ler-o-mundo-lugares	mercado-1oacine.mp3	mercado.
+ler-o-mundo-silabas	co-0r8ip6v.mp3	co.
+ler-o-mundo-silabas	la-0k14p9a.mp3	la.
+ler-o-mundo-portas	empurre-1r879q3.mp3	empurre.
+ler-o-mundo-silabas	em-0hsb307.mp3	em.
+ler-o-mundo-silabas	pur-0tt9jpw.mp3	pur.
+ler-o-mundo-portas	puxe-0xybe4l.mp3	puxe.
+ler-o-mundo-silabas	pu-0pm0sq6.mp3	pu.
+ler-o-mundo-silabas	xe-0gr75qe.mp3	xe.
+ler-o-mundo-portas	aberto-005ejvw.mp3	aberto.
+ler-o-mundo-silabas	ber-0q9qr5i.mp3	ber.
+ler-o-mundo-silabas	to-0idyip0.mp3	to.
+ler-o-mundo-portas	fechado-198c8af.mp3	fechado.
+ler-o-mundo-silabas	cha-1yccx6l.mp3	cha.
+ler-o-mundo-silabas	o-0vd67fn.mp3	ô.
+ler-o-mundo-silabas	bus-0ql981l.mp3	bus.
+ler-o-mundo-transporte	parada-0jts3n8.mp3	parada.
+ler-o-mundo-silabas	ra-0pm9bbw.mp3	ra.
+ler-o-mundo-transporte	linha-1sb1blv.mp3	linha.
+ler-o-mundo-silabas	nha-0f5vwni.mp3	nha.
+ler-o-mundo-transporte	centro-1t4obi0.mp3	centro.
+ler-o-mundo-silabas	cen-04kruw1.mp3	cen.
+ler-o-mundo-silabas	tro-17vdfd0.mp3	tro.
+ler-o-mundo-transporte	bairro-1j7z5u8.mp3	bairro.
+ler-o-mundo-silabas	bair-0nh548n.mp3	bair.
+ler-o-mundo-transporte	terminal-16pso8h.mp3	terminal.
+ler-o-mundo-silabas	ter-18o94qo.mp3	ter.
+ler-o-mundo-silabas	nal-0cn2opg.mp3	nal.
+ler-o-mundo-transporte	passagem-091yd1m.mp3	passagem.
+ler-o-mundo-silabas	pas-0ru8a9n.mp3	pas.
+ler-o-mundo-silabas	gem-0p9gvvg.mp3	gem.
+ler-o-mundo-silabas	mo-0r8p06t.mp3	mo.
+ler-o-mundo-silabas	ris-0fk3ah1.mp3	ris.
+ler-o-mundo-silabas	ta-0fm2hra.mp3	ta.
+ler-o-mundo-compras	preco-019i3ec.mp3	preço.
+ler-o-mundo-silabas	pre-0knybxi.mp3	pre.
+ler-o-mundo-silabas	co-0i058ln.mp3	ço.
+ler-o-mundo-compras	troco-16lkepq.mp3	troco.
+ler-o-mundo-compras	caixa-1tfe5mz.mp3	caixa.
+ler-o-mundo-silabas	cai-1srwl7k.mp3	cai.
+ler-o-mundo-silabas	xa-0hv5kia.mp3	xa.
+ler-o-mundo-compras	validade-1gfog7v.mp3	validade.
+ler-o-mundo-silabas	de-0pk33xe.mp3	de.
+ler-o-mundo-compras	pagar-197ywpc.mp3	pagar.
+ler-o-mundo-silabas	gar-0kk2gol.mp3	gar.
+ler-o-mundo-documentos	nome-17r3bsg.mp3	nome.
+ler-o-mundo-silabas	me-0swmmcn.mp3	me.
+ler-o-mundo-documentos	data-1o21o6d.mp3	data.
+ler-o-mundo-documentos	assinatura-0rgohbe.mp3	assinatura.
+ler-o-mundo-silabas	as-0q4dzf1.mp3	as.
+ler-o-mundo-silabas	si-0huhaep.mp3	si.
+ler-o-mundo-silabas	na-0nd68kw.mp3	na.
+ler-o-mundo-silabas	tu-0l5ujmq.mp3	tu.
+ler-o-mundo-documentos	endereco-1ivh3h2.mp3	endereço.
+ler-o-mundo-documentos	telefone-16pp8ez.mp3	telefone.
+ler-o-mundo-silabas	te-0gq0wj6.mp3	te.
+ler-o-mundo-silabas	fo-0r898oy.mp3	fo.
+ler-o-mundo-silabas	ne-0oh4ncs.mp3	ne.
+ler-o-mundo-celular	senha-1w8x7ji.mp3	senha.
+ler-o-mundo-silabas	se-0gqivmt.mp3	se.
+ler-o-mundo-celular	entrar-09uw5u3.mp3	entrar.
+ler-o-mundo-silabas	trar-0q7yf30.mp3	trar.
+ler-o-mundo-celular	sair-1b67bnq.mp3	sair.
+ler-o-mundo-silabas	ir-0lfc682.mp3	ir.
+ler-o-mundo-celular	enviar-0n2raf4.mp3	enviar.
+ler-o-mundo-silabas	vi-0gq77j4.mp3	vi.
+ler-o-mundo-silabas	ar-0puedq2.mp3	ar.
+cores	marrom-muito-claro-03lxf52.mp3	Marrom muito claro.
+cores	marrom-claro-1y0iwku.mp3	Marrom claro.
+cores	marrom-escuro-1q52z5a.mp3	Marrom escuro.
+cores	marrom-muito-escuro-0k71x3a.mp3	Marrom muito escuro.
+cores	azul-ceu-muito-claro-0r3v33g.mp3	Azul-céu muito claro.
+cores	azul-ceu-claro-1i3jcpk.mp3	Azul-céu claro.
+cores	azul-ceu-1ts7rup.mp3	Azul-céu.
+cores	azul-ceu-escuro-00yuqrc.mp3	Azul-céu escuro.
+cores	azul-ceu-muito-escuro-04ydzuk.mp3	Azul-céu muito escuro.
+cores	bege-muito-claro-1f9bqlt.mp3	Bege muito claro.
+cores	bege-claro-0insvqd.mp3	Bege claro.
+cores	bege-0y8ennk.mp3	Bege.
+cores	bege-escuro-13jr1ez.mp3	Bege escuro.
+cores	bege-muito-escuro-19sn9h3.mp3	Bege muito escuro.
+cores	rosa-muito-claro-1jbao23.mp3	Rosa muito claro.
+cores	rosa-claro-1he0dar.mp3	Rosa claro.
+cores	rosa-escuro-0l33ueh.mp3	Rosa escuro.
+cores	rosa-muito-escuro-1a54ybl.mp3	Rosa muito escuro.
+cores	verde-limao-muito-claro-1a1q6lt.mp3	Verde-limão muito claro.
+cores	verde-limao-claro-04fwhet.mp3	Verde-limão claro.
+cores	verde-limao-0fe1ghs.mp3	Verde-limão.
+cores	verde-limao-escuro-0r3n52j.mp3	Verde-limão escuro.
+cores	verde-limao-muito-escuro-1555zqv.mp3	Verde-limão muito escuro.
+cores	laranja-muito-claro-0yjkvdz.mp3	Laranja muito claro.
+cores	laranja-claro-1v033gf.mp3	Laranja claro.
+cores	laranja-escuro-1id9411.mp3	Laranja escuro.
+cores	laranja-muito-escuro-1b0m365.mp3	Laranja muito escuro.
+cores	cinza-muito-claro-1wj7z5p.mp3	Cinza muito claro.
+cores	cinza-claro-0ys6uoh.mp3	Cinza claro.
+cores	cinza-0jbreoc.mp3	Cinza.
+cores	cinza-escuro-1dwo3h3.mp3	Cinza escuro.
+cores	cinza-muito-escuro-1sss8oz.mp3	Cinza muito escuro.
+cores	verde-muito-claro-1uuymxs.mp3	Verde muito claro.
+cores	verde-claro-14tfi6k.mp3	Verde claro.
+cores	verde-escuro-1i73998.mp3	Verde escuro.
+cores	verde-muito-escuro-0hpzra8.mp3	Verde muito escuro.
+cores	roxo-muito-claro-0sf6o1m.mp3	Roxo muito claro.
+cores	roxo-claro-09xrwjm.mp3	Roxo claro.
+cores	roxo-065noev.mp3	Roxo.
+cores	roxo-escuro-0vudu9e.mp3	Roxo escuro.
+cores	roxo-muito-escuro-0m0ooga.mp3	Roxo muito escuro.
+cores	vermelho-muito-claro-0f75dys.mp3	Vermelho muito claro.
+cores	vermelho-claro-0kon89c.mp3	Vermelho claro.
+cores	vermelho-escuro-0aywovk.mp3	Vermelho escuro.
+cores	vermelho-muito-escuro-00zresk.mp3	Vermelho muito escuro.
+cores	azul-muito-claro-1tzt39q.mp3	Azul muito claro.
+cores	azul-claro-13rxvc6.mp3	Azul claro.
+cores	azul-escuro-0y5zzra.mp3	Azul escuro.
+cores	azul-muito-escuro-1k7i9u6.mp3	Azul muito escuro.
+cores	amarelo-muito-claro-1allr0n.mp3	Amarelo muito claro.
+cores	amarelo-claro-047dy73.mp3	Amarelo claro.
+cores	amarelo-escuro-0p877lx.mp3	Amarelo escuro.
+cores	amarelo-muito-escuro-0kyz0h9.mp3	Amarelo muito escuro.
+cores	amarelo-sol-muito-claro-1ch8dag.mp3	Amarelo-sol muito claro.
+cores	amarelo-sol-claro-0u0xig4.mp3	Amarelo-sol claro.
+cores	amarelo-sol-1hl4xgt.mp3	Amarelo-sol.
+cores	amarelo-sol-escuro-0l5k96c.mp3	Amarelo-sol escuro.
+cores	amarelo-sol-muito-escuro-1hm78co.mp3	Amarelo-sol muito escuro.
+cores	lilas-muito-claro-1c4fetf.mp3	Lilás muito claro.
+cores	lilas-claro-1l7pn5n.mp3	Lilás claro.
+cores	lilas-1ld5w6y.mp3	Lilás.
+cores	lilas-escuro-02ndgup.mp3	Lilás escuro.
+cores	lilas-muito-escuro-0zldv95.mp3	Lilás muito escuro.
+cores	vinho-muito-claro-0suwv4u.mp3	Vinho muito claro.
+cores	vinho-claro-041klo6.mp3	Vinho claro.
+cores	vinho-04rj3ez.mp3	Vinho.
+cores	vinho-escuro-11y7gom.mp3	Vinho escuro.
+cores	vinho-muito-escuro-1qo258e.mp3	Vinho muito escuro.
+cores	turquesa-muito-claro-0w15l38.mp3	Turquesa muito claro.
+cores	turquesa-claro-0pizkm8.mp3	Turquesa claro.
+cores	turquesa-0k4goi1.mp3	Turquesa.
+cores	turquesa-escuro-0hfdn4w.mp3	Turquesa escuro.
+cores	turquesa-muito-escuro-1hbpf10.mp3	Turquesa muito escuro.
+cores	verde-oliva-muito-claro-0bdyjeu.mp3	Verde-oliva muito claro.
+cores	verde-oliva-claro-1l5eocu.mp3	Verde-oliva claro.
+cores	verde-oliva-0k6fl7n.mp3	Verde-oliva.
+cores	verde-oliva-escuro-17fs2fi.mp3	Verde-oliva escuro.
+cores	verde-oliva-muito-escuro-12i7o6e.mp3	Verde-oliva muito escuro.
+cores	verde-mar-muito-claro-0hwqhq1.mp3	Verde-mar muito claro.
+cores	verde-mar-claro-06xyz7h.mp3	Verde-mar claro.
+cores	verde-mar-0yqcsoo.mp3	Verde-mar.
+cores	verde-mar-escuro-0xpcxz7.mp3	Verde-mar escuro.
+cores	verde-mar-muito-escuro-0hfvwwv.mp3	Verde-mar muito escuro.
+historia-lebre-e-tartaruga	a-lebre-e-a-tartaruga-1d2t0pj.mp3	A Lebre e a Tartaruga.
+historia-lebre-e-tartaruga	era-uma-vez-uma-lebre-muito-veloz-que-vi-1qbhmxr.mp3	Era uma vez uma lebre muito veloz que vivia se gabando: "Ninguém corre mais rápido do que eu!" Um dia, a tartaruga, cansada de tanta conversa, disse bem calma:
+historia-lebre-e-tartaruga	vamos-apostar-uma-corrida-0owjmm4.mp3	"Vamos apostar uma corrida?".
+historia-lebre-e-tartaruga	a-lebre-riu-tanto-que-quase-caiu-de-cost-1tb7dq7.mp3	A lebre riu tanto que quase caiu de costas. "Você? Correr comigo?" Mas aceitou, achando que seria a vitória mais fácil do mundo.
+historia-lebre-e-tartaruga	a-coruja-marcou-a-linha-de-chegada-e-a-c-1s0s7mh.mp3	A coruja marcou a linha de chegada, e a corrida começou.
+historia-lebre-e-tartaruga	em-tres-pulos-a-lebre-ja-estava-tao-long-0sjb1t7.mp3	Em três pulos a lebre já estava tão longe que nem via mais a tartaruga. "Tenho tempo de sobra", pensou ela, bocejando.
+historia-lebre-e-tartaruga	deitou-se-na-sombra-de-uma-arvore-e-dorm-0dktvnx.mp3	Deitou-se na sombra de uma árvore e dormiu, com muita certeza de que ganharia.
+historia-lebre-e-tartaruga	enquanto-isso-a-tartaruga-seguia-em-fren-12an3l3.mp3	Enquanto isso, a tartaruga seguia em frente. Passo... a passo... a passo. Não parou para descansar, não parou para reclamar. Só continuou.
+historia-lebre-e-tartaruga	quando-a-lebre-acordou-o-sol-ja-estava-b-1kna1bt.mp3	Quando a lebre acordou, o sol já estava baixo. Ela disparou na frente a toda velocidade — mas era tarde demais.
+historia-lebre-e-tartaruga	a-tartaruga-estava-cruzando-a-linha-de-c-1jv7kc9.mp3	A tartaruga estava cruzando a linha de chegada, e todos os bichos comemoravam.
+historia-lebre-e-tartaruga	e-foi-assim-que-a-tartaruga-ensinou-a-le-0d87apl.mp3	E foi assim que a tartaruga ensinou à lebre a lição que a floresta nunca esqueceu: devagar e sempre se chega na frente.
+historia-lebre-e-tartaruga	dai-a-tartaruga-subiu-no-podio-levantou-0a61d82.mp3	Daí a tartaruga subiu no pódio, levantou o troféu de campeã bem alto e foi para casa descansar. Fim!
+historia-o-pequeno-principe	o-pequeno-principe-0bsaslp.mp3	O Pequeno Príncipe.
+historia-o-pequeno-principe	capitulo-1-o-desenho-numero-1-0xqllbq.mp3	Capítulo 1 — O desenho número 1.
+historia-o-pequeno-principe	quando-eu-tinha-seis-anos-vi-uma-figura-1ya7yf5.mp3	Quando eu tinha seis anos, vi uma figura magnífica num livro sobre a floresta virgem chamado "Histórias Vividas". A figura mostrava uma jiboia engolindo uma fera selvagem.
+historia-o-pequeno-principe	no-livro-estava-escrito-as-jiboias-engol-12n7p17.mp3	No livro estava escrito: "As jiboias engolem a presa inteirinha, sem mastigar. Depois não conseguem mais se mexer, e dormem seis meses seguidos fazendo a digestão.".
+historia-o-pequeno-principe	pensei-tanto-nas-aventuras-da-selva-que-0370go0.mp3	Pensei tanto nas aventuras da selva que peguei um lápis de cor e consegui fazer o meu primeiro desenho: o desenho número 1.
+historia-o-pequeno-principe	mostrei-a-minha-obra-prima-as-pessoas-gr-1l9eoz4.mp3	Mostrei a minha obra-prima às pessoas grandes e perguntei se o desenho dava medo. Elas responderam: "Medo? Por que um chapéu daria medo?".
+historia-o-pequeno-principe	mas-o-meu-desenho-nao-era-um-chapeu-era-01qi60z.mp3	Mas o meu desenho não era um chapéu! Era uma jiboia digerindo um elefante.
+historia-o-pequeno-principe	entao-desenhei-o-lado-de-dentro-da-jiboi-1ozcgrz.mp3	Então desenhei o lado de DENTRO da jiboia, para as pessoas grandes conseguirem entender — elas sempre precisam de explicações. O desenho número 2 ficou assim:
+historia-o-pequeno-principe	as-pessoas-grandes-me-aconselharam-a-dei-1989hhm.mp3	As pessoas grandes me aconselharam a deixar de lado os desenhos de jiboias, abertas ou fechadas, e me interessar por geografia, história, contas e gramática.
+historia-o-pequeno-principe	foi-assim-que-abandonei-aos-seis-anos-um-17aslyd.mp3	Foi assim que abandonei, aos seis anos, uma linda carreira de pintor.
+historia-o-pequeno-principe	escolhi-entao-outra-profissao-aprendi-a-1e7hxcf.mp3	Escolhi então outra profissão: aprendi a pilotar aviões. Voei um pouco pelo mundo inteiro, e a geografia — isso é verdade — me ajudou bastante.
+historia-o-pequeno-principe	eu-sabia-reconhecer-num-relance-a-china-119sw57.mp3	Eu sabia reconhecer, num relance, a China e o Arizona. É muito útil, quando a gente se perde na noite.
+historia-o-pequeno-principe	ao-longo-da-vida-encontrei-um-montao-de-0iyp5yh.mp3	Ao longo da vida, encontrei um montão de gente séria. Vivi muito tempo entre as pessoas grandes. Vi todas elas bem de pertinho... e não melhorou muito a minha opinião.
+historia-o-pequeno-principe	quando-encontrava-uma-que-parecia-um-pou-1gozacl.mp3	Quando encontrava uma que parecia um pouquinho mais esperta, eu fazia o teste do desenho número 1, que guardei comigo a vida inteira. Mas a resposta era sempre a mesma:
+historia-o-pequeno-principe	e-um-chapeu-entao-eu-nao-falava-de-jiboi-0xntlns.mp3	"É um chapéu." Então eu não falava de jiboias, nem de florestas, nem de estrelas. Eu falava de golfe, de gravatas e de política.
+historia-o-pequeno-principe	e-a-pessoa-grande-ficava-contentissima-d-1bvgarz.mp3	E a pessoa grande ficava contentíssima de ter conhecido um homem tão sensato.
+historia-o-que-depende-de-mim	o-que-depende-de-mim-17cwvlc.mp3	O Que Depende de Mim.
+historia-o-que-depende-de-mim	nina-passou-a-semana-inteira-planejando-1albiq8.mp3	Nina passou a semana inteira planejando o piquenique de sábado: suco de uva, sanduíche de queijo, a toalha xadrez vermelha e o parque com o escorregador gigante.
+historia-o-que-depende-de-mim	estava-tudo-pronto-0f2y4fb.mp3	Estava tudo pronto!
+historia-o-que-depende-de-mim	mas-no-sabado-de-manha-o-ceu-amanheceu-c-19qhu4c.mp3	Mas no sábado de manhã o céu amanheceu cinza, escuro, carregado. E então... TUM! A chuva desabou de uma vez. Nina colou o nariz na janela e bufou: "Chuva boba! Você estragou TUDO!".
+historia-o-que-depende-de-mim	a-vovo-sentou-do-lado-dela-e-perguntou-b-118xtok.mp3	A vovó sentou do lado dela e perguntou baixinho: "Nina, me conta uma coisa. Tem coisas que dependem de nós e coisas que não dependem. A chuva...
+historia-o-que-depende-de-mim	depende-de-voce-nina-pensou-e-resmungou-0aq7ma3.mp3	depende de você?" Nina pensou e resmungou: "Não." A vovó sorriu: "E o que você vai fazer com a sua tarde, depende de quem?".
+historia-o-que-depende-de-mim	nina-olhou-para-a-chuva-olhou-para-a-sal-169f2uc.mp3	Nina olhou para a chuva. Olhou para a sala. Olhou para a toalha xadrez. E teve uma ideia:
+historia-o-que-depende-de-mim	estendeu-a-toalha-no-meio-do-tapete-mont-06zx11s.mp3	estendeu a toalha no meio do tapete, montou uma cabana com lençóis, trouxe o suco e os sanduíches e convidou a vovó para o primeiro piquenique-cabana da história da família.
+historia-o-que-depende-de-mim	foi-a-melhor-tarde-do-mes-e-quando-o-sol-1a4wil8.mp3	Foi a melhor tarde do mês. E quando o sol voltou a aparecer, lá pelas cinco horas, Nina nem ligou — ela tinha descoberto um segredo bem grande para uma menina bem pequena:
+historia-o-que-depende-de-mim	a-gente-cuida-do-que-depende-da-gente-e-0p3uu4s.mp3	a gente cuida do que depende da gente, e deixa o resto passar, como a chuva.
+historia-socrates-e-as-duas-cestas	socrates-o-menino-que-perguntava-demais-1ugxuvf.mp3	Sócrates, o Menino que Perguntava Demais.
+historia-socrates-e-as-duas-cestas	em-atenas-ha-muito-tempo-vivia-um-menino-0hbr2g6.mp3	Em Atenas, há muito tempo, vivia um menino chamado Sócrates que perguntava "por quê" para absolutamente tudo.
+historia-socrates-e-as-duas-cestas	ele-perguntava-pro-padeiro-por-que-o-pao-012uu7c.mp3	Ele perguntava pro padeiro por que o pão crescia no forno, perguntava pro pai por que o céu escurecia à noite, e perguntava pros outros meninos por que eles achavam que sabiam tanta coisa.
+historia-socrates-e-as-duas-cestas	isso-incomodava-todo-mundo-1j5lkez.mp3	Isso incomodava todo mundo.
+historia-socrates-e-as-duas-cestas	um-homem-muito-sabio-chega-a-atenas-0bu2wuo.mp3	Um Homem Muito Sábio Chega a Atenas.
+historia-socrates-e-as-duas-cestas	um-dia-o-pai-de-socrates-o-levou-para-ou-1wox9m6.mp3	Um dia, o pai de Sócrates o levou para ouvir um estrangeiro que tinha vindo de muito longe: um homem chamado Parmênides, já bem idoso, conhecido como o mais sábio de sua terra.
+historia-socrates-e-as-duas-cestas	socrates-ainda-pequeno-ficou-sentado-no-1dfw5rm.mp3	Sócrates, ainda pequeno, ficou sentado no meio da plateia, ouvindo aquele velho responder toda pergunta difícil que lhe faziam, sem nunca se atrapalhar.
+historia-socrates-e-as-duas-cestas	ele-achou-aquilo-a-coisa-mais-incrivel-d-0gtbexc.mp3	Ele achou aquilo a coisa mais incrível do mundo.
+historia-socrates-e-as-duas-cestas	as-duas-cestas-1y1e6cr.mp3	As Duas Cestas.
+historia-socrates-e-as-duas-cestas	no-caminho-de-volta-para-casa-socrates-p-1rftmif.mp3	No caminho de volta para casa, Sócrates prometeu para si mesmo: quando crescesse, ia ser tão sábio quanto Parmênides.
+historia-socrates-e-as-duas-cestas	so-que-ele-precisava-de-um-jeito-de-guar-1ina0ws.mp3	Só que ele precisava de um jeito de guardar tudo que fosse aprendendo. Então imaginou duas cestas.
+historia-socrates-e-as-duas-cestas	numa-cesta-ele-guardava-as-coisas-que-as-0q08zr9.mp3	Numa cesta ele guardava δόξα — as coisas que as pessoas diziam que sabiam, mas que ninguém tinha checado direito.
+historia-socrates-e-as-duas-cestas	na-outra-guardava-as-coisas-que-ele-mesm-0fu32h1.mp3	Na outra, guardava ἐπιστήμη — as coisas que ele mesmo tinha investigado, pergunta atrás de pergunta, até ter certeza.
+historia-socrates-e-as-duas-cestas	socrates-percebeu-uma-coisa-curiosa-a-ce-07csc77.mp3	Sócrates percebeu uma coisa curiosa: a cesta da doxa enchia rapidinho, porque opinião é fácil de arranjar.
+historia-socrates-e-as-duas-cestas	ja-a-cesta-da-episteme-enchia-devagar-po-0kg4yse.mp3	Já a cesta da episteme enchia devagar, porque saber de verdade dá muito mais trabalho. Mesmo assim, ele decidiu que ia passar a vida toda perguntando "por quê", até enchê-la.
+historia-socrates-e-as-duas-cestas	o-sabio-que-todos-queriam-ouvir-19mjj8n.mp3	O Sábio Que Todos Queriam Ouvir.
+historia-socrates-e-as-duas-cestas	os-anos-se-passaram-e-socrates-cresceu-1j9wf1n.mp3	Os anos se passaram, e Sócrates cresceu.
+historia-socrates-e-as-duas-cestas	agora-era-ele-quem-os-jovens-de-atenas-p-1v6227i.mp3	Agora era ele quem os jovens de Atenas procuravam, para sentar ao seu redor e ouvi-lo responder as perguntas mais difíceis — do jeito que ele mesmo tinha ouvido Parmênides, tantos anos antes.
+historia-socrates-e-as-duas-cestas	ele-se-sentiu-orgulhoso-e-pensou-finalme-14ergvq.mp3	Ele se sentiu orgulhoso e pensou: "finalmente, sou eu quem mais sabe de tudo.".
+historia-socrates-e-as-duas-cestas	a-cesta-que-nunca-enche-1a731lt.mp3	A Cesta Que Nunca Enche.
+historia-socrates-e-as-duas-cestas	mas-ai-socrates-foi-conferir-sua-velha-c-0zhqz20.mp3	Mas aí, Sócrates foi conferir sua velha cesta de episteme — e ela ainda estava quase vazia.
+historia-socrates-e-as-duas-cestas	toda-pergunta-que-ele-conseguia-responde-0lyxa9e.mp3	Toda pergunta que ele conseguia responder abria duas perguntas novas, que ele ainda não sabia responder.
+historia-socrates-e-as-duas-cestas	foi-entao-que-ele-entendeu-a-coisa-mais-1rrfvkq.mp3	Foi então que ele entendeu a coisa mais importante de toda a sua vida: ser sábio não é ter a cesta cheia. É perceber que a cesta de ninguém está cheia — nem mesmo a dele.
+historia-socrates-e-as-duas-cestas	quase-todo-mundo-acha-que-sabe-muita-coi-1eq2lov.mp3	Quase todo mundo acha que sabe muita coisa. Sócrates era, talvez, o único que sabia, com toda a honestidade, que ainda não sabia quase nada.
+historia-socrates-e-as-duas-cestas	e-foi-por-isso-mais-do-que-por-qualquer-0drlxdg.mp3	E foi por isso, mais do que por qualquer resposta que já tinha dado, que ele voltou a fazer a única coisa que sempre soube fazer bem:
+historia-socrates-e-as-duas-cestas	perguntar-por-que-de-novo-e-de-novo-pelo-06nv8vl.mp3	perguntar "por quê" — de novo, e de novo, pelo resto da vida.
+historia-o-sonho-do-menino-rene	rene-nao-consegue-dormir-13tjmjq.mp3	Renê Não Consegue Dormir.
+historia-o-sonho-do-menino-rene	era-uma-noite-escura-e-o-menino-rene-nao-0xz2e59.mp3	Era uma noite escura, e o menino Renê não conseguia fechar os olhos.
+historia-o-sonho-do-menino-rene	ele-ficava-olhando-para-o-teto-do-quarto-08hry4b.mp3	Ele ficava olhando para o teto do quarto, pensando em tudo e em nada.
+historia-o-sonho-do-menino-rene	um-pensamento-estranho-1652ex3.mp3	Um Pensamento Estranho.
+historia-o-sonho-do-menino-rene	de-repente-um-pensamento-esquisito-apare-05r9e3b.mp3	De repente, um pensamento esquisito apareceu na cabeça dele: e se eu estiver sonhando agora mesmo?
+historia-o-sonho-do-menino-rene	e-se-a-minha-cama-o-meu-quarto-ate-a-voz-1evz5sb.mp3	E se a minha cama, o meu quarto, até a voz do meu pai lá na sala, tudo isso fosse só um sonho dentro de outro sonho?
+historia-o-sonho-do-menino-rene	o-mago-trapaceiro-0150wks.mp3	O Mago Trapaceiro.
+historia-o-sonho-do-menino-rene	rene-imaginou-uma-coisa-ainda-mais-estra-0o76g52.mp3	Renê imaginou uma coisa ainda mais estranha:
+historia-o-sonho-do-menino-rene	e-se-existisse-um-mago-muito-esperto-que-0dk1xlb.mp3	e se existisse um mago muito esperto, que gostava de pregar peças, e que fizesse todo mundo achar que o mundo de mentira é o mundo de verdade?
+historia-o-sonho-do-menino-rene	esse-mago-poderia-estar-enganando-rene-n-1wpfswv.mp3	Esse mago poderia estar enganando Renê nesse exato momento, sobre tudo o que existe.
+historia-o-sonho-do-menino-rene	uma-luz-na-escuridao-1kwdl2z.mp3	Uma Luz na Escuridão.
+historia-o-sonho-do-menino-rene	rene-sentiu-um-friozinho-na-barriga-mas-11tewo3.mp3	Renê sentiu um friozinho na barriga. Mas então ele pensou mais um pouco, devagarinho.
+historia-o-sonho-do-menino-rene	se-o-mago-esta-me-enganando-alguem-preci-1ivoiup.mp3	Se o mago está me enganando... alguém precisa estar ali para ser enganado. E esse alguém sou eu.
+historia-o-sonho-do-menino-rene	ele-pode-me-enganar-sobre-o-mundo-inteir-1bjhwyz.mp3	Ele pode me enganar sobre o mundo inteiro. Mas não pode me enganar sobre uma coisa: que eu existo, aqui, agora, pensando essa ideia.
+historia-o-sonho-do-menino-rene	penso-logo-existo-12l62l3.mp3	Penso, Logo Existo.
+historia-o-sonho-do-menino-rene	em-latim-a-lingua-que-rene-ia-aprender-q-06vrvfk.mp3	Em latim, a língua que Renê ia aprender quando crescesse, essa ideia tinha um nome: Cogito, ergo sum. Eu penso, logo eu existo.
+historia-o-sonho-do-menino-rene	rene-sorriu-sozinho-no-escuro-ele-tinha-10b75mc.mp3	Renê sorriu sozinho no escuro. Ele tinha descoberto a única coisa que nem o mago mais esperto do mundo, nem o sonho mais confuso, poderia tirar dele.
+historia-o-sonho-do-menino-rene	e-com-esse-pensamento-quentinho-no-peito-030qq2e.mp3	E com esse pensamento quentinho no peito, Renê fechou os olhos e dormiu tranquilo.
+historia-o-leao-e-o-ratinho	o-leao-e-o-ratinho-19jssyw.mp3	O Leão e o Ratinho.
+historia-o-leao-e-o-ratinho	num-fim-de-tarde-quente-o-leao-dormia-a-061nh7k.mp3	Num fim de tarde quente, o leão dormia à sombra de uma árvore. Ele era o maior bicho da floresta, e todos andavam na ponta do pé quando passavam por perto.
+historia-o-leao-e-o-ratinho	um-ratinho-corria-com-pressa-e-nao-viu-o-1ylpo0r.mp3	Um ratinho corria com pressa e não viu onde pisava. Subiu no leão sem querer, escorregou e caiu bem no meio da juba. O leão acordou num susto e fechou a pata em volta dele.
+historia-o-leao-e-o-ratinho	me-solta-por-favor-pediu-o-ratinho-um-di-1hq8him.mp3	— Me solta, por favor! — pediu o ratinho. — Um dia eu ajudo você, prometo!
+historia-o-leao-e-o-ratinho	o-leao-riu-tanto-que-a-barriga-balancou-0l2deuj.mp3	O leão riu tanto que a barriga balançou. Um ratinho daquele tamanho, ajudar ele? Achou tão engraçado que abriu a pata e deixou o ratinho ir embora.
+historia-o-leao-e-o-ratinho	passaram-se-muitos-dias-uns-cacadores-es-0spp2v1.mp3	Passaram-se muitos dias. Uns caçadores esticaram uma rede de corda entre as árvores, e o leão caiu bem no meio dela.
+historia-o-leao-e-o-ratinho	ele-puxou-mordeu-empurrou-e-quanto-mais-1jwyymg.mp3	Ele puxou, mordeu, empurrou — e quanto mais se mexia, mais a rede apertava. Então rugiu tão alto que a floresta inteira ouviu.
+historia-o-leao-e-o-ratinho	o-ratinho-reconheceu-aquele-rugido-na-ho-0a9v0ru.mp3	O ratinho reconheceu aquele rugido na hora e veio correndo. Sem dizer nada, começou a roer a corda. Roeu, roeu, roeu. Um fio, depois outro, depois mais outro.
+historia-o-leao-e-o-ratinho	a-rede-foi-afrouxando-ate-abrir-de-vez-e-0rjkxg4.mp3	A rede foi afrouxando até abrir de vez, e o leão saiu, livre.
+historia-o-leao-e-o-ratinho	voce-riu-quando-eu-prometi-disse-o-ratin-0s40k6f.mp3	— Você riu quando eu prometi — disse o ratinho. — Mas eu falava sério.
+historia-o-leao-e-o-ratinho	o-leao-baixou-a-cabecona-e-agradeceu-e-n-0t2ppno.mp3	O leão baixou a cabeçona e agradeceu. E nunca mais na vida ele mediu ninguém pelo tamanho.
+historia-a-raposa-e-as-uvas	a-raposa-e-as-uvas-1ykj2c4.mp3	A Raposa e as Uvas.
+historia-a-raposa-e-as-uvas	era-um-dia-de-calor-daqueles-e-a-raposa-0u28tlh.mp3	Era um dia de calor daqueles, e a raposa andava pela estrada com a garganta seca. Ela procurava água, sombra, qualquer coisa.
+historia-a-raposa-e-as-uvas	foi-entao-que-viu-la-em-cima-de-um-muro-1cepw76.mp3	Foi então que viu, lá em cima de um muro, um cacho de uvas roxas e gordas. Brilhavam de tão maduras. A raposa sentiu a boca encher de água só de olhar.
+historia-a-raposa-e-as-uvas	ela-se-abaixou-e-pulou-faltou-pouco-volt-1ef7ewy.mp3	Ela se abaixou e pulou. Faltou pouco. Voltou uns passos, correu e pulou de novo, mais alto. Faltou de novo. Subiu numa pedra, esticou o pescoço, esticou a pata — e nada.
+historia-a-raposa-e-as-uvas	as-uvas-continuavam-ali-balancando-de-le-0xit78x.mp3	As uvas continuavam ali, balançando de leve, longe demais.
+historia-a-raposa-e-as-uvas	a-raposa-pulou-ate-cansar-sentou-no-chao-0r1db6n.mp3	A raposa pulou até cansar. Sentou no chão, ofegante, e ficou um tempo olhando para cima.
+historia-a-raposa-e-as-uvas	ai-levantou-sacudiu-a-poeira-e-foi-embor-1d9jfjb.mp3	Aí levantou, sacudiu a poeira e foi embora dizendo alto, para quem quisesse ouvir:
+historia-a-raposa-e-as-uvas	nem-queria-mesmo-aquelas-uvas-estao-verd-0nawicx.mp3	— Nem queria mesmo. Aquelas uvas estão verdes.
+historia-a-raposa-e-as-uvas	so-que-ninguem-tinha-perguntado-nada-e-a-0jpm4zl.mp3	Só que ninguém tinha perguntado nada. E as uvas, roxas como estavam, com certeza não estavam verdes.
+historia-o-vento-e-o-sol	o-vento-e-o-sol-1qttana.mp3	O Vento e o Sol.
+historia-o-vento-e-o-sol	o-vento-norte-e-o-sol-viviam-discutindo-1s8h637.mp3	O vento norte e o sol viviam discutindo sobre quem era o mais forte dos dois.
+historia-o-vento-e-o-sol	eu-derrubo-arvores-dizia-o-vento-eu-leva-0ayoymm.mp3	— Eu derrubo árvores — dizia o vento. — Eu levanto o telhado das casas.
+historia-o-vento-e-o-sol	e-eu-faco-o-dia-inteiro-nascer-respondia-0h9ll39.mp3	— E eu faço o dia inteiro nascer — respondia o sol, tranquilo.
+historia-o-vento-e-o-sol	a-discussao-nao-acabava-nunca-ate-que-ap-0mlfd4h.mp3	A discussão não acabava nunca. Até que apareceu, lá embaixo na estrada, um viajante de casaco.
+historia-o-vento-e-o-sol	vamos-resolver-isso-agora-disse-o-vento-1avcnzx.mp3	— Vamos resolver isso agora — disse o vento. — Ganha quem fizer aquele homem tirar o casaco.
+historia-o-vento-e-o-sol	o-vento-foi-primeiro-encheu-o-peito-e-so-1kcxdn0.mp3	O vento foi primeiro. Encheu o peito e soprou. Soprou tão forte que a poeira subiu, os galhos entortaram e o chapéu do viajante quase voou.
+historia-o-vento-e-o-sol	so-que-o-viajante-fechou-o-casaco-na-fre-1dpmjco.mp3	Só que o viajante fechou o casaco na frente do corpo e segurou com as duas mãos. O vento soprou mais forte ainda — e o viajante segurou mais apertado ainda. Cansado, o vento parou.
+historia-o-vento-e-o-sol	entao-foi-a-vez-do-sol-ele-nao-fez-barul-10qn3rc.mp3	Então foi a vez do sol. Ele não fez barulho nenhum. Só saiu de trás de uma nuvem e foi esquentando devagarinho.
+historia-o-vento-e-o-sol	o-viajante-sentiu-o-calor-no-rosto-afrou-0f5sfy0.mp3	O viajante sentiu o calor no rosto. Afrouxou o casaco. Andou mais um pouco, sentiu mais calor, abriu o casaco todo.
+historia-o-vento-e-o-sol	e-logo-adiante-tirou-o-casaco-dobrou-no-0x392tx.mp3	E logo adiante tirou o casaco, dobrou no braço e seguiu caminho assobiando.
+historia-o-vento-e-o-sol	o-vento-nao-disse-nada-nao-tinha-o-que-d-1hs3ad6.mp3	O vento não disse nada. Não tinha o que dizer.
+historia-o-corvo-e-o-jarro	o-corvo-e-o-jarro-0p32ie1.mp3	O Corvo e o Jarro.
+historia-o-corvo-e-o-jarro	uma-agua-muito-la-embaixo-1bl4iso.mp3	Uma água muito lá embaixo.
+historia-o-corvo-e-o-jarro	o-sol-parecia-ter-esquecido-de-ir-embora-1ar14i5.mp3	O sol parecia ter esquecido de ir embora. O corvo procurou água na poça, no tronco oco e até debaixo de uma folha. Nada.
+historia-o-corvo-e-o-jarro	so-encontrou-uma-joaninha-que-tambem-est-003vvx7.mp3	Só encontrou uma joaninha, que também estava procurando sombra.
+historia-o-corvo-e-o-jarro	perto-de-um-muro-havia-um-jarro-o-corvo-0idtp6n.mp3	Perto de um muro havia um jarro. O corvo pousou na borda e espiou. Lá no fundo, um pouquinho de água brilhava. Ele esticou o pescoço. Virou a cabeça. Tentou do outro lado.
+historia-o-corvo-e-o-jarro	seu-bico-nao-alcancava-0snhwvf.mp3	Seu bico não alcançava.
+historia-o-corvo-e-o-jarro	agua-voce-podia-subir-um-tiquinho-nao-po-1veby1q.mp3	— Água, você podia subir um tiquinho, não podia? — resmungou. O jarro não respondeu. Mas uma pedrinha redonda, bem ao lado de sua pata, chamou sua atenção.
+historia-o-corvo-e-o-jarro	plim-plim-plim-10laay3.mp3	Plim, plim, plim!
+historia-o-corvo-e-o-jarro	o-corvo-pegou-a-pedrinha-com-o-bico-e-a-16u108l.mp3	O corvo pegou a pedrinha com o bico e a deixou cair no jarro. Plim! A água se mexeu. Ele inclinou a cabeça: tinha subido um pouquinho? Pegou outra pedra. Plim!
+historia-o-corvo-e-o-jarro	agora-dava-para-perceber-1dajqyl.mp3	Agora dava para perceber.
+historia-o-corvo-e-o-jarro	pedra-por-pedra-a-agua-foi-chegando-mais-0vwguq5.mp3	Pedra por pedra, a água foi chegando mais perto. Algumas faziam plim; outras faziam ploc. O corvo começou até a imaginar uma música de pedrinhas. Parava, espiava e tentava de novo.
+historia-o-corvo-e-o-jarro	quando-a-agua-chegou-ao-alcance-do-bico-1hcpsr5.mp3	Quando a água chegou ao alcance do bico, ele bebeu devagar. Depois sacudiu as asas e ficou na sombra do muro. A joaninha pousou perto. — Quer ouvir uma música? — perguntou o corvo.
+historia-o-corvo-e-o-jarro	e-bateu-de-leve-no-jarro-toc-toc-plim-0t6xnff.mp3	E bateu de leve no jarro: toc, toc, plim!
+historia-a-raposa-e-a-cegonha	a-raposa-e-a-cegonha-1hsbc4f.mp3	A Raposa e a Cegonha.
+historia-a-raposa-e-a-cegonha	um-jantar-bem-raso-1iv0z48.mp3	Um jantar bem raso.
+historia-a-raposa-e-a-cegonha	a-raposa-convidou-a-cegonha-para-jantar-17s6515.mp3	A raposa convidou a cegonha para jantar. Pôs uma toalha na mesa, ajeitou duas flores e preparou uma sopa que perfumava o jardim inteiro. — Hoje tem jantar especial!
+historia-a-raposa-e-a-cegonha	anunciou-com-um-sorriso-maroto-15m9721.mp3	— anunciou, com um sorriso maroto.
+historia-a-raposa-e-a-cegonha	a-sopa-veio-em-dois-pratos-muito-rasos-a-0zj1eqs.mp3	A sopa veio em dois pratos muito rasos. A raposa lambia a sua: lap, lap, lap. A cegonha encostava a ponta do bico na sopa, mas não conseguia pegar quase nada.
+historia-a-raposa-e-a-cegonha	tocava-o-prato-daqui-tocava-dali-continu-097xgu4.mp3	Tocava o prato daqui, tocava dali. Continuava com fome.
+historia-a-raposa-e-a-cegonha	que-jantar-engracado-riu-a-raposa-a-cego-1bd9cs4.mp3	— Que jantar engraçado! — riu a raposa. A cegonha pousou o bico ao lado do prato. — Para você, talvez. Venha jantar comigo amanhã. Quero mostrar uma coisa.
+historia-a-raposa-e-a-cegonha	um-jantar-bem-alto-00t7xmj.mp3	Um jantar bem alto.
+historia-a-raposa-e-a-cegonha	na-noite-seguinte-a-cegonha-serviu-o-jan-15h5vfs.mp3	Na noite seguinte, a cegonha serviu o jantar em dois vasos altos, de boca estreita. Seu bico comprido entrava direitinho. O focinho da raposa, não.
+historia-a-raposa-e-a-cegonha	ela-tentou-de-lado-por-cima-e-ate-fechou-0beho9l.mp3	Ela tentou de lado, por cima e até fechou um olho, como se isso ajudasse.
+historia-a-raposa-e-a-cegonha	a-raposa-olhou-para-o-vaso-depois-olhou-1x5i6mt.mp3	A raposa olhou para o vaso. Depois olhou para a amiga. — Ah... ontem foi assim para você. Eu pensei na minha brincadeira e esqueci da sua fome. Desculpe.
+historia-a-raposa-e-a-cegonha	a-cegonha-foi-buscar-uma-tigela-larga-a-0ioonjd.mp3	A cegonha foi buscar uma tigela larga. A raposa ajudou a servir. Dessa vez, cada uma tinha uma vasilha que conseguia usar. As duas comeram conversando.
+historia-o-rato-do-campo-e-o-rato-da-cidade	o-rato-do-campo-e-o-rato-da-cidade-0ru0kio.mp3	O Rato do Campo e o Rato da Cidade.
+historia-o-rato-do-campo-e-o-rato-da-cidade	dois-jeitos-de-morar-1htji54.mp3	Dois jeitos de morar.
+historia-o-rato-do-campo-e-o-rato-da-cidade	o-rato-da-cidade-chegou-ao-campo-com-uma-07jipiz.mp3	O rato da cidade chegou ao campo com uma mala quase maior que ele. O amigo o esperava na porta de casa, debaixo de uma raiz.
+historia-o-rato-do-campo-e-o-rato-da-cidade	havia-sementes-uma-noz-partida-e-um-luga-1g270b1.mp3	Havia sementes, uma noz partida e um lugar macio para sentar.
+historia-o-rato-do-campo-e-o-rato-da-cidade	aqui-o-grilo-toca-toda-noite-contou-o-ra-1510sut.mp3	— Aqui o grilo toca toda noite — contou o rato do campo. O visitante ouviu o cri-cri e sorriu. Depois falou das luzes, das ruas e das comidas de sua casa. — Venha conhecer!
+historia-o-rato-do-campo-e-o-rato-da-cidade	tem-queijo-que-parece-uma-montanha-1xx6c4m.mp3	Tem queijo que parece uma montanha!
+historia-o-rato-do-campo-e-o-rato-da-cidade	no-dia-seguinte-os-dois-partiram-o-rato-11zbgin.mp3	No dia seguinte, os dois partiram. O rato do campo levou uma noz para a viagem. Quando chegaram à cidade, ele ergueu o focinho, espantado: nunca tinha visto uma mesa tão grande.
+historia-o-rato-do-campo-e-o-rato-da-cidade	um-barulho-debaixo-da-mesa-0857mxx.mp3	Um barulho debaixo da mesa.
+historia-o-rato-do-campo-e-o-rato-da-cidade	havia-migalhas-de-pao-frutas-e-queijo-o-1gggx88.mp3	Havia migalhas de pão, frutas e queijo. O rato do campo escolheu um pedacinho. Antes da primeira mordida, a porta rangeu. Os amigos correram para trás de um armário.
+historia-o-rato-do-campo-e-o-rato-da-cidade	entraram-pessoas-trazendo-pratos-e-conve-015m8bc.mp3	Entraram pessoas trazendo pratos e conversando alto.
+historia-o-rato-do-campo-e-o-rato-da-cidade	quando-tudo-ficou-quieto-eles-sairam-de-1sd21nm.mp3	Quando tudo ficou quieto, eles saíram de novo. Miau! Um gato apareceu debaixo da mesa. Os dois voltaram ao esconderijo tão depressa que a noz rolou para dentro de um sapato.
+historia-o-rato-do-campo-e-o-rato-da-cidade	seu-queijo-e-maravilhoso-disse-o-visitan-1jfzgza.mp3	— Seu queijo é maravilhoso — disse o visitante, quando recuperou o fôlego. — Mas eu prefiro jantar ouvindo o grilo. O amigo acompanhou sua volta até o começo do caminho.
+historia-o-rato-do-campo-e-o-rato-da-cidade	combinaram-outro-encontro-dessa-vez-no-c-1a0ione.mp3	Combinaram outro encontro, dessa vez no campo. E levaram a noz: depois de tanta correria, os dois estavam com fome.
+historia-a-formiga-e-a-pomba	a-formiga-e-a-pomba-0e2blnk.mp3	A Formiga e a Pomba.
+historia-a-formiga-e-a-pomba	um-barco-de-folha-0lbi8d9.mp3	Um barco de folha.
+historia-a-formiga-e-a-pomba	a-formiga-desceu-ate-o-riacho-para-beber-102kotj.mp3	A formiga desceu até o riacho para beber uma gotinha. Para ela, a gotinha já era um copo inteiro! Mas a pedra estava lisa.
+historia-a-formiga-e-a-pomba	sua-pata-escorregou-e-a-correnteza-a-lev-0rnbkam.mp3	Sua pata escorregou, e a correnteza a levou para longe da margem.
+historia-a-formiga-e-a-pomba	la-de-cima-uma-pomba-viu-o-pontinho-se-m-10anw9n.mp3	Lá de cima, uma pomba viu o pontinho se mexendo na água. Arrancou uma folha e a soltou perto da formiga. A folha balançou como um barquinho.
+historia-a-formiga-e-a-pomba	a-formiga-agarrou-a-borda-e-subiu-toda-m-0xjq5bs.mp3	A formiga agarrou a borda e subiu, toda molhada.
+historia-a-formiga-e-a-pomba	o-vento-empurrou-o-barquinho-ate-a-terra-0v89rt3.mp3	O vento empurrou o barquinho até a terra. — Obrigada! — gritou a passageira, sacudindo as antenas. A pomba inclinou a cabeça. — Ainda bem que vi você!
+historia-a-formiga-e-a-pomba	e-as-duas-ficaram-um-instante-ouvindo-o-0s60695.mp3	E as duas ficaram um instante ouvindo o riacho.
+historia-a-formiga-e-a-pomba	um-aviso-pequenininho-13zkh06.mp3	Um aviso pequenininho.
+historia-a-formiga-e-a-pomba	dias-depois-a-formiga-passeava-perto-da-11xqtrf.mp3	Dias depois, a formiga passeava perto da mesma árvore. A pomba descansava num galho. Um homem se aproximou devagar, tentando pegar a ave sem que ela percebesse.
+historia-a-formiga-e-a-pomba	a-formiga-olhou-para-cima-a-amiga-nao-ti-0dx0hfb.mp3	A formiga olhou para cima. A amiga não tinha visto!
+historia-a-formiga-e-a-pomba	ela-correu-ate-o-sapato-do-homem-subiu-p-1t4yly7.mp3	Ela correu até o sapato do homem, subiu pela beirada e deu uma picadinha. — Ai! — ele exclamou, recuando. O barulho acordou a pomba.
+historia-a-formiga-e-a-pomba	num-bater-de-asas-ela-ja-estava-longe-do-0buuz4a.mp3	Num bater de asas, ela já estava longe do alcance dele.
+historia-a-formiga-e-a-pomba	mais-tarde-a-pomba-voltou-quando-o-lugar-1pt2xn0.mp3	Mais tarde, a pomba voltou quando o lugar estava tranquilo. Encontrou a formiga sobre uma pedra seca. — Então era você lá embaixo! — Era eu!
+historia-o-cachorro-e-o-reflexo	o-cachorro-e-o-reflexo-1ryhiq2.mp3	O Cachorro e o Reflexo.
+historia-o-cachorro-e-o-reflexo	outro-cachorro-011tpl9.mp3	Outro cachorro?
+historia-o-cachorro-e-o-reflexo	o-cachorro-voltava-para-casa-carregando-12tu9ei.mp3	O cachorro voltava para casa carregando um pedaço de pão. Ia procurar uma sombra boa, dar três voltinhas e se deitar para comer.
+historia-o-cachorro-e-o-reflexo	ja-tinha-planejado-tudo-inclusive-as-tre-1g5gier.mp3	Já tinha planejado tudo, inclusive as três voltinhas.
+historia-o-cachorro-e-o-reflexo	no-meio-da-ponte-espiou-a-agua-parada-vi-1hjfo2l.mp3	No meio da ponte, espiou a água parada. Viu um cachorro lá embaixo. O outro também tinha pão! Parecia um pedaço enorme. O cachorro inclinou a cabeça. O da água inclinou também.
+historia-o-cachorro-e-o-reflexo	ele-levantou-uma-orelha-o-outro-fez-igua-1d29qt1.mp3	Ele levantou uma orelha. O outro fez igual. Em vez de achar aquilo esquisito, pensou apenas no pão. — Quero aquele também! — tentou dizer. Mas, para falar, precisou abrir a boca.
+historia-o-cachorro-e-o-reflexo	pluf-1cqsuw6.mp3	Pluf!
+historia-o-cachorro-e-o-reflexo	o-pao-caiu-no-riacho-pluf-a-agua-se-ench-1kmuenj.mp3	O pão caiu no riacho. Pluf! A água se encheu de círculos, e o cachorro lá de baixo ficou todo enrugado. Depois sumiu.
+historia-o-cachorro-e-o-reflexo	o-nosso-cachorro-permaneceu-na-ponte-olh-17lza1l.mp3	O nosso cachorro permaneceu na ponte, olhando, com as duas orelhas caídas.
+historia-o-cachorro-e-o-reflexo	quando-a-agua-acalmou-o-outro-reapareceu-0mtyieq.mp3	Quando a água acalmou, o outro reapareceu. Sem pão. O cachorro piscou: o da água também. Abanou o rabo: o da água abanou. Agora entendeu. Não era um vizinho guloso.
+historia-o-cachorro-e-o-reflexo	era-seu-proprio-reflexo-13vl3gc.mp3	Era seu próprio reflexo!
+historia-o-cachorro-e-o-reflexo	ficou-um-pouco-chateado-com-o-pao-perdid-0y83bkr.mp3	Ficou um pouco chateado com o pão perdido. Depois seguiu para casa. No caminho, encontrou uma poça e olhou de novo. — Você por aqui? — disse à imagem.
+historia-o-cachorro-e-o-reflexo	abanou-o-rabo-e-continuou-andando-ainda-17v1j5d.mp3	Abanou o rabo e continuou andando. Ainda precisava achar aquela sombra boa.
+historia-o-galo-e-a-perola	o-galo-e-a-perola-1rsc5oy.mp3	O Galo e a Pérola.
+historia-o-galo-e-a-perola	uma-coisa-que-brilhava-0oi8kbl.mp3	Uma coisa que brilhava.
+historia-o-galo-e-a-perola	o-galo-ciscava-perto-da-cerca-cisca-daqu-1pq0rgs.mp3	O galo ciscava perto da cerca. Cisca daqui, cisca dali. Procurava grãos para o café da manhã. Os pintinhos vinham atrás, examinando cada novidade:
+historia-o-galo-e-a-perola	uma-folha-uma-casquinha-uma-pedrinha-que-078dp8c.mp3	uma folha, uma casquinha, uma pedrinha que não era de comer.
+historia-o-galo-e-a-perola	de-repente-apareceu-uma-bolinha-brilhant-0pr6shd.mp3	De repente, apareceu uma bolinha brilhante. Não era milho. Não era ervilha. O galo virou a cabeça de um lado para o outro. — Olhem só! Acho que encontramos uma pérola!
+historia-o-galo-e-a-perola	os-pintinhos-fizeram-uma-roda-a-perola-b-09nyf8c.mp3	Os pintinhos fizeram uma roda. A pérola brilhava até na sombra. O galo chegou bem perto, mas não bicou. — Bonita ela é. Só que minha barriga pediu grão, não brilho.
+historia-o-galo-e-a-perola	o-tesouro-de-cada-um-1ofrcpr.mp3	O tesouro de cada um.
+historia-o-galo-e-a-perola	o-galo-deixou-a-perola-sobre-uma-pedra-l-0kp9ey1.mp3	O galo deixou a pérola sobre uma pedra limpa e voltou a ciscar. Logo encontrou alguns grãos. Cocoricó! Dessa vez, o chamado reuniu a turma para comer.
+historia-o-galo-e-a-perola	uma-menina-passou-pelo-portao-olhando-pa-0ympxg5.mp3	Uma menina passou pelo portão olhando para o chão. Procurava a pérola que tinha caído de seu colar. Quando viu a bolinha sobre a pedra, abriu um sorriso. — Aqui está você!
+historia-o-galo-e-a-perola	obrigada-seu-galo-1idjwwy.mp3	Obrigada, seu galo!
+historia-o-galo-e-a-perola	ela-levou-a-perola-para-guardar-e-os-pin-0vsjznc.mp3	Ela levou a pérola para guardar, e os pintinhos terminaram o café. Um deles olhou o colar, depois olhou o último grão. — O seu tesouro brilha — piou para a menina.
+historia-o-galo-e-a-perola	o-nosso-faz-croc-o-galo-concordou-com-um-1m56yd8.mp3	— O nosso faz croc! O galo concordou com um cocoricó muito satisfeito.
+historia-o-carvalho-e-os-juncos	o-carvalho-e-os-juncos-09y25vf.mp3	O Carvalho e os Juncos.
+historia-o-carvalho-e-os-juncos	a-danca-do-riacho-108dink.mp3	A dança do riacho.
+historia-o-carvalho-e-os-juncos	um-carvalho-enorme-morava-ao-lado-do-ria-0l5gcni.mp3	Um carvalho enorme morava ao lado do riacho. Tinha tronco grosso, copa larga e galhos que pareciam braços. Aos seus pés cresciam juncos fininhos.
+historia-o-carvalho-e-os-juncos	quando-vinha-uma-brisa-eles-se-inclinava-07jvqls.mp3	Quando vinha uma brisa, eles se inclinavam juntos: para lá, para cá.
+historia-o-carvalho-e-os-juncos	voces-dancam-o-dia-inteiro-perguntou-a-a-0mbmocr.mp3	— Vocês dançam o dia inteiro? — perguntou a árvore. — Quando o vento toca a música — responderam os juncos. O carvalho sacudiu uma folha. — Eu fico bem firme.
+historia-o-carvalho-e-os-juncos	nao-gosto-de-sair-do-lugar-1dakv3f.mp3	Não gosto de sair do lugar.
+historia-o-carvalho-e-os-juncos	naquela-tarde-as-nuvens-se-juntaram-a-br-0wbse2y.mp3	Naquela tarde, as nuvens se juntaram. A brisa virou vento, e o vento ficou forte. Os juncos se curvaram até quase encostar na água.
+historia-o-carvalho-e-os-juncos	o-carvalho-tentou-manter-todos-os-galhos-19nfuo0.mp3	O carvalho tentou manter todos os galhos esticados.
+historia-o-carvalho-e-os-juncos	depois-do-vento-003ig04.mp3	Depois do vento.
+historia-o-carvalho-e-os-juncos	o-vento-fez-vuuuu-as-folhas-rodopiaram-u-071ia4w.mp3	O vento fez vuuuu! As folhas rodopiaram. Um galho seco do carvalho estalou e caiu na margem vazia. A árvore se assustou. Os juncos continuaram se dobrando, acompanhando as rajadas.
+historia-o-carvalho-e-os-juncos	quando-o-ceu-clareou-os-juncos-se-levant-1dkimev.mp3	Quando o céu clareou, os juncos se levantaram outra vez. O carvalho olhou o galho caído. — Pensei que, para ser forte, eu tivesse de ficar duro o tempo todo.
+historia-o-carvalho-e-os-juncos	cada-um-tem-seu-jeito-de-atravessar-o-ve-1eijyfq.mp3	— Cada um tem seu jeito de atravessar o vento — disseram os juncos.
+historia-o-carvalho-e-os-juncos	um-passarinho-pousou-no-galho-que-estava-016nk5z.mp3	Um passarinho pousou no galho que estava no chão. Parecia um banco novo à beira do riacho. A árvore deixou as folhas balançarem com a brisa que voltava.
+historia-o-carvalho-e-os-juncos	e-la-embaixo-os-juncos-comecaram-outra-d-010fgwc.mp3	E, lá embaixo, os juncos começaram outra dança.
+historia-os-ratinhos-e-o-sino	os-ratinhos-e-o-sino-15d9epo.mp3	Os Ratinhos e o Sino.
+historia-os-ratinhos-e-o-sino	reuniao-de-bigodes-0f2q5la.mp3	Reunião de bigodes.
+historia-os-ratinhos-e-o-sino	atras-do-armario-da-cozinha-os-ratinhos-19if28n.mp3	Atrás do armário da cozinha, os ratinhos fizeram uma reunião. O gato da casa caminhava tão quietinho que ninguém sabia quando ele estava chegando.
+historia-os-ratinhos-e-o-sino	bastava-um-miau-para-o-corredor-ficar-va-0v01guq.mp3	Bastava um miau para o corredor ficar vazio.
+historia-os-ratinhos-e-o-sino	um-rato-sugeriu-passar-farinha-no-chao-p-08hrjo7.mp3	Um rato sugeriu passar farinha no chão para enxergar as pegadas. Outro queria colocar espelhos em todas as esquinas. Um terceiro propôs que o gato usasse tamancos. — Tamancos?
+historia-os-ratinhos-e-o-sino	perguntou-a-turma-onde-vamos-achar-taman-081ulhv.mp3	— perguntou a turma. — Onde vamos achar tamancos de gato?
+historia-os-ratinhos-e-o-sino	foi-entao-que-um-ratinho-ergueu-um-sino-0n26wiy.mp3	Foi então que um ratinho ergueu um sino. — E se ele levasse isto na coleira? A gente ouviria de longe: blim, blim, blim! Os bigodes se levantaram. As orelhas também.
+historia-os-ratinhos-e-o-sino	que-ideia-sonora-0rb36c8.mp3	Que ideia sonora!
+historia-os-ratinhos-e-o-sino	faltava-um-pedacinho-do-plano-1um9s74.mp3	Faltava um pedacinho do plano.
+historia-os-ratinhos-e-o-sino	os-ratinhos-imaginaram-o-gato-andando-pe-130b9e0.mp3	Os ratinhos imaginaram o gato andando pela casa, anunciando cada passo. Blim na cozinha. Blim na sala. Blim perto do armário. Alguns já estavam ensaiando a festa.
+historia-os-ratinhos-e-o-sino	uma-ratinha-mais-velha-esperou-o-barulho-11p44pz.mp3	Uma ratinha mais velha esperou o barulho baixar. — O sino avisa muito bem — disse. — Mas quem vai colocá-lo na coleira?
+historia-os-ratinhos-e-o-sino	fez-se-um-silencio-tao-grande-que-todos-1u4gkgl.mp3	Fez-se um silêncio tão grande que todos ouviram uma migalha cair.
+historia-os-ratinhos-e-o-sino	um-examinou-o-teto-outro-ajeitou-o-rabo-0d7xluq.mp3	Um examinou o teto. Outro ajeitou o rabo. Ninguém levantou a pata. O ratinho pousou o sino no meio da roda. Ainda faltava resolver uma parte importante.
+historia-os-ratinhos-e-o-sino	a-reuniao-continuou-desta-vez-com-menos-1p0t59r.mp3	A reunião continuou, desta vez com menos festa e mais perguntas. E o sino? Ficou quietinho, esperando uma ideia inteira.
+historia-a-panela-de-mingau	a-panela-de-mingau-0bs1m8n.mp3	A Panela de Mingau.
+historia-a-panela-de-mingau	uma-panela-que-sabia-ouvir-1eskrff.mp3	Uma panela que sabia ouvir.
+historia-a-panela-de-mingau	uma-menina-e-sua-mae-estavam-com-a-despe-1wfrdwq.mp3	Uma menina e sua mãe estavam com a despensa quase vazia. Na volta do bosque, a menina encontrou uma senhora carregando uma panelinha.
+historia-a-panela-de-mingau	parecia-tao-pequena-que-mal-caberia-um-l-1elg53l.mp3	Parecia tão pequena que mal caberia um lanche de passarinho.
+historia-a-panela-de-mingau	esta-panela-sabe-um-truque-explicou-a-se-0h929gg.mp3	— Esta panela sabe um truque — explicou a senhora. — Diga: Panelinha, pode cozinhar! Quando tiver o bastante, diga: Panelinha, pode descansar!
+historia-a-panela-de-mingau	a-menina-agradeceu-e-levou-o-presente-pa-0b4vy26.mp3	A menina agradeceu e levou o presente para casa.
+historia-a-panela-de-mingau	as-palavras-funcionaram-a-panela-comecou-05aj24e.mp3	As palavras funcionaram. A panela começou a fazer mingau: blup, blup, blup. A mãe pegou duas tigelas. Depois de servir, a menina pediu que a panelinha descansasse. O blup parou.
+historia-a-panela-de-mingau	naquela-noite-as-duas-dormiram-de-barrig-1ha6ash.mp3	Naquela noite, as duas dormiram de barriga satisfeita.
+historia-a-panela-de-mingau	mingau-ate-na-rua-0w10i6r.mp3	Mingau até na rua!
+historia-a-panela-de-mingau	no-outro-dia-enquanto-a-menina-estava-fo-07sb69h.mp3	No outro dia, enquanto a menina estava fora, sua mãe pediu mingau. A panela cozinhou. Encheu a tigela, encheu outra, chegou à borda...
+historia-a-panela-de-mingau	a-mae-percebeu-que-tinha-esquecido-a-seg-0i3bq3p.mp3	A mãe percebeu que tinha esquecido a segunda frase. — Chega? Quietinha? Obrigada?
+historia-a-panela-de-mingau	a-panela-nao-entendia-blup-o-mingau-desc-1jipg3b.mp3	A panela não entendia. Blup! O mingau desceu pela mesa, atravessou a cozinha e saiu pela porta. Na rua, um vizinho ergueu a cesta para não molhar. — Acho que o almoço está fugindo!
+historia-a-panela-de-mingau	a-menina-voltou-e-reconheceu-o-cheiro-an-08d2tuq.mp3	A menina voltou e reconheceu o cheiro antes de ver a confusão. — Panelinha, pode descansar! Pronto: silêncio.
+historia-a-panela-de-mingau	esperaram-o-mingau-esfriar-repartiram-o-0rdmpwp.mp3	Esperaram o mingau esfriar, repartiram o que ainda estava limpo e lavaram a rua juntos. Depois, mãe e filha escreveram as duas frases num cartão.
+historia-a-panela-de-mingau	a-panela-ganhou-um-descanso-comprido-1rohzuq.mp3	A panela ganhou um descanso comprido.
+historia-os-duendes-e-o-sapateiro	os-duendes-e-o-sapateiro-1vqrvmd.mp3	Os Duendes e o Sapateiro.
+historia-os-duendes-e-o-sapateiro	toc-toc-na-oficina-1czqvwh.mp3	Toc, toc, na oficina.
+historia-os-duendes-e-o-sapateiro	o-sapateiro-abriu-sua-caixa-e-contou-o-m-0jvfzfz.mp3	O sapateiro abriu sua caixa e contou o material: só havia couro para mais um par. Cortou as peças com cuidado, alinhou tudo sobre a mesa e foi dormir.
+historia-os-duendes-e-o-sapateiro	no-silencio-da-oficina-a-lua-iluminou-a-0sr0lkj.mp3	No silêncio da oficina, a lua iluminou a linha e a agulha.
+historia-os-duendes-e-o-sapateiro	de-manha-o-par-estava-pronto-as-costuras-1010txl.mp3	De manhã, o par estava pronto! As costuras eram pequenas e certinhas. O sapateiro chamou sua companheira. Os dois olharam embaixo da mesa, atrás da porta e dentro do armário.
+historia-os-duendes-e-o-sapateiro	nao-encontraram-ninguem-1lcnav2.mp3	Não encontraram ninguém.
+historia-os-duendes-e-o-sapateiro	um-cliente-gostou-tanto-dos-sapatos-que-0wz0j32.mp3	Um cliente gostou tanto dos sapatos que os comprou. Com o dinheiro, o casal conseguiu mais material. Deixaram as novas peças na mesa. Na manhã seguinte, mais sapatos prontos!
+historia-os-duendes-e-o-sapateiro	agora-a-curiosidade-ja-nao-cabia-na-ofic-0y6w495.mp3	Agora a curiosidade já não cabia na oficina.
+historia-os-duendes-e-o-sapateiro	um-presente-do-tamanho-certo-0tgxr83.mp3	Um presente do tamanho certo.
+historia-os-duendes-e-o-sapateiro	a-noite-os-dois-esperaram-atras-da-corti-061kzb9.mp3	À noite, os dois esperaram atrás da cortina. Quando o relógio bateu doze, apareceram dois duendes de roupas gastas. Subiram na bancada e começaram:
+historia-os-duendes-e-o-sapateiro	puxa-a-linha-bate-a-sola-aperta-o-laco-t-1cyow9h.mp3	puxa a linha, bate a sola, aperta o laço. Toc, toc, tic!
+historia-os-duendes-e-o-sapateiro	o-casal-decidiu-preparar-uma-surpresa-co-07mgv45.mp3	O casal decidiu preparar uma surpresa. Costurou duas roupinhas e fez dois pares de sapatos minúsculos. Na noite seguinte, deixou os presentes no lugar do couro.
+historia-os-duendes-e-o-sapateiro	os-duendes-experimentaram-tudo-um-levant-0vzv79c.mp3	Os duendes experimentaram tudo. Um levantou o pé; o outro rodopiou para mostrar o casaco. Dançaram sobre a mesa e saíram pela janela, prontos para outras aventuras.
+historia-os-duendes-e-o-sapateiro	o-sapateiro-voltou-ao-trabalho-com-mater-0089i1z.mp3	O sapateiro voltou ao trabalho com material e clientes. Na bancada guardou um sapatinho de papel, só para lembrar daqueles amigos que cabiam na palma da mão.
+historia-a-roupa-nova-do-imperador	a-roupa-nova-do-imperador-040ziqb.mp3	A Roupa Nova do Imperador.
+historia-a-roupa-nova-do-imperador	o-tecido-que-ninguem-via-0jlfxxi.mp3	O tecido que ninguém via.
+historia-a-roupa-nova-do-imperador	o-imperador-gostava-tanto-de-roupas-que-03r276k.mp3	O imperador gostava tanto de roupas que tinha uma para tomar chá, outra para passear e outra para escolher qual roupa usar.
+historia-a-roupa-nova-do-imperador	um-dia-dois-visitantes-chegaram-prometen-08z0xqs.mp3	Um dia, dois visitantes chegaram prometendo o tecido mais especial do mundo.
+historia-a-roupa-nova-do-imperador	ele-so-pode-ser-visto-por-pessoas-capaze-1slbvax.mp3	— Ele só pode ser visto por pessoas capazes e inteligentes — disseram. Mas os dois eram trapaceiros. Montaram um tear vazio e fingiram trabalhar.
+historia-a-roupa-nova-do-imperador	passavam-a-mao-de-um-lado-para-o-outro-c-0egjoof.mp3	Passavam a mão de um lado para o outro, como quem segurava fios.
+historia-a-roupa-nova-do-imperador	um-ministro-foi-olhar-nao-viu-tecido-nen-0elu58e.mp3	Um ministro foi olhar. Não viu tecido nenhum. Ficou com medo de que o chamassem de incapaz e anunciou: — Que beleza! Quando o imperador visitou a oficina, também não viu nada.
+historia-a-roupa-nova-do-imperador	tambem-ficou-com-medo-e-tambem-elogiou-19rs5as.mp3	Também ficou com medo. E também elogiou.
+historia-a-roupa-nova-do-imperador	uma-pergunta-no-desfile-1ji3ge7.mp3	Uma pergunta no desfile.
+historia-a-roupa-nova-do-imperador	no-dia-do-desfile-os-trapaceiros-fingira-1tgl739.mp3	No dia do desfile, os trapaceiros fingiram vestir o imperador por cima da camiseta e do calção. Fingiram botões, mangas e uma capa enorme.
+historia-a-roupa-nova-do-imperador	atras-dele-dois-ajudantes-seguravam-o-ar-0w0tjql.mp3	Atrás dele, dois ajudantes seguravam o ar com toda a cerimônia.
+historia-a-roupa-nova-do-imperador	na-rua-as-pessoas-repetiam-os-elogios-se-1nvbqmi.mp3	Na rua, as pessoas repetiam os elogios, sem entender o que deveriam enxergar. Até que uma criança perguntou: — Cadê a roupa nova? Eu só estou vendo a camiseta e o calção!
+historia-a-roupa-nova-do-imperador	um-senhor-respirou-aliviado-eu-tambem-di-0x2v3mr.mp3	Um senhor respirou aliviado. — Eu também! — disse. Outras vozes concordaram.
+historia-a-roupa-nova-do-imperador	o-imperador-parou-olhou-os-ajudantes-seg-1by7kvi.mp3	O imperador parou. Olhou os ajudantes segurando uma capa que não existia. Seu rosto esquentou. Pediu o casaco de verdade e admitiu: — Eu também não via tecido nenhum.
+historia-a-roupa-nova-do-imperador	o-desfile-continuou-mais-curto-e-os-come-0maypm1.mp3	O desfile continuou mais curto, e os comentários ficaram mais sinceros. Pela primeira vez naquele dia, ninguém precisou fingir que estava vendo alguma coisa.
+historia-o-patinho-e-seu-lugar	o-patinho-e-seu-lugar-0hflwfi.mp3	O Patinho e Seu Lugar.
+historia-o-patinho-e-seu-lugar	um-filhote-diferente-0cuexay.mp3	Um filhote diferente.
+historia-o-patinho-e-seu-lugar	o-ultimo-ovo-do-ninho-demorou-a-abrir-qu-0gxuloj.mp3	O último ovo do ninho demorou a abrir. Quando a casca se partiu, saiu um filhote grandalhão, de pescoço comprido e penugem diferente. Sua mãe o levou ao lago com os outros.
+historia-o-patinho-e-seu-lugar	ele-nadou-muito-bem-espalhando-pequenas-0xv6aca.mp3	Ele nadou muito bem, espalhando pequenas ondas.
+historia-o-patinho-e-seu-lugar	no-quintal-alguns-bichos-comecaram-a-cac-011o2gg.mp3	No quintal, alguns bichos começaram a caçoar de seu jeito. O filhote tentou encolher o pescoço e andar igual aos irmãos. Era cansativo.
+historia-o-patinho-e-seu-lugar	certa-manha-foi-explorar-o-caminho-do-la-11jqgdz.mp3	Certa manhã, foi explorar o caminho do lago, procurando um lugar onde pudesse ficar à vontade.
+historia-o-patinho-e-seu-lugar	na-margem-uma-pata-abriu-espaco-entre-as-162yz9j.mp3	Na margem, uma pata abriu espaço entre as folhas. — Pode descansar aqui. Tem lugar para você. O filhote se acomodou.
+historia-o-patinho-e-seu-lugar	pela-primeira-vez-naquele-dia-nao-ficou-1xxr19l.mp3	Pela primeira vez naquele dia, não ficou pensando em como dobrar o pescoço.
+historia-o-patinho-e-seu-lugar	o-lago-da-primavera-0w2463l.mp3	O lago da primavera.
+historia-o-patinho-e-seu-lugar	as-estacoes-passaram-o-filhote-encontrou-1x16pkj.mp3	As estações passaram. O filhote encontrou abrigo nos dias frios e continuou crescendo. Gostava de ver os pássaros cruzando o céu.
+historia-o-patinho-e-seu-lugar	um-grupo-de-aves-de-pescoco-comprido-o-d-1o94kok.mp3	Um grupo de aves de pescoço comprido o deixou especialmente curioso: como deslizavam bonitas pela água!
+historia-o-patinho-e-seu-lugar	na-primavera-ele-se-aproximou-dessas-ave-1vxsxoa.mp3	Na primavera, ele se aproximou dessas aves. Eram cisnes. Ao baixar a cabeça, viu seu reflexo: as penas tinham mudado, e seu pescoço era como o deles. Ele também era um cisne!
+historia-o-patinho-e-seu-lugar	os-novos-companheiros-abriram-espaco-par-0wgy4q1.mp3	Os novos companheiros abriram espaço para que nadasse junto.
+historia-o-patinho-e-seu-lugar	ele-sentiu-uma-alegria-quentinha-tinha-d-1xx7gw1.mp3	Ele sentiu uma alegria quentinha. Tinha descoberto algo sobre si, mas lembrou da pata que o recebera antes, quando ainda era um filhote desajeitado.
+historia-o-patinho-e-seu-lugar	no-lago-outro-passaro-chegou-sozinho-a-m-1mct59p.mp3	No lago, outro pássaro chegou sozinho à margem. O jovem cisne se aproximou. — Pode vir. Tem lugar para você.
+historia-os-musicos-de-bremen	os-musicos-de-bremen-0tytvol.mp3	Os Músicos de Bremen.
+historia-os-musicos-de-bremen	uma-adaptacao-livre-do-historinhas-1hstea1.mp3	Uma adaptação livre do Historinhas.
+historia-os-musicos-de-bremen	uma-banda-na-estrada-1tdvmmf.mp3	Uma banda na estrada.
+historia-os-musicos-de-bremen	o-burro-havia-carregado-sacos-durante-mu-0ezh26k.mp3	O burro havia carregado sacos durante muitos anos. Agora precisava andar devagar, mas seu dono só reclamava. Certa manhã, o burro saiu pela estrada com uma ideia:
+historia-os-musicos-de-bremen	iria-a-bremen-trabalhar-como-musico-test-087ks7e.mp3	iria a Bremen trabalhar como músico. Testou a voz. — Ióóó! Uma folha caiu da árvore. Bom começo!
+historia-os-musicos-de-bremen	perto-de-uma-ponte-encontrou-um-cachorro-0bwbnal.mp3	Perto de uma ponte, encontrou um cachorro cansado. Seu dono também não o queria mais. — Venha comigo! — convidou o burro. — Eu canto e você faz o acompanhamento.
+historia-os-musicos-de-bremen	o-cachorro-experimentou-au-au-au-os-dois-0o2atjn.mp3	O cachorro experimentou: au, au, au! Os dois seguiram batendo as patas no chão.
+historia-os-musicos-de-bremen	mais-adiante-uma-gata-contou-que-tinha-p-02a1j7p.mp3	Mais adiante, uma gata contou que tinha perdido sua casa. Gostava de dormir ao sol e já não corria atrás de ratos. — Você pode cantar à noite! — disse o cachorro.
+historia-os-musicos-de-bremen	a-gata-esticou-o-pescoco-e-soltou-um-mia-0583zx3.mp3	A gata esticou o pescoço e soltou um miado comprido. Na cerca de uma fazenda, um galo pediu para ir junto. Seu cocoricó acordaria até uma chaleira. Pronto:
+historia-os-musicos-de-bremen	a-banda-tinha-quatro-vozes-e-nenhum-inst-13ewiyl.mp3	a banda tinha quatro vozes e nenhum instrumento.
+historia-os-musicos-de-bremen	o-concerto-da-janela-0bt2h0j.mp3	O concerto da janela.
+historia-os-musicos-de-bremen	bremen-ficava-longe-quando-anoiteceu-os-0qr76v6.mp3	Bremen ficava longe. Quando anoiteceu, os quatro procuraram abrigo no bosque. O galo subiu numa árvore e avistou uma luz. — Uma casa! Talvez tenha um cantinho para nós.
+historia-os-musicos-de-bremen	aproximaram-se-sem-fazer-barulho-pela-ja-09c7jet.mp3	Aproximaram-se sem fazer barulho. Pela janela, viram ladrões dividindo objetos roubados e um jantar enorme.
+historia-os-musicos-de-bremen	vamos-chamar-atencao-todos-juntos-cochic-014vmd1.mp3	— Vamos chamar atenção todos juntos — cochichou o burro. Ele ficou junto à janela. O cachorro apoiou as patas nas suas costas; a gata subiu no cachorro; o galo pousou na gata.
+historia-os-musicos-de-bremen	era-uma-torre-de-orelhas-bigodes-e-penas-0dgg07g.mp3	Era uma torre de orelhas, bigodes e penas. — Um, dois, três!
+historia-os-musicos-de-bremen	iooo-au-au-miaaau-cocorico-os-ladroes-vi-0xg4ql9.mp3	Ióóó! Au-au! Miaaau! Cocoricó! Os ladrões viram aquela sombra imensa e ouviram quatro vozes ao mesmo tempo. Pensaram que um monstro havia chegado.
+historia-os-musicos-de-bremen	sairam-pela-porta-dos-fundos-derrubando-0z0p8fy.mp3	Saíram pela porta dos fundos, derrubando cadeiras. Os músicos desceram da torre com cuidado. A gata ajeitou os bigodes. — Precisamos ensaiar as entradas. Mas o volume está ótimo.
+historia-os-musicos-de-bremen	um-lugar-para-ficar-1fqlblj.mp3	Um lugar para ficar.
+historia-os-musicos-de-bremen	os-amigos-entraram-comeram-o-que-havia-n-0viz1wg.mp3	Os amigos entraram, comeram o que havia na mesa e escolheram lugares para descansar.
+historia-os-musicos-de-bremen	o-burro-ficou-no-patio-o-cachorro-perto-0nv83qn.mp3	O burro ficou no pátio, o cachorro perto da porta, a gata junto ao fogão apagado e o galo numa viga. Pela primeira vez naquele dia, ninguém precisava procurar um lugar para dormir.
+historia-os-musicos-de-bremen	de-madrugada-um-ladrao-voltou-para-espia-02g8mf0.mp3	De madrugada, um ladrão voltou para espiar. Dois olhos brilharam junto ao fogão. A gata bufou. O cachorro latiu. O burro bateu os cascos. Lá de cima, o galo deu seu maior cocoricó.
+historia-os-musicos-de-bremen	o-homem-fugiu-convencido-de-que-a-casa-e-0l4n4sd.mp3	O homem fugiu convencido de que a casa estava cheia de monstros. Nunca mais voltou.
+historia-os-musicos-de-bremen	na-manha-seguinte-os-musicos-levaram-os-037cd0l.mp3	Na manhã seguinte, os músicos levaram os objetos roubados à vila, onde seus donos puderam buscá-los. Souberam que a casa estava abandonada havia anos.
+historia-os-musicos-de-bremen	arrumaram-o-telhado-varreram-o-chao-e-fi-14rwan1.mp3	Arrumaram o telhado, varreram o chão e ficaram por ali. Bremen continuou no mapa; a banda ganhou um lar. Ao pôr do sol, começava o concerto. Às vezes desafinavam.
+historia-os-musicos-de-bremen	entao-ouviam-uns-aos-outros-tentavam-de-11w0gjj.mp3	Então ouviam uns aos outros, tentavam de novo e terminavam a música juntos.
+historia-a-rainha-das-abelhas	a-rainha-das-abelhas-0sfn1hn.mp3	A Rainha das Abelhas.
+historia-a-rainha-das-abelhas	tres-encontros-no-caminho-02pn0ll.mp3	Três encontros no caminho.
+historia-a-rainha-das-abelhas	tres-irmaos-viajavam-por-um-bosque-os-do-1ukxiap.mp3	Três irmãos viajavam por um bosque. Os dois mais velhos andavam depressa. O caçula, Tomé, parava para observar tudo:
+historia-a-rainha-das-abelhas	uma-folha-enrolada-um-cogumelo-uma-fila-08zxsv0.mp3	uma folha enrolada, um cogumelo, uma fila de formigas carregando pedacinhos de comida. — Vocês viram? Esta está levando uma coisa maior que ela!
+historia-a-rainha-das-abelhas	um-dos-irmaos-ergueu-um-graveto-para-rem-0v739cf.mp3	Um dos irmãos ergueu um graveto para remexer o formigueiro. Tomé segurou sua mão. — A casa delas não é brinquedo. Vamos olhar daqui. Mais tarde, chegaram a um lago.
+historia-a-rainha-das-abelhas	os-irmaos-quiseram-perseguir-os-patos-ma-0d66nvf.mp3	Os irmãos quiseram perseguir os patos, mas Tomé pediu que deixassem as aves nadar em paz. Ficaram na margem vendo os círculos na água.
+historia-a-rainha-das-abelhas	por-fim-encontraram-uma-arvore-cheia-de-0melow5.mp3	Por fim, encontraram uma árvore cheia de abelhas. O mel escorria de uma abertura. Os mais velhos pensaram em fazer fumaça para espantar o enxame. — E a casa delas?
+historia-a-rainha-das-abelhas	perguntou-tome-continuaram-sem-mexer-na-1wr9s9g.mp3	— perguntou Tomé. Continuaram sem mexer na árvore. Atrás deles, uma abelha fez uma volta no ar. Dzzz! Parecia despedir-se. Tomé acenou, sem imaginar que voltaria a encontrá-la.
+historia-a-rainha-das-abelhas	o-castelo-parado-1qlak3c.mp3	O castelo parado.
+historia-a-rainha-das-abelhas	ao-cair-da-tarde-os-irmaos-chegaram-a-um-10b94yl.mp3	Ao cair da tarde, os irmãos chegaram a um castelo silencioso. Os cavalos eram de pedra. Uma fonte estava parada. Nenhum pássaro cantava no jardim.
+historia-a-rainha-das-abelhas	um-guardiao-abriu-a-porta-e-mostrou-uma-00nmv6y.mp3	Um guardião abriu a porta e mostrou uma placa: três tarefas podiam desfazer o encanto. Quem falhasse adormeceria até alguém resolver as três.
+historia-a-rainha-das-abelhas	a-primeira-tarefa-era-recolher-mil-perol-1c55pso.mp3	A primeira tarefa era recolher mil pérolas espalhadas pelo bosque antes do pôr do sol. O irmão mais velho tentou; achou poucas e adormeceu numa poltrona.
+historia-a-rainha-das-abelhas	no-dia-seguinte-o-segundo-tambem-nao-con-0tb6tmu.mp3	No dia seguinte, o segundo também não conseguiu. Tomé olhou o chão coberto de folhas. Como encontraria mil bolinhas tão pequenas?
+historia-a-rainha-das-abelhas	sentou-se-perto-de-uma-raiz-de-repente-a-0ye2xj8.mp3	Sentou-se perto de uma raiz. De repente, apareceu uma formiga. Depois outra. Depois uma fila inteira! As formigas que ele havia protegido trouxeram as pérolas, uma por uma.
+historia-a-rainha-das-abelhas	o-guardiao-contou-a-ultima-bem-quando-o-1b6ghtw.mp3	O guardião contou a última bem quando o sol sumia. Para a segunda tarefa, Tomé precisava da chave perdida no fundo do lago. Os patos mergulharam.
+historia-a-rainha-das-abelhas	um-deles-voltou-com-a-chave-no-bico-e-sa-1esnnye.mp3	Um deles voltou com a chave no bico e sacudiu a água: prrr!
+historia-a-rainha-das-abelhas	uma-pista-com-asas-0xgyiz0.mp3	Uma pista com asas.
+historia-a-rainha-das-abelhas	restava-uma-tarefa-numa-sala-tres-prince-007z5fz.mp3	Restava uma tarefa. Numa sala, três princesas dormiam em camas iguais. A mais nova havia comido mel antes de adormecer; as outras, doces diferentes.
+historia-a-rainha-das-abelhas	tome-precisava-descobrir-qual-era-ela-ol-08rio2k.mp3	Tomé precisava descobrir qual era ela. Olhou os travesseiros, as colchas e os rostos. Nada indicava a resposta. Não queria escolher só por escolher.
+historia-a-rainha-das-abelhas	entao-ouviu-um-zumbido-conhecido-a-rainh-0g7osaf.mp3	Então ouviu um zumbido conhecido. A rainha das abelhas entrou pela janela, deu uma volta sobre cada cama e pousou perto da boca da terceira princesa. Sentira o cheirinho de mel.
+historia-a-rainha-das-abelhas	e-ela-disse-tome-a-princesa-abriu-os-olh-14miwao.mp3	— É ela! — disse Tomé. A princesa abriu os olhos. No jardim, a fonte voltou a correr e um cavalo relinchou.
+historia-a-rainha-das-abelhas	os-irmaos-acordaram-assustados-com-o-esp-14d6r5r.mp3	Os irmãos acordaram assustados com o espirro de um gato. Todos se encontraram no pátio. Tomé contou quem havia feito a maior parte do trabalho: as formigas, os patos e a abelha.
+historia-a-rainha-das-abelhas	as-princesas-mandaram-conservar-o-bosque-0r6eqe0.mp3	As princesas mandaram conservar o bosque e o lago ao redor do castelo. Na viagem de volta, os três irmãos passaram pelo formigueiro. Dessa vez, todos se agacharam para olhar.
+historia-a-rainha-das-abelhas	uma-formiga-carregava-uma-migalha-enorme-0erol7i.mp3	Uma formiga carregava uma migalha enorme. Tomé abriu caminho com cuidado.
+historia-o-ganso-de-ouro	o-ganso-de-ouro-1g1dlkw.mp3	O Ganso de Ouro.
+historia-o-ganso-de-ouro	um-almoco-repartido-1stoxnk.mp3	Um almoço repartido.
+historia-o-ganso-de-ouro	nico-saiu-para-buscar-lenha-levando-pao-0l6w27g.mp3	Nico saiu para buscar lenha levando pão, uma garrafa de água e um machado. Queria voltar cedo, mas o bosque estava cheio de barulhinhos interessantes. Toc-toc: um pica-pau! Plic:
+historia-o-ganso-de-ouro	uma-gota-caindo-numa-folha-quando-parou-141nvl6.mp3	uma gota caindo numa folha! Quando parou para almoçar, percebeu um senhor sentado num tronco.
+historia-o-ganso-de-ouro	posso-descansar-perto-de-voce-perguntou-045z4mf.mp3	— Posso descansar perto de você? — perguntou o homem. — Pode. E pode comer também. Nico repartiu o pão. Os dois conversaram até a última migalha.
+historia-o-ganso-de-ouro	antes-de-ir-embora-o-senhor-apontou-uma-0f9cb59.mp3	Antes de ir embora, o senhor apontou uma árvore seca. — Há uma surpresa entre aquelas raízes. Nico afastou os galhos caídos e encontrou um ganso de penas douradas.
+historia-o-ganso-de-ouro	a-ave-saiu-espreguicou-o-pescoco-e-sacud-1xwdstg.mp3	A ave saiu, espreguiçou o pescoço e sacudiu as asas. Nico não arrancou nenhuma pena. — Quer vir comigo? O ganso respondeu com um grasnado e foi atrás dele.
+historia-o-ganso-de-ouro	como-ja-escurecia-nico-procurou-uma-hosp-13um6rx.mp3	Como já escurecia, Nico procurou uma hospedaria. A dona ofereceu um quarto e um cesto para o ganso. A ave preferiu o tapete. Parecia saber muito bem onde queria dormir.
+historia-o-ganso-de-ouro	a-fila-que-nao-soltava-1lonp0v.mp3	A fila que não soltava.
+historia-o-ganso-de-ouro	uma-moca-da-hospedaria-viu-as-penas-e-pe-0swqxnn.mp3	Uma moça da hospedaria viu as penas e pensou em pegar uma escondida. Mal encostou no ganso, sua mão ficou presa. A irmã tentou puxá-la e também grudou. Uma terceira veio ajudar.
+historia-o-ganso-de-ouro	grudou-na-segunda-ninguem-puxa-mais-pedi-15bvzss.mp3	Grudou na segunda. — Ninguém puxa mais! — pediu Nico. — Assim vocês vão cair.
+historia-o-ganso-de-ouro	pela-manha-ele-saiu-devagar-para-procura-1hgeqsk.mp3	Pela manhã, ele saiu devagar para procurar o senhor do bosque. O ganso foi na frente, seguido pelas três irmãs.
+historia-o-ganso-de-ouro	um-homem-achou-que-aquilo-era-brincadeir-1mtsxh5.mp3	Um homem achou que aquilo era brincadeira e segurou a última da fila. Ficou preso também. A vizinha puxou o casaco dele. Pronto: mais uma!
+historia-o-ganso-de-ouro	nico-avisava-mas-sempre-aparecia-alguem-07252yv.mp3	Nico avisava, mas sempre aparecia alguém dizendo que sabia resolver.
+historia-o-ganso-de-ouro	ao-passarem-pelo-palacio-a-princesa-viu-0r0bc9d.mp3	Ao passarem pelo palácio, a princesa viu a procissão pela janela. O ganso andava sério. As pessoas dobravam esquinas aos pulinhos.
+historia-o-ganso-de-ouro	um-chapeu-caiu-todos-se-abaixaram-juntos-0vjrq7u.mp3	Um chapéu caiu; todos se abaixaram juntos e quase viraram uma sanfona. A princesa soltou uma gargalhada.
+historia-o-ganso-de-ouro	fazia-dias-que-estava-triste-e-aquela-fi-0zcx927.mp3	Fazia dias que estava triste, e aquela fila atrapalhada a pegara de surpresa. Desceu para ver se podia ajudar.
+historia-o-ganso-de-ouro	um-pedido-para-cada-pena-0umj8hp.mp3	Um pedido para cada pena.
+historia-o-ganso-de-ouro	a-princesa-afastou-os-curiosos-primeiro-0tlrwlk.mp3	A princesa afastou os curiosos. — Primeiro, vamos dar espaço. Ninguém precisa puxar ninguém. Trouxe bancos, água e um pão comprido, que Nico repartiu ao longo da fila.
+historia-o-ganso-de-ouro	a-moca-que-tinha-tocado-no-ganso-olhou-p-1y6tj2m.mp3	A moça que tinha tocado no ganso olhou para a ave. — Eu queria tirar uma pena sem pedir. Desculpe.
+historia-o-ganso-de-ouro	o-ganso-bateu-uma-asa-a-mao-da-moca-se-s-0kl3pgt.mp3	O ganso bateu uma asa. A mão da moça se soltou. Em seguida soltaram-se a irmã, a outra irmã, o homem e a vizinha. Um por um, todos voltaram a mexer os braços.
+historia-o-ganso-de-ouro	meus-cotovelos-estavam-com-saudade-de-mi-126a1e4.mp3	— Meus cotovelos estavam com saudade de mim! — brincou a última da fila. A princesa riu outra vez, agora acompanhada pelos outros.
+historia-o-ganso-de-ouro	nico-agradeceu-os-bancos-e-se-despediu-a-1s2ezb1.mp3	Nico agradeceu os bancos e se despediu. A princesa o convidou para voltar no domingo, sem precisar trazer uma fila inteira. Ele voltou, e os dois fizeram um piquenique no jardim.
+historia-o-ganso-de-ouro	o-ganso-passeou-entre-as-arvores-quando-02hfk4i.mp3	O ganso passeou entre as árvores. Quando uma pena caiu naturalmente na grama, Nico a deixou onde estava. A ave deu um grasnado, pegou a pena e colocou no colo dele.
+historia-o-ganso-de-ouro	dessa-vez-era-um-presente-1uv8hl0.mp3	Dessa vez, era um presente.
+historia-o-rouxinol-e-o-imperador	o-rouxinol-e-o-imperador-1kv07e7.mp3	O Rouxinol e o Imperador.
+historia-o-rouxinol-e-o-imperador	o-cantor-do-jardim-1q1d8m3.mp3	O cantor do jardim.
+historia-o-rouxinol-e-o-imperador	num-antigo-palacio-da-china-o-imperador-1w3v3ve.mp3	Num antigo palácio da China, o imperador conhecia todos os vasos, tapetes e relógios. Mas não conhecia o rouxinol que vivia perto do jardim.
+historia-o-rouxinol-e-o-imperador	soube-dele-por-um-livro-trazido-de-longe-1i69hce.mp3	Soube dele por um livro trazido de longe. O viajante que o escrevera dizia que aquele canto era a coisa mais bonita que ouvira ali.
+historia-o-rouxinol-e-o-imperador	um-cantor-tao-perto-e-ninguem-me-avisou-0wn4zl4.mp3	— Um cantor tão perto, e ninguém me avisou? — espantou-se o imperador. Os funcionários procuraram pelos salões. Escutaram uma vaca e pensaram ter encontrado a ave.
+historia-o-rouxinol-e-o-imperador	depois-seguiram-o-coaxar-de-um-sapo-quem-1a8iqd0.mp3	Depois seguiram o coaxar de um sapo. Quem resolveu o mistério foi Lina, que ajudava na cozinha. — O rouxinol mora entre as árvores. Venham comigo.
+historia-o-rouxinol-e-o-imperador	lina-levou-o-grupo-pelo-caminho-do-lago-0oldor6.mp3	Lina levou o grupo pelo caminho do lago. Num galho, um passarinho pequeno cantava. Não tinha joias nas asas nem uma grande cauda. Tinha uma voz que fazia todos parar.
+historia-o-rouxinol-e-o-imperador	convidado-ao-palacio-cantou-diante-do-im-1kuzcqv.mp3	Convidado ao palácio, cantou diante do imperador. O homem enxugou os olhos. — Que presente você quer? — perguntou. — Você ouviu de verdade — respondeu o rouxinol.
+historia-o-rouxinol-e-o-imperador	isso-ja-me-deixou-contente-0q9z75c.mp3	— Isso já me deixou contente.
+historia-o-rouxinol-e-o-imperador	um-passaro-de-dar-corda-19um4pn.mp3	Um pássaro de dar corda.
+historia-o-rouxinol-e-o-imperador	o-rouxinol-passou-a-cantar-no-palacio-ma-0voijx9.mp3	O rouxinol passou a cantar no palácio, mas sentia falta do bosque. Os funcionários queriam marcar seus horários e acompanhar cada voo.
+historia-o-rouxinol-e-o-imperador	um-dia-chegou-uma-caixa-com-um-passaro-m-1630bk7.mp3	Um dia chegou uma caixa com um pássaro mecânico. Tinha pedras brilhantes, uma chave de dar corda e uma música dentro da barriga.
+historia-o-rouxinol-e-o-imperador	trim-trim-trim-a-melodia-era-bonita-quan-0wabbzf.mp3	Trim-trim-trim! A melodia era bonita. Quando terminava, começava igualzinha. Todos quiseram ouvir de novo.
+historia-o-rouxinol-e-o-imperador	o-rouxinol-tentou-cantar-junto-mas-sua-c-1juooov.mp3	O rouxinol tentou cantar junto, mas sua canção mudava como o vento nas folhas. Enquanto os convidados olhavam o brinquedo, ele saiu pela janela.
+historia-o-rouxinol-e-o-imperador	no-jardim-finalmente-pode-escolher-seu-p-0exkwh7.mp3	No jardim, finalmente pôde escolher seu próprio galho.
+historia-o-rouxinol-e-o-imperador	o-imperador-ficou-zangado-com-a-partida-0ayhlvt.mp3	O imperador ficou zangado com a partida e disse que o pássaro mecânico bastava. Durante muito tempo, deu corda na chave todas as noites. Até que ouviu um estalo. Tric!
+historia-o-rouxinol-e-o-imperador	a-musica-parou-no-meio-um-relojoeiro-exa-0y2k47e.mp3	A música parou no meio. Um relojoeiro examinou as engrenagens. Estavam gastas. Consertou o que pôde, mas avisou que o brinquedo precisava descansar.
+historia-o-rouxinol-e-o-imperador	naquela-noite-o-quarto-ficou-muito-silen-089y5s8.mp3	Naquela noite, o quarto ficou muito silencioso.
+historia-o-rouxinol-e-o-imperador	a-janela-aberta-0xbdn8e.mp3	A janela aberta.
+historia-o-rouxinol-e-o-imperador	meses-depois-o-imperador-adoeceu-recebeu-10w8ffh.mp3	Meses depois, o imperador adoeceu. Recebeu os cuidados de quem sabia tratar sua doença, mas ainda se sentia sozinho nas noites compridas. Olhava a ave de metal.
+historia-o-rouxinol-e-o-imperador	ela-nao-podia-cantar-entao-do-lado-de-fo-052nas7.mp3	Ela não podia cantar. Então, do lado de fora, veio uma nota suave. E outra. O rouxinol estava na janela.
+historia-o-rouxinol-e-o-imperador	voce-voltou-mesmo-depois-do-que-eu-disse-1b63644.mp3	— Você voltou? Mesmo depois do que eu disse? — Vim porque soube que você estava triste — respondeu o pássaro.
+historia-o-rouxinol-e-o-imperador	cantou-sobre-a-agua-entre-as-pedras-os-b-12rppq8.mp3	Cantou sobre a água entre as pedras, os barcos no rio e as flores abrindo. O imperador descansou. Com o passar dos dias e os cuidados que recebia, foi ficando melhor.
+historia-o-rouxinol-e-o-imperador	a-musica-fazia-companhia-1cfnboi.mp3	A música fazia companhia.
+historia-o-rouxinol-e-o-imperador	quando-voltou-ao-jardim-ofereceu-ao-roux-02qxagh.mp3	Quando voltou ao jardim, ofereceu ao rouxinol um lugar dentro do palácio. — Prefiro viver livre — respondeu a ave. — Posso visitar você.
+historia-o-rouxinol-e-o-imperador	o-imperador-concordou-e-deixou-a-janela-19waqym.mp3	O imperador concordou e deixou a janela aberta. Guardou também o pássaro mecânico, que tinha sua própria beleza. Certa tarde, Lina trouxe uma cadeira para o jardim.
+historia-o-rouxinol-e-o-imperador	o-imperador-sentou-e-escutou-dessa-vez-n-1murd8g.mp3	O imperador sentou e escutou. Dessa vez, ninguém precisava procurar o cantor. Bastava prestar atenção nas árvores.
+historia-a-princesa-e-a-ervilha	a-princesa-e-a-ervilha-1rvjapk.mp3	A Princesa e a Ervilha.
+historia-a-princesa-e-a-ervilha	uma-visita-ensopada-0bq93hp.mp3	Uma visita ensopada.
+historia-a-princesa-e-a-ervilha	o-principe-de-um-pequeno-reino-queria-co-05teeyw.mp3	O príncipe de um pequeno reino queria conhecer alguém com quem pudesse conversar e dividir aventuras. Visitou muitos castelos.
+historia-a-princesa-e-a-ervilha	conheceu-princesas-que-gostavam-de-caval-1wr85am.mp3	Conheceu princesas que gostavam de cavalos, mapas e estrelas. Gostou das conversas, mas voltou para casa sem combinar casamento com ninguém.
+historia-a-princesa-e-a-ervilha	a-rainha-sua-mae-dizia-que-ele-precisava-1lfi0cx.mp3	A rainha, sua mãe, dizia que ele precisava encontrar uma princesa de verdade.
+historia-a-princesa-e-a-ervilha	e-como-se-reconhece-uma-perguntou-o-prin-0obufqs.mp3	— E como se reconhece uma? — perguntou o príncipe. A rainha ergueu o nariz, como quem guardava um grande segredo. Antes que respondesse, começou uma tempestade.
+historia-a-princesa-e-a-ervilha	o-vento-sacudiu-as-arvores-a-chuva-bateu-0tlnpkz.mp3	O vento sacudiu as árvores. A chuva bateu nas janelas. Toc, toc, toc! Alguém estava no portão.
+historia-a-princesa-e-a-ervilha	era-uma-viajante-com-agua-escorrendo-ate-0pshqvz.mp3	Era uma viajante com água escorrendo até dos laços dos sapatos. Disse que era princesa e que sua carruagem havia quebrado na estrada.
+historia-a-princesa-e-a-ervilha	o-rei-mandou-buscar-os-acompanhantes-del-0p5yxz9.mp3	O rei mandou buscar os acompanhantes dela e guardar os cavalos no estábulo. O príncipe ofereceu uma toalha e sopa quente.
+historia-a-princesa-e-a-ervilha	parece-que-trouxe-metade-da-chuva-comigo-0mvl7hz.mp3	— Parece que trouxe metade da chuva comigo — brincou a visitante. Uma gota caiu do seu cabelo bem dentro da colher.
+historia-a-princesa-e-a-ervilha	uma-cama-quase-nas-nuvens-1sejf3e.mp3	Uma cama quase nas nuvens.
+historia-a-princesa-e-a-ervilha	enquanto-a-visitante-se-aquecia-a-rainha-19wdq5n.mp3	Enquanto a visitante se aquecia, a rainha teve uma ideia estranha. Colocou uma ervilha no fundo de uma cama. Por cima, mandou empilhar vinte colchões e vinte cobertas fofas.
+historia-a-princesa-e-a-ervilha	a-pilha-ficou-tao-alta-que-precisaram-de-1x79e4t.mp3	A pilha ficou tão alta que precisaram de uma escadinha. A rainha acreditava que uma princesa verdadeira sentiria a ervilha lá embaixo.
+historia-a-princesa-e-a-ervilha	o-quarto-esta-pronto-anunciou-a-visitant-1n2eqy9.mp3	— O quarto está pronto — anunciou. A visitante entrou e arregalou os olhos. A cama parecia uma montanha. Subiu com cuidado, deixou os chinelos num degrau e se deitou.
+historia-a-princesa-e-a-ervilha	o-travesseiro-era-macio-as-cobertas-eram-1ipyz9l.mp3	O travesseiro era macio. As cobertas eram quentinhas. Mas alguma coisa incomodava suas costas.
+historia-a-princesa-e-a-ervilha	virou-para-um-lado-virou-para-o-outro-ar-1a73z0n.mp3	Virou para um lado. Virou para o outro. Arrumou a coberta. Olhou a lua aparecendo entre as nuvens. Continuava desconfortável.
+historia-a-princesa-e-a-ervilha	pensou-em-chamar-alguem-mas-ficou-sem-je-1o661xe.mp3	Pensou em chamar alguém, mas ficou sem jeito de reclamar depois de tanta gentileza. Quando ouviu o primeiro passarinho, ainda estava acordada. Desceu os degraus bocejando.
+historia-a-princesa-e-a-ervilha	o-principe-que-carregava-uma-bandeja-tev-07kprxn.mp3	O príncipe, que carregava uma bandeja, teve de esconder um bocejo também.
+historia-a-princesa-e-a-ervilha	o-tamanho-de-um-incomodo-18dhi8y.mp3	O tamanho de um incômodo.
+historia-a-princesa-e-a-ervilha	no-cafe-da-manha-a-rainha-perguntou-como-0jmnzrh.mp3	No café da manhã, a rainha perguntou como havia sido a noite. A visitante respondeu com cuidado: — Agradeço muito o abrigo. Mas quase não dormi. Havia alguma coisa dura na cama.
+historia-a-princesa-e-a-ervilha	a-rainha-bateu-palmas-para-ela-aquilo-pr-1t6vf7p.mp3	A rainha bateu palmas. Para ela, aquilo provava que a moça era mesmo uma princesa.
+historia-a-princesa-e-a-ervilha	o-principe-olhou-para-a-pilha-de-colchoe-1vnytic.mp3	O príncipe olhou para a pilha de colchões. — Ou prova que precisamos arrumar a cama! A rainha mostrou a ervilha. A visitante ficou espantada e depois riu da descoberta.
+historia-a-princesa-e-a-ervilha	entao-era-voce-bolinha-teimosa-a-rainha-1ofojzb.mp3	— Então era você, bolinha teimosa! A rainha pediu desculpas pelo teste. Mandou preparar uma cama simples, e a moça descansou de verdade naquela tarde.
+historia-a-princesa-e-a-ervilha	a-tempestade-passou-antes-de-continuar-a-15pisvk.mp3	A tempestade passou. Antes de continuar a viagem, a princesa passeou pelo jardim com o príncipe. Conversaram sobre mapas, estradas e uma ponte que parecia um dragão.
+historia-a-princesa-e-a-ervilha	depois-trocaram-cartas-fizeram-novas-vis-0kd746s.mp3	Depois trocaram cartas, fizeram novas visitas e, muito tempo mais tarde, escolheram se casar. A ervilha foi guardada numa caixinha.
+historia-a-princesa-e-a-ervilha	quando-alguem-perguntava-por-ela-os-dois-1gs8ujz.mp3	Quando alguém perguntava por ela, os dois contavam a aventura da cama gigante. E conferiam, só por garantia, se havia alguma bolinha debaixo da almofada.
+historia-os-tres-porquinhos	os-tres-porquinhos-1cjooi2.mp3	Os Três Porquinhos.
+historia-os-tres-porquinhos	tres-casas-tres-ideias-0iev1qv.mp3	Três casas, três ideias.
+historia-os-tres-porquinhos	tres-porquinhos-sairam-de-casa-para-mora-1y8kkoz.mp3	Três porquinhos saíram de casa para morar perto do bosque. Cada um escolheu um terreno na mesma estradinha. O primeiro gostava de terminar tudo depressa.
+historia-os-tres-porquinhos	comprou-palha-amarrou-feixes-e-fez-uma-c-11a90ua.mp3	Comprou palha, amarrou feixes e fez uma casa leve. Antes do almoço já estava pendurando uma cortina. — Agora posso brincar!
+historia-os-tres-porquinhos	o-segundo-preferiu-madeira-mediu-alguns-00r2tsc.mp3	O segundo preferiu madeira. Mediu alguns galhos, juntou tábuas e pregou uma porta. Sua casa ficou pronta no fim da tarde. O terceiro escolheu tijolos.
+historia-os-tres-porquinhos	preparou-uma-base-firme-empilhou-cada-fi-1b08a5i.mp3	Preparou uma base firme, empilhou cada fileira com argamassa e esperou secar. Parecia demorado. Os irmãos perguntavam se ele estava construindo uma casa ou uma montanha.
+historia-os-tres-porquinhos	uma-casa-respondia-ele-limpando-o-focinh-000fp3b.mp3	— Uma casa — respondia ele, limpando o focinho. — Mas quero que aguente o vento. Os outros foram brincar e depois voltaram com água para ajudá-lo.
+historia-os-tres-porquinhos	quando-o-telhado-ficou-pronto-os-tres-fi-1ejt4xw.mp3	Quando o telhado ficou pronto, os três fizeram um lanche na varanda. Podiam visitar uns aos outros sem nem precisar de mapa.
+historia-os-tres-porquinhos	so-nao-sabiam-que-um-lobo-havia-descober-0vx0j6t.mp3	Só não sabiam que um lobo havia descoberto a mesma estradinha.
+historia-os-tres-porquinhos	o-sopro-que-virou-vendaval-0tpc4o8.mp3	O sopro que virou vendaval.
+historia-os-tres-porquinhos	na-manha-seguinte-o-lobo-bateu-na-casa-d-1vyghfm.mp3	Na manhã seguinte, o lobo bateu na casa de palha. Pediu para entrar, mostrando os dentes. O porquinho não abriu. — Então vou soprar! — avisou o lobo. Encheu o peito. Fuuuu!
+historia-os-tres-porquinhos	a-parede-se-desmanchou-numa-chuva-de-pal-0c8qmbu.mp3	A parede se desmanchou numa chuva de palha. O porquinho escapou pela parte de trás e correu até a casa de madeira.
+historia-os-tres-porquinhos	o-irmao-abriu-depressa-os-dois-encostara-1bfrqc4.mp3	O irmão abriu depressa. Os dois encostaram a porta. Logo ouviram passos pesados. O lobo soprou uma vez. As tábuas tremeram. Soprou de novo. Uma janela caiu no chão.
+historia-os-tres-porquinhos	no-terceiro-sopro-a-casa-perdeu-o-equili-00m9fx0.mp3	No terceiro sopro, a casa perdeu o equilíbrio. Os porquinhos saíram pelos fundos e correram juntos para a casa de tijolos.
+historia-os-tres-porquinhos	o-terceiro-irmao-os-acolheu-entrem-depoi-1t2n0u9.mp3	O terceiro irmão os acolheu. — Entrem! Depois vocês me contam. O lobo chegou bufando. Soprou até ficar com as bochechas redondas. A casa nem balançou. Tentou mais uma vez.
+historia-os-tres-porquinhos	so-conseguiu-levantar-algumas-folhas-do-19cs5va.mp3	Só conseguiu levantar algumas folhas do jardim. Lá dentro, os três ouviam cada ruído. Estavam assustados, mas tinham uma porta firme e uns aos outros por perto.
+historia-os-tres-porquinhos	uma-saida-pelo-telhado-0afc1o7.mp3	Uma saída pelo telhado.
+historia-os-tres-porquinhos	o-lobo-deu-uma-volta-pela-casa-e-viu-a-c-1notl25.mp3	O lobo deu uma volta pela casa e viu a chaminé. — Achei outro caminho! Subiu no telhado fazendo um barulho danado. Os porquinhos perceberam o plano. A lareira estava apagada.
+historia-os-tres-porquinhos	juntos-levaram-para-la-uma-tina-grande-c-0pfyxmt.mp3	Juntos, levaram para lá uma tina grande com água fria. Depois se afastaram e esperaram.
+historia-os-tres-porquinhos	o-lobo-comecou-a-descer-seu-pe-escorrego-1l0pae5.mp3	O lobo começou a descer. Seu pé escorregou. Chuááá! Caiu sentado na água, levantando um banho até o tapete.
+historia-os-tres-porquinhos	saiu-da-tina-espirrando-correu-pela-port-0129a9t.mp3	Saiu da tina espirrando, correu pela porta que os porquinhos abriram para ele e desapareceu na estrada. Não voltou. O primeiro irmão espiou a lareira. — Pelo menos ficou limpinha.
+historia-os-tres-porquinhos	nos-dias-seguintes-os-tres-recolheram-os-1vvkpph.mp3	Nos dias seguintes, os três recolheram os materiais espalhados. As tábuas inteiras viraram prateleiras; a palha limpa foi para as camas da horta.
+historia-os-tres-porquinhos	construiram-duas-novas-casas-com-bases-f-1869ql0.mp3	Construíram duas novas casas com bases firmes, trabalhando juntos e dando tempo para tudo secar. O terceiro ensinava o que sabia, e também aceitava ajuda.
+historia-os-tres-porquinhos	quando-terminaram-fizeram-outro-lanche-v-0kpsiw8.mp3	Quando terminaram, fizeram outro lanche. Veio uma ventania. As folhas rodopiaram, as cortinas dançaram e as três casas continuaram no lugar.
+historia-cachinhos-e-os-tres-ursos	cachinhos-e-os-tres-ursos-137ctgr.mp3	Cachinhos e os Três Ursos.
+historia-cachinhos-e-os-tres-ursos	o-cheiro-do-mingau-1fp86u0.mp3	O cheiro do mingau.
+historia-cachinhos-e-os-tres-ursos	na-beira-do-bosque-moravam-tres-ursos-um-0q4fvqx.mp3	Na beira do bosque moravam três ursos: um grande, uma média e um pequeno. Cada um tinha sua tigela, sua cadeira e sua cama. Numa manhã, prepararam mingau.
+historia-cachinhos-e-os-tres-ursos	como-estava-muito-quente-sairam-para-um-0b2wxir.mp3	Como estava muito quente, saíram para um passeio curto. — Quando voltarmos, estará no ponto — disse a ursa.
+historia-cachinhos-e-os-tres-ursos	cachinhos-caminhava-perto-dali-e-sentiu-1bbqpkw.mp3	Cachinhos caminhava perto dali e sentiu o cheiro. Tinha cabelos cheios de voltinhas e uma curiosidade que parecia puxá-la pelo nariz. Bateu à porta da casa. Ninguém respondeu.
+historia-cachinhos-e-os-tres-ursos	em-vez-de-esperar-empurrou-a-porta-e-ent-1rib3wb.mp3	Em vez de esperar, empurrou a porta e entrou. Viu três tigelas na mesa. Seu estômago roncou bem alto.
+historia-cachinhos-e-os-tres-ursos	provou-o-mingau-da-tigela-grande-quente-1tqg6ra.mp3	Provou o mingau da tigela grande. Quente demais! Provou o da média. Já estava frio. A tigelinha tinha a temperatura que ela queria. Cachinhos deu uma colherada, depois outra.
+historia-cachinhos-e-os-tres-ursos	quando-percebeu-havia-comido-tudo-olhou-1bq2s2o.mp3	Quando percebeu, havia comido tudo. Olhou o fundo vazio. — Era só para provar... Mas o dono daquela tigela ainda nem tinha tomado café.
+historia-cachinhos-e-os-tres-ursos	na-cozinha-o-relogio-continuou-fazendo-t-059fdzp.mp3	Na cozinha, o relógio continuou fazendo tic-tac, sem responder.
+historia-cachinhos-e-os-tres-ursos	tres-cadeiras-e-um-estalo-0m24ozf.mp3	Três cadeiras e um estalo.
+historia-cachinhos-e-os-tres-ursos	cachinhos-foi-ate-a-sala-a-cadeira-grand-1aavuk6.mp3	Cachinhos foi até a sala. A cadeira grande tinha um assento duro. A média era tão fofa que ela quase sumiu na almofada. A pequena parecia perfeita.
+historia-cachinhos-e-os-tres-ursos	sentou-se-e-comecou-a-balancar-as-pernas-03jxrve.mp3	Sentou-se e começou a balançar as pernas. Então ouviu: creque! Uma travessa se soltou, e o assento caiu no chão.
+historia-cachinhos-e-os-tres-ursos	a-menina-levantou-depressa-nao-se-machuc-0bd5k6f.mp3	A menina levantou depressa. Não se machucou, mas ficou aflita. Tentou encaixar a madeira. Não conseguiu. Deixou as peças juntas e subiu ao quarto, pensando em procurar alguém.
+historia-cachinhos-e-os-tres-ursos	encontrou-tres-camas-e-ninguem-a-primeir-1m312dn.mp3	Encontrou três camas e ninguém. A primeira era alta demais. A segunda tinha um travesseiro enorme. Na pequena, encostou a cabeça só por um instante.
+historia-cachinhos-e-os-tres-ursos	adormeceu-enquanto-isso-os-ursos-voltara-1r5wf7d.mp3	Adormeceu. Enquanto isso, os ursos voltaram. O grande viu a colher fora do lugar. A média reparou no mingau mexido. O pequeno olhou sua tigela vazia e ficou triste.
+historia-cachinhos-e-os-tres-ursos	na-sala-encontraram-a-cadeira-quebrada-s-0pato0f.mp3	Na sala, encontraram a cadeira quebrada. Seguiram até o quarto. — Tem alguém na minha cama! — exclamou o ursinho. Cachinhos abriu os olhos. Três focinhos olhavam para ela.
+historia-cachinhos-e-os-tres-ursos	toc-toc-desta-vez-10hs77l.mp3	Toc, toc, desta vez.
+historia-cachinhos-e-os-tres-ursos	cachinhos-puxou-a-coberta-ate-o-nariz-os-194vz6w.mp3	Cachinhos puxou a coberta até o nariz. Os ursos também se assustaram. A ursa deu um passo para trás. — Pode levantar. Queremos entender o que aconteceu.
+historia-cachinhos-e-os-tres-ursos	a-menina-respirou-fundo-e-contou-tudo-a-1bcl4qy.mp3	A menina respirou fundo e contou tudo: a fome, o mingau, a cadeira e o sono. — Entrei sem vocês deixarem. Sinto muito.
+historia-cachinhos-e-os-tres-ursos	o-ursinho-mostrou-as-pecas-da-cadeira-go-1cxarai.mp3	O ursinho mostrou as peças da cadeira. Gostava muito dela. Cachinhos perguntou se podia voltar com alguém que soubesse consertar. A ursa a acompanhou até sua casa.
+historia-cachinhos-e-os-tres-ursos	no-dia-seguinte-a-menina-voltou-com-o-pa-0tsrdfg.mp3	No dia seguinte, a menina voltou com o pai, uma caixa de ferramentas e ingredientes para fazer mais mingau. Antes de entrar, bateu à porta e esperou.
+historia-cachinhos-e-os-tres-ursos	trabalharam-na-varanda-o-pai-encaixou-a-0rnajil.mp3	Trabalharam na varanda. O pai encaixou a travessa, enquanto Cachinhos segurava as peças. O ursinho escolheu onde pôr a cadeira para a cola secar. Depois todos prepararam o café.
+historia-cachinhos-e-os-tres-ursos	dessa-vez-havia-uma-quarta-tigela-oferec-1hbvu7g.mp3	Dessa vez havia uma quarta tigela, oferecida pelos donos da casa. Cachinhos perguntou se podia pegar a colher. O pequeno urso sorriu. — Pode. Mas espera esfriar!
+historia-cachinhos-e-os-tres-ursos	a-menina-soprou-devagar-e-quando-termino-0hqc0dy.mp3	A menina soprou devagar. E, quando terminou, ajudou a lavar as tigelas.
+historia-joao-e-o-pe-de-feijao	joao-e-o-pe-de-feijao-0rbggsw.mp3	João e o Pé de Feijão.
+historia-joao-e-o-pe-de-feijao	feijoes-no-bolso-1t8w7si.mp3	Feijões no bolso.
+historia-joao-e-o-pe-de-feijao	joao-e-sua-mae-viviam-numa-casinha-com-u-1w22y52.mp3	João e sua mãe viviam numa casinha com uma horta pequena. A colheita tinha sido fraca, e faltava dinheiro. Decidiram vender a vaca na feira.
+historia-joao-e-o-pe-de-feijao	no-caminho-joao-encontrou-um-viajante-qu-03pjrfd.mp3	No caminho, João encontrou um viajante que ofereceu cinco feijões pelo animal. Disse que eram mágicos. João olhou as sementes brilhantes e aceitou a troca.
+historia-joao-e-o-pe-de-feijao	sua-mae-ficou-preocupada-quando-ele-volt-03fiybe.mp3	Sua mãe ficou preocupada quando ele voltou. Precisavam de comida, não de promessas. — Eu devia ter conversado com você — reconheceu João.
+historia-joao-e-o-pe-de-feijao	os-feijoes-acabaram-no-canteiro-junto-a-1ye6xnl.mp3	Os feijões acabaram no canteiro junto à janela. Naquela noite, o menino demorou a dormir. Pensava na vaca, na feira e no olhar da mãe.
+historia-joao-e-o-pe-de-feijao	ao-amanhecer-uma-sombra-cobria-a-casa-jo-0eyu7gw.mp3	Ao amanhecer, uma sombra cobria a casa. João abriu a janela. Um pé de feijão enorme atravessava as nuvens! As folhas eram maiores que guarda-chuvas.
+historia-joao-e-o-pe-de-feijao	ele-chamou-a-mae-que-quase-derrubou-a-ca-032pdye.mp3	Ele chamou a mãe, que quase derrubou a caneca. O menino resolveu subir para descobrir onde aquilo terminava. Subiu agarrado aos ramos, descansando nas folhas.
+historia-joao-e-o-pe-de-feijao	quando-olhou-para-baixo-a-horta-parecia-0lwvwis.mp3	Quando olhou para baixo, a horta parecia um quadradinho de pano.
+historia-joao-e-o-pe-de-feijao	a-casa-acima-das-nuvens-0rbawo8.mp3	A casa acima das nuvens.
+historia-joao-e-o-pe-de-feijao	no-alto-havia-uma-estrada-e-uma-casa-gig-0fn7kpn.mp3	No alto havia uma estrada e uma casa gigantesca. Uma mulher abriu a porta. João pediu comida, e ela lhe deu pão e leite. — Meu marido é um gigante mal-humorado — avisou.
+historia-joao-e-o-pe-de-feijao	e-melhor-voce-nao-ficar-antes-que-joao-t-0vc5idm.mp3	— É melhor você não ficar. Antes que João terminasse o pão, o chão começou a tremer. Bum. Bum. Bum.
+historia-joao-e-o-pe-de-feijao	a-mulher-o-escondeu-atras-de-um-cesto-o-0wswpp9.mp3	A mulher o escondeu atrás de um cesto. O gigante entrou, farejou e resmungou. Depois sentou para comer.
+historia-joao-e-o-pe-de-feijao	mandou-trazer-uma-galinha-que-punha-ovos-1pqom6n.mp3	Mandou trazer uma galinha que punha ovos de ouro e uma harpa que tocava sozinha. João espiou pelo cesto.
+historia-joao-e-o-pe-de-feijao	a-harpa-comecou-uma-musica-tao-suave-que-0xvxizm.mp3	A harpa começou uma música tão suave que o gigante adormeceu com a colher na mão.
+historia-joao-e-o-pe-de-feijao	joao-pensou-em-levar-a-galinha-um-ovo-re-0hpe1p0.mp3	João pensou em levar a galinha. Um ovo resolveria muita coisa em casa. Aproximou-se, mas parou: a ave não era dele.
+historia-joao-e-o-pe-de-feijao	nesse-instante-a-harpa-sussurrou-que-est-1m5podx.mp3	Nesse instante, a harpa sussurrou que estava presa ali e queria partir. João abriu a portinhola da gaiola da galinha; ela também quis ir. Os três saíram devagar.
+historia-joao-e-o-pe-de-feijao	na-porta-uma-corda-da-harpa-esbarrou-na-0whc11h.mp3	Na porta, uma corda da harpa esbarrou na parede. Plim! O gigante abriu os olhos.
+historia-joao-e-o-pe-de-feijao	uma-ponte-de-volta-para-casa-0khjo9v.mp3	Uma ponte de volta para casa.
+historia-joao-e-o-pe-de-feijao	joao-correu-com-a-harpa-e-a-galinha-veio-03jrvtq.mp3	João correu com a harpa, e a galinha veio batendo as asas. O gigante gritou e correu atrás deles. No pé de feijão, João começou a descer. As folhas balançavam.
+historia-joao-e-o-pe-de-feijao	sua-mae-o-viu-e-estendeu-uma-manta-para-1njsthg.mp3	Sua mãe o viu e estendeu uma manta para receber a galinha. Depois ajudou o menino a apoiar a harpa no chão.
+historia-joao-e-o-pe-de-feijao	la-em-cima-o-gigante-pos-um-pe-no-primei-0zdk7cr.mp3	Lá em cima, o gigante pôs um pé no primeiro ramo. O caule vergou. — Não aguenta você! — gritou João. O gigante olhou o caminho estreito e recuou para a nuvem.
+historia-joao-e-o-pe-de-feijao	a-harpa-tocou-uma-nota-comprida-o-pe-de-15zr8qb.mp3	A harpa tocou uma nota comprida. O pé de feijão encolheu, devagar, até virar uma plantinha comum. A passagem estava fechada.
+historia-joao-e-o-pe-de-feijao	joao-contou-a-mae-toda-a-aventura-inclus-0kvbblk.mp3	João contou à mãe toda a aventura, inclusive a parte em que quase pegou a galinha sem perguntar. A ave escolheu ficar na horta.
+historia-joao-e-o-pe-de-feijao	seu-primeiro-ovo-de-ouro-pagou-comida-se-1nr5pe2.mp3	Seu primeiro ovo de ouro pagou comida, sementes e a volta da vaca, que a família recomprou. A harpa ficou perto da janela e tocava quando tinha vontade.
+historia-joao-e-o-pe-de-feijao	joao-passou-a-cuidar-do-canteiro-os-novo-0p263tw.mp3	João passou a cuidar do canteiro. Os novos feijões não alcançaram nuvens, mas deram uma colheita boa. E couberam direitinho na panela.

@@ -24,7 +24,22 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // a voz da calculadora (Vosk ~6 MB + modelo ~31 MB) só vem para quem
         // tocar em «Ligar a voz», e o próprio Vosk a guarda no aparelho
-        globIgnores: ['**/vosk-*.js', 'voz/**', '__teste-voz/**'],
+        globIgnores: ['**/vosk-*.js', 'voz/**', '__teste-voz/**', 'narracao/**'],
+        // a narração gravada (docs/NARRACAO.md) é grande demais para o
+        // precache: cada fala fica guardada no aparelho na primeira vez que
+        // toca, e o índice é conferido com a rede quando há rede
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/narracao\/.+\.mp3$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'narracao', expiration: { maxEntries: 4000 } },
+          },
+          {
+            urlPattern: ({ url }) => /\/narracao\/.+\.json$/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'narracao-indice', networkTimeoutSeconds: 3 },
+          },
+        ],
       },
       manifest: {
         name: 'Historinhas',

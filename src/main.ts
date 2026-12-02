@@ -36,6 +36,7 @@ import {
   removerPainel,
 } from './telas/painelLateral';
 import { pararFala } from './tts';
+import { ligarNarracao } from './narracao';
 import { montarTelaPrancha } from './caa/telaPrancha';
 import { montarTelaPranchasAdultos } from './caa/telaMontar';
 import { FOLHAS_LIGADAS } from './geradores/ligado';
@@ -52,6 +53,8 @@ function irPerfis(): void {
   // a porta de entrada é de ninguém: veste a aparência do APARELHO (2026-11-20)
   sairDoPerfil();
   void carregarPreferencias();
+// a narração gravada (príncipe, princesa): sem pacote no servidor, fica a voz sintética
+void ligarNarracao();
   montarTelaPerfis(
     raiz,
     async () => {
