@@ -26,6 +26,7 @@ import {
   LIVROS_DA_SEQUENCIA,
   NOMES_DA_LOGICA,
   NOMES_DA_MOTORA,
+  NOMES_DA_GEOMETRIA,
   NOMES_DOS_CARTOES,
   NOMES_DO_RECORTAR,
   NOMES_DA_MATEMATICA,
@@ -734,6 +735,11 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
       }
       case 'motora':
         campos.appendChild(rotulado('Qual folha?', lista(opcoes(NOMES_DA_MOTORA), p.modelo, (v) => ((p.modelo = v), atualizar(true)))));
+        break;
+      case 'geometria':
+        campos.appendChild(rotulado('Qual folha?', lista(opcoes(NOMES_DA_GEOMETRIA), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))));
+        if (p.modelo === 'contar') campos.appendChild(marcar('Folha de respostas junto', p.respostas, (v) => ((p.respostas = v), atualizar(true))));
+        campos.appendChild(el('p', 'texto-sobre', 'As mesmas formas da pintura do app: toque em Pintar e cada forma vira uma parte para o balde.'));
         break;
       case 'cartoes': {
         campos.appendChild(rotulado('Qual folha?', lista(opcoes(NOMES_DOS_CARTOES), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))));

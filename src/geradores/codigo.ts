@@ -34,6 +34,8 @@ export const TIPOS_NO_CODIGO: TipoDeFolha[] = [
   'alfabetos', 'numeros', 'lerOMundo',
   // 2026-12-02
   'braille', 'pictogramas',
+  // 2026-12-02: geometria básica
+  'geometria',
 ];
 
 /** A ordem é o número no código. SÓ ACRESCENTAR NO FIM. */

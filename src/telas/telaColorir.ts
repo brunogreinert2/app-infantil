@@ -569,13 +569,46 @@ export async function montarTelaColorir(
     tirarTodas.hidden = !formas.length;
   }
 
+  // A forma de trás entra logo acima da ÚLTIMA região que a contém inteira
+  // (o fundo, a moldura branca de uma folha, outra forma): por cima do que
+  // está em volta, por baixo do que está dentro. Medido na tela, como a
+  // criança vê; a parte da forma que sai do desenho não conta.
+  const regiaoQueContem = (c: { x: number; y: number; w: number; h: number }): string | undefined => {
+    const r = base.svg.getBoundingClientRect();
+    if (!r.width || !r.height) return undefined;
+    const kx = r.width / larguraArte;
+    const ky = r.height / alturaArte;
+    const alvo = {
+      esq: r.left + Math.max(0, c.x) * kx,
+      topo: r.top + Math.max(0, c.y) * ky,
+      dir: r.left + Math.min(larguraArte, c.x + c.w) * kx,
+      baixo: r.top + Math.min(alturaArte, c.y + c.h) * ky,
+    };
+    const folga = 2;
+    let achada: string | undefined;
+    for (const e of base.svg.querySelectorAll<SVGGraphicsElement>('.colorir-alvo')) {
+      if (!e.id || e.getAttribute('data-forma') === 'frente') continue;
+      const b = e.getBoundingClientRect();
+      if (b.left <= alvo.esq + folga && b.top <= alvo.topo + folga && b.right >= alvo.dir - folga && b.bottom >= alvo.baixo - folga) {
+        achada = e.id;
+      }
+    }
+    return achada;
+  };
   const porForma = (caixaDaForma: { x: number; y: number; w: number; h: number }) => {
     acoes.push({
       tipo: 'forma',
       antes: formas,
       cores: Object.fromEntries(formas.filter((f) => estado.regioes[f.id]).map((f) => [f.id, estado.regioes[f.id]])),
     });
-    const nova: Forma = { id: proximoIdDeForma(formas), tipo: formaEscolhida, ...caixaDaForma, ...(formaNaFrente ? { frente: true } : {}) };
+    const depoisDe = formaNaFrente ? undefined : regiaoQueContem(caixaDaForma);
+    const nova: Forma = {
+      id: proximoIdDeForma(formas),
+      tipo: formaEscolhida,
+      ...caixaDaForma,
+      ...(formaNaFrente ? { frente: true } : {}),
+      ...(depoisDe ? { depoisDe } : {}),
+    };
     formas = [...formas, nova];
     refazerArte();
     atualizarFormas();

@@ -37,6 +37,13 @@ export interface Forma {
   h: number;
   /** na frente do desenho (cobre); ausente = atrás (pinta o em torno) */
   frente?: boolean;
+  /**
+   * Forma de trás: a região logo ACIMA da qual ela entra — a última que a
+   * contém inteira quando foi posta (o fundo, a moldura de uma folha, outra
+   * forma). Assim o quadrado posto dentro da moldura branca fica por cima
+   * dela, e o gato que está dentro do quadrado continua por cima do quadrado.
+   */
+  depoisDe?: string;
 }
 
 type Ponto = [number, number];
@@ -211,7 +218,16 @@ export function formasValidas(valor: unknown): Forma[] {
     if (typeof f.tipo !== 'string' || !TIPOS.has(f.tipo)) continue;
     if (![f.x, f.y, f.w, f.h].every(numero) || f.w! <= 0 || f.h! <= 0) continue;
     vistos.add(f.id);
-    ok.push({ id: f.id, tipo: f.tipo, x: f.x!, y: f.y!, w: f.w!, h: f.h!, ...(f.frente ? { frente: true } : {}) });
+    ok.push({
+      id: f.id,
+      tipo: f.tipo,
+      x: f.x!,
+      y: f.y!,
+      w: f.w!,
+      h: f.h!,
+      ...(f.frente ? { frente: true } : {}),
+      ...(!f.frente && typeof f.depoisDe === 'string' && /^[\w:.-]+$/.test(f.depoisDe) ? { depoisDe: f.depoisDe } : {}),
+    });
   }
   return ok;
 }
@@ -293,21 +309,60 @@ function pontoDeTras(svg: string): number {
   return abertura ? (abertura.index ?? 0) + abertura[0].length : 0;
 }
 
-/** O desenho com as formas da criança: as de trás depois do fundo, as da frente no fim. */
+const TAG = /<(\/?)([a-zA-Z][\w:-]*)\b[^<>]*?(\/?)>/g;
+
+/**
+ * Onde termina o filho direto do <svg> que contém o elemento de `id` — a
+ * forma entra ali, fora de qualquer grupo com `transform`. -1 se não achar.
+ */
+function depoisDoElemento(svg: string, id: string): number {
+  let fundo = 0;
+  let inicioDoFilho = -1;
+  TAG.lastIndex = 0;
+  for (let m = TAG.exec(svg); m; m = TAG.exec(svg)) {
+    if (m[1] === '/') {
+      fundo--;
+      continue;
+    }
+    if (fundo === 1) inicioDoFilho = m.index;
+    if (fundo >= 1 && m[0].includes(` id="${id}"`)) return inicioDoFilho >= 0 ? fimDoElemento(svg, inicioDoFilho) : -1;
+    if (m[3] !== '/') fundo++;
+  }
+  return -1;
+}
+
+/** Pula as formas que já entraram neste ponto: a mais nova fica por cima. */
+function depoisDasFormas(svg: string, ponto: number): number {
+  let p = ponto;
+  while (svg.startsWith('<path id="forma-', p)) {
+    const fim = fimDoElemento(svg, p);
+    if (fim <= p) break;
+    p = fim;
+  }
+  return p;
+}
+
+/**
+ * O desenho com as formas da criança. As de trás entram acima da região que
+ * as continha (`depoisDe`) ou, sem ela, logo depois do fundo; as da frente, no
+ * fim, por cima de tudo. Na ordem em que foram postas: a mais nova por cima.
+ */
 export function colocarFormas(svg: string, formas: Forma[]): string {
   if (!formas.length) return svg;
   const { largura, altura } = caixaDeVisao(svg);
   const grossura = grossuraDaForma(largura, altura);
-  const atras = formas.filter((f) => !f.frente).map((f) => marcacaoDaForma(f, grossura)).join('');
-  const frente = formas.filter((f) => f.frente).map((f) => marcacaoDaForma(f, grossura)).join('');
   let saida = svg;
-  if (frente) {
-    const fim = saida.lastIndexOf('</svg>');
-    saida = fim >= 0 ? saida.slice(0, fim) + frente + saida.slice(fim) : saida + frente;
-  }
-  if (atras) {
-    const ponto = pontoDeTras(saida);
-    saida = saida.slice(0, ponto) + atras + saida.slice(ponto);
+  for (const f of formas) {
+    const marca = marcacaoDaForma(f, grossura);
+    let ponto: number;
+    if (f.frente) {
+      ponto = saida.lastIndexOf('</svg>');
+      if (ponto < 0) ponto = saida.length;
+    } else {
+      const depois = f.depoisDe ? depoisDoElemento(saida, f.depoisDe) : -1;
+      ponto = depoisDasFormas(saida, depois > 0 ? depois : pontoDeTras(saida));
+    }
+    saida = saida.slice(0, ponto) + marca + saida.slice(ponto);
   }
   return saida;
 }
