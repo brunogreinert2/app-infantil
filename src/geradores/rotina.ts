@@ -9,6 +9,7 @@
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
 import { TINTA, escrever, folha, folhaNua, mm, n, negrito, soLetras, textoSeguro } from './comum';
 import { cabecalho, face, paginar, recorte, type Folha } from './jogosDeMesa';
+import { braille, desenharBraille, textoDaPeca } from './braille';
 
 export interface Passo {
   /** "7:00", como foi escrita (sem hora: vazio) */
@@ -227,9 +228,14 @@ export function svgCartoesRotinaA4(passos: Passo[], op: OpcoesRotina & { hora?: 
       const x = x0 + (k % 3) * lado;
       const y = y0 + Math.floor(k / 3) * lado;
       const temHora = op.hora && p.hora;
-      corpo += desenhoOuEspaco(p, x + lado * 0.18, y + (temHora ? 36 : 16), lado * 0.64);
+      // com braille, o desenho encolhe e o braille entra no pé do cartão
+      const comBraille = braille();
+      const tamFigura = lado * (comBraille ? 0.5 : 0.64);
+      corpo += desenhoOuEspaco(p, x + (lado - tamFigura) / 2, y + (temHora ? 36 : 16), tamFigura);
       if (temHora) corpo += negrito(escrever(p.hora, x + lado / 2, y + 30, 22, 'middle'), 16);
-      corpo += escrever(comoEscrever(p.texto, maius), x + lado / 2, y + lado - 20, 22, 'middle', lado - 20);
+      const palavra = comoEscrever(p.texto, maius);
+      corpo += escrever(palavra, x + lado / 2, y + lado - (comBraille ? 64 : 20), 22, 'middle', lado - 20);
+      if (comBraille) corpo += desenharBraille(textoDaPeca(palavra), x + lado / 2, y + lado - 48, { ancora: 'middle', max: lado - 24 }).svg;
     });
     corpo += recorte(x0, y0, lado, lado, 3, Math.ceil(pagina.length / 3));
     return { titulo: `Cartões${paginas.length > 1 ? ` ${i + 1}` : ''}`, svg: folhaNua('Cartões da rotina', corpo) };

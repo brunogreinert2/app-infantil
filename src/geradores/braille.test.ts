@@ -1,0 +1,134 @@
+import { describe, expect, it } from 'vitest';
+import { celas, comBraille, desenharBraille, textoDaPeca, unicodeBraille } from './braille';
+import { svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
+import { lerPecas, svgCartoesDeFraseA4, svgMemoriaA4 } from './jogosDeMesa';
+import { comAmpliada } from './comum';
+import { fazerFolhas, pedidoInicial, type Pedido } from './pedido';
+import { codificar, decodificar } from './codigo';
+import { htmlDoConjunto } from '../caa/impressaoCaa';
+import { conjuntoEssencial } from '../caa/padrao';
+
+describe('braille da língua portuguesa (grau 1)', () => {
+  it('letras, maiúsculas e palavra toda em maiúsculas', () => {
+    expect(unicodeBraille('casa')).toBe('⠉⠁⠎⠁');
+    expect(unicodeBraille('Theo')).toBe('⠨⠞⠓⠑⠕');
+    expect(unicodeBraille('CASA')).toBe('⠨⠨⠉⠁⠎⠁');
+    // uma letra só, maiúscula: sinal simples
+    expect(unicodeBraille('A')).toBe('⠨⠁');
+  });
+
+  it('as letras acentuadas do português e o ç', () => {
+    expect(unicodeBraille('á à â ã')).toBe('⠷⠀⠫⠀⠡⠀⠜');
+    expect(unicodeBraille('é ê í ó ô õ ú ü')).toBe('⠿⠀⠣⠀⠌⠀⠬⠀⠹⠀⠪⠀⠾⠀⠳');
+    expect(unicodeBraille('ç')).toBe('⠯');
+    expect(unicodeBraille('pão')).toBe('⠏⠜⠕');
+    expect(unicodeBraille('ÁGUA')).toBe('⠨⠨⠷⠛⠥⠁');
+  });
+
+  it('números com o sinal de número, e a letra depois do número', () => {
+    expect(unicodeBraille('2026')).toBe('⠼⠃⠚⠃⠋');
+    expect(unicodeBraille('3,5')).toBe('⠼⠉⠂⠑');
+    expect(unicodeBraille('2a')).toBe('⠼⠃⠰⠁');
+    expect(unicodeBraille('7 dias')).toBe('⠼⠛⠀⠙⠊⠁⠎');
+  });
+
+  it('pontuação comum; o que não conhece fica de fora', () => {
+    expect(unicodeBraille('Oi, tudo bem?')).toBe('⠨⠕⠊⠂⠀⠞⠥⠙⠕⠀⠃⠑⠍⠢');
+    expect(unicodeBraille('guarda-chuva')).toBe('⠛⠥⠁⠗⠙⠁⠤⠉⠓⠥⠧⠁');
+    expect(celas('🙂')).toEqual([]);
+  });
+
+  it('peça toda em maiúsculas vai em minúsculas no braille; nome próprio fica', () => {
+    expect(textoDaPeca('ÁGUA')).toBe('água');
+    expect(textoDaPeca('Theo')).toBe('Theo');
+  });
+
+  it('desenha no tamanho real (6 mm de cela) e encolhe só se não couber', () => {
+    const real = desenharBraille('casa', 0, 0);
+    // 3 celas de 6 mm + a última (2,5 + 1,5 mm) = 22 mm
+    expect(real.escala).toBe(1);
+    expect(real.largura).toBeCloseTo((22 * 800) / 190, 1);
+    const apertado = desenharBraille('casa', 0, 0, { max: 50 });
+    expect(apertado.escala).toBeLessThan(1);
+    expect(apertado.largura).toBeCloseTo(50, 5);
+    // ponto cheio + lugar vazio: casa tem 1+1+3+1 pontos cheios
+    expect(real.svg).toContain('data-braille');
+  });
+});
+
+describe('braille nas folhas', () => {
+  const pecas = lerPecas('CASA\nÁGUA\nEU\nQUERO');
+
+  it('a memória só leva braille com o liga/desliga ligado', () => {
+    const sem = svgMemoriaA4(pecas);
+    const com = comBraille(true, () => svgMemoriaA4(pecas));
+    expect(sem[0].svg).not.toContain('data-braille');
+    expect(com[0].svg).toContain('data-braille');
+  });
+
+  it('memória braille: metade das cartas só em braille', () => {
+    const f = svgMemoriaA4(pecas, { par: 'braille' });
+    expect((f[0].svg.match(/data-braille/g) ?? []).length).toBe(4);
+  });
+
+  it('a folha ampliada faz cartas maiores (6 por folha)', () => {
+    const normal = svgMemoriaA4(lerPecas('A\nB\nC\nD\nE\nF'));
+    const grande = comAmpliada(true, () => svgMemoriaA4(lerPecas('A\nB\nC\nD\nE\nF')));
+    expect(normal.length).toBe(1);
+    expect(grande.length).toBe(2);
+  });
+
+  it('cartões de frase: uma carta por palavra e a tira da frase no fim', () => {
+    const f = svgCartoesDeFraseA4(pecas);
+    expect(f.map((x) => x.titulo)).toEqual(['Cartões de frase 1 de 1', 'Tira da frase']);
+  });
+
+  it('o alfabeto e o molde saem inteiros, sem número estragado', () => {
+    for (const f of [...svgAlfabetoBrailleA4(), ...svgMoldeBrailleA4(['BOLA', 'Eu quero pão', 'Theo', '2026'])]) {
+      expect(f.svg).toContain('data-folha-a4="true"');
+      expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    }
+  });
+
+  it('o braille vai e volta pelo código; desligado, o código é o de sempre', () => {
+    const p: Pedido = { ...pedidoInicial('jogo', new Date(2026, 0, 1)) };
+    const antes = codificar(p);
+    const com = codificar({ ...p, braille: true });
+    expect('codigo' in antes && 'codigo' in com && antes.codigo !== com.codigo).toBe(true);
+    const d = 'codigo' in com ? decodificar(com.codigo) : { erro: '' };
+    expect('pedido' in d && d.pedido.braille).toBe(true);
+    expect(fazerFolhas({ ...p, braille: true }).folhas[0].svg).toContain('data-braille');
+    expect(fazerFolhas(p).folhas[0].svg).not.toContain('data-braille');
+  });
+
+  it('a folha de braille tem código', () => {
+    const r = codificar({ ...(pedidoInicial('braille') as Pedido), modelo: 'molde' } as Pedido);
+    expect(r).toHaveProperty('codigo');
+  });
+
+  it('a prancha impressa leva o braille só quando pedido', () => {
+    const c = conjuntoEssencial();
+    expect(htmlDoConjunto(c, { cores: true, recortar: false }).corpo).not.toContain('class="braille"');
+    expect(htmlDoConjunto(c, { cores: true, recortar: false, braille: true }).corpo).toContain('class="braille"');
+  });
+});
+
+describe('pictogramas da prancha na oficina', () => {
+  it('cartas coloridas e em preto e branco, com verso; prancha por assunto', async () => {
+    const { gruposDePictogramas } = await import('./pictogramasFolha');
+    const grupos = gruposDePictogramas();
+    expect(grupos.map((g) => g.id)).toEqual(['inicio', 'sinto', 'lugares', 'comida', 'escola', 'rotina']);
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const cor = fazerFolhas(base);
+    expect(cor.folhas[0].svg).toContain('#fff1a8');
+    const pb = fazerFolhas({ ...base, cores: false, verso: true });
+    expect(pb.folhas[0].svg).not.toContain('#fff1a8');
+    expect(pb.folhas[pb.folhas.length - 1].titulo).toBe('Pictogramas — verso');
+    const prancha = fazerFolhas({ ...base, modelo: 'prancha' });
+    expect(prancha.folhas.length).toBeGreaterThanOrEqual(grupos.length);
+    for (const f of [...cor.folhas, ...prancha.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    const r = codificar({ ...base, modelo: 'prancha', folha: 'sinto', cores: false });
+    const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
+    expect('pedido' in d && d.pedido.tipo === 'pictogramas' && d.pedido.folha).toBe('sinto');
+  });
+});

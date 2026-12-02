@@ -7,6 +7,24 @@ faz, a pedagogia, a acessibilidade visual, o motor e o que mudou desde a SAFIL
 — escrito para qualquer leitor (pessoa ou IA). Atualizar quando o app mudar
 de forma.
 
+## BRAILLE COMO MOLDE (2026-12-02, branch `claude/project-thread-5l90n9`, PR aberto)
+
+Para a apresentação de «Intervenção» (brincadeira inclusiva, baixa visão):
+- `src/geradores/braille.ts`: grafia braille do português, grau 1 (acentos,
+  maiúscula, número, pontuação), desenhada em tamanho real (cela de 6 mm).
+- Oficina: ⠃ «Braille embaixo das palavras» (liga/desliga, entra no código
+  da folha, como a ampliada) — memória, dominó, bingo, cartões de frase,
+  crachás, cartões da rotina. Peça toda em MAIÚSCULAS vai em minúsculas no
+  braille (`textoDaPeca`), para não repetir ⠨⠨ em toda carta.
+- Jogos novos: «Memória braille» (figura ↔ braille) e «Cartões para montar
+  frases» (uma carta por palavra + a tira da frase).
+- Tipo novo «Braille»: alfabeto braille (2 folhas) e molde de palavras.
+- Folha ampliada: as cartas da memória e de frase ficam 78 mm (6 por folha).
+- Prancha impressa (Montar pranchas → Imprimir): caixa «A palavra também em braille».
+- Tipo novo «Pictogramas da prancha» (Jogos e Planejar): as figuras do Essencial
+  como cartas de recortar (pseudo-memória: desvirar 5 a 10 e montar uma frase)
+  ou como prancha inteira por assunto; colorido pela categoria ou P&B; verso.
+
 ## ACESSIBILIDADE VISUAL — a frente de agora (2026-11-20)
 
 O Bruno quer o app como referência em baixa visão (WCAG 2.2 AAA + Perkins).

@@ -10,6 +10,7 @@ import { corpoCadernoA4, cssCadernoA4, imprimirDocumento } from '../impressao/mo
 import { barraTopo, el } from '../telas/comum';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
+import { nomesDosGrupos } from './pictogramasFolha';
 import { MODELOS as MODELOS_DE_ROTINA } from './rotina';
 import { NOMES_DAS_PARTES, sugerirPalavras, type ParteDaSequencia } from './sequencia';
 import { obterLivro } from '../conteudo/catalogo';
@@ -28,6 +29,9 @@ import {
   NOMES_DO_RECORTAR,
   NOMES_DA_MATEMATICA,
   NOMES_DOS_JOGOS,
+  NOMES_DO_BRAILLE,
+  NOMES_DOS_PICTOGRAMAS_DA_FOLHA,
+  PALAVRAS_DE_FRASE,
   NOMES_DAS_PAUTAS,
   TIPOS,
   SECOES,
@@ -71,6 +75,8 @@ interface Guardado {
   imprimirCodigo?: boolean;
   /** folha ampliada, para enxergar melhor (desligada por padrão) */
   ampliada?: boolean;
+  /** braille como molde nas peças com palavra (desligado por padrão) */
+  braille?: boolean;
   pedidos: Partial<Record<TipoDeFolha, Pedido>>;
 }
 
@@ -191,6 +197,8 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   // FOLHA AMPLIADA (2026-11-20): um liga/desliga a mais, que vale para todos
   // os tipos; desligada, tudo continua como sempre foi
   let ampliada = guardado.ampliada === true;
+  // BRAILLE (2026-12-02): o mesmo jeito da ampliada — vai no pedido, desligado não muda nada
+  let braille = guardado.braille === true;
   // a seção: a guardada, se o tipo guardado aparece nela; senão, a casa do tipo
   let secao: SecaoDaOficina =
     guardado.secao && tiposDaSecao(guardado.secao).some((t) => t.tipo === tipo)
@@ -218,6 +226,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     // a ampliada vai DENTRO do pedido: assim entra no código da folha (e só
     // quando ligada — desligada, o código é o mesmo de antes)
     pedidos[tipo]!.ampliada = ampliada || undefined;
+    pedidos[tipo]!.braille = braille || undefined;
     return pedidos[tipo]!;
   };
 
@@ -287,7 +296,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         }
         imprimir.disabled = !folhasPara(resultado.folhas, paraQuem).length;
         // a figura do calendário pode ser grande demais para guardar: sem ela
-        const paraGuardar: Guardado = { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, pedidos: { ...pedidos } };
+        const paraGuardar: Guardado = { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, braille, pedidos: { ...pedidos } };
         const cal = paraGuardar.pedidos.calendario;
         if (cal?.tipo === 'calendario' && cal.imagem) paraGuardar.pedidos.calendario = { ...cal, imagem: undefined };
         void armazenamento.definir(CHAVE, paraGuardar);
@@ -307,7 +316,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         ? () => {
             const novo = { ...p, semente: (Number(p.semente) || 0) + 1 };
             pedidos[novo.tipo] = novo;
-            void armazenamento.definir(CHAVE, { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, pedidos: { ...pedidos } });
+            void armazenamento.definir(CHAVE, { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, braille, pedidos: { ...pedidos } });
             abrirJogo(novo, svgDaFolha + novo.semente);
           }
         : undefined;
@@ -319,7 +328,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             const prox = proximaPronta(p.pronta);
             const novo = { ...p, pronta: prox.id, titulo: prox.tema, itens: textoDaPronta(prox) };
             pedidos.cruzadinha = novo;
-            void armazenamento.definir(CHAVE, { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, pedidos: { ...pedidos } });
+            void armazenamento.definir(CHAVE, { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, braille, pedidos: { ...pedidos } });
             abrirJogo(novo, svgDaFolha + prox.id);
           }
         : undefined);
@@ -425,10 +434,27 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             lista(
               (Object.keys(NOMES_DOS_JOGOS) as Array<keyof typeof NOMES_DOS_JOGOS>).map((valor) => ({ valor, nome: NOMES_DOS_JOGOS[valor] })),
               p.jogo,
-              (v) => ((p.jogo = v), desenharCampos(), atualizar(true)),
+              (v) => {
+                // os cartões de frase começam com palavras de fazer frase (EU QUERO ÁGUA)
+                if (v === 'frases' && p.pecas === (pedidoInicial('jogo') as typeof p).pecas) p.pecas = PALAVRAS_DE_FRASE;
+                p.jogo = v;
+                desenharCampos();
+                atualizar(true);
+              },
             ),
           ),
         );
+        if (p.jogo === 'memoria-braille' || p.jogo === 'frases') {
+          campos.appendChild(
+            el(
+              'p',
+              'texto-sobre',
+              p.jogo === 'frases'
+                ? 'Uma carta por palavra, com o desenho quando o app tem. A última folha é a tira onde a frase se monta. Ligue o braille embaixo para a palavra sair também em braille.'
+                : 'Uma carta tem a figura e a palavra; a outra, só a palavra em braille, grande. Imprima também o Alfabeto braille (em Atividades) para consultar durante o jogo.',
+            ),
+          );
+        }
         if (p.jogo === 'damas' || p.jogo === 'xadrez') {
           campos.appendChild(el('p', 'texto-sobre', 'Sai o tabuleiro numa folha e as peças de recortar em outra.'));
           break;
@@ -440,7 +466,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         desenhos.appendChild(el('summary', undefined, 'Palavras que têm desenho'));
         desenhos.appendChild(el('p', 'texto-sobre', NOMES_COM_DESENHO.join(' · ')));
         campos.appendChild(desenhos);
-        if (p.jogo === 'memoria' || p.jogo === 'memoria-leitura') {
+        if (p.jogo === 'memoria' || p.jogo === 'memoria-leitura' || p.jogo === 'memoria-braille') {
           campos.appendChild(marcar('Folha de verso (para imprimir atrás)', p.verso, (v) => ((p.verso = v), atualizar(true))));
         }
         if (p.jogo === 'bingo') {
@@ -727,6 +753,41 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         }
         break;
       }
+      case 'pictogramas': {
+        campos.appendChild(
+          rotulado('Qual folha?', lista(opcoes(NOMES_DOS_PICTOGRAMAS_DA_FOLHA), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))),
+        );
+        const grupos = nomesDosGrupos();
+        campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
+        campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
+        if (p.modelo === 'cartas') {
+          campos.appendChild(marcar('Folha de verso (para imprimir atrás)', p.verso, (v) => ((p.verso = v), atualizar(true))));
+          campos.appendChild(
+            el(
+              'p',
+              'texto-sobre',
+              'Brincadeira: recorte, vire as cartas para baixo, desvire de 5 a 10 e monte uma frase engraçada na ordem que quiser. Depois, diga a frase na prancha do app.',
+            ),
+          );
+        }
+        break;
+      }
+      case 'braille': {
+        campos.appendChild(rotulado('Qual folha?', lista(opcoes(NOMES_DO_BRAILLE), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))));
+        if (p.modelo === 'molde') {
+          campos.appendChild(
+            rotulado('Palavras', areaDeTexto(p.palavras, 8, (v) => ((p.palavras = v), atualizar())), 'Uma por linha (pode ser uma frase curta). Maiúscula e acento saem com o sinal certo.'),
+          );
+        }
+        campos.appendChild(
+          el(
+            'p',
+            'texto-sobre',
+            'Pontinho preto não se lê com o dedo: é um molde, para quem enxerga ver como se faz. Cole uma bolinha (miçanga, feijão, cola relevo) em cada ponto cheio, ou fure pelo avesso com a punção.',
+          ),
+        );
+        break;
+      }
       // OS CADERNOS PRONTOS (2026-11-20): as folhas dos livros, todas, um grupo ou uma só
       case 'alfabetos':
       case 'numeros':
@@ -982,6 +1043,11 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     atualizar(true);
   });
   formulario.appendChild(caixaAmpliada);
+  const caixaBraille = marcar('⠃ Braille embaixo das palavras (memória, dominó, bingo, cartões, crachás, rotina)', braille, (v) => {
+    braille = v;
+    atualizar(true);
+  });
+  formulario.appendChild(caixaBraille);
   formulario.appendChild(
     rotulado(
       'Imprimir',
@@ -1042,6 +1108,9 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     ampliada = d.pedido.ampliada === true;
     const marcador = caixaAmpliada.querySelector('input');
     if (marcador) marcador.checked = ampliada;
+    braille = d.pedido.braille === true;
+    const marcadorBraille = caixaBraille.querySelector('input');
+    if (marcadorBraille) marcadorBraille.checked = braille;
     letra = d.letra;
     // o código pode ser de outra seção: a oficina vai até ela
     if (!tiposDaSecao(secao).some((t) => t.tipo === tipo)) secao = TIPOS.find((t) => t.tipo === tipo)?.secao ?? secao;
