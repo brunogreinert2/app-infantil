@@ -46,11 +46,12 @@ export const NOMES_DO_LABIRINTO: Record<TamanhoDoLabirinto, string> = {
 };
 
 export const NOMES_DAS_OPERACOES: Record<OperacaoDaCrianca, string> = {
-  '+': '➕ Somar',
-  '-': '➖ Diminuir',
-  x: '✖️ Vezes',
-  '/': '➗ Dividir',
-  tabuada: '📋 Tabuada',
+  // os sinais da conta, em letra (não emoji: 2026-12-03)
+  '+': '+ Somar',
+  '-': '− Diminuir',
+  x: '× Vezes',
+  '/': '÷ Dividir',
+  tabuada: 'Tabuada',
 };
 
 /** pequenas: 1 algarismo · médias: 2, sem «vai um» · grandes: 3, com «vai um» (e «empresta») */

@@ -44,17 +44,6 @@ export const livrosBosquesCastelos = [
   carregarLivro('joao-e-o-pe-de-feijao', livro7),
 ];
 
-export const capasBosquesCastelos: Record<string, string> = {
-  'os-musicos-de-bremen': '🎵🐴',
-  'a-rainha-das-abelhas': '🐝🏰',
-  'o-ganso-de-ouro': '🪿✨',
-  'o-rouxinol-e-o-imperador': '🐦🎶',
-  'a-princesa-e-a-ervilha': '🫛🛏️',
-  'os-tres-porquinhos': '🐷🏠',
-  'cachinhos-e-os-tres-ursos': '🐻🥣',
-  'joao-e-o-pe-de-feijao': '🌱☁️',
-};
-
 export const assetsBosquesCastelos: Record<string, string> = {
   'colecao02-bremen-1.svg': arte0_1,
   'colecao02-bremen-2.svg': arte0_2,

@@ -9,6 +9,7 @@
 // (recompensa previsível, nunca sorteada). O progresso é de CADA CRIANÇA: a
 // cruzadinha do Davi não aparece começada para o Theo.
 
+import { ICONE } from '../telas/iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { perfilAtivo } from '../perfis/perfis';
 import { abasDaEstante, type AbasDaEstante } from '../telas/abasDaEstante';
@@ -96,7 +97,7 @@ export async function montarTelaJogos(raiz: HTMLElement, tipo: JogoDaCrianca | u
   if (!tipo) {
     // TODOS OS JOGOS (o 🎮 Jogos do alto da estante): um botão grande por jogo
     // com as abas da estante à vista, o ← não faz falta (como na estante)
-    raiz.appendChild(barraTopo({ titulo: '🎮 Jogos', aoVoltar: nav.abas ? undefined : nav.estante, aoTrocarPerfil: nav.perfis }));
+    raiz.appendChild(barraTopo({ titulo: 'Jogos', icone: ICONE.jogos, aoVoltar: nav.abas ? undefined : nav.estante, aoTrocarPerfil: nav.perfis }));
     if (nav.abas) raiz.appendChild(abasDaEstante('jogos', nav.abas));
     const corpo = el('main', 'jogos-corpo');
     raiz.appendChild(corpo);

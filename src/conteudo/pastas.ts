@@ -4,7 +4,7 @@
 //
 // Os ids dos LIVROS não mudam (LEI 6). Os ids das PASTAS ficam guardados na
 // preferência "última pasta" de cada perfil: também não se renomeiam — o
-// rótulo e o emoji podem mudar à vontade.
+// rótulo e o desenho (telas/iconesDoMenu.ts) podem mudar à vontade.
 //
 // Para pôr um livro novo numa pasta: acrescentar o id em `livros` da pasta.
 // Livro sem pasta não some: cai na pasta `PASTA_DOS_SEM_PASTA`, e o teste
@@ -16,7 +16,6 @@ import { livrosPrimeirasAventuras } from './colecaoPrimeirasAventuras';
 export interface Pasta {
   id: string;
   rotulo: string;
-  emoji: string;
   /** ids dos livros que moram AQUI (não inclui os das pastas de dentro) */
   livros: string[];
   filhas: Pasta[];
@@ -26,27 +25,23 @@ export const PASTAS: Pasta[] = [
   {
     id: 'historias',
     rotulo: 'Histórias',
-    emoji: '📚',
     livros: [],
     filhas: [
       {
         id: 'primeiras-aventuras',
         rotulo: 'Primeiras Aventuras',
-        emoji: '🐜',
         livros: livrosPrimeirasAventuras.map((l) => l.id),
         filhas: [],
       },
       {
         id: 'bosques-castelos',
         rotulo: 'Entre Bosques e Castelos',
-        emoji: '🏰',
         livros: livrosBosquesCastelos.map((l) => l.id),
         filhas: [],
       },
       {
         id: 'classicos',
         rotulo: 'Clássicos',
-        emoji: '🌹',
         livros: [
           'o-pequeno-principe',
           'lebre-e-tartaruga',
@@ -59,7 +54,6 @@ export const PASTAS: Pasta[] = [
       {
         id: 'para-pensar',
         rotulo: 'Para pensar',
-        emoji: '💭',
         livros: ['o-que-depende-de-mim', 'socrates-e-as-duas-cestas', 'o-sonho-do-menino-rene'],
         filhas: [],
       },
@@ -68,14 +62,12 @@ export const PASTAS: Pasta[] = [
   {
     id: 'alfabetos',
     rotulo: 'Alfabetos',
-    emoji: '🔤',
     livros: ['alfabeto', 'alfabeto-grego'],
     filhas: [],
   },
   {
     id: 'numeros',
     rotulo: 'Números',
-    emoji: '🔢',
     livros: ['numeros'],
     filhas: [],
   },

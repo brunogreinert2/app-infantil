@@ -9,6 +9,7 @@
 // Sem cara de coisa de criança: nenhum bicho, nenhuma estrela. Quiz zero-gate,
 // como no resto do app: qualquer toque mostra a resposta certa, nada trava.
 
+import { ICONE } from './iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { fichaDePalavraPropria, type Contexto, type PalavraDoMundo } from '../conteudo/lerOMundo';
 import { svgPlacaDaPalavra } from '../conteudo/lerOMundoArte';
@@ -70,7 +71,7 @@ export async function montarTelaLerOMundo(raiz: HTMLElement, nav: NavLerOMundo):
   window.scrollTo(0, 0);
   raiz.innerHTML = '';
   raiz.className = 'tela tela-ler-o-mundo';
-  raiz.appendChild(barraTopo({ titulo: '🌎 Ler o Mundo', aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar }));
+  raiz.appendChild(barraTopo({ titulo: 'Ler o Mundo', icone: ICONE.lerOMundo, aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar }));
 
   const corpo = el('main', 'lom-corpo');
   raiz.appendChild(corpo);
@@ -207,7 +208,7 @@ async function abrirPalavra(raiz: HTMLElement, nav: NavLerOMundo, ordem: NaOrdem
   const { p, propria } = ordem[indice];
   raiz.innerHTML = '';
   raiz.className = 'tela tela-ler-o-mundo';
-  raiz.appendChild(barraTopo({ titulo: `🌎 ${p.palavra}`, aoVoltar: () => void montarTelaLerOMundo(raiz, nav), aoTrocarPerfil: nav.voltar }));
+  raiz.appendChild(barraTopo({ titulo: p.palavra, icone: ICONE.lerOMundo, aoVoltar: () => void montarTelaLerOMundo(raiz, nav), aoTrocarPerfil: nav.voltar }));
   // o teclado do passo 4 escuta a janela: some ao trocar de tela
   window.removeEventListener('keydown', teclaAtual);
 

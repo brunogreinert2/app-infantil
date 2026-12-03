@@ -31,6 +31,7 @@
 // Um .md trazido de fora abre como LIVRO (com voz, régua, espaço entre
 // linhas…); anotação escrita aqui e .txt continuam abrindo no editor cru.
 
+import { ICONE } from './iconesDoMenu';
 import { entregarArquivo } from '../armazenamento/copiaNoAparelho';
 import { apagarTexto, guardarTexto, guardarVarios, listarTextos } from '../armazenamento/textos';
 import {
@@ -104,7 +105,8 @@ export async function montarTelaAnotacoes(
   raiz.className = 'tela tela-anotacoes';
   raiz.appendChild(
     barraTopo({
-      titulo: '📝 Minhas anotações',
+      titulo: 'Minhas anotações',
+      icone: ICONE.anotacoes,
       aoVoltar: nav.abas ? undefined : nav.estante,
       aoTrocarPerfil: nav.perfis,
       aoAparencia: nav.aparencia,
@@ -286,7 +288,8 @@ export function abrirEditor(raiz: HTMLElement, nav: NavAnotacoes, nota: TextoPro
   const voltar = () => void montarTelaAnotacoes(raiz, nav);
   raiz.appendChild(
     barraTopo({
-      titulo: '📝 Escrevendo',
+      titulo: 'Escrevendo',
+      icone: ICONE.escrevendo,
       aoVoltar: voltar,
       aoTrocarPerfil: nav.perfis,
       aoAparencia: nav.aparencia,
