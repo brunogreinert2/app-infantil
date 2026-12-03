@@ -442,7 +442,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
               (Object.keys(NOMES_DOS_JOGOS) as Array<keyof typeof NOMES_DOS_JOGOS>).map((valor) => ({ valor, nome: NOMES_DOS_JOGOS[valor] })),
               p.jogo,
               (v) => {
-                // os cartões de frase começam com palavras de fazer frase (EU QUERO ÁGUA)
+                // os cartões de frase começam com palavras de fazer frase (ELE QUERER ÁGUA)
                 if (v === 'frases' && p.pecas === (pedidoInicial('jogo') as typeof p).pecas) p.pecas = PALAVRAS_DE_FRASE;
                 p.jogo = v;
                 desenharCampos();
@@ -788,7 +788,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             el(
               'p',
               'texto-sobre',
-              'Brincadeira: escolha «Montar frase» em Quais pictogramas. Recorte, faça três montes (quem, o que faz, o quê) e tire uma carta de cada: EU · QUERO · ÁGUA. Uma frase tem pelo menos três cartas. Troque uma carta e a frase fica engraçada. Depois, diga a frase na prancha do app.',
+              'Brincadeira: escolha «Montar frase» em Quais pictogramas. Recorte, faça três montes (quem, o que faz, o quê) e tire uma carta de cada: ELE · QUERER · ÁGUA. Uma frase tem pelo menos três cartas. Troque uma carta e a frase fica engraçada. Depois, diga a frase na prancha do app.',
             ),
           );
         }

@@ -196,7 +196,7 @@ export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
 // ---------------------------------------------------------------------------
 // Cartões para montar frases (2026-12-02): uma carta por palavra, com o
 // desenho da prancha quando há, e a tira onde a frase se monta, da esquerda
-// para a direita (EU · QUERO · ÁGUA). O mesmo tamanho das cartas da memória.
+// para a direita (ELE · QUERER · ÁGUA). O mesmo tamanho das cartas da memória.
 // ---------------------------------------------------------------------------
 
 export function svgCartoesDeFraseA4(pecas: Peca[]): Folha[] {

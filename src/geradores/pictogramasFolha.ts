@@ -64,7 +64,7 @@ export const TODOS = 'todos';
 // pictogramas juntados pelo papel que fazem na frase — QUEM (o sujeito: todas
 // as pessoas), O QUE FAZ (o verbo: todas as ações) e O QUÊ (o objeto: todas as
 // coisas). E «Montar frase»: doze de cada, em três montes, para tirar uma
-// carta de cada e ler EU · QUERO · ÁGUA. Uma frase tem pelo menos três cartas.
+// carta de cada e ler ELE · QUERER · ÁGUA. Uma frase tem pelo menos três cartas.
 // ---------------------------------------------------------------------------
 
 export const PARTES_DA_FRASE = [
@@ -82,15 +82,41 @@ const MONTES_DA_FRASE: Record<string, string[]> = {
   oque: ['agua', 'suco', 'pao', 'fruta', 'leite', 'lanche', 'bola', 'livro', 'lapis', 'boneca', 'pipa', 'carrinho'],
 };
 
+/**
+ * O VERBO NO INFINITIVO (2026-12-03, decisão do Bruno): nas cartas de frase,
+ * O QUE FAZ vem sempre no infinitivo, para combinar com qualquer QUEM
+ * (ELE · QUERER · ÁGUA). A prancha Início segue em primeira pessoa (QUERO,
+ * ESTOU): lá é a criança falando dela mesma. No papel, a carta troca.
+ */
+const NO_INFINITIVO: Record<string, string> = {
+  quero: 'QUERER',
+  gosto: 'GOSTAR',
+  estou: 'ESTAR',
+  espera: 'ESPERAR',
+  ajuda: 'AJUDAR',
+};
+
+/** A carta da frase: o verbo da Início vai para o infinitivo. */
+function naFrase(p: Pictograma): Pictograma {
+  const verbo = p.categoria === 'acao' ? NO_INFINITIVO[p.figura!] : undefined;
+  return verbo ? { ...p, texto: verbo } : p;
+}
+
+/** Os grupos na ordem da frase: Pessoas e Ações primeiro (AJUDAR, não o AJUDA da Início). */
+function gruposPelaFrase(): GrupoDePictogramas[] {
+  const grupos = gruposDePictogramas();
+  return [...grupos.filter((g) => g.id === 'pessoas' || g.id === 'acoes'), ...grupos];
+}
+
 /** Todas as peças de uma parte da frase, sem repetir figura. */
 function pecasDaParte(categorias: readonly string[]): Pictograma[] {
   const vistas = new Set<string>();
   const r: Pictograma[] = [];
-  for (const g of gruposDePictogramas()) {
+  for (const g of gruposPelaFrase()) {
     for (const p of g.itens) {
       if (!categorias.includes(p.categoria) || vistas.has(p.figura!)) continue;
       vistas.add(p.figura!);
-      r.push(p);
+      r.push(naFrase(p));
     }
   }
   return r;
@@ -105,9 +131,7 @@ export function gruposDaFrase(): GrupoDePictogramas[] {
 export function montesDaFrase(): GrupoDePictogramas[] {
   // a palavra como está nos temas Pessoas e Ações (AJUDAR, não o AJUDA da Início)
   const porFigura = new Map<string, Pictograma>();
-  const grupos = gruposDePictogramas();
-  const ordem = [...grupos.filter((g) => g.id === 'pessoas' || g.id === 'acoes'), ...grupos];
-  for (const g of ordem) for (const p of g.itens) if (!porFigura.has(p.figura!)) porFigura.set(p.figura!, p);
+  for (const g of gruposPelaFrase()) for (const p of g.itens) if (!porFigura.has(p.figura!)) porFigura.set(p.figura!, naFrase(p));
   return gruposDaFrase().map((g) => {
     const parte = PARTES_DA_FRASE.find((x) => x.id === g.id)!;
     return {
@@ -198,7 +222,7 @@ export function svgTiraDaFrase(cores: boolean): string {
   const xt = (800 - largura) / 2;
   const alturaTira = casa + 120;
   const tiras = Math.max(1, Math.min(2, Math.floor((1060 - 130) / alturaTira)));
-  let corpo = cabecalho('Tira da frase', 'Tire uma carta de cada monte e ponha na casa da cor dela: EU · QUERO · ÁGUA.');
+  let corpo = cabecalho('Tira da frase', 'Tire uma carta de cada monte e ponha na casa da cor dela: ELE · QUERER · ÁGUA.');
   for (let t = 0; t < tiras; t++) {
     const y = 180 + t * alturaTira;
     PARTES_DA_FRASE.forEach((parte, c) => {

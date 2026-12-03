@@ -302,12 +302,16 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('EQUIDADE', 'equidade', 'Cada um ganha o sapato do tamanho do seu pé.'),
       p('ACESSIBILIDADE', 'acessibilidade', 'Rampa, braille e letra grande: todo mundo chega.'),
       p('PERTENCIMENTO', 'pertencimento', 'Chegar com ou sem sapatos, sem medo de ser julgado.'),
+      // o símbolo da ONU (2026-12-03, pedido do Bruno): a segunda casa de
+      // ACESSIBILIDADE, ao lado da cadeira de rodas. Só na prancha: no
+      // caça-palavras a palavra já está, e não se esconde a mesma duas vezes.
+      { ...sp('ACESSIBILIDADE', 'acessibilidade-onu', 'O símbolo da ONU: uma pessoa de braços abertos.'), casa: { id: 'acessibilidade-onu' } },
     ],
   },
   {
     // QUEM (2026-12-02, pedido do Bruno): os sujeitos da frase, todo mundo
     // que é gente. Com AÇÕES (o que faz) e um tema de coisas (o quê), dá a
-    // frase inteira: EU · QUERO · ÁGUA.
+    // frase inteira: ELE · QUERER · ÁGUA.
     id: 'pessoas',
     nome: 'Pessoas',
     pictograma: 'nos',
@@ -329,15 +333,18 @@ export const TEMAS_COMUNS: TemaComum[] = [
     ],
   },
   {
-    // O QUE FAZ (2026-12-02): os verbos da frase, os mesmos desenhos da Início
+    // O QUE FAZ (2026-12-02): os verbos da frase, os mesmos desenhos da Início.
+    // Todos no INFINITIVO (2026-12-03, decisão do Bruno): QUERER combina com
+    // qualquer QUEM (EU, ELE, NÓS + QUERER + ÁGUA). A Início segue com QUERO,
+    // GOSTO e ESTOU: lá é a fala da própria criança, em primeira pessoa.
     id: 'acoes',
     nome: 'Ações',
     pictograma: 'brincar',
     categoria: 'acao',
     prancha: { id: 'acoes', titulo: 'Ações', pasta: 'AÇÕES' },
     palavras: [
-      p('QUERO', 'quero', 'O que eu digo quando desejo uma coisa.'),
-      p('GOSTO', 'gosto', 'O que eu digo do que me faz bem.'),
+      p('QUERER', 'quero', 'Desejar uma coisa.'),
+      p('GOSTAR', 'gosto', 'Achar bom, sentir alegria com uma coisa.'),
       sp('IR', 'ir', 'Sair de um lugar para outro.'),
       p('COMER', 'comer', 'O que a gente faz no almoço.'),
       p('BEBER', 'beber', 'O que a gente faz com a água.'),
