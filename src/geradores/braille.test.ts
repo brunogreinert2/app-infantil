@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { celas, comBraille, desenharBraille, textoDaPeca, unicodeBraille } from './braille';
 import { svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
+import * as jogos from './jogosDeMesa';
 import { lerPecas, svgCartoesDeFraseA4, svgMemoriaA4 } from './jogosDeMesa';
 import { comAmpliada } from './comum';
 import { fazerFolhas, pedidoInicial, type Pedido } from './pedido';
@@ -129,10 +130,30 @@ describe('pictogramas da prancha na oficina', () => {
     expect(cor.folhas[0].svg).toContain('#fff1a8');
     const pb = fazerFolhas({ ...base, cores: false, verso: true });
     expect(pb.folhas[0].svg).not.toContain('#fff1a8');
-    expect(pb.folhas[pb.folhas.length - 1].titulo).toBe('Pictogramas — verso');
+    // cada folha de cartas vem seguida do seu verso (frente e verso)
+    expect(pb.folhas.length % 2).toBe(0);
+    expect(pb.folhas[1].titulo).toMatch(/— verso$/);
+    expect(pb.folhas[1].svg).toContain('QUEM');
     const prancha = fazerFolhas({ ...base, modelo: 'prancha' });
     expect(prancha.folhas.length).toBeGreaterThanOrEqual(grupos.length);
     for (const f of [...cor.folhas, ...prancha.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    // o verso de «Montar frase»: a cor de cada monte, o nome dele, colunas espelhadas
+    const frase = fazerFolhas({ ...base, folha: 'frase', verso: true });
+    const titulos = frase.folhas.map((f) => f.titulo);
+    expect(titulos.filter((t) => t.endsWith('— verso'))).toHaveLength(3);
+    const [quem, faz, oque] = titulos.flatMap((t, i) => (t.endsWith('— verso') ? [frase.folhas[i].svg] : []));
+    expect(quem).toContain('#fff1a8');
+    expect(quem).toContain('QUEM');
+    expect(faz).toContain('#cdeec0');
+    expect(faz).toContain('O QUE FAZ');
+    expect(oque).toContain('#ffdcbc');
+    expect(oque).toContain('O QUÊ');
+    expect(quem).not.toContain('stroke-dasharray');
+    for (const f of frase.folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    // no jogo com caixinha, uma folha em branco atrás de cada caixinha
+    const jogo = fazerFolhas({ ...base, modelo: 'jogo', folha: 'frase', verso: true });
+    const ate = jogo.folhas.findIndex((f) => f.titulo === 'Tira da frase');
+    expect(ate % 2).toBe(0);
     const r = codificar({ ...base, modelo: 'prancha', folha: 'sinto', cores: false });
     const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
     expect('pedido' in d && d.pedido.tipo === 'pictogramas' && d.pedido.folha).toBe('sinto');
@@ -148,7 +169,9 @@ describe('jogo completo: cartas e caixinha', () => {
     expect(10 + grande.lingueta + grande.lado * 2 + grande.altura * 2).toBeLessThanOrEqual(259);
     const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
     const r = fazerFolhas({ ...base, modelo: 'jogo', folha: 'sinto', braille: true });
-    expect(r.folhas.map((f) => f.titulo)).toEqual(['Sinto — Pictogramas 1 de 1', 'Sinto — caixinha']);
+    // Sinto tem 16: 12 numa folha e as 4 que sobram nos cantos da caixinha (mais 1 repetida)
+    expect(r.folhas.map((f) => f.titulo)).toEqual(['Sinto — Cartas 1 de 1', 'Sinto — caixinha']);
+    expect(r.folhas[1].svg.match(/stroke-dasharray="9 7"/g)).toHaveLength(5);
     expect(r.folhas[1].svg).toContain('data-braille');
     const todos = fazerFolhas({ ...base, modelo: 'jogo', ampliada: true, cores: false });
     expect(todos.folhas.filter((f) => f.titulo.endsWith('caixinha')).length).toBe(gruposDePictogramas().length);
@@ -166,10 +189,70 @@ describe('caixinha para pintar', () => {
     // os desenhos (as partes pintáveis da figura) vêm depois de tudo; antes
     // do conserto (2026-12-04) chegavam lá sem o rotate e a figura da tampa
     // caía por cima do nome SINTO
-    const primeiraParte = svg.indexOf('data-parte="1"');
-    expect(primeiraParte).toBeGreaterThan(0);
-    const fim = svg.slice(svg.lastIndexOf('<g transform="rotate(', primeiraParte));
-    expect(fim).toContain('data-parte="1"');
+    // (as cartas dos cantos, de 2026-12-04, também têm partes pintáveis, sem giro)
+    expect(svg).toContain('data-parte="1"');
     for (const graus of ['180', '-90', '90']) expect(svg).toMatch(new RegExp(`rotate\\(${graus} [^)]*\\)"><g[^>]*>[\\s\\S]*?data-parte="1"`));
+  });
+});
+
+describe('verso das cartas de pictogramas', () => {
+  it('espelha as colunas para o frente e verso', async () => {
+    const { versoDeCartas } = await import('./pictogramasFolha');
+    const svg = versoDeCartas([{ texto: 'EU', figura: 'eu', categoria: 'pessoa' }], 'Verso', true);
+    // a carta da primeira coluna na frente sai na última coluna do verso (com a sangria de 3 mm à direita)
+    const m = svg.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*fill="#fff1a8"/);
+    expect(m).not.toBeNull();
+    expect(Number(m![1]) + Number(m![2])).toBeGreaterThan(740);
+  });
+});
+
+describe('modo muquirana', () => {
+  it('20 cartas de 47 mm por folha; Montar frase sem folha nova por monte', () => {
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const normal = fazerFolhas({ ...base, folha: 'frase' });
+    const muq = fazerFolhas({ ...base, folha: 'frase', economia: true });
+    // 3 folhas de cartas + tira → 2 folhas de cartas + tira
+    expect(normal.folhas).toHaveLength(4);
+    expect(muq.folhas).toHaveLength(3);
+    expect(muq.folhas[0].svg.match(/stroke-dasharray/g)).toHaveLength(1);
+    const comVerso = fazerFolhas({ ...base, folha: 'frase', economia: true, verso: true });
+    expect(comVerso.folhas.map((f) => f.titulo).filter((t) => t.endsWith('— verso'))).toHaveLength(2);
+    // na folha de cartas, a carta tem 47 mm
+    const { gradeDeCartas, comEconomia } = jogos;
+    expect(comEconomia(true, () => gradeDeCartas().porFolha)).toBe(20);
+    expect(gradeDeCartas().porFolha).toBe(12);
+    // na ampliada, nada muda
+    const amp = fazerFolhas({ ...base, folha: 'frase', economia: true, ampliada: true });
+    const ampNormal = fazerFolhas({ ...base, folha: 'frase', ampliada: true });
+    expect(amp.folhas.length).toBe(ampNormal.folhas.length);
+    const jogo = fazerFolhas({ ...base, modelo: 'jogo', folha: 'frase', economia: true });
+    expect(jogo.folhas.map((f) => f.titulo).filter((t) => t.includes('caixinha'))).toHaveLength(3);
+    expect(jogo.folhas.some((f) => f.svg.includes('Cabem as cartas de 47 mm'))).toBe(true);
+    for (const f of [...muq.folhas, ...comVerso.folhas, ...jogo.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    const r = codificar({ ...base, folha: 'frase', economia: true });
+    const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
+    expect('pedido' in d && d.pedido.economia).toBe(true);
+  });
+});
+
+describe('folha cheia e braille do verso (2026-12-04)', () => {
+  it('a última folha de cartas não tem casa em branco', () => {
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const lugares = fazerFolhas({ ...base, folha: 'lugares' });
+    // 8 lugares → 12 cartas (as 4 primeiras de novo)
+    expect(lugares.folhas[0].svg.match(/fill="#e6dccd"/g)).toHaveLength(12);
+    const muq = fazerFolhas({ ...base, folha: 'frase', economia: true });
+    expect(muq.folhas[1].svg.match(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+" fill="#(?!ffffff)/g)).toHaveLength(20);
+  });
+
+  it('no verso o braille vai no alto da carta; na frente, no pé', async () => {
+    const { versoDeCartas } = await import('./pictogramasFolha');
+    const { face } = jogos;
+    const p = { texto: 'EU', figura: 'eu', categoria: 'pessoa' as const };
+    const yDoPrimeiroPonto = (svg: string) => Number(svg.match(/data-braille="1"[^>]*><path d="M[\d.]+ ([\d.]+)/)![1]);
+    const frente = comBraille(true, () => face(p, 0, 112, 232, 232));
+    const verso = comBraille(true, () => versoDeCartas([p], 'Verso', true));
+    expect(yDoPrimeiroPonto(frente)).toBeGreaterThan(112 + 232 / 2);
+    expect(yDoPrimeiroPonto(verso)).toBeLessThan(112 + 232 / 2);
   });
 });

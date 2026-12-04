@@ -264,6 +264,15 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('NERVOSO', 'nervoso', 'Sem sossego, com o coração apertado.'),
       p('CALOR', 'calor', 'O que se sente no sol forte.', { fala: 'estou com calor', naFrase: 'com calor' }),
       p('FRIO', 'frio', 'O que se sente no inverno sem casaco.', { fala: 'estou com frio', naFrase: 'com frio' }),
+      // mais sentimentos (2026-12-04, desenhos do ChatGPT): a prancha fica 4 × 4
+      p('NOJO', 'nojo', 'O que se sente com cheiro ruim ou comida estragada.', { fala: 'estou com nojo', naFrase: 'com nojo' }),
+      p('SAUDADE', 'saudade', 'Vontade de ver alguém que está longe.', { fala: 'estou com saudade', naFrase: 'com saudade' }),
+      p('VERGONHA', 'vergonha', 'Vontade de esconder o rosto.', { fala: 'estou com vergonha', naFrase: 'com vergonha' }),
+      p('FRUSTRAÇÃO', 'frustracao', 'Quando a gente tenta e não dá certo.', { fala: 'sinto frustração', naFrase: 'frustração' }),
+      p('SURPRESA', 'surpresa', 'Quando acontece o que ninguém esperava.', { fala: 'que surpresa', naFrase: 'surpresa' }),
+      p('CALMA', 'calma', 'Tranquilo, respirando devagar.', { fala: 'sinto calma', naFrase: 'calma' }),
+      p('ORGULHO', 'orgulho', 'Alegria por uma coisa bem feita.', { fala: 'sinto orgulho', naFrase: 'orgulho' }),
+      p('CARINHO', 'carinho', 'Vontade de abraçar quem a gente gosta.', { fala: 'sinto carinho', naFrase: 'carinho' }),
     ],
   },
   {

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="Rosto" fill="#ffffff" d="M10 50C10 27.909 27.909 10 50 10C72.091 10 90 27.909 90 50C90 72.091 72.091 90 50 90C27.909 90 10 72.091 10 50ZM49 59 52 70C55 82 72 79 69 67L66 58Q58 55 49 59Z"/>
+  <path id="regiao-lingua" class="colorir-alvo" data-parte="1" aria-label="Língua" fill="#ffffff" d="M49 59Q58 55 66 58L69 67C72 79 55 82 52 70Z"/>
+  <path d="M26 28 Q32 33 41 33 M72 30 L60 38 L74 41 M44 48 Q48 43 52 48 M31 69 Q36 62 49 59 M66 58 Q71 60 73 63" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M28.5 44 A4.5 4.5 0 1 1 37.5 44 A4.5 4.5 0 1 1 28.5 44Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

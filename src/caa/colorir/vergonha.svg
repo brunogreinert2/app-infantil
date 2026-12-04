@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="Rosto" fill="#ffffff" d="M12 47C12 26.013 29.013 9 50 9C70.987 9 88 26.013 88 47C88 55.133 85.445 62.669 81.094 68.85C77.623 62.231 69.109 57.185 62 56C54 54 49 63 54 69L63.117 82.675C59.028 84.179 54.61 85 50 85C45.39 85 40.972 84.179 36.883 82.675L46 69C51 63 46 54 38 56C30.891 57.185 22.377 62.231 18.906 68.85C14.555 62.669 12 55.133 12 47Z"/>
+  <path id="regiao-mao-esquerda" class="colorir-alvo" data-parte="1" aria-label="Mão esquerda" fill="#ffffff" d="M21 84C10 71 26 58 38 56C46 54 51 63 46 69L36 84Q32.704 87.767 29.187 87.986Q25.233 88.233 21 84Z"/>
+  <path id="regiao-mao-direita" class="colorir-alvo" data-parte="1" aria-label="Mão direita" fill="#ffffff" d="M79 84Q74.767 88.233 70.813 87.986Q67.296 87.767 64 84L54 69C49 63 54 54 62 56C74 58 90 71 79 84Z"/>
+  <path d="M29 34 Q35 34 40 29 M60 29 Q65 34 71 34 M21 54 L25 49 M75 49 L79 54" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M33.5 44 A4.5 4.5 0 1 1 42.5 44 A4.5 4.5 0 1 1 33.5 44Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M57.5 44 A4.5 4.5 0 1 1 66.5 44 A4.5 4.5 0 1 1 57.5 44Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

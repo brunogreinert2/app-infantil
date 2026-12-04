@@ -22,6 +22,7 @@ import {
   svgBingoA4,
   svgDominoA4,
   svgCartoesDeFraseA4,
+  comEconomia,
   svgMemoriaA4,
   svgPecasDamasA4,
   svgPecasXadrezA4,
@@ -239,6 +240,11 @@ export type Pedido = PedidoDoTipo & {
    * ampliada: desligado, a folha e o código dela não mudam.
    */
   braille?: boolean;
+  /**
+   * Modo muquirana (2026-12-04): cartas de recortar de 47 mm, 20 por folha
+   * (pictogramas, memória, cartões de frase). Opcional, como a ampliada.
+   */
+  economia?: boolean;
 };
 
 export type TipoDeFolha = Pedido['tipo'];
@@ -528,11 +534,11 @@ const numeroOu = (v: number, padrao: number): number => (Number.isFinite(v) ? v 
 
 /** As folhas do pedido, com a letra escolhida (Atkinson, se nada for dito). */
 export function fazerFolhas(p: Pedido, letra?: Letra): Resultado {
-  return comBraille(p.braille, () => {
+  return comBraille(p.braille, () => comEconomia(p.economia, () => {
     if (!p.ampliada) return comLetra(letra, () => fazerNaLetraAtual(p));
     const r = comAmpliada(true, () => comLetra(letra, () => fazerNaLetraAtual(p)));
     return { ...r, folhas: r.folhas.map((f) => ({ ...f, svg: ampliarFolha(f.svg) })) };
-  });
+  }));
 }
 
 function fazerNaLetraAtual(p: Pedido): Resultado {
@@ -761,6 +767,12 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
         return { titulo: desenho.titulo, folhas: [desenho], avisos };
       }
       const op = { cores: p.cores, verso: p.verso };
+      if (p.economia && p.modelo !== 'prancha') {
+        avisos.push(p.ampliada ? 'Na folha ampliada as cartas ficam grandes de propósito: o modo muquirana não muda nada nela.' : 'Modo muquirana: 20 cartas de 47 mm por folha, em vez de 12 de 55 mm.');
+      }
+      if (p.verso && p.modelo !== 'prancha') {
+        avisos.push('Verso: imprima frente e verso, virando na borda longa, em tamanho real (escala 100%). Cada folha de cartas vem seguida do seu verso; as costas dizem o monte (QUEM, O QUE FAZ, O QUÊ) pela cor e pelo nome.');
+      }
       const grupo = p.folha || TODOS;
       if (p.modelo === 'prancha') return { titulo: 'Prancha de pictogramas', folhas: svgPranchaDePictogramasA4(grupo, op), avisos };
       if (p.modelo === 'jogo') {
