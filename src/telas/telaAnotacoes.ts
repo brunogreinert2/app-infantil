@@ -49,12 +49,13 @@ import { PILHAS_DE_FONTE } from '../fontes';
 import { perfilAtivo } from '../perfis/perfis';
 import { abasDaEstante, type AbasDaEstante } from './abasDaEstante';
 import { barraTopo, el } from './comum';
+import { comIcone, icone } from './iconesDoMenu';
 
 const FONTES_OFERECIDAS = [
-  { id: 'codigo', rotulo: '⌨️ Atkinson' },
-  { id: 'padrao', rotulo: '✏️ Cardo' },
-  { id: 'hyperlegible', rotulo: '👓 Bem legível' },
-  { id: 'dyslexic', rotulo: '🔤 OpenDyslexic' },
+  { id: 'codigo', icone: 'teclado', rotulo: 'Atkinson' },
+  { id: 'padrao', icone: 'lapis', rotulo: 'Cardo' },
+  { id: 'hyperlegible', icone: 'oculos', rotulo: 'Bem legível' },
+  { id: 'dyslexic', icone: 'letras', rotulo: 'OpenDyslexic' },
 ];
 
 export interface NavAnotacoes {
@@ -73,7 +74,8 @@ function agora(): string {
   return new Date().toLocaleDateString('pt-BR');
 }
 
-const EMOJI_DO_TIPO: Record<TextoProprio['tipo'], string> = { nota: '📝', md: '📖', txt: '📄' };
+// pictogramas da rodada 4 (2026-12-04), no lugar dos emojis de antes
+const ICONE_DO_TIPO: Record<TextoProprio['tipo'], string> = { nota: 'anotacoes', md: 'livro', txt: 'folha' };
 
 /** O que um toque no texto faz: livro abre para ler; o resto, no editor. */
 export function abrirTexto(raiz: HTMLElement, nav: NavAnotacoes, texto: TextoProprio): void {
@@ -127,7 +129,7 @@ export async function montarTelaAnotacoes(
 
   // ---- as quatro ações, como no Pedra Angular ----
   const acoes = el('div', 'acoes-anotacoes');
-  const novo = el('button', 'botao-opcao', '✨ Novo');
+  const novo = comIcone(el('button', 'botao-opcao'), 'brilho', 'Novo', 'solto');
   novo.setAttribute('aria-label', 'Novo: escrever uma anotação nova');
   novo.addEventListener('click', () => abrirEditor(raiz, nav, novaAnotacao()));
 
@@ -136,7 +138,7 @@ export async function montarTelaAnotacoes(
   campoArquivos.accept = '.md,.markdown,.txt,text/markdown,text/plain';
   campoArquivos.multiple = true;
   campoArquivos.hidden = true;
-  const adicionar = el('button', 'botao-opcao', '➕ Adicionar');
+  const adicionar = comIcone(el('button', 'botao-opcao'), 'mais', 'Adicionar', 'solto');
   adicionar.setAttribute('aria-label', 'Adicionar: arquivos .md ou .txt, até livros inteiros');
   adicionar.addEventListener('click', () => campoArquivos.click());
   campoArquivos.addEventListener('change', async () => {
@@ -157,7 +159,7 @@ export async function montarTelaAnotacoes(
     await recarregar(partes.join(' '));
   });
 
-  const exportar = el('button', 'botao-opcao', '⇩ Exportar');
+  const exportar = comIcone(el('button', 'botao-opcao'), 'exportar', 'Exportar', 'solto');
   exportar.setAttribute('aria-label', 'Exportar: as anotações num .json que o Pedra Angular também lê');
   exportar.disabled = lista.length === 0;
   exportar.addEventListener('click', async () => {
@@ -171,7 +173,7 @@ export async function montarTelaAnotacoes(
   campoJson.type = 'file';
   campoJson.accept = '.json,application/json';
   campoJson.hidden = true;
-  const importar = el('button', 'botao-opcao', '⇧ Importar');
+  const importar = comIcone(el('button', 'botao-opcao'), 'importar', 'Importar', 'solto');
   importar.setAttribute('aria-label', 'Importar: textos de um .json do Pedra Angular ou do Historinhas');
   importar.addEventListener('click', () => campoJson.click());
   campoJson.addEventListener('change', async () => {
@@ -180,7 +182,7 @@ export async function montarTelaAnotacoes(
     if (!arquivo) return;
     const lida = lerJsonDeTextos(await arquivo.text(), Date.now());
     if (!lida.ok) {
-      mostrarAviso(`⚠ ${lida.motivo}`);
+      mostrarAviso(lida.motivo, 'atencao');
       return;
     }
     const { novos, iguais } = juntar(lista, lida.textos, Date.now());
@@ -197,8 +199,9 @@ export async function montarTelaAnotacoes(
   const caixaAviso = el('p', 'aviso-anotacoes');
   caixaAviso.setAttribute('role', 'status');
   corpo.appendChild(caixaAviso);
-  function mostrarAviso(texto: string): void {
-    caixaAviso.textContent = texto;
+  function mostrarAviso(texto: string, desenho?: string): void {
+    if (desenho) comIcone(caixaAviso, desenho, texto, 'solto');
+    else caixaAviso.textContent = texto;
   }
   if (aviso) mostrarAviso(aviso);
 
@@ -220,9 +223,7 @@ export async function montarTelaAnotacoes(
   const cartoes: Array<[HTMLElement, TextoProprio]> = [];
   for (const texto of lista) {
     const cartao = el('button', 'cartao-anotacao');
-    const emoji = el('span', 'emoji-anotacao', EMOJI_DO_TIPO[texto.tipo]);
-    emoji.setAttribute('aria-hidden', 'true');
-    cartao.appendChild(emoji);
+    cartao.appendChild(icone(ICONE_DO_TIPO[texto.tipo], 'solto', 'emoji-anotacao'));
     const textos = el('span', 'textos-anotacao');
     textos.appendChild(el('span', 'nome-anotacao', nomeParaMostrar(texto)));
     const linhas = texto.conteudo.split('\n').filter((l) => l.trim()).length;
@@ -248,7 +249,7 @@ export async function montarTelaAnotacoes(
     nada.hidden = visiveis > 0;
   });
 
-  const apagar = el('button', 'botao-extra', '🗑️ Apagar uma anotação');
+  const apagar = comIcone(el('button', 'botao-extra'), 'lixeira', 'Apagar uma anotação', 'solto');
   apagar.addEventListener('click', () => {
     apagar.replaceWith(montarApagar(lista, () => void recarregar()));
   });
@@ -261,7 +262,7 @@ function montarApagar(lista: TextoProprio[], recarregar: () => void): HTMLElemen
   for (const nota of lista) {
     // Dois toques, sem diálogo que trava a tela: o primeiro arma, o segundo
     // apaga, e sozinho ele desarma em 4 segundos. Mesmo padrão dos perfis.
-    const b = el('button', 'botao-extra botao-perigo', `🗑️ ${nomeParaMostrar(nota)}`);
+    const b = comIcone(el('button', 'botao-extra botao-perigo'), 'lixeira', nomeParaMostrar(nota), 'solto');
     let armado = false;
     b.addEventListener('click', async () => {
       if (!armado) {
@@ -269,7 +270,7 @@ function montarApagar(lista: TextoProprio[], recarregar: () => void): HTMLElemen
         b.textContent = 'Apagar mesmo?';
         setTimeout(() => {
           armado = false;
-          b.textContent = `🗑️ ${nomeParaMostrar(nota)}`;
+          comIcone(b, 'lixeira', nomeParaMostrar(nota), 'solto');
         }, 4000);
         return;
       }
@@ -350,7 +351,7 @@ export function abrirEditor(raiz: HTMLElement, nav: NavAnotacoes, nota: TextoPro
   // ---- aparência da anotação, escolha da criança ----
   const linhaFonte = el('div', 'linha-opcoes');
   for (const f of FONTES_OFERECIDAS) {
-    const b = el('button', 'botao-opcao', f.rotulo);
+    const b = comIcone(el('button', 'botao-opcao'), f.icone, f.rotulo, 'solto');
     if (nota.fonte === f.id) b.classList.add('ativa');
     b.addEventListener('click', () => {
       nota.fonte = f.id;
@@ -364,7 +365,8 @@ export function abrirEditor(raiz: HTMLElement, nav: NavAnotacoes, nota: TextoPro
 
   const quebra = el('button', 'botao-extra', '');
   const rotularQuebra = () => {
-    quebra.textContent = nota.quebrar ? '↩️ Linha comprida: quebrando' : '➡️ Linha comprida: rolando';
+    if (nota.quebrar) comIcone(quebra, 'quebrar-linha', 'Linha comprida: quebrando', 'solto');
+    else comIcone(quebra, 'linha-reta', 'Linha comprida: rolando', 'solto');
   };
   rotularQuebra();
   quebra.addEventListener('click', () => {
@@ -377,20 +379,20 @@ export function abrirEditor(raiz: HTMLElement, nav: NavAnotacoes, nota: TextoPro
   // ---- ações ----
   const acoes = el('div', 'botoes-imagem');
 
-  const copiar = el('button', 'botao-grande', '📋 Copiar tudo');
+  const copiar = comIcone(el('button', 'botao-grande'), 'copiar', 'Copiar tudo', 'solto');
   copiar.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(area.value);
-      copiar.textContent = '✅ Copiado!';
+      comIcone(copiar, 'sim', 'Copiado!', 'solto');
     } catch {
       // Sem permissão de área de transferência: seleciona, para copiar à mão
       area.select();
-      copiar.textContent = '👆 Selecionado — copie';
+      comIcone(copiar, 'apontar', 'Selecionado — copie', 'solto');
     }
-    setTimeout(() => (copiar.textContent = '📋 Copiar tudo'), 2000);
+    setTimeout(() => comIcone(copiar, 'copiar', 'Copiar tudo', 'solto'), 2000);
   });
 
-  const salvar = el('button', 'botao-grande', '💾 Guardar');
+  const salvar = comIcone(el('button', 'botao-grande'), 'guardar', 'Guardar', 'solto');
   salvar.addEventListener('click', async () => {
     const atualizada: TextoProprio = {
       ...nota,
@@ -399,7 +401,7 @@ export function abrirEditor(raiz: HTMLElement, nav: NavAnotacoes, nota: TextoPro
       alteradoEm: Date.now(),
     };
     await guardarTexto(perfil(), atualizada);
-    salvar.textContent = `✅ Guardado ${agora()}`;
+    comIcone(salvar, 'sim', `Guardado ${agora()}`, 'solto');
     // livro volta para a leitura; anotação volta para a lista
     setTimeout(() => (atualizada.tipo === 'md' ? nav.ler(atualizada) : voltar()), 700);
   });

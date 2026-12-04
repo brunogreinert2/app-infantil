@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pe-de-tras" class="colorir-alvo" data-parte="1" aria-label="Pé de trás" fill="#ffffff" d="M47 77Q56 75 61 69L65 80Q70.333 80 72.253 82.56Q73.933 84.8 73 89H57L47 77Z"/>
+  <path id="regiao-corpo" class="colorir-alvo" data-parte="1" aria-label="Corpo" fill="#ffffff" d="M62 48Q67 59 61 69Q56 75 47 77L44 80Q48.274 81.068 49.408 83.564Q50.397 85.74 49 89H32Q29.115 89 28.228 87.669Q27.577 86.692 28 85L30 75C17 72 6 61 7 43C19 61 35 56 37 40C39 26 37 11 54 9C60 8 67 9 73 17C83 17 91 19 92 31C93 46 81 50 62 48Z"/>
+  <path d="M92 34 Q76 38 67 32 M44 53 Q45 62 54 60 M65 57 Q68 62 74 59 M30 75 Q31 68 36 65" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M50.6 24 A4.4 4.4 0 1 1 59.4 24 A4.4 4.4 0 1 1 50.6 24Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M78.2 26 A2.8 2.8 0 1 1 83.8 26 A2.8 2.8 0 1 1 78.2 26Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

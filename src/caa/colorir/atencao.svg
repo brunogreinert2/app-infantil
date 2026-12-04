@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-triangulo" class="colorir-alvo" data-parte="1" aria-label="Triângulo" fill="#ffffff" d="M44 15Q47 10 50 10Q53 10 56 15L91 78Q93.528 83.056 91.966 85.556Q90.438 88 85 88H15Q9.562 88 8.034 85.556Q6.472 83.056 9 78ZM50 34Q45.5 34 45.5 38.5V56.5Q45.5 61 50 61Q54.5 61 54.5 56.5V38.5Q54.5 34 50 34ZM44.7 73C44.7 75.927 47.073 78.3 50 78.3C52.927 78.3 55.3 75.927 55.3 73C55.3 70.073 52.927 67.7 50 67.7C47.073 67.7 44.7 70.073 44.7 73Z"/>
+  <path id="regiao-traco" class="colorir-alvo" data-parte="1" aria-label="Traço" fill="#ffffff" d="M50 34Q54.5 34 54.5 38.5V56.5Q54.5 61 50 61Q45.5 61 45.5 56.5V38.5Q45.5 34 50 34Z"/>
+  <path id="regiao-ponto" class="colorir-alvo" data-parte="1" aria-label="Ponto" fill="#ffffff" d="M44.7 73C44.7 70.073 47.073 67.7 50 67.7C52.927 67.7 55.3 70.073 55.3 73C55.3 75.927 52.927 78.3 50 78.3C47.073 78.3 44.7 75.927 44.7 73Z"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-aleta-esquerda" class="colorir-alvo" data-parte="1" aria-label="Aleta esquerda" fill="#ffffff" d="M29 45Q29 55 33 66L13 77C12 61 16 50 29 45Z"/>
+  <path id="regiao-aleta-direita" class="colorir-alvo" data-parte="1" aria-label="Aleta direita" fill="#ffffff" d="M71 45C84 50 88 61 87 77L67 66Q71 55 71 45Z"/>
+  <path id="regiao-foguete" class="colorir-alvo" data-parte="1" aria-label="Foguete" fill="#ffffff" d="M29 45Q29 23 50 7Q71 23 71 45Q71 55 67 66H33Q29 55 29 45ZM40 39C40 44.523 44.477 49 50 49C55.523 49 60 44.523 60 39C60 33.477 55.523 29 50 29C44.477 29 40 33.477 40 39Z"/>
+  <path id="regiao-janela" class="colorir-alvo" data-parte="1" aria-label="Janela" fill="#ffffff" d="M40 39C40 33.477 44.477 29 50 29C55.523 29 60 33.477 60 39C60 44.523 55.523 49 50 49C44.477 49 40 44.523 40 39Z"/>
+  <path id="regiao-chama" class="colorir-alvo" data-parte="1" aria-label="Chama" fill="#ffffff" d="M42 66H58Q64 77 50 93Q36 77 42 66Z"/>
+</svg>

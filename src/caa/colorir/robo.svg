@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-antena" class="colorir-alvo" data-parte="1" aria-label="Antena" fill="#ffffff" d="M42.2 14C42.2 9.692 45.692 6.2 50 6.2C54.308 6.2 57.8 9.692 57.8 14C57.8 18.308 54.308 21.8 50 21.8C45.692 21.8 42.2 18.308 42.2 14Z"/>
+  <path d="M50 20 V30" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-ouvido-esquerdo" class="colorir-alvo" data-parte="1" aria-label="Ouvido esquerdo" fill="#ffffff" d="M18 46V71H12Q7 71 7 66V51Q7 46 12 46H18Z"/>
+  <path id="regiao-ouvido-direito" class="colorir-alvo" data-parte="1" aria-label="Ouvido direito" fill="#ffffff" d="M82 46H88Q93 46 93 51V66Q93 71 88 71H82Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M30 30H70Q82 30 82 42V76Q82 88 70 88H30Q18 88 18 76V42Q18 30 30 30Z"/>
+  <path d="M29.9 52 A6.1 6.1 0 1 1 42.1 52 A6.1 6.1 0 1 1 29.9 52Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M57.9 52 A6.1 6.1 0 1 1 70.1 52 A6.1 6.1 0 1 1 57.9 52Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M39 69 Q50 77 61 69" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

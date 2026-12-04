@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-prancheta" class="colorir-alvo" data-parte="1" aria-label="Prancheta" fill="#ffffff" d="M33 28H67V19H75Q83 19 83 27V83Q83 91 75 91H25Q17 91 17 83V27Q17 19 25 19H33Z"/>
+  <path id="regiao-prendedor" class="colorir-alvo" data-parte="1" aria-label="Prendedor" fill="#ffffff" d="M33 28V18Q33 14 38 14H42Q43 8 50 8Q57 8 58 14H62Q67 14 67 18V28Z"/>
+  <path d="M32 44 H68 M32 59 H68 M32 74 H54" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

@@ -49,7 +49,8 @@ import {
 } from './jogo';
 import type { Conta } from './contas';
 import { FIGURAS_DO_SUDOKU, type Labirinto, type Sudoku } from './logica';
-import { perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
+import { chaveDoAvatar, perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
+import { svgDoPictograma } from '../caa/pictogramas';
 import { face, type CartaDaMemoria } from './jogosDeMesa';
 import type { JogoNaTela } from './pedido';
 import type { CacaPalavras } from './cacaPalavras';
@@ -894,8 +895,14 @@ async function montarLabirinto(corpo: HTMLElement, aviso: HTMLElement, lab: Labi
   const [sx, sy] = centro(SAIDA(lab));
   const estrela = noSvg('text', { x: sx + LADO, y: sy, 'font-size': 8, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
   estrela.textContent = '⭐';
-  const bicho = noSvg('text', { 'font-size': 8, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
-  bicho.textContent = avatar;
+  // o bichinho que anda é o avatar do perfil, desenhado (rodada 4); sem
+  // desenho (ou sem perfil), o texto de antes
+  const desenho = svgDoPictograma(chaveDoAvatar(avatar), 8);
+  const bicho: SVGElement = desenho
+    ? noSvg('g', { style: 'color: var(--jogo-tinta)' })
+    : noSvg('text', { 'font-size': 8, 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+  if (desenho) bicho.innerHTML = desenho.replace('<svg ', '<svg x="-4" y="-4" width="8" height="8" ');
+  else bicho.textContent = avatar;
   svg.append(estrela, bicho);
 
   const moldura = el('div', 'jogo-labirinto-moldura');
@@ -907,8 +914,11 @@ async function montarLabirinto(corpo: HTMLElement, aviso: HTMLElement, lab: Labi
   const desenhar = () => {
     rastro.setAttribute('points', pontosDoCaminho(caminho));
     const [x, y] = centro(caminho[caminho.length - 1]);
-    bicho.setAttribute('x', String(x));
-    bicho.setAttribute('y', String(y));
+    if (desenho) bicho.setAttribute('transform', `translate(${x} ${y})`);
+    else {
+      bicho.setAttribute('x', String(x));
+      bicho.setAttribute('y', String(y));
+    }
   };
   const mudar = (novo: Casa[]) => {
     if (novo === caminho) return;

@@ -1,5 +1,6 @@
 import { NOMES_DOS_PICTOGRAMAS } from './pictogramas';
 import { NOMES_DO_MENU } from './pictogramasDoMenu';
+import { NOMES_RODADA_4 } from './pictogramasRodada4';
 
 const arquivos = import.meta.glob<string>('./colorir/*.svg', { eager: true, query: '?raw', import: 'default' });
 const desenhos = new Map(Object.entries(arquivos).map(([arquivo, svg]) => {
@@ -17,7 +18,7 @@ const jogos: Record<string, string> = {
 };
 
 export const nomesParaColorir = Object.fromEntries([...desenhos.keys()].map((chave) => {
-  const nome = NOMES_DOS_PICTOGRAMAS[chave] ?? jogos[chave] ?? NOMES_DO_MENU[chave] ?? chave;
+  const nome = NOMES_DOS_PICTOGRAMAS[chave] ?? jogos[chave] ?? NOMES_DO_MENU[chave] ?? NOMES_RODADA_4[chave] ?? chave;
   return [chave, nome[0].toLocaleUpperCase('pt-BR') + nome.slice(1)] as const;
 }).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')));
 

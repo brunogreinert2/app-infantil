@@ -1,6 +1,24 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
 
+## 🦖 Avatares, anotações e o alfabeto ático como pictogramas (2026-12-04, branch `claude/project-thread-wpm7ii`, PR 18)
+
+- **Rodada 4 do ChatGPT** (`C:\Claude\pictogramas-chatgpt\rodada-4\volta\`):
+  `src/caa/pictogramasRodada4.ts` (gerado dos SVGs; entra em ICONES_DO_MENU):
+  19 desenhos (avatares e botões das anotações) + o alfabeto grego ático,
+  24 pares (`grego-alfa`) e 49 formas (`grego-alfa-maiuscula`,
+  `grego-sigma-final`…), com `ALFABETO_ATICO` na ordem do livro. Versões para
+  pintar: os 19 + os 24 pares em `src/caa/colorir/` (as formas avulsas não).
+- **Avatar = chave do pictograma.** `AVATARES` (perfis.ts) tem as chaves; o
+  perfil antigo guardado com emoji é traduzido por `chaveDoAvatar` (🦖 →
+  dinossauro, Ω → grego-omega-maiuscula, π → grego-pi-minuscula…), sem migrar
+  o dado. Toda tela desenha por `comAvatar` (`src/telas/avatar.ts`); o
+  labirinto também. No formulário, o botão Ωα abre o alfabeto inteiro.
+- Minhas anotações e o editor sem emoji (Novo, Adicionar, Exportar, Importar,
+  letras, linha comprida, Copiar, Guardar, Apagar); Ajustes › Perfis: lápis e
+  lixeira desenhados. Grade de avatares sem colunas fixas (vazava no iPhone).
+- Ainda com emoji: insígnias e botões de ação de outras telas (Ouvir…).
+
 ## 🖼 Menus sem emoji: pictogramas em toda a navegação (2026-12-03, branch `claude/project-thread-9lqr0v`)
 
 - **`src/telas/iconesDoMenu.ts` é o mapa único**: qual desenho marca cada lugar

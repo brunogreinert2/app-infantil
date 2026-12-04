@@ -32,6 +32,7 @@ import { listarTextos } from '../armazenamento/textos';
 import { combina, nomeParaMostrar, type TextoProprio } from '../conteudo/textosProprios';
 import { el } from './comum';
 import { creditoDoAutor } from '../conteudo/credito';
+import { comAvatar } from './avatar';
 
 export interface NavPainel {
   livro: (id: string) => void;
@@ -481,7 +482,7 @@ function desenhar(comoGaveta: boolean): void {
 
   // --- cabeçalho: de quem é, alfinete, fechar ---
   const topo = el('div', 'topo-painel');
-  const avatar = el('span', 'avatar-painel', p.avatar);
+  const avatar = comAvatar(el('span', 'avatar-painel'), p.avatar);
   avatar.setAttribute('aria-hidden', 'true');
   topo.append(avatar, el('strong', 'nome-painel', p.nome));
 

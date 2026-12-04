@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-papel" class="colorir-alvo" data-parte="1" aria-label="Papel" fill="#ffffff" d="M26 9H58V31H81V84Q81 91 74 91H26Q19 91 19 84V16Q19 9 26 9Z"/>
+  <path id="regiao-dobra" class="colorir-alvo" data-parte="1" aria-label="Dobra" fill="#ffffff" d="M58 9 81 31H58V9Z"/>
+  <path d="M32 44 H68 M32 59 H68 M32 74 H54" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

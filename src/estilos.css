@@ -1236,6 +1236,11 @@ button {
   flex: none;
 }
 
+.icone-picto.emoji-anotacao {
+  width: 1.5em;
+  height: 1.5em;
+}
+
 .textos-anotacao {
   display: flex;
   flex-direction: column;
@@ -2183,13 +2188,20 @@ button {
   box-shadow: var(--sombra);
 }
 
+/* Quantas colunas couberem, nunca oito à força: com oito colunas fixas, o
+   botão do iPhone (padding próprio + emoji a 1.4em) não encolhia abaixo do
+   conteúdo, a grade passava da tela e arrastava a página e a barra de cima
+   para o lado (visto no iPhone, 2026-12-04). */
 .grade-avatares {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(2.6em, 100%), 1fr));
   gap: 8px;
+  min-width: 0;
 }
 
 .poco-avatar {
+  min-width: 0;
+  padding: 0;
   min-height: 46px;
   font-size: 1.4em;
   border-radius: 12px;
@@ -2198,6 +2210,56 @@ button {
 }
 
 .poco-avatar.ativa {
+  border-color: var(--destaque);
+}
+
+/* avatar desenhado (rodada 4): o traço na cor do texto, do tamanho da letra
+   de quem o mostra — a porta, a barra, o painel e os Ajustes já dão o tamanho */
+.icone-picto.desenho-avatar {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.poco-avatar {
+  display: grid;
+  place-items: center;
+  color: var(--texto);
+}
+
+/* o alfabeto grego, aberto pelo botão Ωα da grade: uma casa por letra, com
+   as formas dela lado a lado (o Σ σ ς ocupa a linha que precisar) */
+.grade-grego {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(5.6em, 100%), 1fr));
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px dashed var(--borda);
+}
+
+.par-grego {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--cartao);
+  box-shadow: 0 0 0 1px var(--borda);
+}
+
+.grade-grego[hidden] {
+  display: none;
+}
+
+.porta-grego[aria-expanded='true'] {
+  border-style: dashed;
+  border-color: var(--borda);
+}
+
+.porta-grego.ativa {
+  border-style: solid;
   border-color: var(--destaque);
 }
 
