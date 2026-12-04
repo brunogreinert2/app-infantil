@@ -476,6 +476,9 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         if (p.jogo === 'memoria' || p.jogo === 'memoria-leitura' || p.jogo === 'memoria-braille') {
           campos.appendChild(marcar('Folha de verso (para imprimir atrás)', p.verso, (v) => ((p.verso = v), atualizar(true))));
         }
+        if (p.jogo === 'memoria' || p.jogo === 'memoria-leitura' || p.jogo === 'memoria-braille' || p.jogo === 'frases') {
+          campos.appendChild(marcar('Modo muquirana: cartas menores (47 mm), 20 por folha, para gastar menos papel', p.economia === true, (v) => ((p.economia = v || undefined), atualizar(true))));
+        }
         if (p.jogo === 'bingo') {
           campos.appendChild(
             rotulado(
@@ -784,6 +787,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
         if (p.modelo !== 'prancha') {
           campos.appendChild(marcar('Verso das cartas: a cor e o nome do monte, para separar sem virar (frente e verso)', p.verso, (v) => ((p.verso = v), atualizar(true))));
+          campos.appendChild(marcar('Modo muquirana: cartas menores (47 mm), 20 por folha, para gastar menos papel', p.economia === true, (v) => ((p.economia = v || undefined), atualizar(true))));
           campos.appendChild(
             el(
               'p',

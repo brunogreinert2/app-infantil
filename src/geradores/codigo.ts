@@ -48,6 +48,8 @@ export const CAMPOS_NO_CODIGO: string[] = [
   'zoom', 'posX', 'posY', 'pronta', 'ampliada', 'caderno', 'folha', 'palavra', 'silabas', 'contexto',
   // 2026-12-02
   'braille', 'cores',
+  // 2026-12-04: modo muquirana
+  'economia',
 ];
 
 const LETRAS_NO_CODIGO: Letra[] = ['atkinson', 'cardo', 'opendyslexic'];

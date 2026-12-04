@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { celas, comBraille, desenharBraille, textoDaPeca, unicodeBraille } from './braille';
 import { svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
+import * as jogos from './jogosDeMesa';
 import { lerPecas, svgCartoesDeFraseA4, svgMemoriaA4 } from './jogosDeMesa';
 import { comAmpliada } from './comum';
 import { fazerFolhas, pedidoInicial, type Pedido } from './pedido';
@@ -202,5 +203,34 @@ describe('verso das cartas de pictogramas', () => {
     const m = svg.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*fill="#fff1a8"/);
     expect(m).not.toBeNull();
     expect(Number(m![1]) + Number(m![2])).toBeGreaterThan(740);
+  });
+});
+
+describe('modo muquirana', () => {
+  it('20 cartas de 47 mm por folha; Montar frase sem folha nova por monte', () => {
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const normal = fazerFolhas({ ...base, folha: 'frase' });
+    const muq = fazerFolhas({ ...base, folha: 'frase', economia: true });
+    // 3 folhas de cartas + tira → 2 folhas de cartas + tira
+    expect(normal.folhas).toHaveLength(4);
+    expect(muq.folhas).toHaveLength(3);
+    expect(muq.folhas[0].svg.match(/stroke-dasharray/g)).toHaveLength(1);
+    const comVerso = fazerFolhas({ ...base, folha: 'frase', economia: true, verso: true });
+    expect(comVerso.folhas.map((f) => f.titulo).filter((t) => t.endsWith('— verso'))).toHaveLength(2);
+    // na folha de cartas, a carta tem 47 mm
+    const { gradeDeCartas, comEconomia } = jogos;
+    expect(comEconomia(true, () => gradeDeCartas().porFolha)).toBe(20);
+    expect(gradeDeCartas().porFolha).toBe(12);
+    // na ampliada, nada muda
+    const amp = fazerFolhas({ ...base, folha: 'frase', economia: true, ampliada: true });
+    const ampNormal = fazerFolhas({ ...base, folha: 'frase', ampliada: true });
+    expect(amp.folhas.length).toBe(ampNormal.folhas.length);
+    const jogo = fazerFolhas({ ...base, modelo: 'jogo', folha: 'frase', economia: true });
+    expect(jogo.folhas.map((f) => f.titulo).filter((t) => t.includes('caixinha'))).toHaveLength(3);
+    expect(jogo.folhas.some((f) => f.svg.includes('Cabem as cartas de 47 mm'))).toBe(true);
+    for (const f of [...muq.folhas, ...comVerso.folhas, ...jogo.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    const r = codificar({ ...base, folha: 'frase', economia: true });
+    const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
+    expect('pedido' in d && d.pedido.economia).toBe(true);
   });
 });

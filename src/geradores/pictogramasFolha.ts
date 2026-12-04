@@ -14,7 +14,7 @@ import { conjuntoEssencial } from '../caa/padrao';
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
 import { desenhoParaColorir, nomesParaColorir } from '../caa/pictogramasParaColorir';
 import { TINTA, ampliada, escrever, folhaNua, mm, n } from './comum';
-import { cabecalho, face, gradeDeCartas, paginar, recorte, type Folha, type Peca } from './jogosDeMesa';
+import { cabecalho, economia, face, gradeDeCartas, ladoDaCartaMm, paginar, recorte, type Folha, type Peca } from './jogosDeMesa';
 
 export interface Pictograma extends Peca {
   categoria: CategoriaCaa;
@@ -259,7 +259,13 @@ const folhaEmBranco = (atras: string): Folha => ({ titulo: `Em branco (atrás de
 /** Cartas de recortar: 12 por folha (6 na ampliada), com a figura e a palavra. */
 export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): Folha[] {
   const folhas: Folha[] = [];
-  if (grupo === MONTAR_FRASE) {
+  if (grupo === MONTAR_FRASE && economia()) {
+    // modo muquirana: os três montes seguidos, sem folha nova para cada um
+    // (cada monte enche linhas inteiras); a cor e o verso separam depois
+    const itens = montesDaFrase().flatMap((b) => b.itens);
+    folhas.push(...folhasDeCartas(itens, 'Cartas de montar frase', 'Recorte no tracejado e separe em três montes pela cor: quem, o que faz e o quê.', 'Cartas', op));
+    folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
+  } else if (grupo === MONTAR_FRASE) {
     // cada monte começa numa folha nova, com o nome dele; a tira no fim
     for (const b of montesDaFrase()) {
       folhas.push(...folhasDeCartas(b.itens, `Monte ${b.nome}`, 'Recorte no tracejado e faça um monte só com estas cartas.', b.nome, op));
@@ -364,7 +370,7 @@ export function medidasDaCaixa(carta: number): MedidasDaCaixa {
 
 /** A caixinha de um assunto, numa folha. */
 export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string {
-  const { lado: W, altura: H, lingueta: T, aba: G } = medidasDaCaixa(ampliada() ? 78 : 55);
+  const { lado: W, altura: H, lingueta: T, aba: G } = medidasDaCaixa(ladoDaCartaMm());
   const x0 = (190 - W) / 2;
   const y0 = 10;
   const yTampa = y0 + T;
@@ -440,7 +446,7 @@ export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string
   let como = escrever(`Caixinha: ${g.nome}`, mm(4), mm(y0 + 8), 22, 'start', mm(livre));
   const passos = ['1. Recorte na linha cheia.', '2. Dobre no tracejado.', '3. Cole as abas por dentro', 'das paredes dos lados.', '4. A lingueta fecha a tampa.'];
   passos.forEach((t, i) => (como += escrever(t, mm(4), mm(y0 + 18 + i * 6.5), 15, 'start', mm(livre))));
-  como += escrever(`Cabem as cartas de ${ampliada() ? 78 : 55} mm.`, mm(4), mm(y0 + 18 + passos.length * 6.5 + 3), 14, 'start', mm(livre));
+  como += escrever(`Cabem as cartas de ${ladoDaCartaMm()} mm.`, mm(4), mm(y0 + 18 + passos.length * 6.5 + 3), 14, 'start', mm(livre));
 
   return folhaNua(`Caixinha ${g.nome}`, fundo + faces + dobra + corte + como);
 }
@@ -448,6 +454,17 @@ export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string
 /** O jogo completo: por assunto, as cartas e a caixinha. */
 export function folhasDoJogoDePictogramas(grupo: string, op: OpcoesPictogramas): Folha[] {
   const folhas: Folha[] = [];
+  if (grupo === MONTAR_FRASE && economia()) {
+    // modo muquirana: as cartas dos três montes seguidas, depois as três caixinhas
+    const montes = montesDaFrase();
+    folhas.push(...folhasDeCartas(montes.flatMap((g) => g.itens), 'Cartas de montar frase', 'Recorte no tracejado, separe pela cor e guarde cada monte na sua caixinha.', 'Cartas', op));
+    for (const g of montes) {
+      folhas.push({ titulo: `${g.nome} — caixinha`, svg: svgCaixaA4(g, op) });
+      if (op.verso) folhas.push(folhaEmBranco(`${g.nome} — caixinha`));
+    }
+    folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
+    return folhas;
+  }
   for (const g of escolhidos(grupo)) {
     // em «Montar frase», um monte por caixinha: as doze cartas de cada parte
     const cartas = grupo === MONTAR_FRASE
