@@ -40,8 +40,8 @@ export const ICONE = {
 /** As pastas da estante (os ids de src/conteudo/pastas.ts). */
 export const ICONE_DA_PASTA: Record<string, string> = {
   historias: 'livro',
-  'primeiras-aventuras': 'pato', // o Patinho; formiga ainda não tem desenho
-  'bosques-castelos': 'arvore', // o bosque; castelo ainda não tem desenho
+  'primeiras-aventuras': 'formiga',
+  'bosques-castelos': 'castelo',
   classicos: 'flor', // a rosa do Pequeno Príncipe
   'para-pensar': 'pergunta',
   alfabetos: 'letras',
@@ -49,28 +49,33 @@ export const ICONE_DA_PASTA: Record<string, string> = {
 };
 
 /**
- * A capa de cada livro, até existir arte de capa. O desenho é o de um bicho ou
- * de uma coisa da história que JÁ está na prancha. Os que não acharam o seu
- * (raposa, rato, formiga, galo, abelha, ganso, porco, urso, pássaro, castelo,
- * templo…) usam o LIVRO por enquanto: a lista do que falta desenhar está no
- * pacote do ChatGPT (rodada-3).
+ * A capa de cada livro, até existir arte de capa: um bicho ou uma coisa da
+ * história. Os bichos que a prancha não tinha (raposa, rato, formiga, galo,
+ * abelha, ganso, porco, urso, pássaro, castelo, templo, sino) vieram da
+ * rodada 3 do ChatGPT (2026-12-04). Livro novo sem entrada aqui usa o LIVRO.
  */
 export const ICONE_DO_LIVRO: Record<string, string> = {
   // Primeiras Aventuras
-  'o-corvo-e-o-jarro': 'agua', // a água no fundo do jarro
-  'a-raposa-e-a-cegonha': 'comer',
+  'o-corvo-e-o-jarro': 'passaro',
+  'a-raposa-e-a-cegonha': 'raposa',
+  'o-rato-do-campo-e-o-rato-da-cidade': 'rato',
+  'a-formiga-e-a-pomba': 'formiga',
   'o-cachorro-e-o-reflexo': 'cachorro',
+  'o-galo-e-a-perola': 'galo',
   'o-carvalho-e-os-juncos': 'arvore',
+  'os-ratinhos-e-o-sino': 'sino',
   'a-panela-de-mingau': 'comida',
   'os-duendes-e-o-sapateiro': 'lua',
   'a-roupa-nova-do-imperador': 'vestir',
   'o-patinho-e-seu-lugar': 'pato',
   // Entre Bosques e Castelos
   'os-musicos-de-bremen': 'cavalo',
+  'a-rainha-das-abelhas': 'abelha',
+  'o-ganso-de-ouro': 'ganso',
   'o-rouxinol-e-o-imperador': 'musica',
   'a-princesa-e-a-ervilha': 'cama',
-  'os-tres-porquinhos': 'casa',
-  'cachinhos-e-os-tres-ursos': 'cadeira',
+  'os-tres-porquinhos': 'porco',
+  'cachinhos-e-os-tres-ursos': 'urso',
   'joao-e-o-pe-de-feijao': 'nuvem',
   // Clássicos
   'o-pequeno-principe': 'estrela',
@@ -80,6 +85,7 @@ export const ICONE_DO_LIVRO: Record<string, string> = {
   'o-vento-e-o-sol': 'sol',
   // Para pensar
   'o-que-depende-de-mim': 'chuva',
+  'socrates-e-as-duas-cestas': 'templo',
   'o-sonho-do-menino-rene': 'dormir',
   // Alfabetos e Números
   alfabeto: 'letras',

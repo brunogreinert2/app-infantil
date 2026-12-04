@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-arco" class="colorir-alvo" data-parte="1" aria-label="Arco" fill="#ffffff" d="M29 40V30C29 18.402 38.402 9 50 9C61.598 9 71 18.402 71 30V40Z"/>
+  <path id="regiao-cadeado" class="colorir-alvo" data-parte="1" aria-label="Cadeado" fill="#ffffff" d="M28 40H72Q83 40 83 51V79Q83 90 72 90H28Q17 90 17 79V51Q17 40 28 40Z"/>
+  <path d="M46 67 A9 9 0 1 1 54 67 L55 75 Q55 77 53 77 H47 Q45 77 45 75Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

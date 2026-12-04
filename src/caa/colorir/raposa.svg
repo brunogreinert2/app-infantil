@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-orelha-esquerda" class="colorir-alvo" data-parte="1" aria-label="Orelha esquerda" fill="#ffffff" d="M19 45Q14 28 15 10Q31 17 38 30Q25 33 19 45Z"/>
+  <path id="regiao-orelha-direita" class="colorir-alvo" data-parte="1" aria-label="Orelha direita" fill="#ffffff" d="M81 45Q75 33 62 30Q69 17 85 10Q86 28 81 45Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M19 45Q25 33 38 30Q50 27 62 30Q75 33 81 45Q84 52 92 56Q70 56 50 81Q30 56 8 56Q16 52 19 45Z"/>
+  <path id="regiao-queixo" class="colorir-alvo" data-parte="1" aria-label="Queixo" fill="#ffffff" d="M8 56Q30 56 50 81Q70 56 92 56Q81 69 57 86Q50 92 43 86Q19 69 8 56Z"/>
+  <path d="M31.8 49 A4.2 4.2 0 1 1 40.2 49 A4.2 4.2 0 1 1 31.8 49Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M59.8 49 A4.2 4.2 0 1 1 68.2 49 A4.2 4.2 0 1 1 59.8 49Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M42 76 C42 71 58 71 58 76 Q56 82 50 84 Q44 82 42 76Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

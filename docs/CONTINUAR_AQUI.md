@@ -11,10 +11,12 @@
   capas e selos da estante (Lido/Continuar/Novo), porta de entrada (Prancha, Ler
   o Mundo, Ajustes, Criar meu cantinho) e os botões principais dos Ajustes.
   `comIcone(el, chave, texto, jeito)` põe o desenho na frente do texto.
-- 15 desenhos novos, feitos à mão no traço da prancha, em
-  `src/caa/pictogramasDoMenu.ts` (ICONES_DO_MENU, fora do editor da prancha).
-  Refino e bichos que faltam: pacote rodada-3 do ChatGPT
-  (`C:\Claude\pictogramas-chatgpt\rodada-3\`, volta em `volta\`).
+- `src/caa/pictogramasDoMenu.ts` (ICONES_DO_MENU, fora do editor da prancha):
+  15 desenhos do menu e 13 das capas (raposa, rato, formiga, pomba, pássaro,
+  galo, abelha, ganso, porco, urso, castelo, templo, sino), todos da rodada 3
+  do ChatGPT (2026-12-04, `C:\Claude\pictogramas-chatgpt\rodada-3\volta\`).
+  Todo livro tem desenho próprio. As 28 versões para pintar (105 partes)
+  estão em `src/caa/colorir/` e entram no «Pintar um pictograma».
 - `capas.ts` (EMOJIS_CAPA) e `Pasta.emoji` saíram. Ainda com emoji, fora dos
   menus: avatares dos perfis (dado guardado), insígnias, botões de ação dentro
   das telas (Guardar, Apagar, Ouvir…).

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-alca" class="colorir-alvo" data-parte="1" aria-label="Alça" fill="#ffffff" d="M41 24V18C41 13.029 45.029 9 50 9C54.971 9 59 13.029 59 18V24Q50 21 41 24Z"/>
+  <path id="regiao-sino" class="colorir-alvo" data-parte="1" aria-label="Sino" fill="#ffffff" d="M41 24Q50 21 59 24C78 31 71 54 81 65H19C29 54 22 31 41 24Z"/>
+  <path id="regiao-borda" class="colorir-alvo" data-parte="1" aria-label="Borda" fill="#ffffff" d="M18 65H82Q88 65 88 71V72Q88 78 82 78H18Q12 78 12 72V71Q12 65 18 65Z"/>
+  <path id="regiao-badalo" class="colorir-alvo" data-parte="1" aria-label="Badalo" fill="#ffffff" d="M37 78H63C63 85.18 57.18 91 50 91C42.82 91 37 85.18 37 78Z"/>
+</svg>

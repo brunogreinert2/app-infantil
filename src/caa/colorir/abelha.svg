@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-asa-esquerda" class="colorir-alvo" data-parte="1" aria-label="Asa esquerda" fill="#ffffff" d="M41 41C24 14 51 4 57 26L51 41Z"/>
+  <path id="regiao-asa-direita" class="colorir-alvo" data-parte="1" aria-label="Asa direita" fill="#ffffff" d="M51 41 57 26C69 3 94 23 68 43Q62 41 51 41Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M41 41Q51 62 41 83C3 83 3 37 41 41Z"/>
+  <path id="regiao-faixa-da-frente" class="colorir-alvo" data-parte="1" aria-label="Faixa da frente" fill="#ffffff" d="M41 41H51Q62 62 51 83H41Q51 62 41 41Z"/>
+  <path id="regiao-faixa-do-meio" class="colorir-alvo" data-parte="1" aria-label="Faixa do meio" fill="#ffffff" d="M51 41Q62 41 68 43Q78 62 68 81Q62 83 51 83Q62 62 51 41Z"/>
+  <path id="regiao-faixa-de-tras" class="colorir-alvo" data-parte="1" aria-label="Faixa de trás" fill="#ffffff" d="M68 43C90 49 90 75 68 81Q78 62 68 43Z"/>
+  <path d="M83 56 L95 62 L83 68Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M23.9 56 A4.1 4.1 0 1 1 32.1 56 A4.1 4.1 0 1 1 23.9 56Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M15 68 Q21 71 25 67 M21 45 L10 35 M30 42 L23 27" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

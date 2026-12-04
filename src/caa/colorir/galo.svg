@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-crista" class="colorir-alvo" data-parte="1" aria-label="Crista" fill="#ffffff" d="M29 39C11 29 17 9 33 20C33 3 50 4 54 19C68 6 79 19 67 34Q46 20 29 39Z"/>
+  <path id="regiao-barbela" class="colorir-alvo" data-parte="1" aria-label="Barbela" fill="#ffffff" d="M28 58Q36 69 33 79C21 88 10 72 28 58Z"/>
+  <path id="regiao-bico" class="colorir-alvo" data-parte="1" aria-label="Bico" fill="#ffffff" d="M29 39 28 58Q17 54 9 56Q16 41 29 39Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M29 39Q46 20 67 34C85 47 73 65 90 81Q79 84 69 79L61 91L49 82Q40 89 30 90L33 79Q36 69 28 58Z"/>
+  <path d="M39.3 46 A4.7 4.7 0 1 1 48.7 46 A4.7 4.7 0 1 1 39.3 46Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

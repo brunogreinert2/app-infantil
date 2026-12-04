@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-papel-de-entrada" class="colorir-alvo" data-parte="1" aria-label="Papel de entrada" fill="#ffffff" d="M27 33V11H73V33Z"/>
+  <path id="regiao-impressora" class="colorir-alvo" data-parte="1" aria-label="Impressora" fill="#ffffff" d="M27 70H17Q8 70 8 61V42Q8 33 17 33H83Q92 33 92 42V61Q92 70 83 70H73V56H27Z"/>
+  <path id="regiao-folha-impressa" class="colorir-alvo" data-parte="1" aria-label="Folha impressa" fill="#ffffff" d="M27 56H73Q73 56 73 56V89Q73 89 73 89H27Q27 89 27 89V56Q27 56 27 56Z"/>
+  <path d="M74.2 45 A3.8 3.8 0 1 1 81.8 45 A3.8 3.8 0 1 1 74.2 45Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M38 72 H62" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

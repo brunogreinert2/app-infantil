@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-orelha-esquerda" class="colorir-alvo" data-parte="1" aria-label="Orelha esquerda" fill="#ffffff" d="M15 47Q6 35 10 15Q26 15 34 25Q20 31 15 47Z"/>
+  <path id="regiao-orelha-direita" class="colorir-alvo" data-parte="1" aria-label="Orelha direita" fill="#ffffff" d="M85 47Q80 31 66 25Q74 15 90 15Q94 35 85 47Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M15 47Q20 31 34 25Q50 19 66 25Q80 31 85 47C94 73 76 87 50 87C24 87 6 73 15 47ZM30 63C30 70.732 38.954 77 50 77C61.046 77 70 70.732 70 63C70 55.268 61.046 49 50 49C38.954 49 30 55.268 30 63Z"/>
+  <path id="regiao-focinho" class="colorir-alvo" data-parte="1" aria-label="Focinho" fill="#ffffff" d="M30 63C30 55.268 38.954 49 50 49C61.046 49 70 55.268 70 63C70 70.732 61.046 77 50 77C38.954 77 30 70.732 30 63Z"/>
+  <path d="M30.8 41 A4.2 4.2 0 1 1 39.2 41 A4.2 4.2 0 1 1 30.8 41Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M60.8 41 A4.2 4.2 0 1 1 69.2 41 A4.2 4.2 0 1 1 60.8 41Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M39.3 63 A3.7 3.7 0 1 1 46.7 63 A3.7 3.7 0 1 1 39.3 63Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M53.3 63 A3.7 3.7 0 1 1 60.7 63 A3.7 3.7 0 1 1 53.3 63Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>
