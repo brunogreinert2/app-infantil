@@ -2743,7 +2743,7 @@ button.casa-caa.vazia { cursor: pointer; }
 .jogo-dica-atual { font-size: 1.15em; font-weight: 700; }
 .jogo-grade {
   --lado: min(94vw, max(620px, calc(var(--tamanho-base) * 26)));
-  display: grid; grid-template-columns: repeat(var(--colunas), 1fr);
+  display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
   width: var(--lado); gap: 0; background: var(--jogo-papel); color: var(--jogo-tinta);
   border: 3px solid var(--jogo-tinta); border-radius: 10px; overflow: hidden;
 }
@@ -2898,16 +2898,19 @@ button.casa-caa.vazia { cursor: pointer; }
 .contas-apagar { grid-column: 3; }
 
 /* ---------- memória na tela (2026-11-19) ---------- */
-.memoria-mesa { display: grid; grid-template-columns: repeat(var(--colunas), 1fr); gap: 8px; width: min(94vw, max(560px, calc(var(--tamanho-base) * 24))); }
+/* minmax(0, 1fr) e min-width: 0: no Safari do iPhone a carta (botão com SVG)
+   não encolhia abaixo do tamanho próprio do desenho, e as 4 colunas passavam
+   da tela, arrastando a barra de cima junto (visto em 2026-12-04) */
+.memoria-mesa { display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); gap: 8px; width: min(94vw, max(560px, calc(var(--tamanho-base) * 24))); max-width: 100%; }
 .memoria-carta {
-  aspect-ratio: 1; padding: 4px; border-radius: 12px; cursor: pointer;
+  aspect-ratio: 1; padding: 4px; border-radius: 12px; cursor: pointer; min-width: 0; overflow: hidden;
   border: 3px solid var(--borda); box-shadow: var(--sombra);
   /* o verso: um desenho só, igual em todas (como o verso da folha) */
   background: repeating-linear-gradient(45deg, #2a4d9b 0 8px, #3b62b8 8px 16px);
 }
 .memoria-carta.aberta { background: #ffffff; border-color: #000000; }
 .memoria-carta.achada { background: #d8f3dc; border-color: #14532d; }
-.memoria-carta svg { width: 100%; height: 100%; display: block; }
+.memoria-carta svg { width: 100%; height: 100%; min-width: 0; display: block; }
 .memoria-carta.dica { animation: jogo-pisca 0.5s ease-in-out 5 alternate; }
 @media (prefers-reduced-motion: reduce) { .memoria-carta.dica { animation: none; outline: 4px solid #ffd166; } }
 

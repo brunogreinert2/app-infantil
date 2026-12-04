@@ -155,3 +155,21 @@ describe('jogo completo: cartas e caixinha', () => {
     for (const f of todos.folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
+
+describe('caixinha para pintar', () => {
+  it('o desenho da tampa e dos lados guarda o giro quando vai para o fim da folha', async () => {
+    const { comCasas } = await import('./comum');
+    const { folhaParaPintar } = await import('./pintar');
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const caixa = comCasas(() => fazerFolhas({ ...base, modelo: 'jogo', folha: 'sinto' })).folhas[1].svg;
+    const { svg } = folhaParaPintar(caixa);
+    // os desenhos (as partes pintáveis da figura) vêm depois de tudo; antes
+    // do conserto (2026-12-04) chegavam lá sem o rotate e a figura da tampa
+    // caía por cima do nome SINTO
+    const primeiraParte = svg.indexOf('data-parte="1"');
+    expect(primeiraParte).toBeGreaterThan(0);
+    const fim = svg.slice(svg.lastIndexOf('<g transform="rotate(', primeiraParte));
+    expect(fim).toContain('data-parte="1"');
+    for (const graus of ['180', '-90', '90']) expect(svg).toMatch(new RegExp(`rotate\\(${graus} [^)]*\\)"><g[^>]*>[\\s\\S]*?data-parte="1"`));
+  });
+});

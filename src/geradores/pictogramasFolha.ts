@@ -348,8 +348,20 @@ export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string
   // o que vai em cada face, girado para ficar de pé depois de montada
   const nome = g.nome.toLocaleUpperCase('pt-BR');
   const [p1, p2, p3, p4] = [0, 1, 2, 3].map((i) => g.itens[i % Math.max(1, g.itens.length)]);
-  const giro = (cx: number, cy: number, graus: number, conteudo: string) =>
-    graus ? `<g transform="rotate(${graus} ${u(cx)} ${u(cy)})">${conteudo}</g>` : conteudo;
+  // O desenho marcado para pintar (<!--desenho-->) sai do lugar na hora de
+  // pintar (folhaParaPintar o leva para o fim da folha) e perdia o giro do
+  // grupo: na tampa, a figura caía por cima do nome (visto em 2026-12-04).
+  // Por isso cada desenho leva o seu próprio giro, DENTRO das marcas.
+  const giro = (cx: number, cy: number, graus: number, conteudo: string) => {
+    if (!graus) return conteudo;
+    const g = (miolo: string) => `<g transform="rotate(${graus} ${u(cx)} ${u(cy)})">${miolo}</g>`;
+    const desenhos: string[] = [];
+    const resto = conteudo.replace(/<!--desenho-->([\s\S]*?)<!--\/desenho-->/g, (_t, miolo: string) => {
+      desenhos.push(`<!--desenho-->${g(miolo)}<!--/desenho-->`);
+      return '';
+    });
+    return g(resto) + desenhos.join('');
+  };
   /** conteúdo numa face de w × h (já de pé), centrada em (cx, cy) */
   const naFace = (cx: number, cy: number, w: number, h: number, graus: number, p: Peca, mostrar: 'ambos' | 'figura' | 'palavra') =>
     giro(cx, cy, graus, face(p, mm(cx - w / 2), mm(cy - h / 2), mm(w), mm(h), mostrar));
