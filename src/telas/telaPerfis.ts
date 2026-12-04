@@ -1,6 +1,7 @@
 // Tela de seleção de perfil — SEMPRE a primeira tela (spec 8.6).
 // Puramente visual: avatar grande + nome, um toque só, sem trava parental.
 
+import { comIcone, ICONE } from './iconesDoMenu';
 import { listarConquistas } from '../conquistas/insignias';
 import { criarPerfil, listarPerfis, definirPerfilAtivo, type Perfil } from '../perfis/perfis';
 import { barraTopo, el } from './comum';
@@ -17,7 +18,7 @@ export async function montarTelaPerfis(
   raiz.className = 'tela tela-perfis';
   // A BARRA DE SEMPRE JÁ NA PORTA DE ENTRADA (pedido do Bruno, 2026-11-20):
   // A− / A+ e 🎨 antes de escolher o perfil — aqui, a aparência do aparelho
-  raiz.appendChild(barraTopo({ titulo: '🌈 Historinhas', aoTrocarPerfil: () => undefined }));
+  raiz.appendChild(barraTopo({ titulo: 'Historinhas', icone: ICONE.historinhas, aoTrocarPerfil: () => undefined }));
 
   const perfis = await listarPerfis();
 
@@ -61,7 +62,7 @@ export async function montarTelaPerfis(
   if (aoLerOMundo) raiz.appendChild(botaoLerOMundo(aoLerOMundo));
 
   // ajustes: discreto, no rodapé — e sempre atrás da trava parental
-  const ajustes = el('button', 'botao-ajustes', '⚙️ Ajustes');
+  const ajustes = comIcone(el('button', 'botao-ajustes'), ICONE.ajustes, 'Ajustes', 'solto');
   ajustes.addEventListener('click', aoAjustes);
   raiz.appendChild(ajustes);
 }
@@ -106,7 +107,7 @@ function montarBoasVindas(raiz: HTMLElement, aoCriar: () => void): void {
   };
 
   const botao = () => {
-    const b = el('button', 'botao-grande', '✨ Criar meu cantinho');
+    const b = comIcone(el('button', 'botao-grande'), ICONE.criarPerfil, 'Criar meu cantinho', 'solto');
     b.addEventListener('click', abrir);
     return b;
   };
@@ -127,13 +128,13 @@ function montarBoasVindas(raiz: HTMLElement, aoCriar: () => void): void {
 // LER O MUNDO (2026-11-22): jovens e adultos, fora da estante das crianças —
 // por isso mora aqui na porta, como a prancha, e não pede perfil
 function botaoLerOMundo(aoLerOMundo: () => void): HTMLElement {
-  const b = el('button', 'botao-prancha-caa', '🌎 Ler o Mundo');
+  const b = comIcone(el('button', 'botao-prancha-caa'), ICONE.lerOMundo, 'Ler o Mundo');
   b.addEventListener('click', aoLerOMundo);
   return b;
 }
 
 function botaoPrancha(aoPrancha: () => void): HTMLElement {
-  const b = el('button', 'botao-prancha-caa', '💬 Prancha de comunicação');
+  const b = comIcone(el('button', 'botao-prancha-caa'), ICONE.prancha, 'Prancha de comunicação');
   b.addEventListener('click', aoPrancha);
   return b;
 }

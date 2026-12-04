@@ -3152,3 +3152,17 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
 /* 🔊 falas dos jogos: desligadas, a lista do caça-palavras não promete som */
 .jogo-falas { align-self: center; }
 .jogo-mudo .jogo-lista-falante li::before { content: none; }
+
+/* OS ÍCONES DO MENU (2026-12-03): no lugar dos emojis do sistema, o desenho
+   da prancha (telas/iconesDoMenu.ts). 'solto' é só o traço, na cor do texto
+   de quem o usa: segue o tema e tem o contraste do próprio texto. */
+.icone-picto.solto { background: none; border: 0; padding: 0; color: currentColor; }
+.com-icone { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; }
+.titulo-barra.com-icone { justify-content: flex-start; }
+.titulo-barra.com-icone .texto-do-icone { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.com-icone .icone-do-texto { width: 1.5em; height: 1.5em; }
+.com-icone .icone-do-texto.pasta { width: 1.9em; height: 1.9em; padding: 0.18em; border-radius: 0.35em; }
+.icone-da-barra { width: 1.6em; height: 1.6em; }
+.cartao-livro .capa-picto { width: 76px; height: 76px; padding: 10px; border-radius: 14px; }
+.selo-status.com-icone .icone-do-texto { width: 1.05em; height: 1.05em; }
+.com-icone .texto-do-icone { text-align: center; }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-balao" class="colorir-alvo" data-parte="1" aria-label="Balão" fill="#ffffff" d="M22 10H78Q90 10 90 22V63Q90 75 78 75H46L25 91V75H22Q10 75 10 63V22Q10 10 22 10ZM31 21Q28 21 28 24V34Q28 37 31 37H41Q44 37 44 34V24Q44 21 41 21ZM59 21Q56 21 56 24V34Q56 37 59 37H69Q72 37 72 34V24Q72 21 69 21ZM31 48Q28 48 28 51V61Q28 64 31 64H41Q44 64 44 61V51Q44 48 41 48ZM59 48Q56 48 56 51V61Q56 64 59 64H69Q72 64 72 61V51Q72 48 69 48Z"/>
+  <path id="regiao-casa-1" class="colorir-alvo" data-parte="1" aria-label="Casa 1" fill="#ffffff" d="M31 21H41Q44 21 44 24V34Q44 37 41 37H31Q28 37 28 34V24Q28 21 31 21Z"/>
+  <path id="regiao-casa-2" class="colorir-alvo" data-parte="1" aria-label="Casa 2" fill="#ffffff" d="M59 21H69Q72 21 72 24V34Q72 37 69 37H59Q56 37 56 34V24Q56 21 59 21Z"/>
+  <path id="regiao-casa-3" class="colorir-alvo" data-parte="1" aria-label="Casa 3" fill="#ffffff" d="M31 48H41Q44 48 44 51V61Q44 64 41 64H31Q28 64 28 61V51Q28 48 31 48Z"/>
+  <path id="regiao-casa-4" class="colorir-alvo" data-parte="1" aria-label="Casa 4" fill="#ffffff" d="M59 48H69Q72 48 72 51V61Q72 64 69 64H59Q56 64 56 61V51Q56 48 59 48Z"/>
+</svg>

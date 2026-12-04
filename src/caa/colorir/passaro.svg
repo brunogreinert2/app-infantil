@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-bico" class="colorir-alvo" data-parte="1" aria-label="Bico" fill="#ffffff" d="M20 43 7 37 20 30Z"/>
+  <path id="regiao-corpo" class="colorir-alvo" data-parte="1" aria-label="Corpo" fill="#ffffff" d="M20 43V30C20 10 48 6 57 26C61 36 65 42 73 46L93 38Q84 72 49 73Q20 72 20 43ZM40 53Q43.022 58.289 47.329 59.724Q54.422 62.089 65 54C50 35 34 39 40 53Z"/>
+  <path id="regiao-asa" class="colorir-alvo" data-parte="1" aria-label="Asa" fill="#ffffff" d="M40 53C34 39 50 35 65 54Q48 67 40 53Z"/>
+  <path d="M29.8 30 A4.2 4.2 0 1 1 38.2 30 A4.2 4.2 0 1 1 29.8 30Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M42 72 L40 86 M56 73 L54 86 M26 86 H71" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

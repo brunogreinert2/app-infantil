@@ -1,5 +1,26 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
+
+## 🖼 Menus sem emoji: pictogramas em toda a navegação (2026-12-03, branch `claude/project-thread-9lqr0v`)
+
+- **`src/telas/iconesDoMenu.ts` é o mapa único**: qual desenho marca cada lugar
+  (ICONE), cada pasta (ICONE_DA_PASTA) e cada livro (ICONE_DO_LIVRO; sem desenho
+  próprio cai no LIVRO). O teste confere que toda chave tem desenho.
+- Usam o mapa: menu lateral (árvore, pesquisa, alfinete, Trocar de perfil), abas
+  da estante, títulos da barra (`barraTopo({ icone })`) e o botão de aparência,
+  capas e selos da estante (Lido/Continuar/Novo), porta de entrada (Prancha, Ler
+  o Mundo, Ajustes, Criar meu cantinho) e os botões principais dos Ajustes.
+  `comIcone(el, chave, texto, jeito)` põe o desenho na frente do texto.
+- `src/caa/pictogramasDoMenu.ts` (ICONES_DO_MENU, fora do editor da prancha):
+  15 desenhos do menu e 13 das capas (raposa, rato, formiga, pomba, pássaro,
+  galo, abelha, ganso, porco, urso, castelo, templo, sino), todos da rodada 3
+  do ChatGPT (2026-12-04, `C:\Claude\pictogramas-chatgpt\rodada-3\volta\`).
+  Todo livro tem desenho próprio. As 28 versões para pintar (105 partes)
+  estão em `src/caa/colorir/` e entram no «Pintar um pictograma».
+- `capas.ts` (EMOJIS_CAPA) e `Pasta.emoji` saíram. Ainda com emoji, fora dos
+  menus: avatares dos perfis (dado guardado), insígnias, botões de ação dentro
+  das telas (Guardar, Apagar, Ouvir…).
+
 ## 🔺 Formas geométricas na pintura e folhas de geometria (2026-12-02, branch `claude/project-thread-wgy7sz`)
 
 - Ferramenta nova na tela de pintura (botão com círculo, triângulo e quadrado):

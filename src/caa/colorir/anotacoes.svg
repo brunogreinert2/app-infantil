@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-folha-de-tras" class="colorir-alvo" data-parte="1" aria-label="Folha de trás" fill="#ffffff" d="M30 22V72Q30 78 36 78H71V85Q71 91 65 91H22Q16 91 16 85V28Q16 22 22 22H30Z"/>
+  <path id="regiao-folha-da-frente" class="colorir-alvo" data-parte="1" aria-label="Folha da frente" fill="#ffffff" d="M36 9H78Q84 9 84 15V72Q84 78 78 78H36Q30 78 30 72V15Q30 9 36 9Z"/>
+  <path d="M42 28 H72 M42 43 H72 M42 58 H61" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

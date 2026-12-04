@@ -52,21 +52,6 @@ export const livrosPrimeirasAventuras = [
   carregarLivro('o-patinho-e-seu-lugar', livro11),
 ];
 
-export const capasPrimeirasAventuras: Record<string, string> = {
-  'o-corvo-e-o-jarro': '🐦🫙',
-  'a-raposa-e-a-cegonha': '🦊🥣',
-  'o-rato-do-campo-e-o-rato-da-cidade': '🐭🏡',
-  'a-formiga-e-a-pomba': '🐜🕊️',
-  'o-cachorro-e-o-reflexo': '🐶💧',
-  'o-galo-e-a-perola': '🐓✨',
-  'o-carvalho-e-os-juncos': '🌳🌾',
-  'os-ratinhos-e-o-sino': '🐭🔔',
-  'a-panela-de-mingau': '🥣🪄',
-  'os-duendes-e-o-sapateiro': '👞🌙',
-  'a-roupa-nova-do-imperador': '👑🧵',
-  'o-patinho-e-seu-lugar': '🦆🦢',
-};
-
 export const assetsPrimeirasAventuras: Record<string, string> = {
   'colecao01-corvo-1.svg': arte0_1,
   'colecao01-corvo-2.svg': arte0_2,

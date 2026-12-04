@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-abdomen" class="colorir-alvo" data-parte="1" aria-label="Abdômen" fill="#ffffff" d="M59 53C68 34 90 40 92 58C95 73 71 79 59 64Q62 58 59 53Z"/>
+  <path id="regiao-torax" class="colorir-alvo" data-parte="1" aria-label="Tórax" fill="#ffffff" d="M42 48Q54 43 59 53Q62 58 59 64Q51 73 37 61Q42 56 42 48Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M42 48Q42 56 37 61C27 69 8 63 8 50C8 29 41 23 42 48Z"/>
+  <path d="M18 34 Q17 22 9 19 M30 32 Q32 18 42 15 M39 63 L30 82 H24 M49 68 V85 H43 M56 66 L66 82 H72" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M18.2 45 A3.8 3.8 0 1 1 25.8 45 A3.8 3.8 0 1 1 18.2 45Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M10 55 Q16 58 20 55" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

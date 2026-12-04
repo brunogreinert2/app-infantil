@@ -2,7 +2,7 @@
 // (continuar de onde parou — posicao_atual, spec 8.4/8.6).
 
 import { armazenamento } from '../armazenamento/armazenamento';
-import { EMOJIS_CAPA } from '../conteudo/capas';
+import { comIcone, ICONE, icone, iconeDaPasta, iconeDoLivro } from './iconesDoMenu';
 import { creditoDoAutor } from '../conteudo/credito';
 import { livros } from '../conteudo/catalogo';
 import { PASTAS, PASTA_PADRAO, acharPasta, secoesDaPasta, todasAsPastas } from '../conteudo/pastas';
@@ -37,7 +37,8 @@ export async function montarTelaEstante(
 
   raiz.appendChild(
     barraTopo({
-      titulo: `${pasta.emoji} ${pasta.rotulo}`,
+      titulo: pasta.rotulo,
+      icone: iconeDaPasta(pasta.id),
       aoTrocarPerfil: nav.perfis,
       aoAparencia: nav.aparencia,
     }),
@@ -53,7 +54,7 @@ export async function montarTelaEstante(
   for (const secao of secoes) {
     // uma pasta só não precisa repetir o nome que já está na barra
     if (secoes.length > 1 || secao.pasta !== pasta) {
-      const titulo = el('h2', 'titulo-secao titulo-pasta', `${secao.pasta.emoji} ${secao.pasta.rotulo}`);
+      const titulo = comIcone(el('h2', 'titulo-secao titulo-pasta'), iconeDaPasta(secao.pasta.id), secao.pasta.rotulo, 'solto');
       raiz.appendChild(titulo);
     }
     const grade = el('div', 'grade-livros');
@@ -64,14 +65,14 @@ export async function montarTelaEstante(
       );
 
       const cartao = el('button', 'cartao-livro');
-      cartao.appendChild(el('span', 'capa-emoji', EMOJIS_CAPA[livro.id] ?? '📖'));
+      cartao.appendChild(icone(iconeDoLivro(livro.id), 'pasta', 'capa-picto'));
       cartao.appendChild(el('span', 'titulo-livro', livro.metadados.titulo));
       if (livro.metadados.autor_original) {
         cartao.appendChild(el('span', 'autor-livro', creditoDoAutor(livro.metadados)));
       }
-      const rotulo =
-        progresso?.status === 'concluido' ? '⭐ Lido' : progresso ? '▶ Continuar' : '✨ Novo';
-      cartao.appendChild(el('span', 'selo-status', rotulo));
+      const [chave, rotulo] =
+        progresso?.status === 'concluido' ? [ICONE.lido, 'Lido'] : progresso ? [ICONE.continuar, 'Continuar'] : [ICONE.novo, 'Novo'];
+      cartao.appendChild(comIcone(el('span', 'selo-status'), chave, rotulo, 'solto'));
       cartao.addEventListener('click', () => nav.leitura(livro));
       grade.appendChild(cartao);
     }

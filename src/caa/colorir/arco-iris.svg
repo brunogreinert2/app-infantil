@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-faixa-externa" class="colorir-alvo" data-parte="1" aria-label="Faixa externa" fill="#ffffff" d="M12 66C12 5 88 5 88 66Q84 64 83 65Q81 57 77 56C71 24 29 24 23 56Q19 57 17 65Q16 64 12 66Z"/>
+  <path id="regiao-faixa-interna" class="colorir-alvo" data-parte="1" aria-label="Faixa interna" fill="#ffffff" d="M23 56C29 24 71 24 77 56Q70 54 66 61C64 37 36 37 34 61Q30 54 23 56Z"/>
+  <path id="regiao-nuvem-esquerda" class="colorir-alvo" data-parte="1" aria-label="Nuvem esquerda" fill="#ffffff" d="M12 66Q16 64 17 65Q19 57 23 56Q30 54 34 61L35 64C46 65 45 80 35 80H15C6 80 5 70 12 66Z"/>
+  <path id="regiao-nuvem-direita" class="colorir-alvo" data-parte="1" aria-label="Nuvem direita" fill="#ffffff" d="M88 66C95 70 94 80 85 80H65C55 80 54 65 65 64L66 61Q70 54 77 56Q81 57 83 65Q84 64 88 66Z"/>
+</svg>

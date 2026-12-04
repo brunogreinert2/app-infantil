@@ -14,6 +14,7 @@
 import { armazenamento } from '../armazenamento/armazenamento';
 import { soltarConfetes } from '../efeitos/confete';
 import { barraTopo, el } from '../telas/comum';
+import { JOGOS_DA_CRIANCA } from './jogosDaCrianca';
 import { falar, pararFala } from '../tts';
 import {
   casasDaEntrada,
@@ -105,7 +106,7 @@ export async function montarTelaJogo(
   raiz.innerHTML = '';
   raiz.className = 'tela tela-jogo';
   window.scrollTo(0, 0);
-  raiz.appendChild(barraTopo({ titulo: `🎮 ${alvo.titulo}`, aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar }));
+  raiz.appendChild(barraTopo({ titulo: alvo.titulo, icone: JOGOS_DA_CRIANCA[alvo.tipo].icone, aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar }));
   const corpo = el('main', 'jogo-corpo');
   raiz.appendChild(corpo);
   const aviso = el('p', 'jogo-aviso');
