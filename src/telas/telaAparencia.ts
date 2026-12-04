@@ -4,6 +4,7 @@
 // e o "Monte o seu": fundo + cor favorita, com legibilidade derivada
 // automaticamente (nunca combinação ilegível).
 
+import { ICONE } from './iconesDoMenu';
 import { fundoLegivel } from '../canvas/cores';
 import { PILHAS_DE_FONTE } from '../fontes';
 import { falar } from '../tts';
@@ -40,7 +41,7 @@ export async function montarTelaAparencia(
   raiz.className = 'tela tela-aparencia';
 
   // a barra de sempre (com A− A+), sem o 🎨: já estamos nela
-  raiz.appendChild(barraTopo({ titulo: '🎨 Aparência', aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar, aoAparencia: false }));
+  raiz.appendChild(barraTopo({ titulo: 'Aparência', icone: ICONE.aparencia, aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar, aoAparencia: false }));
 
   const corpo = el('div', 'corpo-config');
   raiz.appendChild(corpo);

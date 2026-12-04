@@ -9,6 +9,7 @@
 // guardada. Chave publicada não se renomeia — prancha de alguém aponta para ela.
 
 import { DESENHOS_DOS_JOGOS, DESENHOS_DOS_TEMAS } from './pictogramasDosTemas';
+import { DESENHOS_DO_MENU } from './pictogramasDoMenu';
 import { DESENHOS_DAS_PLACAS, DESENHOS_REFEITOS } from './pictogramasRefeitos';
 
 const busto = (cx: number) =>
@@ -276,6 +277,14 @@ export const PICTOGRAMAS: Record<string, string> = {
 export const ICONES_DOS_JOGOS: Record<string, string> = { ...DESENHOS_DOS_JOGOS
 };
 
+/**
+ * Os ícones do MENU, das abas e das barras (2026-12-03): também fora de
+ * PICTOGRAMAS, pelo mesmo motivo. Pastas, livros e lugares que já têm palavra
+ * na prancha usam o desenho dela (LIVRO, CADERNO, PROFESSORA…); estes são os
+ * que não têm.
+ */
+export const ICONES_DO_MENU: Record<string, string> = { ...DESENHOS_DO_MENU };
+
 /** Nome que aparece no seletor do editor (a professora lê isto). */
 export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
   eu: 'eu', voce: 'você', sim: 'sim', nao: 'não', quero: 'querer', gosto: 'gostar', mais: 'mais',
@@ -319,7 +328,7 @@ export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
 
 /** O desenho como SVG pronto, em traço da cor do texto (`currentColor`). */
 export function svgDoPictograma(chave: string, traco = 5): string {
-  const desenho = PICTOGRAMAS[chave] ?? ICONES_DOS_JOGOS[chave];
+  const desenho = PICTOGRAMAS[chave] ?? ICONES_DOS_JOGOS[chave] ?? ICONES_DO_MENU[chave];
   if (!desenho) return '';
   return (
     `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" ` +

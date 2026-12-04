@@ -5,6 +5,7 @@
 // Etapa 2: o microfone 🎤, só com a voz entendida no próprio aparelho (nada da
 // criança sai dele): ver vozNoAparelho.ts.
 
+import { ICONE } from '../telas/iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { abasDaEstante, type AbasDaEstante } from '../telas/abasDaEstante';
 import { barraTopo, el } from '../telas/comum';
@@ -66,7 +67,7 @@ export async function montarTelaCalculadora(raiz: HTMLElement, nav: NavCalculado
   raiz.innerHTML = '';
   raiz.className = 'tela tela-calculadora';
   // lugar próprio, fora dos Jogos, com a sua aba no alto da estante (2026-11-25)
-  raiz.appendChild(barraTopo({ titulo: '🧮 Calculadora', aoVoltar: nav.abas ? undefined : nav.voltar, aoTrocarPerfil: nav.perfis }));
+  raiz.appendChild(barraTopo({ titulo: 'Calculadora', icone: ICONE.calculadora, aoVoltar: nav.abas ? undefined : nav.voltar, aoTrocarPerfil: nav.perfis }));
   if (nav.abas) raiz.appendChild(abasDaEstante('calculadora', nav.abas));
 
   const corpo = el('main', 'calc-corpo');

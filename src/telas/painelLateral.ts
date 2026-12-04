@@ -23,9 +23,9 @@
 
 import { armazenamento } from '../armazenamento/armazenamento';
 import { livros } from '../conteudo/catalogo';
-import { EMOJIS_CAPA } from '../conteudo/capas';
 import { PASTAS, contarLivros, secoesDaPasta, type Pasta } from '../conteudo/pastas';
 import { iconePicto } from '../caa/iconePicto';
+import { ICONE, icone, iconeDaPasta, iconeDoLivro, iconeDoTexto } from './iconesDoMenu';
 import { JOGOS_DA_CRIANCA, type JogoDaCrianca } from '../geradores/jogosDaCrianca';
 import { perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
 import { listarTextos } from '../armazenamento/textos';
@@ -302,7 +302,8 @@ function item(
   botao.setAttribute('role', 'treeitem');
   botao.setAttribute('aria-level', String(nivel));
   if (id === local) botao.setAttribute('aria-current', 'page');
-  const marca = typeof emoji === 'string' ? el('span', 'emoji-painel', emoji) : emoji;
+  // a chave de um pictograma (nunca emoji: pedido de 2026-12-03), ou o desenho pronto
+  const marca = typeof emoji === 'string' ? icone(emoji, 'pasta', 'emoji-painel') : emoji;
   marca.setAttribute('aria-hidden', 'true');
   botao.append(marca, el('span', 'rotulo-painel', rotulo));
   botao.addEventListener('click', aoTocar);
@@ -324,7 +325,7 @@ function alternarPasta(id: string, abrir?: boolean): void {
 // uma pasta: toca, abre ali mesmo; toca de novo, recolhe
 function ramo(pasta: Pasta, nivel: number): HTMLLIElement {
   const aberta = abertas.has(pasta.id);
-  const { li, botao } = item(pasta.rotulo, pasta.emoji, pasta.id, nivel, () =>
+  const { li, botao } = item(pasta.rotulo, iconeDaPasta(pasta.id), pasta.id, nivel, () =>
     alternarPasta(pasta.id),
   );
   botao.classList.add('item-pasta');
@@ -348,7 +349,7 @@ function ramo(pasta: Pasta, nivel: number): HTMLLIElement {
     for (const id of daqui?.livros ?? []) {
       const livro = livros.find((l) => l.id === id)!;
       ul.appendChild(
-        item(livro.metadados.titulo, EMOJIS_CAPA[id] ?? '📖', id, nivel + 1, () =>
+        item(livro.metadados.titulo, iconeDoLivro(id), id, nivel + 1, () =>
           ir(() => nav?.livro(id)),
         ).li,
       );
@@ -361,7 +362,7 @@ function ramo(pasta: Pasta, nivel: number): HTMLLIElement {
 // "Jogos" é pasta: abre ali mesmo, com cada jogo dentro (2026-11-19)
 function ramoDosJogos(abrirJogo: (tipo: 'caca' | 'cruzadinha' | 'sudoku' | 'labirinto' | 'contas' | 'memoria') => void): HTMLLIElement {
   const aberta = abertas.has(PASTA_JOGOS);
-  const { li, botao } = item('Jogos', '🎮', PASTA_JOGOS, 1, () => alternarPasta(PASTA_JOGOS));
+  const { li, botao } = item('Jogos', ICONE.jogos, PASTA_JOGOS, 1, () => alternarPasta(PASTA_JOGOS));
   botao.classList.add('item-pasta');
   botao.dataset.pasta = PASTA_JOGOS;
   botao.setAttribute('aria-expanded', String(aberta));
@@ -382,7 +383,7 @@ function ramoDosJogos(abrirJogo: (tipo: 'caca' | 'cruzadinha' | 'sudoku' | 'labi
 // "Minhas anotações" é pasta: abre ali mesmo, com cada texto dentro
 function ramoDasAnotacoes(): HTMLLIElement {
   const aberta = abertas.has(PASTA_ANOTACOES);
-  const { li, botao } = item('Minhas anotações', '📝', PASTA_ANOTACOES, 1, () => alternarPasta(PASTA_ANOTACOES));
+  const { li, botao } = item('Minhas anotações', ICONE.anotacoes, PASTA_ANOTACOES, 1, () => alternarPasta(PASTA_ANOTACOES));
   botao.classList.add('item-pasta');
   botao.dataset.pasta = PASTA_ANOTACOES;
   botao.setAttribute('aria-expanded', String(aberta));
@@ -397,11 +398,11 @@ function ramoDasAnotacoes(): HTMLLIElement {
     // o primeiro item leva à tela inteira: é lá que estão Novo, Adicionar,
     // Exportar e Importar
     ul.appendChild(
-      item('Todas · novo, adicionar, exportar', '🗂️', LOCAL_ANOTACOES, 2, () => ir(() => nav?.anotacoes())).li,
+      item('Todas · novo, adicionar, exportar', ICONE.todasAsAnotacoes, LOCAL_ANOTACOES, 2, () => ir(() => nav?.anotacoes())).li,
     );
     for (const t of textos) {
       ul.appendChild(
-        item(nomeParaMostrar(t), t.tipo === 'md' ? '📖' : t.tipo === 'txt' ? '📄' : '📝', localDoTexto(t.id), 2, () =>
+        item(nomeParaMostrar(t), iconeDoTexto(t.tipo), localDoTexto(t.id), 2, () =>
           ir(() => nav?.texto(t.id)),
         ).li,
       );
@@ -412,7 +413,8 @@ function ramoDasAnotacoes(): HTMLLIElement {
 }
 
 interface Achado {
-  emoji: string;
+  /** chave do pictograma */
+  icone: string;
   rotulo: string;
   onde?: string;
   abrir: () => void;
@@ -424,14 +426,14 @@ function pesquisar(q: string): Achado[] {
   const todas = (ps: Pasta[]): Pasta[] => ps.flatMap((p) => [p, ...todas(p.filhas)]);
   for (const pasta of todas(PASTAS)) {
     if (combina(q, pasta.rotulo)) {
-      saida.push({ emoji: pasta.emoji, rotulo: pasta.rotulo, onde: 'pasta', abrir: () => ir(() => nav?.pasta?.(pasta.id)) });
+      saida.push({ icone: iconeDaPasta(pasta.id), rotulo: pasta.rotulo, onde: 'pasta', abrir: () => ir(() => nav?.pasta?.(pasta.id)) });
     }
   }
   for (const livro of livros) {
     const pasta = todas(PASTAS).find((p) => p.livros.includes(livro.id));
     if (combina(q, livro.metadados.titulo, livro.metadados.autor_original, pasta?.rotulo)) {
       saida.push({
-        emoji: EMOJIS_CAPA[livro.id] ?? '📖',
+        icone: iconeDoLivro(livro.id),
         rotulo: livro.metadados.titulo,
         onde: [creditoDoAutor(livro.metadados), pasta?.rotulo].filter(Boolean).join(', '),
         abrir: () => ir(() => nav?.livro(livro.id)),
@@ -441,7 +443,7 @@ function pesquisar(q: string): Achado[] {
   for (const t of textos) {
     if (combina(q, nomeParaMostrar(t), t.autor, 'anotações')) {
       saida.push({
-        emoji: t.tipo === 'md' ? '📖' : '📝',
+        icone: iconeDoTexto(t.tipo),
         rotulo: nomeParaMostrar(t),
         onde: [t.autor, 'Minhas anotações'].filter(Boolean).join(', '),
         abrir: () => ir(() => nav?.texto(t.id)),
@@ -483,7 +485,8 @@ function desenhar(comoGaveta: boolean): void {
   avatar.setAttribute('aria-hidden', 'true');
   topo.append(avatar, el('strong', 'nome-painel', p.nome));
 
-  const alfinete = el('button', 'botao-icone botao-alfinete', '📌');
+  const alfinete = el('button', 'botao-icone botao-alfinete');
+  alfinete.appendChild(icone(ICONE.alfinete, 'solto', 'icone-da-barra'));
   alfinete.dataset.foco = 'alfinete';
   alfinete.setAttribute('aria-pressed', String(fixo));
   alfinete.setAttribute('aria-label', 'Deixar o menu sempre aberto');
@@ -509,14 +512,14 @@ function desenhar(comoGaveta: boolean): void {
   for (const pasta of PASTAS) arvore.appendChild(ramo(pasta, 1));
   if (nav?.jogos) arvore.appendChild(ramoDosJogos(nav.jogos));
   const calc = nav?.calculadora;
-  if (calc) arvore.appendChild(item('Calculadora', '🧮', LOCAL_CALCULADORA, 1, () => ir(calc)).li);
+  if (calc) arvore.appendChild(item('Calculadora', ICONE.calculadora, LOCAL_CALCULADORA, 1, () => ir(calc)).li);
   arvore.appendChild(
-    item('Minhas pinturas', '🖼️', LOCAL_PINTURAS, 1, () => ir(() => nav?.pinturas())).li,
+    item('Minhas pinturas', ICONE.pinturas, LOCAL_PINTURAS, 1, () => ir(() => nav?.pinturas())).li,
   );
   arvore.appendChild(ramoDasAnotacoes());
   // a oficina de quem ensina: o item fica à vista, mas abre a trava dos adultos
   const ensinar = nav?.ensinar;
-  if (ensinar) arvore.appendChild(item('Para quem ensina', '🖨️', 'ensinar', 1, () => ir(ensinar)).li);
+  if (ensinar) arvore.appendChild(item('Para quem ensina', ICONE.ensinar, 'ensinar', 1, () => ir(ensinar)).li);
 
   // --- pesquisa: com algo escrito, a árvore dá lugar à lista do que achou ---
   const busca = el('input', 'campo-busca busca-painel') as HTMLInputElement;
@@ -538,8 +541,7 @@ function desenhar(comoGaveta: boolean): void {
     for (const r of resultados) {
       const li = el('li');
       const b = el('button', 'item-painel');
-      const marca = el('span', 'emoji-painel', r.emoji);
-      marca.setAttribute('aria-hidden', 'true');
+      const marca = icone(r.icone, 'pasta', 'emoji-painel');
       const rotulo = el('span', 'rotulo-painel', r.rotulo);
       if (r.onde) rotulo.appendChild(el('span', 'onde-painel', ` · ${r.onde}`));
       b.append(marca, rotulo);
@@ -563,8 +565,7 @@ function desenhar(comoGaveta: boolean): void {
   filtrar();
 
   const trocar = el('button', 'item-painel item-trocar-perfil');
-  const gente = el('span', 'emoji-painel', '👥');
-  gente.setAttribute('aria-hidden', 'true');
+  const gente = icone(ICONE.trocarPerfil, 'pasta', 'emoji-painel');
   trocar.append(gente, el('span', 'rotulo-painel', 'Trocar de perfil'));
   trocar.addEventListener('click', () => ir(() => nav?.perfis()));
   novo.appendChild(trocar);

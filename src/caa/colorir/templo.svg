@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-frontao" class="colorir-alvo" data-parte="1" aria-label="Frontão" fill="#ffffff" d="M8 34 50 10 92 34Z"/>
+  <path id="regiao-coluna-1" class="colorir-alvo" data-parte="1" aria-label="Coluna 1" fill="#ffffff" d="M13 34H24V76H13Z"/>
+  <path id="regiao-coluna-2" class="colorir-alvo" data-parte="1" aria-label="Coluna 2" fill="#ffffff" d="M34 34H45V76H34Z"/>
+  <path id="regiao-coluna-3" class="colorir-alvo" data-parte="1" aria-label="Coluna 3" fill="#ffffff" d="M55 34H66V76H55Z"/>
+  <path id="regiao-coluna-4" class="colorir-alvo" data-parte="1" aria-label="Coluna 4" fill="#ffffff" d="M76 34H87V76H76Z"/>
+  <path id="regiao-base" class="colorir-alvo" data-parte="1" aria-label="Base" fill="#ffffff" d="M10 76H90Q92 76 92 78V87Q92 89 90 89H10Q8 89 8 87V78Q8 76 10 76Z"/>
+</svg>

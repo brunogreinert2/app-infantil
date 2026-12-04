@@ -3,6 +3,7 @@
 // troca de perfil no dia a dia).
 // v1: gestão de perfis (criar/editar/excluir) + sobre o app.
 
+import { comIcone, ICONE } from './iconesDoMenu';
 import { textoSobre } from './sobre';
 import { entregarArquivo, fazerCopia, lerCopia, restaurarCopia } from '../armazenamento/copiaNoAparelho';
 import {
@@ -44,7 +45,7 @@ export function montarTravaParental(
   raiz.innerHTML = '';
   raiz.className = 'tela tela-trava';
   // a barra de sempre também aqui: dá para voltar e aumentar a letra da conta
-  raiz.appendChild(barraTopo({ titulo: '🔒 Área dos adultos', aoVoltar: aoCancelar, aoTrocarPerfil: aoCancelar }));
+  raiz.appendChild(barraTopo({ titulo: 'Área dos adultos', icone: ICONE.adultos, aoVoltar: aoCancelar, aoTrocarPerfil: aoCancelar }));
 
   const caixa = el('div', 'caixa-trava');
   raiz.appendChild(caixa);
@@ -75,7 +76,7 @@ function portaComConta(
   const b = sortear(faixa.minimo, faixa.maximo);
 
   // o título da tela (<h1>) agora está na barra; aqui, o da caixa
-  caixa.appendChild(el('h2', 'titulo-trava', '🔒 Área dos adultos'));
+  caixa.appendChild(comIcone(el('h2', 'titulo-trava'), ICONE.adultos, 'Área dos adultos', 'solto'));
   if (explicacao) caixa.appendChild(el('p', 'texto-trava', explicacao));
   caixa.appendChild(el('p', undefined, `Quanto é ${a} × ${b}?`));
 
@@ -117,7 +118,7 @@ function portaComSenha(
   aoCancelar: () => void,
 ): void {
   caixa.innerHTML = '';
-  caixa.appendChild(el('h2', 'titulo-trava', '🔒 Área dos adultos'));
+  caixa.appendChild(comIcone(el('h2', 'titulo-trava'), ICONE.adultos, 'Área dos adultos', 'solto'));
   caixa.appendChild(el('p', undefined, 'Digite a senha dos adultos'));
 
   const campo = campoDeSenha('Senha dos adultos', 'current-password');
@@ -170,7 +171,7 @@ function portaComSenha(
         aoPassar();
       },
       aoCancelar,
-      'Sem a senha, resolva esta conta. Ao entrar, a senha é apagada e a porta volta a ser uma conta; crie outra senha em ⚙️ Ajustes.',
+      'Sem a senha, resolva esta conta. Ao entrar, a senha é apagada e a porta volta a ser uma conta; crie outra senha nos Ajustes.',
     );
   });
   ajuda.appendChild(esqueci);
@@ -315,7 +316,7 @@ export async function montarTelaConfiguracoes(
   raiz.innerHTML = '';
   raiz.className = 'tela tela-config';
 
-  raiz.appendChild(barraTopo({ titulo: '⚙️ Ajustes', aoVoltar: nav.perfis, aoTrocarPerfil: nav.perfis }));
+  raiz.appendChild(barraTopo({ titulo: 'Ajustes', icone: ICONE.ajustes, aoVoltar: nav.perfis, aoTrocarPerfil: nav.perfis }));
 
   const corpo = el('div', 'corpo-config');
   raiz.appendChild(corpo);
@@ -328,7 +329,7 @@ export async function montarTelaConfiguracoes(
     corpo.appendChild(
       el('p', 'texto-sobre', 'Por que a letra tem espaço, como pintar sem toque fino, como usar as folhas de letras e de números — e o que o app ainda não faz bem.'),
     );
-    const abrirGuia = el('button', 'botao-grande', '📖 Guia de quem ensina');
+    const abrirGuia = comIcone(el('button', 'botao-grande'), ICONE.guia, 'Guia de quem ensina', 'solto');
     abrirGuia.addEventListener('click', nav.guia);
     corpo.appendChild(abrirGuia);
   }
@@ -337,7 +338,7 @@ export async function montarTelaConfiguracoes(
     corpo.appendChild(
       el('p', 'texto-sobre', 'Prancha de comunicação alternativa (CAA): montar para cada pessoa, com desenho ou foto, levar de um aparelho a outro e imprimir.'),
     );
-    const abrirPranchas = el('button', 'botao-grande', '💬 Pranchas de comunicação');
+    const abrirPranchas = comIcone(el('button', 'botao-grande'), ICONE.prancha, 'Pranchas de comunicação', 'solto');
     abrirPranchas.addEventListener('click', nav.pranchas);
     corpo.appendChild(abrirPranchas);
   }
@@ -345,7 +346,7 @@ export async function montarTelaConfiguracoes(
     corpo.appendChild(
       el('p', 'texto-sobre', 'Caça-palavras, cruzadinha, folha pautada (comum e ampliada), quadriculado, régua, plano cartesiano e calendário: feitos na hora, para imprimir.'),
     );
-    const abrirFolhas = el('button', 'botao-grande', '🖨️ Fazer uma folha');
+    const abrirFolhas = comIcone(el('button', 'botao-grande'), ICONE.folhas, 'Fazer uma folha', 'solto');
     abrirFolhas.addEventListener('click', nav.folhas);
     corpo.appendChild(abrirFolhas);
   }

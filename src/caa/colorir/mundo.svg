@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-oeste-ao-norte" class="colorir-alvo" data-parte="1" aria-label="Oeste ao norte" fill="#ffffff" d="M50 9C39 15 32 31 32 50H9C9 27.356 27.356 9 50 9Z"/>
+  <path id="regiao-centro-ao-norte" class="colorir-alvo" data-parte="1" aria-label="Centro ao norte" fill="#ffffff" d="M32 50C32 31 39 15 50 9C61 15 68 31 68 50Z"/>
+  <path id="regiao-leste-ao-norte" class="colorir-alvo" data-parte="1" aria-label="Leste ao norte" fill="#ffffff" d="M50 9C72.644 9 91 27.356 91 50H68C68 31 61 15 50 9Z"/>
+  <path id="regiao-oeste-ao-sul" class="colorir-alvo" data-parte="1" aria-label="Oeste ao sul" fill="#ffffff" d="M50 91C27.356 91 9 72.644 9 50H32C32 69 39 85 50 91Z"/>
+  <path id="regiao-centro-ao-sul" class="colorir-alvo" data-parte="1" aria-label="Centro ao sul" fill="#ffffff" d="M50 91C39 85 32 69 32 50H68C68 69 61 85 50 91Z"/>
+  <path id="regiao-leste-ao-sul" class="colorir-alvo" data-parte="1" aria-label="Leste ao sul" fill="#ffffff" d="M50 91C61 85 68 69 68 50H91C91 72.644 72.644 91 50 91Z"/>
+</svg>

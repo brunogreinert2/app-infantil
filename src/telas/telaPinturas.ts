@@ -5,6 +5,7 @@
 // Não guarda nada novo: lê as mesmas chaves `<perfil>:colorir:<livro>:<asset>`
 // que a tela de pintar grava.
 
+import { ICONE } from './iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { arquivosAssets, livros } from '../conteudo/catalogo';
 import { colocarFormas, formasValidas } from '../canvas/formas';
@@ -73,7 +74,8 @@ export async function montarTelaPinturas(
   raiz.className = 'tela tela-pinturas';
   raiz.appendChild(
     barraTopo({
-      titulo: '🖼️ Minhas pinturas',
+      titulo: 'Minhas pinturas',
+      icone: ICONE.pinturas,
       aoVoltar: nav.abas ? undefined : nav.estante,
       aoTrocarPerfil: nav.perfis,
       aoAparencia: nav.aparencia,

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-topo" class="colorir-alvo" data-parte="1" aria-label="Topo" fill="#ffffff" d="M31 10H69Q74 10 74 15V18Q74 23 69 23H31Q26 23 26 18V15Q26 10 31 10Z"/>
+  <path id="regiao-corpo" class="colorir-alvo" data-parte="1" aria-label="Corpo" fill="#ffffff" d="M37 23H63V40C63 49 78 50 78 62H22C22 50 37 49 37 40Z"/>
+  <path d="M46.5 62 H53.5 L52.5 84 L50 94 L47.5 84Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

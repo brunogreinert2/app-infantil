@@ -6,6 +6,7 @@
 
 import { PASTAS } from '../conteudo/pastas';
 import { el } from './comum';
+import { comIcone, ICONE, iconeDaPasta } from './iconesDoMenu';
 
 export interface AbasDaEstante {
   pasta: (id: string) => void;
@@ -23,8 +24,8 @@ export type AbaAtual = string | 'jogos' | 'calculadora' | 'pinturas' | 'anotacoe
 export function abasDaEstante(atual: AbaAtual, nav: AbasDaEstante): HTMLElement {
   const abas = el('nav', 'pastas-estante');
   abas.setAttribute('aria-label', 'Pastas da estante');
-  const aba = (rotulo: string, ativa: boolean, aoTocar: () => void) => {
-    const b = el('button', 'botao-opcao aba-pasta', rotulo);
+  const aba = (chave: string, rotulo: string, ativa: boolean, aoTocar: () => void) => {
+    const b = comIcone(el('button', 'botao-opcao aba-pasta'), chave, rotulo);
     b.type = 'button';
     if (ativa) {
       b.classList.add('ativa');
@@ -33,11 +34,11 @@ export function abasDaEstante(atual: AbaAtual, nav: AbasDaEstante): HTMLElement 
     b.addEventListener('click', aoTocar);
     abas.appendChild(b);
   };
-  for (const f of PASTAS) aba(`${f.emoji} ${f.rotulo}`, f.id === atual, () => nav.pasta(f.id));
+  for (const f of PASTAS) aba(iconeDaPasta(f.id), f.rotulo, f.id === atual, () => nav.pasta(f.id));
   // pedido do Bruno (2026-11-19): os Jogos também aqui no alto, não só no menu
-  if (nav.jogos) aba('🎮 Jogos', atual === 'jogos', nav.jogos);
-  if (nav.calculadora) aba('🧮 Calculadora', atual === 'calculadora', nav.calculadora);
-  aba('🖼️ Pinturas', atual === 'pinturas', nav.pinturas);
-  aba('📝 Anotações', atual === 'anotacoes', nav.anotacoes);
+  if (nav.jogos) aba(ICONE.jogos, 'Jogos', atual === 'jogos', nav.jogos);
+  if (nav.calculadora) aba(ICONE.calculadora, 'Calculadora', atual === 'calculadora', nav.calculadora);
+  aba(ICONE.pinturas, 'Pinturas', atual === 'pinturas', nav.pinturas);
+  aba(ICONE.anotacoes, 'Anotações', atual === 'anotacoes', nav.anotacoes);
   return abas;
 }

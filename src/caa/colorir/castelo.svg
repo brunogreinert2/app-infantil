@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-torre-esquerda" class="colorir-alvo" data-parte="1" aria-label="Torre esquerda" fill="#ffffff" d="M10 89V35H34V89Z"/>
+  <path id="regiao-torre-direita" class="colorir-alvo" data-parte="1" aria-label="Torre direita" fill="#ffffff" d="M66 89V35H90V89Z"/>
+  <path id="regiao-telhado-esquerdo" class="colorir-alvo" data-parte="1" aria-label="Telhado esquerdo" fill="#ffffff" d="M6 35 22 11 38 35Z"/>
+  <path id="regiao-telhado-direito" class="colorir-alvo" data-parte="1" aria-label="Telhado direito" fill="#ffffff" d="M62 35 78 11 94 35Z"/>
+  <path id="regiao-muralha" class="colorir-alvo" data-parte="1" aria-label="Muralha" fill="#ffffff" d="M34 54H44V44H56V54H66V89H58V73C58 68.582 54.418 65 50 65C45.582 65 42 68.582 42 73V89H34Z"/>
+  <path id="regiao-porta" class="colorir-alvo" data-parte="1" aria-label="Porta" fill="#ffffff" d="M42 89V73C42 68.582 45.582 65 50 65C54.418 65 58 68.582 58 73V89H42Z"/>
+  <path d="M22 47 h0 q4 0 4 4 v7 q0 4 -4 4 h0 q-4 0 -4 -4 v-7 q0 -4 4 -4Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M78 47 h0 q4 0 4 4 v7 q0 4 -4 4 h0 q-4 0 -4 -4 v-7 q0 -4 4 -4Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

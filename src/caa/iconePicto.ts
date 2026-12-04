@@ -5,17 +5,20 @@
 //     (SINTO, COMIDA…). É o jeito dos TEMAS nos jogos: o mesmo botão que abre
 //     a prancha-filha.
 //   - uma categoria: fundo da cor da categoria e traço #111, como uma casa.
+//   - 'solto' (2026-12-03): só o traço, na cor do texto de quem o usa, sem
+//     moldura. É o dos botões pequenos da barra (aparência, alfinete) e do
+//     título: segue o tema do app, e o contraste é o do próprio texto.
 
 import { CORES_CAA, TINTA_CAA } from './cores';
 import type { CategoriaCaa } from './modelo';
 import { svgDoPictograma } from './pictogramas';
 
-export type JeitoDoIcone = 'pasta' | CategoriaCaa;
+export type JeitoDoIcone = 'pasta' | 'solto' | CategoriaCaa;
 
 export function iconePicto(chave: string, jeito: JeitoDoIcone = 'pasta', classe = ''): HTMLSpanElement {
   const span = document.createElement('span');
-  span.className = `icone-picto${jeito === 'pasta' ? ' pasta' : ''}${classe ? ` ${classe}` : ''}`;
-  if (jeito !== 'pasta') {
+  span.className = `icone-picto${jeito === 'pasta' || jeito === 'solto' ? ` ${jeito}` : ''}${classe ? ` ${classe}` : ''}`;
+  if (jeito !== 'pasta' && jeito !== 'solto') {
     span.style.setProperty('--cor-icone', CORES_CAA[jeito]);
     span.style.setProperty('--tinta-icone', TINTA_CAA);
   }

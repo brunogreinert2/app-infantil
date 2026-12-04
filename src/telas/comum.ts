@@ -3,6 +3,7 @@
 import { perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
 import { alternarPainel, painelAberto, painelConfigurado } from './painelLateral';
 import { ajustarTamanho, PASSO_FONTE } from './preferencias';
+import { comIcone, ICONE, icone } from './iconesDoMenu';
 
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -17,6 +18,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 
 export interface OpcoesBarra {
   titulo: string;
+  /** o pictograma na frente do título (chave de ICONE, de uma pasta…); nunca emoji */
+  icone?: string;
   aoVoltar?: () => void;
   aoTrocarPerfil: () => void; // avatar fixo → volta à seleção (spec 8.6)
   /**
@@ -67,7 +70,9 @@ export function barraTopo(op: OpcoesBarra): HTMLElement {
   }
 
   if (temPerfilAtivo()) barra.appendChild(chipDoPerfil(op));
-  barra.appendChild(el('h1', 'titulo-barra', op.titulo));
+  const h1 = el('h1', 'titulo-barra', op.titulo);
+  if (op.icone) comIcone(h1, op.icone, op.titulo, 'solto');
+  barra.appendChild(h1);
 
   const ajustes = el('div', 'ajustes');
   const menor = el('button', 'botao-icone', 'A−');
@@ -80,7 +85,8 @@ export function barraTopo(op: OpcoesBarra): HTMLElement {
   // o 🎨: a aparência do perfil escolhido, ou a do aparelho quando não há perfil
   const abrir = op.aoAparencia === false ? undefined : (op.aoAparencia ?? abrirAparenciaPorCima);
   if (abrir) {
-    const aparencia = el('button', 'botao-icone', '🎨');
+    const aparencia = el('button', 'botao-icone');
+    aparencia.appendChild(icone(ICONE.aparencia, 'solto', 'icone-da-barra'));
     aparencia.setAttribute('aria-label', 'Mudar aparência');
     aparencia.addEventListener('click', abrir);
     ajustes.appendChild(aparencia);
