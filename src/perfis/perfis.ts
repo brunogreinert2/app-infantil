@@ -49,10 +49,28 @@ export function temPerfilAtivo(): boolean {
 
 // ---------- gestão de perfis (tela de ajustes, atrás da trava parental) ----------
 
+// Os avatares são pictogramas (rodada 4, 2026-12-04): a CHAVE do desenho.
+// 'alfabeto-grego' não é avatar: é a porta para as letras gregas, uma por uma
+// (grego-alfa-maiuscula, grego-omega-minuscula…), que o formulário abre.
 export const AVATARES = [
-  '🦖', 'Ω', 'π', '🦉', '🚀', '🐢', '🦄', '⚽',
-  '🎨', '🐱', '🐶', '🌟', '🍉', '🤖', '🧸', '🎸',
+  'dinossauro', 'alfabeto-grego', 'coruja', 'foguete', 'tartaruga', 'unicornio', 'bola', 'cores',
+  'gato', 'cachorro', 'estrela', 'melancia', 'robo', 'urso', 'guitarra',
 ];
+
+/** O que era emoji antes da rodada 4 vira o desenho; o perfil guardado não muda. */
+const AVATAR_ANTIGO: Record<string, string> = {
+  '🦖': 'dinossauro', 'Ω': 'grego-omega-maiuscula', 'π': 'grego-pi-minuscula', '🦉': 'coruja',
+  '🚀': 'foguete', '🐢': 'tartaruga', '🦄': 'unicornio', '⚽': 'bola', '🎨': 'cores', '🐱': 'gato',
+  '🐶': 'cachorro', '🌟': 'estrela', '🍉': 'melancia', '🤖': 'robo', '🧸': 'urso', '🎸': 'guitarra',
+};
+
+export function chaveDoAvatar(avatar: string): string {
+  return AVATAR_ANTIGO[avatar] ?? avatar;
+}
+
+export function avatarEhGrego(avatar: string): boolean {
+  return chaveDoAvatar(avatar).startsWith('grego-');
+}
 
 export const FAIXAS = ['4-6', '6-8', '9-11', '12+'];
 

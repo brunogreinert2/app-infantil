@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-corpo" class="colorir-alvo" data-parte="1" aria-label="Corpo" fill="#ffffff" d="M49.924 42.694 57.306 50.076C64.688 57.458 60.382 65.455 53.615 68.531C44.387 72.838 50.539 78.99 43.772 85.757C26.547 102.982 -2.982 73.453 14.243 56.228C21.01 49.461 27.162 55.613 31.469 46.385C34.545 39.618 42.542 35.312 49.924 42.694ZM38.236 61.764C40.954 64.482 45.36 64.482 48.079 61.764C50.797 59.046 50.797 54.64 48.079 51.921C45.36 49.203 40.954 49.203 38.236 51.921C35.518 54.64 35.518 59.046 38.236 61.764Z"/>
+  <path id="regiao-braco" class="colorir-alvo" data-parte="1" aria-label="Braço" fill="#ffffff" d="M49.924 42.694 70.225 22.393 77.607 29.775 57.306 50.076Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M70.225 22.393 70.84 16.856 77.607 10.089Q78.838 8.858 80.068 8.858Q81.299 8.858 82.529 10.089L89.911 17.471Q92.372 19.932 89.911 22.393L83.144 29.16L77.607 29.775Z"/>
+  <path id="regiao-boca" class="colorir-alvo" data-parte="1" aria-label="Boca" fill="#ffffff" d="M38.236 61.764C35.518 59.046 35.518 54.64 38.236 51.921C40.954 49.203 45.36 49.203 48.079 51.921C50.797 54.64 50.797 59.046 48.079 61.764C45.36 64.482 40.954 64.482 38.236 61.764Z"/>
+  <path d="M22.856 66.071 33.929 77.144" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

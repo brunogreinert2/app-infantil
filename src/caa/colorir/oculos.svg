@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-lente-esquerda" class="colorir-alvo" data-parte="1" aria-label="Lente esquerda" fill="#ffffff" d="M9.5 55C9.5 45.335 17.335 37.5 27 37.5C36.665 37.5 44.5 45.335 44.5 55C44.5 64.665 36.665 72.5 27 72.5C17.335 72.5 9.5 64.665 9.5 55Z"/>
+  <path id="regiao-lente-direita" class="colorir-alvo" data-parte="1" aria-label="Lente direita" fill="#ffffff" d="M55.5 55C55.5 45.335 63.335 37.5 73 37.5C82.665 37.5 90.5 45.335 90.5 55C90.5 64.665 82.665 72.5 73 72.5C63.335 72.5 55.5 64.665 55.5 55Z"/>
+  <path d="M44 51 Q50 45 56 51 M10 51 L7 29 M90 51 L93 29" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

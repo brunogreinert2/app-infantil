@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-corpo" class="colorir-alvo" data-parte="1" aria-label="Corpo" fill="#ffffff" d="M16 33 13 10 34 21Q50 16 66 21L87 10L84 33Q88 43 87 57Q69 61 68 87Q50 95 32 87Q31 61 13 57Q12 43 16 33ZM50 43C50 35.268 43.732 29 36 29C28.268 29 22 35.268 22 43C22 50.732 28.268 57 36 57C43.732 57 50 50.732 50 43C50 50.732 56.268 57 64 57C71.732 57 78 50.732 78 43C78 35.268 71.732 29 64 29C56.268 29 50 35.268 50 43Z"/>
+  <path id="regiao-olho-esquerdo" class="colorir-alvo" data-parte="1" aria-label="Olho esquerdo" fill="#ffffff" d="M22 43C22 35.268 28.268 29 36 29C43.732 29 50 35.268 50 43C50 50.732 43.732 57 36 57C28.268 57 22 50.732 22 43Z"/>
+  <path id="regiao-olho-direito" class="colorir-alvo" data-parte="1" aria-label="Olho direito" fill="#ffffff" d="M50 43C50 35.268 56.268 29 64 29C71.732 29 78 35.268 78 43C78 50.732 71.732 57 64 57C56.268 57 50 50.732 50 43Z"/>
+  <path id="regiao-asa-esquerda" class="colorir-alvo" data-parte="1" aria-label="Asa esquerda" fill="#ffffff" d="M13 57Q31 61 32 87Q13 79 13 57Z"/>
+  <path id="regiao-asa-direita" class="colorir-alvo" data-parte="1" aria-label="Asa direita" fill="#ffffff" d="M87 57Q87 79 68 87Q69 61 87 57Z"/>
+  <path d="M31.6 43 A5.4 5.4 0 1 1 42.4 43 A5.4 5.4 0 1 1 31.6 43Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M57.6 43 A5.4 5.4 0 1 1 68.4 43 A5.4 5.4 0 1 1 57.6 43Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M42 58 Q50 53 58 58 L52 68 Q50 71 48 68Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

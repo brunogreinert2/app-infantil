@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-pata-de-tras" class="colorir-alvo" data-parte="1" aria-label="Pata de trás" fill="#ffffff" d="M18 65H33L30 76Q29 80 24 80H16Q14.875 80 14.312 79.438Q13.375 78.5 14 76L18 65Z"/>
+  <path id="regiao-pata-da-frente" class="colorir-alvo" data-parte="1" aria-label="Pata da frente" fill="#ffffff" d="M47 65H62L65 76Q65.512 78.049 64.713 79.048Q63.951 80 62 80H54Q50 80 49 76L47 65Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M62 65Q67 65 67 60Q67 52 64 45C70 24 93 26 93 45C93 56 84 69 62 65Z"/>
+  <path id="regiao-placa-central" class="colorir-alvo" data-parte="1" aria-label="Placa central" fill="#ffffff" d="M24 44 31 32H45L52 44L45 56H31Z"/>
+  <path id="regiao-placa-de-cima" class="colorir-alvo" data-parte="1" aria-label="Placa de cima" fill="#ffffff" d="M31 32 25 24Q38 16 51 24L45 32Z"/>
+  <path id="regiao-placa-de-tras" class="colorir-alvo" data-parte="1" aria-label="Placa de trás" fill="#ffffff" d="M25 24 31 32 24 44 12 45Q16 29 25 24Z"/>
+  <path id="regiao-placa-da-frente" class="colorir-alvo" data-parte="1" aria-label="Placa da frente" fill="#ffffff" d="M51 24Q60 29 64 45L52 44L45 32Z"/>
+  <path id="regiao-borda-do-casco" class="colorir-alvo" data-parte="1" aria-label="Borda do casco" fill="#ffffff" d="M12 45 24 44 31 56H45L52 44L64 45Q67 52 67 60Q67 65 62 65H14Q9 65 9 60Q9 52 12 45Z"/>
+  <path d="M75.4 42 A3.6 3.6 0 1 1 82.6 42 A3.6 3.6 0 1 1 75.4 42Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M81 53 Q86 56 92 51" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

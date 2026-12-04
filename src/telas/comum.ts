@@ -4,6 +4,7 @@ import { perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
 import { alternarPainel, painelAberto, painelConfigurado } from './painelLateral';
 import { ajustarTamanho, PASSO_FONTE } from './preferencias';
 import { comIcone, ICONE, icone } from './iconesDoMenu';
+import { comAvatar } from './avatar';
 
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -97,7 +98,7 @@ export function barraTopo(op: OpcoesBarra): HTMLElement {
 
 function chipDoPerfil(op: OpcoesBarra): HTMLElement {
   const p = perfilAtivo();
-  const chip = el('button', 'chip-perfil', p.avatar);
+  const chip = comAvatar(el('button', 'chip-perfil'), p.avatar);
   // O avatar abre o painel lateral (pastas, anotações, trocar de perfil).
   // Antes ele ia direto para a troca de perfil; ela continua a dois toques,
   // sem trava. A barra não ganhou botão novo: não engrossa.

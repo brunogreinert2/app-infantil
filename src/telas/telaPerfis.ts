@@ -6,6 +6,7 @@ import { listarConquistas } from '../conquistas/insignias';
 import { criarPerfil, listarPerfis, definirPerfilAtivo, type Perfil } from '../perfis/perfis';
 import { barraTopo, el } from './comum';
 import { formularioPerfil } from './formularioPerfil';
+import { comAvatar } from './avatar';
 
 export async function montarTelaPerfis(
   raiz: HTMLElement,
@@ -36,7 +37,7 @@ export async function montarTelaPerfis(
   const grade = el('div', 'grade-perfis');
   for (const p of perfis) {
     const botao = el('button', 'cartao-perfil');
-    const avatar = el('span', 'avatar-grande', p.avatar);
+    const avatar = comAvatar(el('span', 'avatar-grande'), p.avatar);
     const nome = el('span', 'nome-perfil', p.nome);
     botao.append(avatar, nome);
 

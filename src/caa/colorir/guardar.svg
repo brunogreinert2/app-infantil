@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-disquete" class="colorir-alvo" data-parte="1" aria-label="Disquete" fill="#ffffff" d="M19 11H29V37H65V11H72L89 28V81Q89 89 81 89H75V58Q75 52 69 52H31Q25 52 25 58V89H19Q11 89 11 81V19Q11 11 19 11Z"/>
+  <path id="regiao-trava" class="colorir-alvo" data-parte="1" aria-label="Trava" fill="#ffffff" d="M29 11H65V37H29Z"/>
+  <path d="M52 17 h4 q2 0 2 2 v10 q0 2 -2 2 h-4 q-2 0 -2 -2 v-10 q0 -2 2 -2Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path id="regiao-etiqueta" class="colorir-alvo" data-parte="1" aria-label="Etiqueta" fill="#ffffff" d="M25 89V58Q25 52 31 52H69Q75 52 75 58V89H25Z"/>
+</svg>

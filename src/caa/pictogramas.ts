@@ -10,6 +10,7 @@
 
 import { DESENHOS_DOS_JOGOS, DESENHOS_DOS_TEMAS } from './pictogramasDosTemas';
 import { DESENHOS_DO_MENU } from './pictogramasDoMenu';
+import { DESENHOS_RODADA_4 } from './pictogramasRodada4';
 import { DESENHOS_DAS_PLACAS, DESENHOS_REFEITOS } from './pictogramasRefeitos';
 
 const busto = (cx: number) =>
@@ -283,7 +284,7 @@ export const ICONES_DOS_JOGOS: Record<string, string> = { ...DESENHOS_DOS_JOGOS
  * na prancha usam o desenho dela (LIVRO, CADERNO, PROFESSORA…); estes são os
  * que não têm.
  */
-export const ICONES_DO_MENU: Record<string, string> = { ...DESENHOS_DO_MENU };
+export const ICONES_DO_MENU: Record<string, string> = { ...DESENHOS_DO_MENU, ...DESENHOS_RODADA_4 };
 
 /** Nome que aparece no seletor do editor (a professora lê isto). */
 export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {

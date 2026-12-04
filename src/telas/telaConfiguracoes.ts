@@ -3,7 +3,7 @@
 // troca de perfil no dia a dia).
 // v1: gestão de perfis (criar/editar/excluir) + sobre o app.
 
-import { comIcone, ICONE } from './iconesDoMenu';
+import { comIcone, ICONE, icone } from './iconesDoMenu';
 import { textoSobre } from './sobre';
 import { entregarArquivo, fazerCopia, lerCopia, restaurarCopia } from '../armazenamento/copiaNoAparelho';
 import {
@@ -28,6 +28,7 @@ import {
   type SenhaGuardada,
 } from '../armazenamento/senhaAdultos';
 import { secaoVoz } from './secaoVoz';
+import { comAvatar } from './avatar';
 
 // A porta da área dos adultos. Sem senha criada, um desafio de
 // multiplicação: uma criança de 7 anos não resolve de cabeça na hora, um
@@ -463,10 +464,11 @@ export async function montarTelaConfiguracoes(
 
 function linhaPerfil(p: Perfil, totalPerfis: number, recarregar: () => void): HTMLElement {
   const linha = el('div', 'linha-perfil');
-  linha.appendChild(el('span', 'avatar-linha', p.avatar));
+  linha.appendChild(comAvatar(el('span', 'avatar-linha'), p.avatar));
   linha.appendChild(el('span', 'nome-linha', `${p.nome} (${p.faixaEtaria})`));
 
-  const editar = el('button', 'botao-icone', '✏️');
+  const editar = el('button', 'botao-icone');
+  editar.appendChild(icone('lapis', 'solto', 'icone-da-barra'));
   editar.setAttribute('aria-label', `Editar ${p.nome}`);
   editar.addEventListener('click', () => {
     linha.replaceWith(
@@ -480,7 +482,9 @@ function linhaPerfil(p: Perfil, totalPerfis: number, recarregar: () => void): HT
 
   // exclusão em dois toques (sem diálogo bloqueante), some se for o último perfil
   if (totalPerfis > 1) {
-    const excluir = el('button', 'botao-icone botao-perigo', '🗑️');
+    const excluir = el('button', 'botao-icone botao-perigo');
+    const lixeira = () => excluir.replaceChildren(icone('lixeira', 'solto', 'icone-da-barra'));
+    lixeira();
     excluir.setAttribute('aria-label', `Excluir ${p.nome}`);
     let armado = false;
     excluir.addEventListener('click', async () => {
@@ -489,7 +493,7 @@ function linhaPerfil(p: Perfil, totalPerfis: number, recarregar: () => void): HT
         excluir.textContent = 'Excluir tudo?';
         setTimeout(() => {
           armado = false;
-          excluir.textContent = '🗑️';
+          lixeira();
         }, 4000);
         return;
       }

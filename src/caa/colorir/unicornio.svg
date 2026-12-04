@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-crina" class="colorir-alvo" data-parte="1" aria-label="Crina" fill="#ffffff" d="M37 30 43 37Q32 50 34 82Q20 90 10 81C16.589 78.255 16.545 74.605 16.49 70.05C16.445 66.31 16.393 61.96 20 57L13 61C8 42 19 28 37 30Z"/>
+  <path id="regiao-orelha" class="colorir-alvo" data-parte="1" aria-label="Orelha" fill="#ffffff" d="M37 30Q32 23 33 11Q47 14 51 29L43 37Z"/>
+  <path id="regiao-base-do-chifre" class="colorir-alvo" data-parte="1" aria-label="Base do chifre" fill="#ffffff" d="M54 28 66 19.6Q68 25 75.6 24.4L70 36Q62 29 54 28Z"/>
+  <path id="regiao-ponta-do-chifre" class="colorir-alvo" data-parte="1" aria-label="Ponta do chifre" fill="#ffffff" d="M66 19.6 84 7 75.6 24.4Q68 25 66 19.6Z"/>
+  <path id="regiao-cabeca" class="colorir-alvo" data-parte="1" aria-label="Cabeça" fill="#ffffff" d="M43 37 51 29 54 28Q62 29 70 36L88 55C96 67 83 77 73 73L59 66Q55 76 63 87Q47 95 34 88V82Q32 50 43 37Z"/>
+  <path d="M77 65 Q82 69 89 65" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M53.7 47 A4.3 4.3 0 1 1 62.3 47 A4.3 4.3 0 1 1 53.7 47Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M77.1 56 A2.9 2.9 0 1 1 82.9 56 A2.9 2.9 0 1 1 77.1 56Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+</svg>
