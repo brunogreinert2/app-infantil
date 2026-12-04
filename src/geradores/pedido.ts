@@ -761,6 +761,9 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
         return { titulo: desenho.titulo, folhas: [desenho], avisos };
       }
       const op = { cores: p.cores, verso: p.verso };
+      if (p.verso && p.modelo !== 'prancha') {
+        avisos.push('Verso: imprima frente e verso, virando na borda longa, em tamanho real (escala 100%). Cada folha de cartas vem seguida do seu verso; as costas dizem o monte (QUEM, O QUE FAZ, O QUÊ) pela cor e pelo nome.');
+      }
       const grupo = p.folha || TODOS;
       if (p.modelo === 'prancha') return { titulo: 'Prancha de pictogramas', folhas: svgPranchaDePictogramasA4(grupo, op), avisos };
       if (p.modelo === 'jogo') {

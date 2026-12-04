@@ -129,10 +129,30 @@ describe('pictogramas da prancha na oficina', () => {
     expect(cor.folhas[0].svg).toContain('#fff1a8');
     const pb = fazerFolhas({ ...base, cores: false, verso: true });
     expect(pb.folhas[0].svg).not.toContain('#fff1a8');
-    expect(pb.folhas[pb.folhas.length - 1].titulo).toBe('Pictogramas — verso');
+    // cada folha de cartas vem seguida do seu verso (frente e verso)
+    expect(pb.folhas.length % 2).toBe(0);
+    expect(pb.folhas[1].titulo).toMatch(/— verso$/);
+    expect(pb.folhas[1].svg).toContain('QUEM');
     const prancha = fazerFolhas({ ...base, modelo: 'prancha' });
     expect(prancha.folhas.length).toBeGreaterThanOrEqual(grupos.length);
     for (const f of [...cor.folhas, ...prancha.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    // o verso de «Montar frase»: a cor de cada monte, o nome dele, colunas espelhadas
+    const frase = fazerFolhas({ ...base, folha: 'frase', verso: true });
+    const titulos = frase.folhas.map((f) => f.titulo);
+    expect(titulos.filter((t) => t.endsWith('— verso'))).toHaveLength(3);
+    const [quem, faz, oque] = titulos.flatMap((t, i) => (t.endsWith('— verso') ? [frase.folhas[i].svg] : []));
+    expect(quem).toContain('#fff1a8');
+    expect(quem).toContain('QUEM');
+    expect(faz).toContain('#cdeec0');
+    expect(faz).toContain('O QUE FAZ');
+    expect(oque).toContain('#ffdcbc');
+    expect(oque).toContain('O QUÊ');
+    expect(quem).not.toContain('stroke-dasharray');
+    for (const f of frase.folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
+    // no jogo com caixinha, uma folha em branco atrás de cada caixinha
+    const jogo = fazerFolhas({ ...base, modelo: 'jogo', folha: 'frase', verso: true });
+    const ate = jogo.folhas.findIndex((f) => f.titulo === 'Tira da frase');
+    expect(ate % 2).toBe(0);
     const r = codificar({ ...base, modelo: 'prancha', folha: 'sinto', cores: false });
     const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
     expect('pedido' in d && d.pedido.tipo === 'pictogramas' && d.pedido.folha).toBe('sinto');
@@ -171,5 +191,16 @@ describe('caixinha para pintar', () => {
     const fim = svg.slice(svg.lastIndexOf('<g transform="rotate(', primeiraParte));
     expect(fim).toContain('data-parte="1"');
     for (const graus of ['180', '-90', '90']) expect(svg).toMatch(new RegExp(`rotate\\(${graus} [^)]*\\)"><g[^>]*>[\\s\\S]*?data-parte="1"`));
+  });
+});
+
+describe('verso das cartas de pictogramas', () => {
+  it('espelha as colunas para o frente e verso', async () => {
+    const { versoDeCartas } = await import('./pictogramasFolha');
+    const svg = versoDeCartas([{ texto: 'EU', figura: 'eu', categoria: 'pessoa' }], 'Verso', true);
+    // a carta da primeira coluna na frente sai na última coluna do verso (com a sangria de 3 mm à direita)
+    const m = svg.match(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"[^>]*fill="#fff1a8"/);
+    expect(m).not.toBeNull();
+    expect(Number(m![1]) + Number(m![2])).toBeGreaterThan(740);
   });
 });

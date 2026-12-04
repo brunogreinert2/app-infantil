@@ -783,7 +783,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
         campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
         if (p.modelo !== 'prancha') {
-          campos.appendChild(marcar('Folha de verso (para imprimir atrás)', p.verso, (v) => ((p.verso = v), atualizar(true))));
+          campos.appendChild(marcar('Verso das cartas: a cor e o nome do monte, para separar sem virar (frente e verso)', p.verso, (v) => ((p.verso = v), atualizar(true))));
           campos.appendChild(
             el(
               'p',
