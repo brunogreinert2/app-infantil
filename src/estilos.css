@@ -2183,13 +2183,20 @@ button {
   box-shadow: var(--sombra);
 }
 
+/* Quantas colunas couberem, nunca oito à força: com oito colunas fixas, o
+   botão do iPhone (padding próprio + emoji a 1.4em) não encolhia abaixo do
+   conteúdo, a grade passava da tela e arrastava a página e a barra de cima
+   para o lado (visto no iPhone, 2026-12-04). */
 .grade-avatares {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(2.6em, 100%), 1fr));
   gap: 8px;
+  min-width: 0;
 }
 
 .poco-avatar {
+  min-width: 0;
+  padding: 0;
   min-height: 46px;
   font-size: 1.4em;
   border-radius: 12px;
