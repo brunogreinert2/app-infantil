@@ -48,9 +48,27 @@ const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUN
  * A versão do padrão. Sobe quando o Essencial ganha pranchas novas que
  * devem chegar também ao Essencial já guardado num aparelho
  * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02);
- * 2 = Pessoas e Ações (quem e o que faz) e Atendimento preferencial (2026-12-02).
+ * 2 = Pessoas e Ações (quem e o que faz) e Atendimento preferencial (2026-12-02);
+ * 3 = o símbolo da ONU em Inclusão e os verbos de Ações no infinitivo (2026-12-03).
  */
-export const VERSAO_DO_PADRAO = 2;
+export const VERSAO_DO_PADRAO = 3;
+
+/**
+ * Casas que chegaram depois, numa prancha que o aparelho JÁ TEM: entram no
+ * fim dela, uma vez (só as desta lista: a casa que a professora tirou não volta).
+ */
+const CASAS_QUE_CHEGARAM: { versao: number; prancha: string; casa: string }[] = [
+  { versao: 3, prancha: 'inclusao', casa: 'acessibilidade-onu' },
+];
+
+/**
+ * Rótulos que mudaram (versão 3: Ações no infinitivo). Só troca quando a casa
+ * ainda tem o rótulo antigo, sem fala própria: o que a professora escreveu fica.
+ */
+const ROTULOS_QUE_MUDARAM: { versao: number; prancha: string; casa: string; de: string; para: string }[] = [
+  { versao: 3, prancha: 'acoes', casa: 'quero', de: 'QUERO', para: 'QUERER' },
+  { versao: 3, prancha: 'acoes', casa: 'gosto', de: 'GOSTO', para: 'GOSTAR' },
+];
 
 const ESSENCIAL: ConjuntoCaa = {
   id: 'essencial',
@@ -132,6 +150,7 @@ export function conjuntoEssencial(id = 'essencial', nome = 'Essencial'): Conjunt
  */
 export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
   if (conjunto.id !== 'essencial' || (conjunto.padrao ?? 0) >= VERSAO_DO_PADRAO) return false;
+  const antes = conjunto.padrao ?? 0;
   const novo = conjuntoEssencial();
   const ids = new Set(conjunto.pranchas.map((p) => p.id));
   const chegaram = new Set<string>();
@@ -161,6 +180,19 @@ export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
       if (!pasta.abre || !chegaram.has(pasta.abre) || temas.casas.some((x) => x.abre === pasta.abre || x.id === pasta.id)) continue;
       temas.casas.push(copiar(pasta));
     }
+  }
+  // casas novas em pranchas que o aparelho já tinha (as que chegaram agora já vêm completas)
+  for (const x of CASAS_QUE_CHEGARAM) {
+    if (x.versao <= antes || chegaram.has(x.prancha)) continue;
+    const p = conjunto.pranchas.find((q) => q.id === x.prancha);
+    const casa = novo.pranchas.find((q) => q.id === x.prancha)?.casas.find((c) => c.id === x.casa);
+    if (!p || !casa || p.casas.some((c) => c.id === x.casa) || p.casas.length >= LIMITES.casasPorPrancha) continue;
+    p.casas.push(copiar(casa));
+  }
+  for (const x of ROTULOS_QUE_MUDARAM) {
+    if (x.versao <= antes) continue;
+    const casa = conjunto.pranchas.find((q) => q.id === x.prancha)?.casas.find((c) => c.id === x.casa);
+    if (casa && casa.rotulo === x.de && !casa.fala) casa.rotulo = x.para;
   }
   conjunto.padrao = VERSAO_DO_PADRAO;
   return true;

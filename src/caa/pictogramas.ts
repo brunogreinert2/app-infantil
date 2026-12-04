@@ -287,10 +287,10 @@ export const ICONES_DO_MENU: Record<string, string> = { ...DESENHOS_DO_MENU };
 
 /** Nome que aparece no seletor do editor (a professora lê isto). */
 export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
-  eu: 'eu', voce: 'você', sim: 'sim', nao: 'não', quero: 'quero', gosto: 'gosto', mais: 'mais',
-  acabou: 'acabou', ajuda: 'ajuda', espera: 'espera', parar: 'parar', ir: 'ir', banheiro: 'banheiro',
+  eu: 'eu', voce: 'você', sim: 'sim', nao: 'não', quero: 'querer', gosto: 'gostar', mais: 'mais',
+  acabou: 'acabou', ajuda: 'ajudar', espera: 'esperar', parar: 'parar', ir: 'ir', banheiro: 'banheiro',
   agua: 'água', comer: 'comer', descansar: 'descansar', dor: 'dor', bem: 'bem', mal: 'mal',
-  pergunta: 'pergunta', estou: 'estou', onde: 'onde', oi: 'oi', tchau: 'tchau', obrigado: 'obrigado',
+  pergunta: 'pergunta', estou: 'estar', onde: 'onde', oi: 'oi', tchau: 'tchau', obrigado: 'obrigado',
   'por-favor': 'por favor', sinto: 'sinto', lugares: 'lugares', comida: 'comida', escola: 'escola',
   feliz: 'feliz', triste: 'triste', bravo: 'bravo', cansado: 'cansado', medo: 'medo', nervoso: 'nervoso',
   calor: 'calor', frio: 'frio', casa: 'casa', sala: 'sala de aula', patio: 'pátio', refeitorio: 'refeitório',

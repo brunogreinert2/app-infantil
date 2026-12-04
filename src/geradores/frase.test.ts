@@ -35,7 +35,7 @@ describe('montar frase: quem + o que faz + o quê (2026-12-02)', () => {
     expect(jogo[jogo.length - 1].titulo).toBe('Tira da frase');
   });
   it('cartões de frase com menos de três palavras avisam', () => {
-    const r = fazerFolhas({ tipo: 'jogo', jogo: 'frases', pecas: 'EU\nQUERO' } as never);
+    const r = fazerFolhas({ tipo: 'jogo', jogo: 'frases', pecas: 'EU\nQUERER' } as never);
     expect(r.avisos.join(' ')).toContain('pelo menos três cartas');
   });
 });
@@ -70,5 +70,47 @@ describe('rodada 2 do ChatGPT (2026-12-02)', () => {
     for (const d of [...Object.values(DESENHOS_REFEITOS), ...Object.values(DESENHOS_DAS_PLACAS)]) {
       expect(d).not.toMatch(/<(text|image|script|svg)\b/);
     }
+  });
+});
+
+describe('verbos no infinitivo e o símbolo da ONU (2026-12-03)', () => {
+  it('O QUE FAZ vem no infinitivo, nos montes e em «todos»', () => {
+    const conjugados = ['QUERO', 'GOSTO', 'ESTOU', 'ESPERA', 'AJUDA', 'SINTO'];
+    const faz = montesDaFrase().find((m) => m.id === 'faz')!.itens.map((p) => p.texto);
+    expect(faz).toEqual(expect.arrayContaining(['QUERER', 'GOSTAR', 'AJUDAR']));
+    const todos = gruposDaFrase().find((g) => g.id === 'faz')!.itens.map((p) => p.texto);
+    expect(todos).toEqual(expect.arrayContaining(['QUERER', 'GOSTAR', 'ESTAR', 'ESPERAR', 'AJUDAR']));
+    for (const t of [...faz, ...todos]) expect(conjugados, t).not.toContain(t);
+  });
+  it('a prancha Ações fala no infinitivo; a Início segue em primeira pessoa', () => {
+    const c = conjuntoEssencial();
+    const acoes = c.pranchas.find((p) => p.id === 'acoes')!.casas.map((x) => x.rotulo);
+    expect(acoes.slice(0, 2)).toEqual(['QUERER', 'GOSTAR']);
+    const inicio = c.pranchas.find((p) => p.id === 'inicio')!.casas.map((x) => x.rotulo);
+    expect(inicio).toEqual(expect.arrayContaining(['QUERO', 'GOSTO', 'ESTOU']));
+  });
+  it('cartões de frase acham o desenho de QUERER e de GOSTAR', () => {
+    const r = fazerFolhas({ tipo: 'jogo', jogo: 'frases', pecas: 'ELE\nQUERER\nÁGUA\nGOSTAR' } as never);
+    expect(r.avisos.join(' ')).not.toContain('sem desenho');
+  });
+  it('Inclusão tem o símbolo da ONU, só na prancha', () => {
+    const inclusao = conjuntoEssencial().pranchas.find((p) => p.id === 'inclusao')!;
+    expect(inclusao.casas.map((x) => x.pictograma)).toEqual(expect.arrayContaining(['acessibilidade', 'acessibilidade-onu']));
+  });
+  it('o Essencial guardado ganha o símbolo da ONU e os rótulos novos, uma vez', () => {
+    const c = conjuntoEssencial();
+    const inclusao = c.pranchas.find((p) => p.id === 'inclusao')!;
+    inclusao.casas = inclusao.casas.filter((x) => x.id !== 'acessibilidade-onu');
+    const acoes = c.pranchas.find((p) => p.id === 'acoes')!;
+    acoes.casas.find((x) => x.id === 'quero')!.rotulo = 'QUERO';
+    const gosto = acoes.casas.find((x) => x.id === 'gosto')!;
+    gosto.rotulo = 'GOSTO';
+    gosto.fala = 'eu gosto'; // a professora mexeu: fica como está
+    c.padrao = 2;
+    expect(acrescentarNovidades(c)).toBe(true);
+    expect(inclusao.casas[inclusao.casas.length - 1].id).toBe('acessibilidade-onu');
+    expect(acoes.casas.find((x) => x.id === 'quero')!.rotulo).toBe('QUERER');
+    expect(gosto.rotulo).toBe('GOSTO');
+    expect(acrescentarNovidades(c)).toBe(false);
   });
 });
