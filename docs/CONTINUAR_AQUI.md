@@ -1,6 +1,23 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
 
+## 🃏 Verso das cartas, modo muquirana e mais sentimentos (2026-12-04, branch `claude/project-thread-equ5ns`, PR 20)
+
+- **Verso por carta** (`versoDasCartasNaFolha`, `VERSO_DA_CATEGORIA`): cor da
+  categoria + pictograma + nome do monte (QUEM, O QUE FAZ, O QUÊ…). Cada folha
+  de cartas vem seguida do verso, colunas espelhadas (borda longa), 3 mm de
+  sangria. No verso o braille vai no ALTO da carta (na frente, no pé): os
+  pontos de um lado não podem cair atrás dos do outro.
+- **Folha cheia** (`completar`): a última folha de cartas e os cantos da
+  caixinha nunca ficam vazios — primeiro figuras da reserva que não entraram,
+  depois repetidas. **Cartas nos cantos da caixinha** (`vagasDaCaixa`): 5 com
+  as de 55 mm; a sobra do assunto vai para lá antes de abrir folha nova.
+- **Modo muquirana** (`economia` no pedido, no fim de CAMPOS_NO_CODIGO):
+  cartas de 47 mm, 20 por folha. Na ampliada não muda nada.
+- **Sinto com 16 casas**: 8 sentimentos do ChatGPT (`pictogramasSentimentos.ts`,
+  versões de pintar em `src/caa/colorir/`); VERSAO_DO_PADRAO 4 os acrescenta
+  ao Essencial já guardado.
+
 ## 🦖 Avatares, anotações e o alfabeto ático como pictogramas (2026-12-04, branch `claude/project-thread-wpm7ii`, PR 18)
 
 - **Rodada 4 do ChatGPT** (`C:\Claude\pictogramas-chatgpt\rodada-4\volta\`):

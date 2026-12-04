@@ -45,8 +45,12 @@ export function lerPecas(texto: string): Peca[] {
 
 export type Face = 'ambos' | 'figura' | 'palavra';
 
-/** O conteúdo de uma peça, centrado na caixa (sem a borda). */
-export function face(p: Peca, x: number, y: number, w: number, hInteira: number, mostrar: Face = 'ambos'): string {
+/**
+ * O conteúdo de uma peça, centrado na caixa (sem a borda). `brailleEmCima`:
+ * a faixa do braille no alto, não no pé (o verso das cartas, para os pontos
+ * de um lado não caírem atrás dos do outro).
+ */
+export function face(p: Peca, x: number, y: number, w: number, hInteira: number, mostrar: Face = 'ambos', brailleEmCima = false): string {
   const temFigura = Boolean(p.figura && PICTOGRAMAS[p.figura]) && mostrar !== 'palavra';
   const temPalavra = mostrar !== 'figura' || !temFigura;
   const folga = Math.min(w, hInteira) * 0.08;
@@ -58,7 +62,9 @@ export function face(p: Peca, x: number, y: number, w: number, hInteira: number,
     const faixa = Math.min(hInteira * 0.24, mm(9.5));
     h = hInteira - faixa;
     const b = desenharBraille(textoDaPeca(p.texto), 0, 0, { max: w - folga * 2, maxAltura: faixa * 0.8 });
-    s += desenharBraille(textoDaPeca(p.texto), x + w / 2, y + h + (faixa - b.altura) / 2 - folga * 0.3, {
+    const yb = brailleEmCima ? y + (faixa - b.altura) / 2 + folga * 0.3 : y + h + (faixa - b.altura) / 2 - folga * 0.3;
+    if (brailleEmCima) y += faixa;
+    s += desenharBraille(textoDaPeca(p.texto), x + w / 2, yb, {
       ancora: 'middle',
       max: w - folga * 2,
       maxAltura: faixa * 0.8,

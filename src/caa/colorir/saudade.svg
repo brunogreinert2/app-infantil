@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="Rosto" fill="#ffffff" d="M7 58C7 39.775 21.775 25 40 25C42.038 25 44.032 25.185 45.967 25.538C45.475 32.639 49.673 39.891 59 43L57 51L70.578 45.569C72.14 49.405 73 53.602 73 58C73 76.225 58.225 91 40 91C21.775 91 7 76.225 7 58Z"/>
+  <path id="regiao-lembranca" class="colorir-alvo" data-parte="1" aria-label="Lembrança" fill="#ffffff" d="M69 8C99 8 101 43 72 45L57 51L59 43C38 36 43 8 69 8ZM69 36C72 33 81 28 81 23C81 16 73 15 69 21C65 15 57 16 57 23C57 28 66 33 69 36Z"/>
+  <path id="regiao-coracao" class="colorir-alvo" data-parte="1" aria-label="Coração" fill="#ffffff" d="M69 36C66 33 57 28 57 23C57 16 65 15 69 21C73 15 81 16 81 23C81 28 72 33 69 36Z"/>
+  <path d="M25 53 A4 4 0 1 1 33 53 A4 4 0 1 1 25 53Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M44 55 A4 4 0 1 1 52 55 A4 4 0 1 1 44 55Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M22 45 L34 41 M29 76 Q39 65 51 73" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

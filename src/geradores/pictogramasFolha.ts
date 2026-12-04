@@ -169,7 +169,7 @@ const escolhidos = (grupo: string): GrupoDePictogramas[] => {
 };
 
 /** O fundo da carta: a cor da categoria (chave de Fitzgerald) ou branco. */
-const fundo = (p: Pictograma, x: number, y: number, w: number, h: number, cores: boolean): string =>
+const fundoDaCarta = (p: Pictograma, x: number, y: number, w: number, h: number, cores: boolean): string =>
   cores ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${CORES_CAA[p.categoria]}"/>` : '';
 
 export interface OpcoesPictogramas {
@@ -198,52 +198,106 @@ export const VERSO_DA_CATEGORIA: Record<CategoriaCaa, { texto: string; figura: s
   pergunta: { texto: 'PERGUNTA', figura: 'pergunta' },
 };
 
-/**
- * A folha de verso de uma folha de cartas, para imprimir frente e verso
- * (virando na borda longa): as colunas saem espelhadas, e a carta da
- * esquerda na frente fica atrás de si mesma, à direita no verso. A cor passa
- * 3 mm da borda de fora das cartas, para um papel que entra torto na
- * impressora não deixar fio branco. Sem tracejado: o corte é pela frente.
- */
-export function versoDeCartas(pagina: Pictograma[], titulo: string, cores: boolean): string {
-  const { lado, colunas, x0, y0 } = gradeDeCartas();
-  const linhas = Math.ceil(pagina.length / colunas);
-  const sangria = mm(3);
-  let corpo = cabecalho(titulo, 'Imprima frente e verso (virar na borda longa), ou ponha esta folha de volta na impressora atrás da anterior.');
-  pagina.forEach((p, k) => {
-    const coluna = colunas - 1 - (k % colunas);
-    const linha = Math.floor(k / colunas);
-    const x = x0 + coluna * lado;
-    const y = y0 + linha * lado;
-    if (cores) {
-      const esq = coluna === 0 ? sangria : 0;
-      const dir = coluna === colunas - 1 ? sangria : 0;
-      const cima = linha === 0 ? sangria : 0;
-      const baixo = linha === linhas - 1 ? sangria : 0;
-      corpo += `<rect x="${n(x - esq)}" y="${n(y - cima)}" width="${n(lado + esq + dir)}" height="${n(lado + cima + baixo)}" fill="${CORES_CAA[p.categoria]}"/>`;
-    }
-    const v = VERSO_DA_CATEGORIA[p.categoria];
-    const dentro = 14;
-    corpo += `<rect x="${n(x + dentro)}" y="${n(y + dentro)}" width="${n(lado - dentro * 2)}" height="${n(lado - dentro * 2)}" rx="16" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
-    corpo += face(v, x + dentro, y + dentro, lado - dentro * 2, lado - dentro * 2, 'ambos');
-  });
-  return folhaNua(titulo, corpo);
+/** Uma carta posta na folha, em unidades da folha (800 de largura). */
+export interface CartaNaFolha {
+  p: Pictograma;
+  x: number;
+  y: number;
+  lado: number;
+  /** quanto a cor passa da carta de cada lado (só na borda de fora) */
+  sangria?: { esq: number; dir: number; cima: number; baixo: number };
 }
 
 /**
- * As folhas de cartas de uma lista: 12 por folha (6 na ampliada). Com
- * verso, cada folha de cartas vem seguida do seu verso, na ordem em que a
- * impressora imprime frente e verso.
+ * O verso de cartas soltas numa folha, para imprimir frente e verso (virar
+ * na borda longa): cada carta sai do lado oposto (espelhada), atrás de si
+ * mesma. A cor passa a sangria pedida, para um papel que entra torto na
+ * impressora não deixar fio branco. Sem tracejado: o corte é pela frente.
+ * BRAILLE EM CIMA (2026-12-04): na frente o braille fica no pé da carta; no
+ * verso, no alto — os pontos de um lado não podem cair atrás dos do outro,
+ * senão o braille de verdade (em relevo) se desmancha.
  */
-function folhasDeCartas(itens: Pictograma[], titulo: string, como: string, nome: string, op: OpcoesPictogramas): Folha[] {
+export function versoDasCartasNaFolha(cartas: CartaNaFolha[], titulo: string, como: string, cores: boolean, corpoAntes = ''): string {
+  let corpo = corpoAntes;
+  for (const c of cartas) {
+    const x = 800 - c.x - c.lado;
+    const s = c.sangria ?? { esq: 0, dir: 0, cima: 0, baixo: 0 };
+    if (cores) {
+      // espelhada, a sangria da esquerda vira a da direita
+      corpo += `<rect x="${n(x - s.dir)}" y="${n(c.y - s.cima)}" width="${n(c.lado + s.esq + s.dir)}" height="${n(c.lado + s.cima + s.baixo)}" fill="${CORES_CAA[c.p.categoria]}"/>`;
+    }
+    const v = VERSO_DA_CATEGORIA[c.p.categoria];
+    const dentro = c.lado * 0.06;
+    corpo += `<rect x="${n(x + dentro)}" y="${n(c.y + dentro)}" width="${n(c.lado - dentro * 2)}" height="${n(c.lado - dentro * 2)}" rx="${n(c.lado * 0.07)}" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
+    corpo += face(v, x + dentro, c.y + dentro, c.lado - dentro * 2, c.lado - dentro * 2, 'ambos', true);
+  }
+  return folhaNua(titulo, (titulo && como ? cabecalho(titulo, como) : '') + corpo);
+}
+
+const COMO_VERSO = 'Imprima frente e verso (virar na borda longa), ou ponha esta folha de volta na impressora atrás da anterior.';
+
+/** As cartas de uma folha na grade, com a sangria de 3 mm na borda de fora. */
+function cartasNaGrade(pagina: Pictograma[]): CartaNaFolha[] {
+  const { lado, colunas, x0, y0 } = gradeDeCartas();
+  const linhas = Math.ceil(pagina.length / colunas);
+  const sangria = mm(3);
+  return pagina.map((p, k) => {
+    const coluna = k % colunas;
+    const linha = Math.floor(k / colunas);
+    return {
+      p,
+      x: x0 + coluna * lado,
+      y: y0 + linha * lado,
+      lado,
+      sangria: {
+        esq: coluna === 0 ? sangria : 0,
+        dir: coluna === colunas - 1 ? sangria : 0,
+        cima: linha === 0 ? sangria : 0,
+        baixo: linha === linhas - 1 ? sangria : 0,
+      },
+    };
+  });
+}
+
+/** A folha de verso de uma folha de cartas da grade. */
+export function versoDeCartas(pagina: Pictograma[], titulo: string, cores: boolean): string {
+  return versoDasCartasNaFolha(cartasNaGrade(pagina), titulo, COMO_VERSO, cores);
+}
+
+/**
+ * FOLHA CHEIA (pedido do Bruno, 2026-12-04): a última folha não fica com
+ * casas em branco. Completa-se primeiro com as figuras da reserva que ainda
+ * não entraram (outras pessoas, outras coisas…) e, se faltar, repetindo as
+ * do começo — carta repetida também serve no jogo.
+ */
+export function completar(itens: Pictograma[], quantas: number, reserva: Pictograma[] = [], pular = 0): Pictograma[] {
+  if (quantas <= 0 || !itens.length) return [];
+  const usadas = new Set(itens.map((p) => p.figura));
+  const novas = reserva.filter((p) => !usadas.has(p.figura)).slice(pular, pular + quantas);
+  const r = [...novas];
+  // as repetidas seguem de onde as anteriores pararam (`pular`)
+  const jaRepetidas = Math.max(0, pular - reserva.filter((p) => !usadas.has(p.figura)).length);
+  for (let i = jaRepetidas; r.length < quantas; i++) r.push(itens[i % itens.length]);
+  return r;
+}
+
+/**
+ * As folhas de cartas de uma lista: 12 por folha (6 na ampliada, 20 no modo
+ * muquirana), a última completada (ver `completar`). Com verso, cada folha
+ * de cartas vem seguida do seu verso, na ordem em que a impressora imprime
+ * frente e verso.
+ */
+function folhasDeCartas(itens: Pictograma[], titulo: string, como: string, nome: string, op: OpcoesPictogramas, reserva: Pictograma[] = []): Folha[] {
   const { lado, colunas, porFolha, x0, y0 } = gradeDeCartas();
-  const paginas = paginar(itens, porFolha);
+  const sobra = itens.length % porFolha;
+  const todas = sobra ? [...itens, ...completar(itens, porFolha - sobra, reserva)] : itens;
+  const paginas = paginar(todas, porFolha);
   return paginas.flatMap((pagina, i): Folha[] => {
     let corpo = cabecalho(titulo, como);
     pagina.forEach((p, k) => {
       const x = x0 + (k % colunas) * lado;
       const y = y0 + Math.floor(k / colunas) * lado;
-      corpo += fundo(p, x, y, lado, lado, op.cores) + face(p, x, y, lado, lado, 'ambos');
+      corpo += fundoDaCarta(p, x, y, lado, lado, op.cores) + face(p, x, y, lado, lado, 'ambos');
     });
     corpo += recorte(x0, y0, lado, lado, colunas, Math.ceil(pagina.length / colunas));
     const qual = `${nome} ${i + 1} de ${paginas.length}`;
@@ -253,8 +307,6 @@ function folhasDeCartas(itens: Pictograma[], titulo: string, como: string, nome:
   });
 }
 
-/** Uma folha em branco, para a folha seguinte não sair atrás desta no frente e verso. */
-const folhaEmBranco = (atras: string): Folha => ({ titulo: `Em branco (atrás de ${atras})`, svg: folhaNua('Em branco', '') });
 
 /** Cartas de recortar: 12 por folha (6 na ampliada), com a figura e a palavra. */
 export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): Folha[] {
@@ -263,7 +315,8 @@ export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): 
     // modo muquirana: os três montes seguidos, sem folha nova para cada um
     // (cada monte enche linhas inteiras); a cor e o verso separam depois
     const itens = montesDaFrase().flatMap((b) => b.itens);
-    folhas.push(...folhasDeCartas(itens, 'Cartas de montar frase', 'Recorte no tracejado e separe em três montes pela cor: quem, o que faz e o quê.', 'Cartas', op));
+    const reserva = gruposDaFrase().flatMap((g) => g.itens);
+    folhas.push(...folhasDeCartas(itens, 'Cartas de montar frase', 'Recorte no tracejado e separe em três montes pela cor: quem, o que faz e o quê.', 'Cartas', op, reserva));
     folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
   } else if (grupo === MONTAR_FRASE) {
     // cada monte começa numa folha nova, com o nome dele; a tira no fim
@@ -368,8 +421,54 @@ export function medidasDaCaixa(carta: number): MedidasDaCaixa {
   return { lado, altura, lingueta, aba: Math.min(10, altura * 0.4) };
 }
 
-/** A caixinha de um assunto, numa folha. */
-export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string {
+/**
+ * CARTAS NA FOLHA DA CAIXINHA (pedido do Bruno, 2026-12-04): a cruz deixa
+ * cantos vazios dos dois lados. Onde cabe uma carta inteira (com folga das
+ * abas), entra uma carta — com as de 55 mm, cinco: três à direita (ao lado
+ * da tampa, da parede de trás e da frente) e duas à esquerda (o canto da
+ * tampa é das instruções). Na ampliada não cabe nenhuma. Em unidades da folha.
+ */
+export function vagasDaCaixa(): Array<{ x: number; y: number; lado: number }> {
+  const c = ladoDaCartaMm();
+  const { lado: W, altura: H, lingueta: T, aba: G } = medidasDaCaixa(c);
+  const x0 = (190 - W) / 2;
+  const yTampa = 10 + T;
+  const yTras = yTampa + W;
+  const yFrente = yTras + H + W;
+  const folga = 0.5;
+  // ao lado da tampa não há aba; ao lado das paredes, a aba (G) toma espaço
+  const faixas = [
+    { y: yTampa, h: W, esquerda: false, aba: 0 },
+    { y: yTras, h: H, esquerda: true, aba: G },
+    { y: yFrente, h: H, esquerda: true, aba: G },
+  ];
+  const colunas = (de: number, ate: number): number[] => {
+    const quantas = Math.floor((ate - de) / c);
+    if (quantas < 1) return [];
+    const inicio = de + (ate - de - quantas * c) / 2;
+    return Array.from({ length: quantas }, (_, i) => inicio + i * c);
+  };
+  const vagas: Array<{ x: number; y: number; lado: number }> = [];
+  for (const f of faixas) {
+    if (f.h < c) continue;
+    const y = f.y + (f.h - c) / 2;
+    const esquerda = f.esquerda ? colunas(0, x0 - f.aba - folga) : [];
+    const direita = colunas(x0 + W + f.aba + folga, 190);
+    for (const x of [...esquerda, ...direita]) vagas.push({ x: mm(x), y: mm(y), lado: mm(c) });
+  }
+  return vagas;
+}
+
+/** As cartas das vagas da caixinha, para a frente e para o verso. */
+export function cartasNaCaixa(extras: Pictograma[]): CartaNaFolha[] {
+  const sangria = mm(3);
+  return vagasDaCaixa()
+    .slice(0, extras.length)
+    .map((v, i) => ({ p: extras[i], ...v, sangria: { esq: sangria, dir: sangria, cima: sangria, baixo: sangria } }));
+}
+
+/** A caixinha de um assunto, numa folha (com cartas nos cantos livres, se vierem). */
+export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas, extras: Pictograma[] = []): string {
   const { lado: W, altura: H, lingueta: T, aba: G } = medidasDaCaixa(ladoDaCartaMm());
   const x0 = (190 - W) / 2;
   const y0 = 10;
@@ -448,32 +547,54 @@ export function svgCaixaA4(g: GrupoDePictogramas, op: OpcoesPictogramas): string
   passos.forEach((t, i) => (como += escrever(t, mm(4), mm(y0 + 18 + i * 6.5), 15, 'start', mm(livre))));
   como += escrever(`Cabem as cartas de ${ladoDaCartaMm()} mm.`, mm(4), mm(y0 + 18 + passos.length * 6.5 + 3), 14, 'start', mm(livre));
 
-  return folhaNua(`Caixinha ${g.nome}`, fundo + faces + dobra + corte + como);
+  let cartas = '';
+  for (const c of cartasNaCaixa(extras)) {
+    cartas += fundoDaCarta(c.p, c.x, c.y, c.lado, c.lado, op.cores) + face(c.p, c.x, c.y, c.lado, c.lado, 'ambos') + recorte(c.x, c.y, c.lado, c.lado, 1, 1);
+  }
+
+  return folhaNua(`Caixinha ${g.nome}`, fundo + faces + dobra + corte + como + cartas);
+}
+
+/**
+ * As cartas de um monte e a sua caixinha. As cartas que sobrariam numa folha
+ * quase vazia vão para os cantos da caixinha, se couberem; as vagas que
+ * ficarem são completadas (ver `completar`). Com verso, a folha da caixinha
+ * também ganha o seu: as cartas dos cantos com as costas certas.
+ */
+function cartasECaixa(g: GrupoDePictogramas, titulo: string, como: string, op: OpcoesPictogramas, reserva: Pictograma[] = []): Folha[] {
+  const { porFolha } = gradeDeCartas();
+  const vagas = vagasDaCaixa().length;
+  const sobra = g.itens.length % porFolha;
+  const naCaixa = sobra && sobra <= vagas ? g.itens.slice(g.itens.length - sobra) : [];
+  const nasFolhas = naCaixa.length ? g.itens.slice(0, g.itens.length - sobra) : g.itens;
+  const resto = nasFolhas.length % porFolha;
+  const jaCompletadas = resto ? porFolha - resto : 0;
+  const extras = [...naCaixa, ...completar(g.itens, vagas - naCaixa.length, reserva, jaCompletadas)];
+  const folhas = nasFolhas.length ? folhasDeCartas(nasFolhas, titulo, como, 'Cartas', op, reserva) : [];
+  const nome = `${g.nome} — caixinha`;
+  folhas.push({ titulo: nome, svg: svgCaixaA4(g, op, extras) });
+  if (op.verso) {
+    folhas.push({ titulo: `${nome} — verso`, svg: versoDasCartasNaFolha(cartasNaCaixa(extras), '', '', op.cores, escrever(`Verso — ${nome}`, 800 - 48, 56, 20, 'end')) });
+  }
+  return folhas.map((f) => (f.titulo.startsWith(g.nome) ? f : { ...f, titulo: `${g.nome} — ${f.titulo}` }));
 }
 
 /** O jogo completo: por assunto, as cartas e a caixinha. */
 export function folhasDoJogoDePictogramas(grupo: string, op: OpcoesPictogramas): Folha[] {
   const folhas: Folha[] = [];
-  if (grupo === MONTAR_FRASE && economia()) {
-    // modo muquirana: as cartas dos três montes seguidas, depois as três caixinhas
-    const montes = montesDaFrase();
-    folhas.push(...folhasDeCartas(montes.flatMap((g) => g.itens), 'Cartas de montar frase', 'Recorte no tracejado, separe pela cor e guarde cada monte na sua caixinha.', 'Cartas', op));
-    for (const g of montes) {
-      folhas.push({ titulo: `${g.nome} — caixinha`, svg: svgCaixaA4(g, op) });
-      if (op.verso) folhas.push(folhaEmBranco(`${g.nome} — caixinha`));
+  if (grupo === MONTAR_FRASE) {
+    // cada monte com a sua caixinha; a reserva de cada um é a parte inteira
+    // da frase (todas as pessoas, todas as ações, todas as coisas)
+    const partes = gruposDaFrase();
+    for (const g of montesDaFrase()) {
+      const reserva = partes.find((x) => x.id === g.id)?.itens ?? [];
+      folhas.push(...cartasECaixa(g, `Monte ${g.nome}`, 'Recorte no tracejado e guarde na caixinha deste monte.', op, reserva));
     }
     folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
     return folhas;
   }
   for (const g of escolhidos(grupo)) {
-    // em «Montar frase», um monte por caixinha: as doze cartas de cada parte
-    const cartas = grupo === MONTAR_FRASE
-      ? folhasDeCartas(g.itens, `Monte ${g.nome}`, 'Recorte no tracejado e guarde na caixinha deste monte.', 'Cartas', op)
-      : svgCartasDePictogramasA4(g.id, op);
-    folhas.push(...cartas.map((f) => ({ ...f, titulo: `${g.nome} — ${f.titulo}` })), { titulo: `${g.nome} — caixinha`, svg: svgCaixaA4(g, op) });
-    // no frente e verso, as cartas do monte seguinte não podem sair nas costas da caixinha
-    if (op.verso) folhas.push(folhaEmBranco(`${g.nome} — caixinha`));
+    folhas.push(...cartasECaixa(g, 'Cartas de pictogramas', 'Recorte no tracejado. Separe em montes: quem, o que faz e o quê.', op));
   }
-  if (grupo === MONTAR_FRASE) folhas.push({ titulo: 'Tira da frase', svg: svgTiraDaFrase(op.cores) });
   return folhas;
 }

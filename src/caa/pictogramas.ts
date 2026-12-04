@@ -12,6 +12,7 @@ import { DESENHOS_DOS_JOGOS, DESENHOS_DOS_TEMAS } from './pictogramasDosTemas';
 import { DESENHOS_DO_MENU } from './pictogramasDoMenu';
 import { DESENHOS_RODADA_4 } from './pictogramasRodada4';
 import { DESENHOS_DAS_PLACAS, DESENHOS_REFEITOS } from './pictogramasRefeitos';
+import { DESENHOS_SENTIMENTOS } from './pictogramasSentimentos';
 
 const busto = (cx: number) =>
   `<circle cx="${cx}" cy="30" r="16"/><path d="M${cx - 32} 90 Q${cx - 32} 56 ${cx} 56 Q${cx + 32} 56 ${cx + 32} 90 Z"/>`;
@@ -269,6 +270,8 @@ export const PICTOGRAMAS: Record<string, string> = {
   sol: DESENHOS_REFEITOS.calor,
   // as placas de atendimento preferencial (tema Atendimento preferencial)
   ...DESENHOS_DAS_PLACAS,
+  // mais sentimentos (2026-12-04): a prancha Sinto passa a 16 casas
+  ...DESENHOS_SENTIMENTOS,
 };
 
 /**
@@ -325,6 +328,8 @@ export const NOMES_DOS_PICTOGRAMAS: Record<string, string> = {
   idoso: 'idoso', gestante: 'gestante', 'crianca-de-colo': 'criança de colo', lactante: 'lactante', obeso: 'obeso',
   cadeirante: 'cadeirante', 'mobilidade-reduzida': 'mobilidade reduzida', cego: 'cego', 'baixa-visao': 'baixa visão',
   surdo: 'surdo', autismo: 'autismo', 'deficiencia-oculta': 'deficiência oculta',
+  nojo: 'nojo', saudade: 'saudade', vergonha: 'vergonha', frustracao: 'frustração', surpresa: 'surpresa',
+  calma: 'calma', orgulho: 'orgulho', carinho: 'carinho',
 };
 
 /** O desenho como SVG pronto, em traço da cor do texto (`currentColor`). */

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 100 100" stroke="#171717" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <path id="regiao-rosto" class="colorir-alvo" data-parte="1" aria-label="Rosto" fill="#ffffff" d="M8 43C8 23.67 23.67 8 43 8C62.319 8 77.982 23.652 78 42.967C76.114 42.34 74.097 42 72 42C61.507 42 53 50.507 53 61C53 66.22 55.105 70.949 58.513 74.383C53.838 76.698 48.571 78 43 78C23.67 78 8 62.33 8 43Z"/>
+  <path id="regiao-fita" class="colorir-alvo" data-parte="1" aria-label="Fita" fill="#ffffff" d="M61.229 76.654C64.29 78.764 68.001 80 72 80C75.999 80 79.71 78.764 82.771 76.654L85 93L72 86L59 93L61.229 76.654Z"/>
+  <path id="regiao-medalha" class="colorir-alvo" data-parte="1" aria-label="Medalha" fill="#ffffff" d="M53 61C53 50.507 61.507 42 72 42C82.493 42 91 50.507 91 61C91 71.493 82.493 80 72 80C61.507 80 53 71.493 53 61ZM72 50 68.5 57 61 58 66.6 64 65.5 71 72 67.5 78.5 71 77.4 64 83 58 75.5 57Z"/>
+  <path id="regiao-estrela" class="colorir-alvo" data-parte="1" aria-label="Estrela" fill="#ffffff" d="M72 50 75.5 57 83 58 77.4 64 78.5 71 72 67.5 65.5 71 66.6 64 61 58 68.5 57Z"/>
+  <path d="M23.7 36 A4.3 4.3 0 1 1 32.3 36 A4.3 4.3 0 1 1 23.7 36Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M46.7 32 A4.3 4.3 0 1 1 55.3 32 A4.3 4.3 0 1 1 46.7 32Z" fill="#171717" stroke="none" data-picto-detalhe="1" pointer-events="none"/>
+  <path d="M25 51 Q39 63 50 47" fill="none" stroke="#171717" data-picto-detalhe="1" pointer-events="none"/>
+</svg>

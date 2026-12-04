@@ -8,7 +8,7 @@ import { aplicarPintura, contornoPreto } from '../impressao/folhaPintada';
 
 describe('pictogramas para colorir', () => {
   it('cada desenho grande tem partes brancas, fechadas, nomeadas e exclusivas', () => {
-    expect(Object.keys(nomesParaColorir)).toHaveLength(254);
+    expect(Object.keys(nomesParaColorir)).toHaveLength(262);
     for (const folha of Object.keys(nomesParaColorir)) {
       const pedido = { tipo: 'pictogramas', modelo: 'colorir', folha, cores: false, verso: false } as const;
       const pagina = fazerFolhas(pedido).folhas[0];

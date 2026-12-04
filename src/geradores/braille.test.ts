@@ -169,7 +169,9 @@ describe('jogo completo: cartas e caixinha', () => {
     expect(10 + grande.lingueta + grande.lado * 2 + grande.altura * 2).toBeLessThanOrEqual(259);
     const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
     const r = fazerFolhas({ ...base, modelo: 'jogo', folha: 'sinto', braille: true });
-    expect(r.folhas.map((f) => f.titulo)).toEqual(['Sinto — Pictogramas 1 de 1', 'Sinto — caixinha']);
+    // Sinto tem 16: 12 numa folha e as 4 que sobram nos cantos da caixinha (mais 1 repetida)
+    expect(r.folhas.map((f) => f.titulo)).toEqual(['Sinto — Cartas 1 de 1', 'Sinto — caixinha']);
+    expect(r.folhas[1].svg.match(/stroke-dasharray="9 7"/g)).toHaveLength(5);
     expect(r.folhas[1].svg).toContain('data-braille');
     const todos = fazerFolhas({ ...base, modelo: 'jogo', ampliada: true, cores: false });
     expect(todos.folhas.filter((f) => f.titulo.endsWith('caixinha')).length).toBe(gruposDePictogramas().length);
@@ -187,10 +189,8 @@ describe('caixinha para pintar', () => {
     // os desenhos (as partes pintáveis da figura) vêm depois de tudo; antes
     // do conserto (2026-12-04) chegavam lá sem o rotate e a figura da tampa
     // caía por cima do nome SINTO
-    const primeiraParte = svg.indexOf('data-parte="1"');
-    expect(primeiraParte).toBeGreaterThan(0);
-    const fim = svg.slice(svg.lastIndexOf('<g transform="rotate(', primeiraParte));
-    expect(fim).toContain('data-parte="1"');
+    // (as cartas dos cantos, de 2026-12-04, também têm partes pintáveis, sem giro)
+    expect(svg).toContain('data-parte="1"');
     for (const graus of ['180', '-90', '90']) expect(svg).toMatch(new RegExp(`rotate\\(${graus} [^)]*\\)"><g[^>]*>[\\s\\S]*?data-parte="1"`));
   });
 });
@@ -232,5 +232,27 @@ describe('modo muquirana', () => {
     const r = codificar({ ...base, folha: 'frase', economia: true });
     const d = 'codigo' in r ? decodificar(r.codigo) : { erro: '' };
     expect('pedido' in d && d.pedido.economia).toBe(true);
+  });
+});
+
+describe('folha cheia e braille do verso (2026-12-04)', () => {
+  it('a última folha de cartas não tem casa em branco', () => {
+    const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
+    const lugares = fazerFolhas({ ...base, folha: 'lugares' });
+    // 8 lugares → 12 cartas (as 4 primeiras de novo)
+    expect(lugares.folhas[0].svg.match(/fill="#e6dccd"/g)).toHaveLength(12);
+    const muq = fazerFolhas({ ...base, folha: 'frase', economia: true });
+    expect(muq.folhas[1].svg.match(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+" fill="#(?!ffffff)/g)).toHaveLength(20);
+  });
+
+  it('no verso o braille vai no alto da carta; na frente, no pé', async () => {
+    const { versoDeCartas } = await import('./pictogramasFolha');
+    const { face } = jogos;
+    const p = { texto: 'EU', figura: 'eu', categoria: 'pessoa' as const };
+    const yDoPrimeiroPonto = (svg: string) => Number(svg.match(/data-braille="1"[^>]*><path d="M[\d.]+ ([\d.]+)/)![1]);
+    const frente = comBraille(true, () => face(p, 0, 112, 232, 232));
+    const verso = comBraille(true, () => versoDeCartas([p], 'Verso', true));
+    expect(yDoPrimeiroPonto(frente)).toBeGreaterThan(112 + 232 / 2);
+    expect(yDoPrimeiroPonto(verso)).toBeLessThan(112 + 232 / 2);
   });
 });

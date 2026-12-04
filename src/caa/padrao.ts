@@ -49,9 +49,10 @@ const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUN
  * devem chegar também ao Essencial já guardado num aparelho
  * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02);
  * 2 = Pessoas e Ações (quem e o que faz) e Atendimento preferencial (2026-12-02);
- * 3 = o símbolo da ONU em Inclusão e os verbos de Ações no infinitivo (2026-12-03).
+ * 3 = o símbolo da ONU em Inclusão e os verbos de Ações no infinitivo (2026-12-03);
+ * 4 = mais oito sentimentos na prancha Sinto (2026-12-04).
  */
-export const VERSAO_DO_PADRAO = 3;
+export const VERSAO_DO_PADRAO = 4;
 
 /**
  * Casas que chegaram depois, numa prancha que o aparelho JÁ TEM: entram no
@@ -59,6 +60,14 @@ export const VERSAO_DO_PADRAO = 3;
  */
 const CASAS_QUE_CHEGARAM: { versao: number; prancha: string; casa: string }[] = [
   { versao: 3, prancha: 'inclusao', casa: 'acessibilidade-onu' },
+  { versao: 4, prancha: 'sinto', casa: 'nojo' },
+  { versao: 4, prancha: 'sinto', casa: 'saudade' },
+  { versao: 4, prancha: 'sinto', casa: 'vergonha' },
+  { versao: 4, prancha: 'sinto', casa: 'frustracao' },
+  { versao: 4, prancha: 'sinto', casa: 'surpresa' },
+  { versao: 4, prancha: 'sinto', casa: 'calma' },
+  { versao: 4, prancha: 'sinto', casa: 'orgulho' },
+  { versao: 4, prancha: 'sinto', casa: 'carinho' },
 ];
 
 /**
