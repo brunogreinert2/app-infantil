@@ -114,3 +114,19 @@ describe('verbos no infinitivo e o símbolo da ONU (2026-12-03)', () => {
     expect(acrescentarNovidades(c)).toBe(false);
   });
 });
+
+describe('folha cheia (2026-12-05)', () => {
+  it('três tiras da frase por folha, com e sem modo otimizado', async () => {
+    const { svgTiraDaFrase } = await import('./pictogramasFolha');
+    const { comEconomia, svgCartoesDeFraseA4 } = await import('./jogosDeMesa');
+    // três tiras × três casas (QUEM · FAZ · O QUÊ)
+    const conta = (svg: string) => (svg.match(/rx="14"/g) ?? []).length;
+    expect(conta(svgTiraDaFrase(true))).toBe(9);
+    expect(comEconomia(true, () => conta(svgTiraDaFrase(false)))).toBe(9);
+    const pecas = ['EU', 'QUERER', 'ÁGUA', 'VOCÊ', 'GOSTAR'].map((texto) => ({ texto }));
+    const folhas = svgCartoesDeFraseA4(pecas);
+    const tira = folhas[folhas.length - 1].svg;
+    // três tiras de três casas
+    expect((tira.match(/rx="14"/g) ?? []).length).toBe(9);
+  });
+});

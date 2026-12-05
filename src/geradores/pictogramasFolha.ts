@@ -14,7 +14,7 @@ import { conjuntoEssencial } from '../caa/padrao';
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
 import { desenhoParaColorir, nomesParaColorir } from '../caa/pictogramasParaColorir';
 import { TINTA, ampliada, escrever, folhaNua, mm, n } from './comum';
-import { cabecalho, economia, face, gradeDeCartas, ladoDaCartaMm, paginar, recorte, type Folha, type Peca } from './jogosDeMesa';
+import { LARGURA_DA_TIRA, cabecalho, economia, face, gradeDeCartas, ladoDaCartaMm, paginar, recorte, tirasDaFrase, type Folha, type Peca } from './jogosDeMesa';
 
 export interface Pictograma extends Peca {
   categoria: CategoriaCaa;
@@ -317,54 +317,80 @@ export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): 
 
 /**
  * A tira de «Montar frase»: três casas, QUEM · O QUE FAZ · O QUÊ, da
- * esquerda para a direita, na cor de cada monte. Duas tiras por folha.
+ * esquerda para a direita, na cor de cada monte. Três tiras por folha
+ * (antes duas, e sobrava meia folha).
  */
 export function svgTiraDaFrase(cores: boolean): string {
   const { lado } = gradeDeCartas();
-  const casa = Math.min(lado + mm(3), 704 / 3);
-  const largura = casa * 3;
-  const xt = (800 - largura) / 2;
-  const alturaTira = casa + 120;
-  const tiras = Math.max(1, Math.min(2, Math.floor((1060 - 130) / alturaTira)));
-  let corpo = cabecalho('Tira da frase', 'Tire uma carta de cada monte e ponha na casa da cor dela: ELE · QUERER · ÁGUA.');
-  for (let t = 0; t < tiras; t++) {
-    const y = 180 + t * alturaTira;
-    PARTES_DA_FRASE.forEach((parte, c) => {
-      const x = xt + c * casa + 6;
-      const cor = cores ? CORES_CAA[parte.categorias[0]] : 'none';
-      corpo += `<rect x="${n(x)}" y="${n(y)}" width="${n(casa - 12)}" height="${n(casa)}" rx="14" fill="${cor}" stroke="${TINTA}" stroke-width="4"/>`;
-      corpo += escrever(parte.curto, x + (casa - 12) / 2, y - 12, 26, 'middle', casa - 16);
-    });
-    const ys = y + casa + 32;
-    corpo += `<path d="M${n(xt + 20)} ${n(ys)}H${n(xt + largura - 30)}M${n(xt + largura - 52)} ${n(ys - 16)}L${n(xt + largura - 28)} ${n(ys)}L${n(xt + largura - 52)} ${n(ys + 16)}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
-    corpo += `<path d="M${n(xt - 10)} ${n(y - 50)}H${n(xt + largura + 10)}V${n(ys + 24)}H${n(xt - 10)}Z" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
-  }
-  return folhaNua('Tira da frase', corpo);
+  const casa = Math.min(lado + mm(2), LARGURA_DA_TIRA / 3);
+  const corpo = cabecalho('Tira da frase', 'Tire uma carta de cada monte e ponha na casa da cor dela: ELE · QUERER · ÁGUA.');
+  return folhaNua('Tira da frase', corpo + tirasDaFrase(casa, 3, (c) => {
+    const parte = PARTES_DA_FRASE[c];
+    return { texto: parte.curto, cor: cores ? CORES_CAA[parte.categorias[0]] : 'none' };
+  }));
 }
 
-/** A prancha inteira, uma folha por grupo, com casas de borda cheia (para plastificar). */
+/**
+ * A prancha inteira, com casas de borda cheia (para plastificar). Cada grupo
+ * com o seu nome em cima; os grupos seguem na mesma folha enquanto cabem,
+ * separados por um tracejado de recorte (2026-12-05: antes era uma folha por
+ * grupo, e a de Lugares saía com dois terços em branco). Cada prancha vai
+ * inteira para uma folha com lugar; maior que uma folha se reparte.
+ */
 export function svgPranchaDePictogramasA4(grupo: string, op: OpcoesPictogramas): Folha[] {
-  const folhas: Folha[] = [];
+  const folga = 10;
+  const topo = 40;
+  const fim = 1090;
+  const cabeca = 70;
+  const blocos: Array<{ nome: string; colunas: number; lado: number; itens: Pictograma[] }> = [];
   for (const g of escolhidos(grupo)) {
     const colunas = ampliada() ? 3 : g.itens.length > 20 ? 5 : 4;
-    const folga = 10;
     const lado = (704 - folga * (colunas - 1)) / colunas;
-    const porFolha = colunas * Math.max(1, Math.floor((1090 - 120 + folga) / (lado + folga)));
-    paginar(g.itens, porFolha).forEach((pagina, i, todas) => {
-      let corpo = escrever(g.nome, 48, 66, 34) + `<path d="M48 84H752" stroke="${TINTA}" stroke-width="2"/>`;
-      corpo += escrever('Prancha de comunicação: aponte para dizer.', 752, 66, 16, 'end');
-      pagina.forEach((p, k) => {
-        const x = 48 + (k % colunas) * (lado + folga);
-        const y = 110 + Math.floor(k / colunas) * (lado + folga);
-        corpo += op.cores ? `<rect x="${n(x)}" y="${n(y)}" width="${n(lado)}" height="${n(lado)}" rx="12" fill="${CORES_CAA[p.categoria]}"/>` : '';
-        corpo += face(p, x, y, lado, lado, 'ambos');
-        corpo += `<rect x="${n(x)}" y="${n(y)}" width="${n(lado)}" height="${n(lado)}" rx="12" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
-      });
-      const nome = todas.length > 1 ? `${g.nome} (${i + 1})` : g.nome;
-      folhas.push({ titulo: `Prancha — ${nome}`, svg: folhaNua(`Prancha ${nome}`, corpo) });
+    const porFolha = colunas * Math.max(1, Math.floor((fim - topo - cabeca + folga) / (lado + folga)));
+    paginar(g.itens, porFolha).forEach((itens, i, todas) => {
+      blocos.push({ nome: todas.length > 1 ? `${g.nome} (${i + 1})` : g.nome, colunas, lado, itens });
     });
   }
-  return folhas;
+  const altura = (b: (typeof blocos)[number]) => cabeca + Math.ceil(b.itens.length / b.colunas) * (b.lado + folga) - folga;
+  // ENCAIXE: as mais altas primeiro, cada uma na folha onde sobra menos
+  // espaço e ainda cabe (Inclusão, de três linhas, leva junto uma de duas).
+  // Depois, na folha, as pranchas voltam à ordem do conjunto.
+  const ocupado = (bs: number[]) => bs.reduce((t, i) => t + altura(blocos[i]), 0) + (bs.length - 1) * 36;
+  const pilhas: number[][] = [];
+  const ordem = blocos.map((_, i) => i).sort((i, j) => altura(blocos[j]) - altura(blocos[i]) || i - j);
+  for (const i of ordem) {
+    const cabe = pilhas
+      .filter((bs) => topo + ocupado(bs) + 36 + altura(blocos[i]) <= fim)
+      .sort((p, q) => ocupado(q) - ocupado(p))[0];
+    if (cabe) cabe.push(i);
+    else pilhas.push([i]);
+  }
+  for (const bs of pilhas) bs.sort((i, j) => i - j);
+  pilhas.sort((p, q) => p[0] - q[0]);
+  return pilhas.map((bs) => {
+    let corpo = '';
+    let y = topo;
+    bs.forEach((i, k) => {
+      const b = blocos[i];
+      if (k) {
+        // o recorte entre uma prancha e a outra
+        corpo += `<path d="M30 ${n(y + 18)}H770" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
+        y += 36;
+      }
+      corpo += escrever(b.nome, 48, y + 26, 34) + `<path d="M48 ${n(y + 44)}H752" stroke="${TINTA}" stroke-width="2"/>`;
+      corpo += escrever('Prancha de comunicação: aponte para dizer.', 752, y + 26, 16, 'end');
+      b.itens.forEach((p, c) => {
+        const x = 48 + (c % b.colunas) * (b.lado + folga);
+        const yc = y + cabeca + Math.floor(c / b.colunas) * (b.lado + folga);
+        corpo += op.cores ? `<rect x="${n(x)}" y="${n(yc)}" width="${n(b.lado)}" height="${n(b.lado)}" rx="12" fill="${CORES_CAA[p.categoria]}"/>` : '';
+        corpo += face(p, x, yc, b.lado, b.lado, 'ambos');
+        corpo += `<rect x="${n(x)}" y="${n(yc)}" width="${n(b.lado)}" height="${n(b.lado)}" rx="12" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
+      });
+      y += altura(b);
+    });
+    const nome = bs.map((i) => blocos[i].nome).join(' · ');
+    return { titulo: `Prancha — ${nome}`, svg: folhaNua(`Prancha ${nome}`, corpo) };
+  });
 }
 
 // ---------------------------------------------------------------------------

@@ -135,7 +135,10 @@ describe('pictogramas da prancha na oficina', () => {
     expect(pb.folhas[1].titulo).toMatch(/— verso$/);
     expect(pb.folhas[1].svg).toContain('QUEM');
     const prancha = fazerFolhas({ ...base, modelo: 'prancha' });
-    expect(prancha.folhas.length).toBeGreaterThanOrEqual(grupos.length);
+    // as pranchas se encaixam (duas de duas linhas na mesma folha), e nenhuma some
+    expect(prancha.folhas.length).toBeLessThan(grupos.length);
+    const nomes = prancha.folhas.flatMap((f) => f.titulo.replace('Prancha — ', '').split(' · '));
+    for (const g of grupos) expect(nomes.some((x) => x.startsWith(g.nome))).toBe(true);
     for (const f of [...cor.folhas, ...prancha.folhas]) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
     // o verso de «Montar frase»: a cor de cada monte, o nome dele, colunas espelhadas
     const frase = fazerFolhas({ ...base, folha: 'frase', verso: true });
