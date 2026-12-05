@@ -212,7 +212,7 @@ describe('verso das cartas de pictogramas', () => {
   });
 });
 
-describe('modo muquirana', () => {
+describe('modo otimizado', () => {
   it('20 cartas de 47 mm por folha; Montar frase sem folha nova por monte', () => {
     const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };
     const normal = fazerFolhas({ ...base, folha: 'frase' });
