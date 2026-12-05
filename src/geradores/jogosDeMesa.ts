@@ -138,7 +138,7 @@ export function faceBraille(p: Peca, x: number, y: number, w: number, h: number)
   return desenharBraille(texto, x + w / 2, y + (h - medida.altura) / 2, { escala: 2.5, ancora: 'middle', max: w - folga * 2, maxAltura: h * 0.4 }).svg;
 }
 
-// MODO MUQUIRANA (pedido do Bruno, 2026-12-04: «inclusão ecológica»): as
+// MODO OTIMIZADO (pedido do Bruno, 2026-12-04: «inclusão ecológica»): as
 // cartas de 47 mm, 4 × 5 numa folha — 20 em vez de 12, quase sem sobra de
 // papel. Na folha ampliada não muda nada: lá o tamanho grande é o propósito.
 let economiaLigada = false;
@@ -156,13 +156,13 @@ export function comEconomia<T>(ligado: boolean | undefined, fazer: () => T): T {
 /** A folha que está sendo feita economiza papel (e não é ampliada)? */
 export const economia = (): boolean => economiaLigada && !ampliada();
 
-/** O lado da carta de recortar, em mm: 55, 78 na ampliada, 47 no modo muquirana. */
+/** O lado da carta de recortar, em mm: 55, 78 na ampliada, 47 no modo otimizado. */
 export const ladoDaCartaMm = (): number => (ampliada() ? 78 : economia() ? 47 : 55);
 
 /**
  * A grade das cartas de recortar: 3 × 4 de 55 mm; na folha ampliada
  * (2026-12-02, baixa visão), 2 × 3 de 78 mm — figura e letra bem maiores;
- * no modo muquirana, 4 × 5 de 47 mm.
+ * no modo otimizado, 4 × 5 de 47 mm.
  */
 export function gradeDeCartas(): { lado: number; colunas: number; porFolha: number; x0: number; y0: number } {
   if (economia()) {
@@ -194,7 +194,7 @@ export function versoDasCartas(): string {
   return folhaNua('Verso das cartas', corpo);
 }
 
-/** 12 cartas por folha (6 pares), de 55 mm (6 de 78 mm na ampliada; 20 de 47 mm no modo muquirana). No máximo 24 pares. */
+/** 12 cartas por folha (6 pares), de 55 mm (6 de 78 mm na ampliada; 20 de 47 mm no modo otimizado). No máximo 24 pares. */
 export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
   const leitura = op.par === 'leitura';
   const comBraille = op.par === 'braille';

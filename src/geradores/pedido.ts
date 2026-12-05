@@ -241,7 +241,7 @@ export type Pedido = PedidoDoTipo & {
    */
   braille?: boolean;
   /**
-   * Modo muquirana (2026-12-04): cartas de recortar de 47 mm, 20 por folha
+   * Modo otimizado (2026-12-04): cartas de recortar de 47 mm, 20 por folha
    * (pictogramas, memória, cartões de frase). Opcional, como a ampliada.
    */
   economia?: boolean;
@@ -768,7 +768,7 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       }
       const op = { cores: p.cores, verso: p.verso };
       if (p.economia && p.modelo !== 'prancha') {
-        avisos.push(p.ampliada ? 'Na folha ampliada as cartas ficam grandes de propósito: o modo muquirana não muda nada nela.' : 'Modo muquirana: 20 cartas de 47 mm por folha, em vez de 12 de 55 mm.');
+        avisos.push(p.ampliada ? 'Na folha ampliada as cartas ficam grandes de propósito: o modo otimizado não muda nada nela.' : 'Modo otimizado: 20 cartas de 47 mm por folha, em vez de 12 de 55 mm.');
       }
       if (p.verso && p.modelo !== 'prancha') {
         avisos.push('Verso: imprima frente e verso, virando na borda longa, em tamanho real (escala 100%). Cada folha de cartas vem seguida do seu verso; as costas dizem o monte (QUEM, O QUE FAZ, O QUÊ) pela cor e pelo nome.');
