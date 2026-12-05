@@ -283,7 +283,7 @@ export function completar(itens: Pictograma[], quantas: number, reserva: Pictogr
 
 /**
  * As folhas de cartas de uma lista: 12 por folha (6 na ampliada, 20 no modo
- * muquirana), a última completada (ver `completar`). Com verso, cada folha
+ * otimizado), a última completada (ver `completar`). Com verso, cada folha
  * de cartas vem seguida do seu verso, na ordem em que a impressora imprime
  * frente e verso.
  */
@@ -312,7 +312,7 @@ function folhasDeCartas(itens: Pictograma[], titulo: string, como: string, nome:
 export function svgCartasDePictogramasA4(grupo: string, op: OpcoesPictogramas): Folha[] {
   const folhas: Folha[] = [];
   if (grupo === MONTAR_FRASE && economia()) {
-    // modo muquirana: os três montes seguidos, sem folha nova para cada um
+    // modo otimizado: os três montes seguidos, sem folha nova para cada um
     // (cada monte enche linhas inteiras); a cor e o verso separam depois
     const itens = montesDaFrase().flatMap((b) => b.itens);
     const reserva = gruposDaFrase().flatMap((g) => g.itens);
