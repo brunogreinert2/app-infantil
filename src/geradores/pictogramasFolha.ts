@@ -204,64 +204,48 @@ export interface CartaNaFolha {
   x: number;
   y: number;
   lado: number;
-  /** quanto a cor passa da carta de cada lado (só na borda de fora) */
-  sangria?: { esq: number; dir: number; cima: number; baixo: number };
 }
 
 /**
  * O verso de cartas soltas numa folha, para imprimir frente e verso (virar
  * na borda longa): cada carta sai do lado oposto (espelhada), atrás de si
- * mesma. A cor passa a sangria pedida, para um papel que entra torto na
- * impressora não deixar fio branco. Sem tracejado: o corte é pela frente.
+ * mesma.
  * BRAILLE EM CIMA (2026-12-04): na frente o braille fica no pé da carta; no
  * verso, no alto — os pontos de um lado não podem cair atrás dos do outro,
  * senão o braille de verdade (em relevo) se desmancha.
  */
-export function versoDasCartasNaFolha(cartas: CartaNaFolha[], titulo: string, como: string, cores: boolean, corpoAntes = ''): string {
+export function versoDasCartasNaFolha(cartas: CartaNaFolha[], titulo: string, como: string, cores: boolean, corpoAntes = '', corte?: string): string {
+  // IGUAL À FRENTE (teste de impressão do Bruno, 2026-12-05): o verso tem as
+  // mesmas casas e o mesmo tracejado da frente, sem moldura arredondada nem
+  // cor passando da carta — se a impressora desloca o papel um milímetro, as
+  // duas faces continuam com a mesma cara e o corte pelo tracejado vale dos
+  // dois lados.
   let corpo = corpoAntes;
+  let linhas = '';
   for (const c of cartas) {
     const x = 800 - c.x - c.lado;
-    const s = c.sangria ?? { esq: 0, dir: 0, cima: 0, baixo: 0 };
-    if (cores) {
-      // espelhada, a sangria da esquerda vira a da direita
-      corpo += `<rect x="${n(x - s.dir)}" y="${n(c.y - s.cima)}" width="${n(c.lado + s.esq + s.dir)}" height="${n(c.lado + s.cima + s.baixo)}" fill="${CORES_CAA[c.p.categoria]}"/>`;
-    }
-    const v = VERSO_DA_CATEGORIA[c.p.categoria];
-    const dentro = c.lado * 0.06;
-    corpo += `<rect x="${n(x + dentro)}" y="${n(c.y + dentro)}" width="${n(c.lado - dentro * 2)}" height="${n(c.lado - dentro * 2)}" rx="${n(c.lado * 0.07)}" fill="none" stroke="${TINTA}" stroke-width="3"/>`;
-    corpo += face(v, x + dentro, c.y + dentro, c.lado - dentro * 2, c.lado - dentro * 2, 'ambos', true);
+    if (cores) corpo += `<rect x="${n(x)}" y="${n(c.y)}" width="${n(c.lado)}" height="${n(c.lado)}" fill="${CORES_CAA[c.p.categoria]}"/>`;
+    corpo += face(VERSO_DA_CATEGORIA[c.p.categoria], x, c.y, c.lado, c.lado, 'ambos', true);
+    if (corte === undefined) linhas += recorte(x, c.y, c.lado, c.lado, 1, 1);
   }
-  return folhaNua(titulo, (titulo && como ? cabecalho(titulo, como) : '') + corpo);
+  return folhaNua(titulo, (titulo && como ? cabecalho(titulo, como) : '') + corpo + (corte ?? linhas));
 }
 
 const COMO_VERSO = 'Imprima frente e verso (virar na borda longa), ou ponha esta folha de volta na impressora atrás da anterior.';
 
-/** As cartas de uma folha na grade, com a sangria de 3 mm na borda de fora. */
+/** As cartas de uma folha na grade, como a frente as põe. */
 function cartasNaGrade(pagina: Pictograma[]): CartaNaFolha[] {
   const { lado, colunas, x0, y0 } = gradeDeCartas();
-  const linhas = Math.ceil(pagina.length / colunas);
-  const sangria = mm(3);
-  return pagina.map((p, k) => {
-    const coluna = k % colunas;
-    const linha = Math.floor(k / colunas);
-    return {
-      p,
-      x: x0 + coluna * lado,
-      y: y0 + linha * lado,
-      lado,
-      sangria: {
-        esq: coluna === 0 ? sangria : 0,
-        dir: coluna === colunas - 1 ? sangria : 0,
-        cima: linha === 0 ? sangria : 0,
-        baixo: linha === linhas - 1 ? sangria : 0,
-      },
-    };
-  });
+  return pagina.map((p, k) => ({ p, x: x0 + (k % colunas) * lado, y: y0 + Math.floor(k / colunas) * lado, lado }));
 }
 
 /** A folha de verso de uma folha de cartas da grade. */
 export function versoDeCartas(pagina: Pictograma[], titulo: string, cores: boolean): string {
-  return versoDasCartasNaFolha(cartasNaGrade(pagina), titulo, COMO_VERSO, cores);
+  const { lado, colunas, x0, y0 } = gradeDeCartas();
+  const linhas = Math.ceil(pagina.length / colunas);
+  // folha de linhas cheias: o tracejado é o mesmo da frente, traço por traço
+  const corte = pagina.length % colunas === 0 ? recorte(x0, y0, lado, lado, colunas, linhas) : undefined;
+  return versoDasCartasNaFolha(cartasNaGrade(pagina), titulo, COMO_VERSO, cores, '', corte);
 }
 
 /**
@@ -461,10 +445,9 @@ export function vagasDaCaixa(): Array<{ x: number; y: number; lado: number }> {
 
 /** As cartas das vagas da caixinha, para a frente e para o verso. */
 export function cartasNaCaixa(extras: Pictograma[]): CartaNaFolha[] {
-  const sangria = mm(3);
   return vagasDaCaixa()
     .slice(0, extras.length)
-    .map((v, i) => ({ p: extras[i], ...v, sangria: { esq: sangria, dir: sangria, cima: sangria, baixo: sangria } }));
+    .map((v, i) => ({ p: extras[i], ...v }));
 }
 
 /** A caixinha de um assunto, numa folha (com cartas nos cantos livres, se vierem). */
