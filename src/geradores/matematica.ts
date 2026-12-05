@@ -125,7 +125,8 @@ export function svgRetasA4(op: OpcoesReta = {}): string {
   if (ate < de) [de, ate] = [ate, de];
   if (ate === de) ate = de + 1;
   if (ate - de > 30) ate = de + 30;
-  const quantas = Math.min(8, Math.max(1, Math.round(op.quantas ?? 5)));
+  // oito retas: a folha cheia (eram cinco, com um quarto da folha em branco)
+  const quantas = Math.min(8, Math.max(1, Math.round(op.quantas ?? 8)));
   const semDesde = op.semNumeroDesde ?? 0;
   const x0 = mm(12);
   const x1 = mm(178);
@@ -133,7 +134,7 @@ export function svgRetasA4(op: OpcoesReta = {}): string {
   const tam = Math.min(30, passo * 0.62);
   let corpo = escrever(`Reta numérica de ${de} a ${ate}`.replace(/-/g, '–'), 48, 62, 26);
   for (let k = 0; k < quantas; k++) {
-    const y = 170 + k * ((1040 - 170) / Math.max(quantas, 5));
+    const y = 150 + k * ((1050 - 150) / Math.max(quantas - 1, 4));
     const comNumero = !semDesde || k + 1 < semDesde;
     // seta nas duas pontas: a reta continua
     corpo += `<path d="M${n(x0 - 26)} ${n(y)}H${n(x1 + 26)}M${n(x0 - 26)} ${n(y)}l12 -8M${n(x0 - 26)} ${n(y)}l12 8M${n(x1 + 26)} ${n(y)}l-12 -8M${n(x1 + 26)} ${n(y)}l-12 8" fill="none" stroke="${TINTA}" stroke-width="3.2" stroke-linecap="round"/>`;
