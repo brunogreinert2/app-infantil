@@ -148,7 +148,13 @@ describe('pictogramas da prancha na oficina', () => {
     expect(faz).toContain('O QUE FAZ');
     expect(oque).toContain('#ffdcbc');
     expect(oque).toContain('O QUÊ');
-    expect(quem).not.toContain('stroke-dasharray');
+    // o verso é igual à frente (2026-12-05): o mesmo tracejado, as mesmas
+    // casas de cor, sem moldura arredondada nem cor passando da carta
+    const tracejado = (svg: string) => svg.match(/<path d="[^"]*" fill="none" stroke="[^"]*" stroke-width="1.6" stroke-dasharray="9 7"\/>/g);
+    expect(tracejado(quem)).toEqual(tracejado(frase.folhas[0].svg));
+    expect(quem).not.toMatch(/rx="/);
+    const casas = (svg: string) => (svg.match(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="#fff1a8"/g) ?? []).sort();
+    expect(casas(quem)).toEqual(casas(frase.folhas[0].svg));
     for (const f of frase.folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
     // no jogo com caixinha, uma folha em branco atrás de cada caixinha
     const jogo = fazerFolhas({ ...base, modelo: 'jogo', folha: 'frase', verso: true });
