@@ -231,9 +231,49 @@ export function svgMemoriaA4(pecas: Peca[], op: OpcoesMemoria = {}): Folha[] {
 // para a direita (ELE · QUERER · ÁGUA). O mesmo tamanho das cartas da memória.
 // ---------------------------------------------------------------------------
 
+/** A largura máxima de uma tira: três cartas de 55 mm e as folgas, com margem na folha. */
+export const LARGURA_DA_TIRA = 724;
+
+/**
+ * AS TIRAS ENCHEM A FOLHA (pedido do Bruno, 2026-12-05: «economia de papel é
+ * inclusão»): quantas tiras couberem da linha do cabeçalho até o pé da folha,
+ * e a sobra repartida entre elas. Cada tira: o nome da casa em cima (quando
+ * há), as casas e a seta da leitura embaixo, tudo dentro do tracejado.
+ */
+export function tirasDaFrase(casa: number, porTira: number, rotulo?: (c: number) => { texto: string; cor: string }): string {
+  const largura = casa * porTira;
+  const xt = (800 - largura) / 2;
+  const topo = rotulo ? 40 : 14;
+  const altura = topo + casa + 42;
+  const inicio = 104;
+  const fim = 1110;
+  const folga = 10;
+  const tiras = Math.max(1, Math.floor((fim - inicio + folga) / (altura + folga)));
+  const passo = tiras > 1 ? altura + Math.min(40, (fim - inicio - tiras * altura) / (tiras - 1)) : altura;
+  let corpo = '';
+  for (let t = 0; t < tiras; t++) {
+    const y = inicio + t * passo + topo;
+    for (let c = 0; c < porTira; c++) {
+      const r = rotulo?.(c);
+      const x = xt + c * casa + 3;
+      corpo += `<rect x="${n(x)}" y="${n(y)}" width="${n(casa - 6)}" height="${n(casa)}" rx="14" fill="${r?.cor ?? 'none'}" stroke="${TINTA}" stroke-width="4"/>`;
+      if (r) corpo += escrever(r.texto, x + (casa - 6) / 2, y - 12, 26, 'middle', casa - 16);
+    }
+    const ys = y + casa + 24;
+    corpo += `<path d="M${n(xt + 20)} ${n(ys)}H${n(xt + largura - 30)}M${n(xt + largura - 52)} ${n(ys - 16)}L${n(xt + largura - 28)} ${n(ys)}L${n(xt + largura - 52)} ${n(ys + 16)}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    corpo += `<path d="M${n(xt - 10)} ${n(y - topo)}H${n(xt + largura + 10)}V${n(ys + 18)}H${n(xt - 10)}Z" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
+  }
+  return corpo;
+}
+
 export function svgCartoesDeFraseA4(pecas: Peca[]): Folha[] {
   const { lado, colunas, porFolha, x0, y0 } = gradeDeCartas();
-  const paginas = paginar(pecas.slice(0, 60), porFolha);
+  const lista = pecas.slice(0, 60);
+  // folha cheia: a última folha se completa repetindo as do começo (EU, QUERER…
+  // em dobro servem para montar duas frases ao mesmo tempo)
+  const sobra = lista.length % porFolha;
+  for (let i = 0; sobra && i < porFolha - sobra; i++) lista.push(lista[i % lista.length]);
+  const paginas = paginar(lista, porFolha);
   const folhas = paginas.map((pagina, i): Folha => {
     let corpo = cabecalho('Cartões para montar frases', 'Recorte no tracejado. Ponha as cartas na tira, uma ao lado da outra, e leia a frase.');
     pagina.forEach((p, k) => {
@@ -244,22 +284,9 @@ export function svgCartoesDeFraseA4(pecas: Peca[]): Folha[] {
   });
   if (!folhas.length) return folhas;
   // a tira: casas um pouco maiores que a carta, com a seta da leitura embaixo
-  const casa = lado + mm(3);
-  const porTira = Math.max(2, Math.floor(704 / casa));
-  const largura = casa * porTira;
-  const xt = (800 - largura) / 2;
-  const alturaTira = casa + 90;
-  const tiras = Math.max(1, Math.floor((1060 - 112) / alturaTira));
-  let corpo = cabecalho('Tira da frase', 'Recorte a tira (ou cole na mesa). As cartas entram da esquerda para a direita.');
-  for (let t = 0; t < tiras; t++) {
-    const y = 112 + t * alturaTira;
-    for (let c = 0; c < porTira; c++) {
-      corpo += `<rect x="${n(xt + c * casa + 6)}" y="${n(y)}" width="${n(casa - 12)}" height="${n(casa)}" rx="14" fill="none" stroke="${TINTA}" stroke-width="4"/>`;
-    }
-    const ys = y + casa + 30;
-    corpo += `<path d="M${n(xt + 20)} ${n(ys)}H${n(xt + largura - 30)}M${n(xt + largura - 52)} ${n(ys - 16)}L${n(xt + largura - 28)} ${n(ys)}L${n(xt + largura - 52)} ${n(ys + 16)}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
-    corpo += `<path d="M${n(xt - 10)} ${n(y - 10)}H${n(xt + largura + 10)}V${n(ys + 24)}H${n(xt - 10)}Z" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
-  }
+  const casa = lado + mm(2);
+  const porTira = Math.max(2, Math.floor(LARGURA_DA_TIRA / casa));
+  const corpo = cabecalho('Tira da frase', 'Recorte a tira (ou cole na mesa). As cartas entram da esquerda para a direita.') + tirasDaFrase(casa, porTira);
   folhas.push({ titulo: 'Tira da frase', svg: folhaNua('Tira da frase', corpo) });
   return folhas;
 }

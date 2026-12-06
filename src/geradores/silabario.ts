@@ -68,17 +68,29 @@ export function emSilabas(pecas: Peca[]): PalavraEmSilabas[] {
 
 /**
  * Sílabas móveis: em cima, cada palavra com o desenho e as caixas vazias
- * (uma por sílaba); embaixo, as sílabas para recortar e colar. Três palavras
- * por folha. As sílabas de recortar vão em ordem alfabética: nada de sorte, e
+ * (uma por sílaba); embaixo, as sílabas para recortar e colar. Quantas
+ * palavras couberem na folha com as sílabas delas (eram três fixas, e sobrava
+ * um terço da folha). As sílabas de recortar vão em ordem alfabética: nada de sorte, e
  * a ordem não entrega a resposta.
  */
 export function svgSilabasMoveisA4(palavras: PalavraEmSilabas[]): Folha[] {
-  const paginas = paginar(palavras.filter((p) => p.silabas.length <= 6), 3);
+  const colunas = 6;
+  const h = 86;
+  const linhaDaPalavra = 196;
+  const fimDaFolha = 1090;
+  const altura = (ps: PalavraEmSilabas[]) =>
+    120 + ps.length * linhaDaPalavra + 4 + Math.ceil(ps.reduce((t, p) => t + p.silabas.length, 0) / colunas) * h;
+  const paginas: PalavraEmSilabas[][] = [];
+  for (const p of palavras.filter((p) => p.silabas.length <= 6)) {
+    const atual = paginas[paginas.length - 1];
+    if (atual && altura([...atual, p]) <= fimDaFolha) atual.push(p);
+    else paginas.push([p]);
+  }
   return paginas.map((pagina, i): Folha => {
     let corpo = cabecalho('Monte a palavra', 'Recorte as sílabas lá embaixo e cole cada uma na sua caixa.');
     const caixa = 96;
     pagina.forEach((p, k) => {
-      const y = 120 + k * 196;
+      const y = 120 + k * linhaDaPalavra;
       corpo += `<rect x="48" y="${y}" width="160" height="160" rx="16" fill="none" stroke="${TINTA}" stroke-width="2.4"/>`;
       corpo += face(p.peca.figura ? p.peca : { texto: '?' }, 56, y + 8, 144, 144, p.peca.figura ? 'figura' : 'ambos');
       p.silabas.forEach((_, c) => {
@@ -86,10 +98,8 @@ export function svgSilabasMoveisA4(palavras: PalavraEmSilabas[]): Folha[] {
       });
     });
     const soltas = pagina.flatMap((p) => p.silabas).sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    const colunas = 6;
     const w = 704 / colunas;
-    const h = 86;
-    const y0 = 720;
+    const y0 = 120 + pagina.length * linhaDaPalavra + 4;
     soltas.forEach((s, k) => {
       corpo += escrever(s, 48 + (k % colunas) * w + w / 2, y0 + Math.floor(k / colunas) * h + h / 2 + 14, 40, 'middle', w - 16);
     });

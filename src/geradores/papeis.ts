@@ -167,7 +167,10 @@ function regua(yMm: number, alturaMm: number, cm: number, ampliada: boolean): st
   );
 }
 
-/** Três réguas de 18 cm para recortar: duas comuns e uma ampliada (só cm e meio cm). */
+/**
+ * Réguas de 18 cm para recortar, a folha inteira: quatro comuns e duas
+ * ampliadas (só cm e meio cm). Antes eram três, e sobrava meia folha.
+ */
 export function svgReguasA4(): string {
   const aviso =
     escrever('Réguas para recortar no tracejado.', mm(1), mm(12), mm(5)) +
@@ -177,7 +180,10 @@ export function svgReguasA4(): string {
     tracos([[1, 31, 1, 35], [101, 31, 101, 35]], 0.5);
   return folhaNua(
     'Réguas de recortar',
-    aviso + regua(50, 26, 18, false) + regua(92, 26, 18, false) + regua(134, 40, 18, true),
+    aviso +
+      [48, 80, 112, 144].map((y) => regua(y, 26, 18, false)).join('') +
+      regua(176, 40, 18, true) +
+      regua(222, 40, 18, true),
   );
 }
 
