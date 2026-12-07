@@ -68,3 +68,51 @@ describe('dado de pictogramas', () => {
     expect(folhas[0].svg.length).toBeGreaterThan(sem.folhas[0].svg.length);
   });
 });
+
+describe('dados prontos por tema (roteiro Cartas que Falam)', () => {
+  it('todo dado pronto tem seis faces, todas com desenho', async () => {
+    const { PICTOGRAMAS } = await import('../caa/pictogramas');
+    const { DADOS_PRONTOS } = await import('./dadoDePictogramas');
+    for (const d of DADOS_PRONTOS) {
+      expect(d.faces).toHaveLength(6);
+      for (const k of d.faces) expect(PICTOGRAMAS[k], `${d.id}: ${k}`).toBeTruthy();
+    }
+  });
+
+  it('cada jogo pronto é uma folha: quem, o que faz, o quê', async () => {
+    const { JOGOS_DE_DADOS } = await import('./dadoDePictogramas');
+    for (const j of JOGOS_DE_DADOS) {
+      const dados = dadosDoGrupo(j.id);
+      expect(dados).toHaveLength(3);
+      expect(dados[0].nome).toBe('QUEM');
+      expect(dados[1].nome).toBe('O QUE FAZ');
+      expect(folhasDeDados(j.id, true)).toHaveLength(1);
+    }
+  });
+
+  it('o kit tem as palavras do roteiro, verbo no infinitivo', () => {
+    const [quem, faz, oque] = dadosDoGrupo('kit');
+    expect(quem.faces.map((p) => p.texto)).toEqual(['EU', 'VOCÊ', 'ELE', 'ELA', 'NÓS', 'ELES']);
+    expect(faz.faces.map((p) => p.texto)).toEqual(['QUERER', 'GOSTAR', 'COMER', 'DORMIR', 'VESTIR', 'IR']);
+    expect(oque.faces.map((p) => p.texto)).toEqual(['LIVRO', 'ÔNIBUS', 'SABONETE', 'DOCE', 'MOCHILA', 'COMPUTADOR']);
+    expect(new Set(oque.faces.map((p) => p.categoria))).toEqual(new Set(['coisa']));
+  });
+
+  it('escolher dado por dado: a folha enche repetindo os primeiros', () => {
+    const dados = dadosDoGrupo('escolher', ['quem', 'faz-comer', 'oque-comidas', 'oque-frutas']);
+    expect(dados).toHaveLength(6);
+    expect(dados[4].faces[0].texto).toBe('EU');
+    expect(dadosDoGrupo('escolher', [])).toHaveLength(0);
+  });
+
+  it('a prancha Cartas que Falam tem as mesmas 18 palavras do kit', async () => {
+    const { conjuntoEssencial } = await import('../caa/padrao');
+    const p = conjuntoEssencial().pranchas.find((x) => x.id === 'cartas-que-falam')!;
+    expect(p.colunas).toBe(6);
+    expect(p.ficar).toBe(true);
+    const kit = dadosDoGrupo('kit').flatMap((d) => d.faces.map((f) => f.texto));
+    expect(p.casas.map((c) => c.rotulo)).toEqual(kit);
+    const temas = conjuntoEssencial().pranchas.find((x) => x.id === 'temas')!;
+    expect(temas.casas.some((c) => c.abre === 'cartas-que-falam')).toBe(true);
+  });
+});

@@ -23,7 +23,8 @@
 import { CORES_CAA } from '../caa/cores';
 import { TINTA, casa, escrever, folhaNua, mm, n } from './comum';
 import { cabecalho, face, type Folha } from './jogosDeMesa';
-import { MONTAR_FRASE, PARTES_DA_FRASE, completar, escolhidos, montesDaFrase, type GrupoDePictogramas, type Pictograma } from './pictogramasFolha';
+import type { CategoriaCaa } from '../caa/modelo';
+import { MONTAR_FRASE, PARTES_DA_FRASE, completar, escolhidos, gruposDePictogramas, montesDaFrase, naFrase, type GrupoDePictogramas, type Pictograma } from './pictogramasFolha';
 
 /** O lado de cada face, em mm: 5 faces de 37 mm = 185 mm, a largura útil da folha. */
 export const LADO_DO_DADO_MM = 37;
@@ -65,13 +66,112 @@ const FACES_DA_FRASE: Record<string, string[]> = {
   oque: ['agua', 'pao', 'fruta', 'bola', 'livro', 'lapis'],
 };
 
+// ---------------------------------------------------------------------------
+// OS DADOS PRONTOS, POR TEMA (pedido do Bruno, 2026-12-07, para o roteiro
+// «Cartas que Falam»): cada dado tem seis faces e uma cor só (a da parte da
+// frase). O verbo anda junto do objeto que combina com ele — o dado «comer e
+// beber» com o de comidas e o de frutas, o «brincar» com o de brinquedos —
+// para não cair COMER com LIVRO. QUERER e GOSTAR completam os dados de verbo:
+// combinam com qualquer coisa. Face repetida num dado é de propósito (um
+// verbo só não enche seis faces). Escolhe-se um jogo pronto (três dados, uma
+// frase) ou dado por dado.
+// ---------------------------------------------------------------------------
+
+export interface DadoPronto {
+  id: string;
+  /** o nome que vai no papel, ao lado do dado */
+  nome: string;
+  /** o nome na tela, com o que combina */
+  descricao: string;
+  categoria: CategoriaCaa;
+  faces: string[];
+}
+
+export const DADOS_PRONTOS: DadoPronto[] = [
+  { id: 'quem', nome: 'QUEM', descricao: 'QUEM: eu, você, ele, ela, nós, eles', categoria: 'pessoa', faces: ['eu', 'voce', 'ele', 'ela', 'nos', 'eles'] },
+  { id: 'quem-mais', nome: 'QUEM', descricao: 'QUEM, mais gente: tu, vocês, elas, professora, colega, família', categoria: 'pessoa', faces: ['tu', 'voces', 'elas', 'professora', 'colega', 'familia'] },
+  { id: 'faz-kit', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Cartas que Falam: querer, gostar, comer, dormir, vestir, ir', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'dormir', 'vestir', 'ir'] },
+  { id: 'faz-frase', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Montar frase: querer, gostar, comer, beber, brincar, ler', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'beber', 'brincar', 'ler'] },
+  { id: 'faz-comer', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, comer e beber (combina com Comidas e Frutas)', categoria: 'acao', faces: ['comer', 'beber', 'quero', 'gosto', 'comer', 'beber'] },
+  { id: 'faz-brincar', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, brincar (combina com Brinquedos)', categoria: 'acao', faces: ['brincar', 'quero', 'gosto', 'brincar', 'quero', 'gosto'] },
+  { id: 'faz-ler', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, ler e estudar (combina com Escola)', categoria: 'acao', faces: ['ler', 'quero', 'gosto', 'ler', 'quero', 'gosto'] },
+  { id: 'faz-ir', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, ir (combina com Lugares e Transporte)', categoria: 'acao', faces: ['ir', 'quero', 'gosto', 'ir', 'quero', 'gosto'] },
+  { id: 'oque-kit', nome: 'O QUÊ', descricao: 'O QUÊ, Cartas que Falam: livro, ônibus, sabonete, doce, mochila, computador', categoria: 'coisa', faces: ['livro', 'onibus', 'sabonete', 'doce', 'mochila', 'computador'] },
+  { id: 'oque-frase', nome: 'O QUÊ', descricao: 'O QUÊ, Montar frase: água, pão, fruta, bola, livro, lápis', categoria: 'coisa', faces: ['agua', 'pao', 'fruta', 'bola', 'livro', 'lapis'] },
+  { id: 'oque-comidas', nome: 'O QUÊ: COMIDAS', descricao: 'O QUÊ, comidas: água, suco, leite, pão, fruta, doce', categoria: 'coisa', faces: ['agua', 'suco', 'leite', 'pao', 'fruta', 'doce'] },
+  { id: 'oque-frutas', nome: 'O QUÊ: FRUTAS', descricao: 'O QUÊ, frutas: banana, maçã, uva, laranja, melancia, morango', categoria: 'coisa', faces: ['banana', 'maca', 'uva', 'laranja', 'melancia', 'morango'] },
+  { id: 'oque-brinquedos', nome: 'O QUÊ: BRINQUEDOS', descricao: 'O QUÊ, brinquedos: bola, pipa, boneca, carrinho, peteca, pião', categoria: 'coisa', faces: ['bola', 'pipa', 'boneca', 'carrinho', 'peteca', 'piao'] },
+  { id: 'oque-escola', nome: 'O QUÊ: ESCOLA', descricao: 'O QUÊ, escola: livro, lápis, caderno, computador, mochila, música', categoria: 'coisa', faces: ['livro', 'lapis', 'caderno', 'computador', 'mochila', 'musica'] },
+  { id: 'onde-lugares', nome: 'ONDE: LUGARES', descricao: 'ONDE, lugares: casa, escola, rua, pátio, sala, refeitório', categoria: 'lugar', faces: ['casa', 'escola', 'rua', 'patio', 'sala', 'refeitorio'] },
+  { id: 'oque-transporte', nome: 'O QUÊ: TRANSPORTE', descricao: 'O QUÊ, transporte: ônibus, carro, bicicleta, avião, barco, trem', categoria: 'coisa', faces: ['onibus', 'carro', 'bicicleta', 'aviao', 'barco', 'trem'] },
+];
+
+/** Os jogos prontos: três dados que fazem uma frase (uma folha cada). */
+export const JOGOS_DE_DADOS: Array<{ id: string; nome: string; dados: string[] }> = [
+  { id: 'kit', nome: 'Cartas que Falam (o kit da brincadeira)', dados: ['quem', 'faz-kit', 'oque-kit'] },
+  { id: MONTAR_FRASE, nome: 'Montar frase (quem + o que faz + o quê)', dados: ['quem', 'faz-frase', 'oque-frase'] },
+  { id: 'comidas', nome: 'Comer e beber + comidas', dados: ['quem', 'faz-comer', 'oque-comidas'] },
+  { id: 'frutas', nome: 'Comer + frutas', dados: ['quem-mais', 'faz-comer', 'oque-frutas'] },
+  { id: 'brincar', nome: 'Brincar + brinquedos', dados: ['quem', 'faz-brincar', 'oque-brinquedos'] },
+  { id: 'escola', nome: 'Ler + escola', dados: ['quem-mais', 'faz-ler', 'oque-escola'] },
+  { id: 'lugares', nome: 'Ir + lugares', dados: ['quem', 'faz-ir', 'onde-lugares'] },
+  { id: 'transporte', nome: 'Ir + transporte', dados: ['quem-mais', 'faz-ir', 'oque-transporte'] },
+];
+
+/** Escolher dado por dado (os dados vão em `dados` no pedido). */
+export const ESCOLHER_DADOS = 'escolher';
+
+/** Os nomes para o seletor da tela. */
+export function nomesDosJogosDeDados(): Record<string, string> {
+  const r: Record<string, string> = {};
+  for (const j of JOGOS_DE_DADOS) r[j.id] = j.nome;
+  r[ESCOLHER_DADOS] = 'Escolher dado por dado (comidas, brinquedos…)';
+  return r;
+}
+
+/** Cada figura com a palavra da frase (verbo no infinitivo). */
+function pecasPorFigura(): Map<string, Pictograma> {
+  const grupos = gruposDePictogramas();
+  const ordem = [...grupos.filter((g) => g.id === 'pessoas' || g.id === 'acoes'), ...grupos];
+  const r = new Map<string, Pictograma>();
+  for (const g of ordem) for (const p of g.itens) if (p.figura && !r.has(p.figura)) r.set(p.figura, naFrase(p));
+  return r;
+}
+
+/** Um dado pronto, com as peças de verdade (a cor do dado em todas as faces). */
+export function dadoPronto(id: string): Dado | undefined {
+  const d = DADOS_PRONTOS.find((x) => x.id === id);
+  if (!d) return undefined;
+  const pecas = pecasPorFigura();
+  const faces = d.faces.map((k): Pictograma => {
+    const p = pecas.get(k);
+    return { texto: p?.texto ?? k.toLocaleUpperCase('pt-BR'), figura: k, categoria: d.categoria };
+  });
+  return { nome: d.nome, faces };
+}
+
+/**
+ * Os dados escolhidos, completados até a folha encher: a vaga que sobra
+ * recebe os primeiros dados da lista outra vez (um segundo QUEM serve no jogo).
+ */
+export function dadosEscolhidos(ids: string[]): Dado[] {
+  const dados = ids.map(dadoPronto).filter((d): d is Dado => Boolean(d));
+  if (!dados.length) return [];
+  const r = [...dados];
+  for (let i = 0; r.length % DADOS_POR_FOLHA; i++) r.push(dados[i % dados.length]);
+  return r;
+}
+
 export interface Dado {
   nome: string;
   faces: Pictograma[];
 }
 
 /** Os dados de um pedido: os três da frase, ou o assunto em grupos de seis. */
-export function dadosDoGrupo(grupo: string): Dado[] {
+export function dadosDoGrupo(grupo: string, escolhidosAMao: string[] = []): Dado[] {
+  if (grupo === ESCOLHER_DADOS) return dadosEscolhidos(escolhidosAMao);
+  const jogo = JOGOS_DE_DADOS.find((j) => j.id === grupo && j.id !== MONTAR_FRASE);
+  if (jogo) return dadosEscolhidos(jogo.dados);
   if (grupo === MONTAR_FRASE) {
     return montesDaFrase().map((m) => {
       const porFigura = new Map(m.itens.map((p) => [p.figura, p]));
@@ -190,9 +290,9 @@ export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boole
 export const passoDoDado = (): number => mm(LADO_DO_DADO_MM * 2 + VAO_MM);
 
 /** As folhas de dados: três por folha, um embaixo do outro. */
-export function folhasDeDados(grupo: string, cores: boolean): Folha[] {
-  const dados = dadosDoGrupo(grupo);
-  const frase = grupo === MONTAR_FRASE;
+export function folhasDeDados(grupo: string, cores: boolean, escolhidosAMao: string[] = []): Folha[] {
+  const dados = dadosDoGrupo(grupo, escolhidosAMao);
+  const frase = grupo === MONTAR_FRASE || grupo === ESCOLHER_DADOS || JOGOS_DE_DADOS.some((j) => j.id === grupo);
   const titulo = frase ? 'Dados de montar frase' : 'Dados de pictogramas';
   const como = frase
     ? 'Jogue os três dados e leia o que caiu em cima: QUEM · O QUE FAZ · O QUÊ. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.'

@@ -68,6 +68,11 @@ export interface PranchaCaa {
   titulo: string;
   colunas: number;
   casas: CasaCaa[];
+  /**
+   * A frase inteira está nesta prancha (Cartas que Falam, 2026-12-07): tocar
+   * uma casa não volta ao início, mesmo com «voltar ao início» ligado.
+   */
+  ficar?: boolean;
 }
 
 export interface AjustesCaa {
@@ -238,7 +243,7 @@ export function validarConjunto(bruto: unknown, pictogramasConhecidos: ReadonlyS
       if (typeof c.abre === 'string') casa.abre = c.abre; // conferido abaixo
       casas.push(casa);
     }
-    pranchas.push({ id, titulo: texto(p.titulo, LIMITES.rotulo) || 'Prancha', colunas, casas });
+    pranchas.push({ id, titulo: texto(p.titulo, LIMITES.rotulo) || 'Prancha', colunas, casas, ...(p.ficar === true ? { ficar: true } : {}) });
   }
   if (pranchas.length === 0) return { ok: false, motivo: 'O arquivo não traz nenhuma prancha.' };
 

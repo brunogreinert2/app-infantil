@@ -100,7 +100,7 @@ const SINONIMOS: Partial<Record<TipoDeFolha | `${TipoDeFolha}.${string}`, string
   'pictogramas.prancha': 'caa comunicacao alternativa',
   'pictogramas.cartas': 'caa frases',
   'pictogramas.jogo': 'caa frases caixinha',
-  'pictogramas.dado': 'caa frases jogar dado cubo caixinha braille',
+  'pictogramas.dado': 'caa frases jogar dado cubo caixinha braille cartas que falam comidas brinquedos',
   'pictogramas.colorir': 'pintar desenho',
   rotina: 'agenda dia',
   sequencia: 'livro plano de aula professora',
@@ -141,7 +141,8 @@ function modelosDe(tipo: TipoDeFolha): Array<{ valor: string; nome: string; apli
           if (p.tipo !== 'pictogramas' || p.modelo === valor) return;
           // como na tela: o colorir escolhe um desenho; sair dele volta a «todos»
           if (valor === 'colorir') p.folha = 'arvore';
-          else if (p.modelo === 'colorir') p.folha = 'todos';
+          else if (valor === 'dado') p.folha = 'kit';
+          else if (p.modelo === 'colorir' || p.modelo === 'dado') p.folha = 'todos';
           p.modelo = valor as typeof p.modelo;
         },
       }));

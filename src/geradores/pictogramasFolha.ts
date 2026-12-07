@@ -97,7 +97,7 @@ const NO_INFINITIVO: Record<string, string> = {
 };
 
 /** A carta da frase: o verbo da Início vai para o infinitivo. */
-function naFrase(p: Pictograma): Pictograma {
+export function naFrase(p: Pictograma): Pictograma {
   const verbo = p.categoria === 'acao' ? NO_INFINITIVO[p.figura!] : undefined;
   return verbo ? { ...p, texto: verbo } : p;
 }

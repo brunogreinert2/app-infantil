@@ -11,6 +11,7 @@ import { barraTopo, el } from '../telas/comum';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
 import { nomesDosGrupos } from './pictogramasFolha';
+import { DADOS_PRONTOS, ESCOLHER_DADOS, nomesDosJogosDeDados } from './dadoDePictogramas';
 import { nomesParaColorir } from '../caa/pictogramasParaColorir';
 import { MODELOS as MODELOS_DE_ROTINA } from './rotina';
 import { NOMES_DAS_PARTES, sugerirPalavras, type ParteDaSequencia } from './sequencia';
@@ -772,7 +773,8 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         campos.appendChild(
           rotulado('Qual folha?', lista(opcoes(NOMES_DOS_PICTOGRAMAS_DA_FOLHA), p.modelo, (v) => {
             if (v === 'colorir') p.folha = 'arvore';
-            else if (p.modelo === 'colorir') p.folha = 'todos';
+            else if (v === 'dado') p.folha = 'kit';
+            else if (p.modelo === 'colorir' || p.modelo === 'dado') p.folha = 'todos';
             p.modelo = v;
             desenharCampos();
             atualizar(true);
@@ -782,19 +784,40 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           campos.appendChild(rotulado('Qual desenho?', lista(opcoes(nomesParaColorir), p.folha, (v) => ((p.folha = v), atualizar(true)))));
           break;
         }
-        const grupos = nomesDosGrupos();
-        campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
-        campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
         if (p.modelo === 'dado') {
+          const jogos = nomesDosJogosDeDados();
+          if (!(p.folha in jogos)) p.folha = 'kit';
+          campos.appendChild(rotulado('Quais dados', lista(opcoes(jogos), p.folha, (v) => ((p.folha = v), desenharCampos(), atualizar(true)))));
+          if (p.folha === ESCOLHER_DADOS) {
+            const marcados = new Set(p.dados ?? []);
+            const caixa = el('div', 'folhas-dados');
+            for (const d of DADOS_PRONTOS) {
+              caixa.appendChild(
+                marcar(d.descricao, marcados.has(d.id), (v) => {
+                  if (v) marcados.add(d.id);
+                  else marcados.delete(d.id);
+                  // na ordem da lista: quem, o que faz, o quê
+                  p.dados = DADOS_PRONTOS.filter((x) => marcados.has(x.id)).map((x) => x.id);
+                  atualizar(true);
+                }),
+              );
+            }
+            campos.appendChild(caixa);
+          }
+          campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
           campos.appendChild(
             el(
               'p',
               'texto-sobre',
-              'Brincadeira: escolha «Montar frase» em Quais pictogramas e saem três dados numa folha: quem, o que faz e o quê. Jogue os três e leia o que caiu em cima: ELE · COMER · PÃO. Ligue o braille embaixo para a palavra sair também em braille em cada face.',
+              'Brincadeira: cada jogo pronto tem três dados, uma frase: quem, o que faz e o quê. O verbo vem junto com o que combina com ele (comer com comidas, brincar com brinquedos), para não cair COMER LIVRO. Jogue os três e leia o que caiu em cima: ELE · COMER · PÃO. Em «Escolher dado por dado», marque os que quiser (três por folha). Ligue o braille embaixo para a palavra sair também em braille em cada face.',
             ),
           );
+          break;
         }
-        if (p.modelo !== 'prancha' && p.modelo !== 'dado') {
+        const grupos = nomesDosGrupos();
+        campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
+        campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
+        if (p.modelo !== 'prancha') {
           campos.appendChild(marcar('Verso das cartas: a cor e o nome do monte, para separar sem virar (frente e verso)', p.verso, (v) => ((p.verso = v), atualizar(true))));
           campos.appendChild(marcar('Modo otimizado: cartas menores (47 mm), 20 por folha, para aproveitar melhor a área da folha', p.economia === true, (v) => ((p.economia = v || undefined), atualizar(true))));
           campos.appendChild(

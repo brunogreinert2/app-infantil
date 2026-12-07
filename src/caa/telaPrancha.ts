@@ -249,7 +249,7 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
       frase.push(casa);
       desenharFrase();
     }
-    if (aj.voltarAoInicio && atual.id !== conjunto.inicial) irPara(pranchaInicial(conjunto));
+    if (aj.voltarAoInicio && !atual.ficar && atual.id !== conjunto.inicial) irPara(pranchaInicial(conjunto));
   }
 
   function desenharGrade(): void {
