@@ -68,13 +68,15 @@ const FACES_DA_FRASE: Record<string, string[]> = {
 
 // ---------------------------------------------------------------------------
 // OS DADOS PRONTOS, POR TEMA (pedido do Bruno, 2026-12-07, para o roteiro
-// «Cartas que Falam»): cada dado tem seis faces e uma cor só (a da parte da
-// frase). O verbo anda junto do objeto que combina com ele — o dado «comer e
-// beber» com o de comidas e o de frutas, o «brincar» com o de brinquedos —
-// para não cair COMER com LIVRO. QUERER e GOSTAR completam os dados de verbo:
-// combinam com qualquer coisa. Face repetida num dado é de propósito (um
-// verbo só não enche seis faces). Escolhe-se um jogo pronto (três dados, uma
-// frase) ou dado por dado.
+// «Cartas que Falam»): cada dado tem SEIS PICTOGRAMAS DIFERENTES (nada de
+// face repetida: «o que não nos falta é opção») e uma cor só, a da parte da
+// frase. Um dado de verbos anda com os dados de objeto que combinam com ele —
+// o «comer e beber» com Comidas e Frutas, o «brincar e pegar» com
+// Brinquedos, Transporte e Escola —, para não cair COMER SABONETE. Não há
+// número fixo de dados: escolhe-se dado por dado (três por folha).
+//
+// VER e PEGAR usam o olho e a mão do tema O corpo: na comunicação
+// alternativa, o olho é o símbolo de ver e a mão, o de pegar.
 // ---------------------------------------------------------------------------
 
 export interface DadoPronto {
@@ -84,38 +86,44 @@ export interface DadoPronto {
   /** o nome na tela, com o que combina */
   descricao: string;
   categoria: CategoriaCaa;
+  /** a chave do desenho, ou «chave:PALAVRA» quando a palavra é outra */
   faces: string[];
 }
 
 export const DADOS_PRONTOS: DadoPronto[] = [
   { id: 'quem', nome: 'QUEM', descricao: 'QUEM: eu, você, ele, ela, nós, eles', categoria: 'pessoa', faces: ['eu', 'voce', 'ele', 'ela', 'nos', 'eles'] },
   { id: 'quem-mais', nome: 'QUEM', descricao: 'QUEM, mais gente: tu, vocês, elas, professora, colega, família', categoria: 'pessoa', faces: ['tu', 'voces', 'elas', 'professora', 'colega', 'familia'] },
-  { id: 'faz-kit', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Cartas que Falam: querer, gostar, comer, dormir, vestir, ir', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'dormir', 'vestir', 'ir'] },
-  { id: 'faz-frase', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Montar frase: querer, gostar, comer, beber, brincar, ler', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'beber', 'brincar', 'ler'] },
-  { id: 'faz-comer', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, comer e beber (combina com Comidas e Frutas)', categoria: 'acao', faces: ['comer', 'beber', 'quero', 'gosto', 'comer', 'beber'] },
-  { id: 'faz-brincar', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, brincar (combina com Brinquedos)', categoria: 'acao', faces: ['brincar', 'quero', 'gosto', 'brincar', 'quero', 'gosto'] },
-  { id: 'faz-ler', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, ler e estudar (combina com Escola)', categoria: 'acao', faces: ['ler', 'quero', 'gosto', 'ler', 'quero', 'gosto'] },
-  { id: 'faz-ir', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, ir (combina com Lugares e Transporte)', categoria: 'acao', faces: ['ir', 'quero', 'gosto', 'ir', 'quero', 'gosto'] },
-  { id: 'oque-kit', nome: 'O QUÊ', descricao: 'O QUÊ, Cartas que Falam: livro, ônibus, sabonete, doce, mochila, computador', categoria: 'coisa', faces: ['livro', 'onibus', 'sabonete', 'doce', 'mochila', 'computador'] },
-  { id: 'oque-frase', nome: 'O QUÊ', descricao: 'O QUÊ, Montar frase: água, pão, fruta, bola, livro, lápis', categoria: 'coisa', faces: ['agua', 'pao', 'fruta', 'bola', 'livro', 'lapis'] },
-  { id: 'oque-comidas', nome: 'O QUÊ: COMIDAS', descricao: 'O QUÊ, comidas: água, suco, leite, pão, fruta, doce', categoria: 'coisa', faces: ['agua', 'suco', 'leite', 'pao', 'fruta', 'doce'] },
+  { id: 'faz-comer', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, comer e beber: querer, gostar, comer, beber, pegar, esperar (combina com Comidas e Frutas)', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'beber', 'mao:PEGAR', 'espera'] },
+  { id: 'faz-coisas', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, brincar e pegar: querer, gostar, brincar, pegar, ver, esperar (combina com Brinquedos, Transporte e Escola)', categoria: 'acao', faces: ['quero', 'gosto', 'brincar', 'mao:PEGAR', 'olho:VER', 'espera'] },
+  { id: 'faz-lugares', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, nos lugares: ir, gostar, brincar, comer, ler, esperar (combina com Lugares)', categoria: 'acao', faces: ['ir', 'gosto', 'brincar', 'comer', 'ler', 'espera'] },
+  { id: 'oque-comidas', nome: 'O QUÊ: COMIDAS', descricao: 'O QUÊ, comidas e bebidas: pão, doce, lanche, água, suco, leite', categoria: 'coisa', faces: ['pao', 'doce', 'lanche', 'agua', 'suco', 'leite'] },
   { id: 'oque-frutas', nome: 'O QUÊ: FRUTAS', descricao: 'O QUÊ, frutas: banana, maçã, uva, laranja, melancia, morango', categoria: 'coisa', faces: ['banana', 'maca', 'uva', 'laranja', 'melancia', 'morango'] },
   { id: 'oque-brinquedos', nome: 'O QUÊ: BRINQUEDOS', descricao: 'O QUÊ, brinquedos: bola, pipa, boneca, carrinho, peteca, pião', categoria: 'coisa', faces: ['bola', 'pipa', 'boneca', 'carrinho', 'peteca', 'piao'] },
+  { id: 'oque-transporte', nome: 'O QUÊ: TRANSPORTE', descricao: 'O QUÊ, transporte: ônibus, carro, bicicleta, avião, barco, trem', categoria: 'coisa', faces: ['onibus', 'carro', 'bicicleta', 'aviao', 'barco', 'trem'] },
   { id: 'oque-escola', nome: 'O QUÊ: ESCOLA', descricao: 'O QUÊ, escola: livro, lápis, caderno, computador, mochila, música', categoria: 'coisa', faces: ['livro', 'lapis', 'caderno', 'computador', 'mochila', 'musica'] },
   { id: 'onde-lugares', nome: 'ONDE: LUGARES', descricao: 'ONDE, lugares: casa, escola, rua, pátio, sala, refeitório', categoria: 'lugar', faces: ['casa', 'escola', 'rua', 'patio', 'sala', 'refeitorio'] },
-  { id: 'oque-transporte', nome: 'O QUÊ: TRANSPORTE', descricao: 'O QUÊ, transporte: ônibus, carro, bicicleta, avião, barco, trem', categoria: 'coisa', faces: ['onibus', 'carro', 'bicicleta', 'aviao', 'barco', 'trem'] },
+  { id: 'faz-kit', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Cartas que Falam: querer, gostar, comer, dormir, vestir, ir', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'dormir', 'vestir', 'ir'] },
+  { id: 'oque-kit', nome: 'O QUÊ', descricao: 'O QUÊ, Cartas que Falam: livro, ônibus, sabonete, doce, mochila, computador', categoria: 'coisa', faces: ['livro', 'onibus', 'sabonete', 'doce', 'mochila', 'computador'] },
+  { id: 'faz-frase', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Montar frase: querer, gostar, comer, beber, brincar, ler', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'beber', 'brincar', 'ler'] },
+  { id: 'oque-frase', nome: 'O QUÊ', descricao: 'O QUÊ, Montar frase: água, pão, fruta, bola, livro, lápis', categoria: 'coisa', faces: ['agua', 'pao', 'fruta', 'bola', 'livro', 'lapis'] },
 ];
 
-/** Os jogos prontos: três dados que fazem uma frase (uma folha cada). */
+/** Os jogos prontos. O «por tema» é o jogo todo: cada folha, um verbo e os objetos dele. */
 export const JOGOS_DE_DADOS: Array<{ id: string; nome: string; dados: string[] }> = [
-  { id: 'kit', nome: 'Cartas que Falam (o kit da brincadeira)', dados: ['quem', 'faz-kit', 'oque-kit'] },
-  { id: MONTAR_FRASE, nome: 'Montar frase (quem + o que faz + o quê)', dados: ['quem', 'faz-frase', 'oque-frase'] },
-  { id: 'comidas', nome: 'Comer e beber + comidas', dados: ['quem', 'faz-comer', 'oque-comidas'] },
-  { id: 'frutas', nome: 'Comer + frutas', dados: ['quem-mais', 'faz-comer', 'oque-frutas'] },
-  { id: 'brincar', nome: 'Brincar + brinquedos', dados: ['quem', 'faz-brincar', 'oque-brinquedos'] },
-  { id: 'escola', nome: 'Ler + escola', dados: ['quem-mais', 'faz-ler', 'oque-escola'] },
-  { id: 'lugares', nome: 'Ir + lugares', dados: ['quem', 'faz-ir', 'onde-lugares'] },
-  { id: 'transporte', nome: 'Ir + transporte', dados: ['quem-mais', 'faz-ir', 'oque-transporte'] },
+  {
+    id: 'tema',
+    nome: 'Por tema: verbos com os objetos que combinam (4 folhas)',
+    dados: [
+      'quem', 'faz-comer', 'oque-comidas',
+      'quem-mais', 'oque-frutas', 'faz-coisas',
+      'oque-brinquedos', 'oque-transporte', 'oque-escola',
+      'faz-lugares', 'onde-lugares', 'quem',
+    ],
+  },
+  { id: 'comer', nome: 'Comer e beber: quem + verbos + comidas + frutas (2 folhas)', dados: ['quem', 'faz-comer', 'oque-comidas', 'quem-mais', 'oque-frutas', 'faz-comer'] },
+  { id: 'brincar', nome: 'Brincar e pegar: quem + verbos + brinquedos + transporte (2 folhas)', dados: ['quem', 'faz-coisas', 'oque-brinquedos', 'quem-mais', 'oque-transporte', 'oque-escola'] },
+  { id: 'kit', nome: 'Cartas que Falam: as palavras do kit (1 folha)', dados: ['quem', 'faz-kit', 'oque-kit'] },
+  { id: MONTAR_FRASE, nome: 'Montar frase: quem + o que faz + o quê (1 folha)', dados: ['quem', 'faz-frase', 'oque-frase'] },
 ];
 
 /** Escolher dado por dado (os dados vão em `dados` no pedido). */
@@ -143,9 +151,10 @@ export function dadoPronto(id: string): Dado | undefined {
   const d = DADOS_PRONTOS.find((x) => x.id === id);
   if (!d) return undefined;
   const pecas = pecasPorFigura();
-  const faces = d.faces.map((k): Pictograma => {
+  const faces = d.faces.map((f): Pictograma => {
+    const [k, palavra] = f.split(':');
     const p = pecas.get(k);
-    return { texto: p?.texto ?? k.toLocaleUpperCase('pt-BR'), figura: k, categoria: d.categoria };
+    return { texto: palavra ?? p?.texto ?? k.toLocaleUpperCase('pt-BR'), figura: k, categoria: d.categoria };
   });
   return { nome: d.nome, faces };
 }
@@ -295,7 +304,7 @@ export function folhasDeDados(grupo: string, cores: boolean, escolhidosAMao: str
   const frase = grupo === MONTAR_FRASE || grupo === ESCOLHER_DADOS || JOGOS_DE_DADOS.some((j) => j.id === grupo);
   const titulo = frase ? 'Dados de montar frase' : 'Dados de pictogramas';
   const como = frase
-    ? 'Jogue os três dados e leia o que caiu em cima: QUEM · O QUE FAZ · O QUÊ. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.'
+    ? 'Jogue um dado de QUEM, um de O QUE FAZ e um de O QUÊ que combine com ele, e leia o que caiu em cima. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.'
     : 'Jogue o dado e diga o que caiu em cima. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.';
   const s = mm(LADO_DO_DADO_MM);
   const x0 = (800 - 5 * s) / 2;

@@ -809,7 +809,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             el(
               'p',
               'texto-sobre',
-              'Brincadeira: cada jogo pronto tem três dados, uma frase: quem, o que faz e o quê. O verbo vem junto com o que combina com ele (comer com comidas, brincar com brinquedos), para não cair COMER LIVRO. Jogue os três e leia o que caiu em cima: ELE · COMER · PÃO. Em «Escolher dado por dado», marque os que quiser (três por folha). Ligue o braille embaixo para a palavra sair também em braille em cada face.',
+              'Brincadeira: um dado de QUEM, um de verbos e os de objeto que combinam com ele (comer e beber com Comidas ou Frutas; brincar e pegar com Brinquedos, Transporte ou Escola), para não cair COMER SABONETE. Escolha qual dado de objeto entra na rodada, jogue e leia o que caiu em cima: ELE · COMER · PÃO. Cada dado tem seis pictogramas diferentes. Em «Escolher dado por dado», marque quantos quiser (três por folha). Ligue o braille embaixo para a palavra sair também em braille em cada face.',
             ),
           );
           break;

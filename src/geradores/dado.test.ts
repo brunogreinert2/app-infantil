@@ -70,24 +70,29 @@ describe('dado de pictogramas', () => {
 });
 
 describe('dados prontos por tema (roteiro Cartas que Falam)', () => {
-  it('todo dado pronto tem seis faces, todas com desenho', async () => {
+  it('todo dado pronto tem seis pictogramas diferentes, todos com desenho', async () => {
     const { PICTOGRAMAS } = await import('../caa/pictogramas');
-    const { DADOS_PRONTOS } = await import('./dadoDePictogramas');
+    const { DADOS_PRONTOS, dadoPronto } = await import('./dadoDePictogramas');
     for (const d of DADOS_PRONTOS) {
-      expect(d.faces).toHaveLength(6);
-      for (const k of d.faces) expect(PICTOGRAMAS[k], `${d.id}: ${k}`).toBeTruthy();
+      const faces = dadoPronto(d.id)!.faces;
+      expect(faces).toHaveLength(6);
+      expect(new Set(faces.map((p) => p.texto)).size, d.id).toBe(6);
+      expect(new Set(faces.map((p) => p.figura)).size, d.id).toBe(6);
+      for (const p of faces) expect(PICTOGRAMAS[p.figura!], `${d.id}: ${p.figura}`).toBeTruthy();
     }
   });
 
-  it('cada jogo pronto é uma folha: quem, o que faz, o quê', async () => {
+  it('cada jogo pronto enche as folhas (três dados por folha), com QUEM e O QUE FAZ', async () => {
     const { JOGOS_DE_DADOS } = await import('./dadoDePictogramas');
     for (const j of JOGOS_DE_DADOS) {
       const dados = dadosDoGrupo(j.id);
-      expect(dados).toHaveLength(3);
-      expect(dados[0].nome).toBe('QUEM');
-      expect(dados[1].nome).toBe('O QUE FAZ');
-      expect(folhasDeDados(j.id, true)).toHaveLength(1);
+      expect(dados.length % 3, j.id).toBe(0);
+      expect(dados.some((d) => d.nome === 'QUEM'), j.id).toBe(true);
+      expect(dados.some((d) => d.nome === 'O QUE FAZ'), j.id).toBe(true);
+      expect(folhasDeDados(j.id, true)).toHaveLength(dados.length / 3);
     }
+    const comer = dadosDoGrupo('comer').find((d) => d.nome === 'O QUE FAZ')!;
+    expect(comer.faces.map((p) => p.texto)).toEqual(['QUERER', 'GOSTAR', 'COMER', 'BEBER', 'PEGAR', 'ESPERAR']);
   });
 
   it('o kit tem as palavras do roteiro, verbo no infinitivo', () => {
@@ -100,6 +105,7 @@ describe('dados prontos por tema (roteiro Cartas que Falam)', () => {
 
   it('escolher dado por dado: a folha enche repetindo os primeiros', () => {
     const dados = dadosDoGrupo('escolher', ['quem', 'faz-comer', 'oque-comidas', 'oque-frutas']);
+    // um verbo e dois objetos: não há número fixo de dados
     expect(dados).toHaveLength(6);
     expect(dados[4].faces[0].texto).toBe('EU');
     expect(dadosDoGrupo('escolher', [])).toHaveLength(0);
