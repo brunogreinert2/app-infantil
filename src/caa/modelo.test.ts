@@ -70,7 +70,8 @@ describe('conjunto essencial', () => {
   });
   it('os temas são os mesmos dos jogos: mesmas palavras, mesmos desenhos, pasta na Temas', () => {
     const temas = ess.pranchas.find((p) => p.id === 'temas')!;
-    expect(temas.casas.map((c) => c.abre)).toEqual(TEMAS_COMUNS.map((t) => t.prancha.id));
+    // e, no fim, a prancha da brincadeira Cartas que Falam (2026-12-07)
+    expect(temas.casas.map((c) => c.abre)).toEqual([...TEMAS_COMUNS.map((t) => t.prancha.id), 'cartas-que-falam']);
     for (const t of TEMAS_COMUNS) {
       const prancha = ess.pranchas.find((p) => p.id === t.prancha.id)!;
       expect(prancha, t.id).toBeTruthy();

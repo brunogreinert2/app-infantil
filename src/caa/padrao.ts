@@ -50,9 +50,10 @@ const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUN
  * (`acrescentarNovidades`). 1 = os temas de sempre (2026-12-02);
  * 2 = Pessoas e Ações (quem e o que faz) e Atendimento preferencial (2026-12-02);
  * 3 = o símbolo da ONU em Inclusão e os verbos de Ações no infinitivo (2026-12-03);
- * 4 = mais oito sentimentos na prancha Sinto (2026-12-04).
+ * 4 = mais oito sentimentos na prancha Sinto (2026-12-04);
+ * 5 = a prancha Cartas que Falam, a da brincadeira da Mostra (2026-12-07).
  */
-export const VERSAO_DO_PADRAO = 4;
+export const VERSAO_DO_PADRAO = 5;
 
 /**
  * Casas que chegaram depois, numa prancha que o aparelho JÁ TEM: entram no
@@ -78,6 +79,42 @@ const ROTULOS_QUE_MUDARAM: { versao: number; prancha: string; casa: string; de: 
   { versao: 3, prancha: 'acoes', casa: 'quero', de: 'QUERO', para: 'QUERER' },
   { versao: 3, prancha: 'acoes', casa: 'gosto', de: 'GOSTO', para: 'GOSTAR' },
 ];
+
+/**
+ * CARTAS QUE FALAM (pedido do Bruno, 2026-12-07): a prancha da brincadeira
+ * da Mostra lúdico-artística (roteiro do Bruno e da Luiza). As mesmas 18
+ * palavras das cartas e dos dados do kit, em três linhas de seis, uma por
+ * parte da frase — QUEM (amarelo), O QUE FAZ (verde), O QUÊ (laranja) —,
+ * para a turma tocar a frase que saiu nas cartas e o app falar. Verbo no
+ * infinitivo, como nas cartas de frase (decisão de 2026-12-03).
+ */
+const CARTAS_QUE_FALAM: PranchaCaa = {
+  id: 'cartas-que-falam',
+  titulo: 'Cartas que Falam',
+  colunas: 6,
+  // a frase toda se monta aqui: tocar ELE não leva de volta ao início
+  ficar: true,
+  casas: [
+    c('EU', 'pessoa', 'eu'),
+    c('VOCÊ', 'pessoa', 'voce'),
+    c('ELE', 'pessoa', 'ele'),
+    c('ELA', 'pessoa', 'ela'),
+    c('NÓS', 'pessoa', 'nos'),
+    c('ELES', 'pessoa', 'eles'),
+    c('QUERER', 'acao', 'quero'),
+    c('GOSTAR', 'acao', 'gosto'),
+    c('COMER', 'acao', 'comer'),
+    c('DORMIR', 'acao', 'dormir'),
+    c('VESTIR', 'acao', 'vestir'),
+    c('IR', 'acao', 'ir'),
+    c('LIVRO', 'coisa', 'livro'),
+    c('ÔNIBUS', 'coisa', 'onibus'),
+    c('SABONETE', 'coisa', 'sabonete'),
+    c('DOCE', 'coisa', 'doce'),
+    c('MOCHILA', 'coisa', 'mochila'),
+    c('COMPUTADOR', 'coisa', 'computador'),
+  ],
+};
 
 const ESSENCIAL: ConjuntoCaa = {
   id: 'essencial',
@@ -138,9 +175,13 @@ const ESSENCIAL: ConjuntoCaa = {
       id: 'temas',
       titulo: 'Temas',
       colunas: 4,
-      casas: TEMAS_COMUNS.map((t) => pasta(t.prancha.pasta, t.pictograma, t.prancha.id)),
+      casas: [
+        ...TEMAS_COMUNS.map((t) => pasta(t.prancha.pasta, t.pictograma, t.prancha.id)),
+        pasta('CARTAS QUE FALAM', 'oi', 'cartas-que-falam'),
+      ],
     },
     ...TEMAS_COMUNS.filter((t) => !ANTIGAS.includes(t)).map(pranchaDoTema),
+    CARTAS_QUE_FALAM,
   ],
 };
 

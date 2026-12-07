@@ -3231,3 +3231,10 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
 .cartao-livro .capa-picto { width: 76px; height: 76px; padding: 10px; border-radius: 14px; }
 .selo-status.com-icone .icone-do-texto { width: 1.05em; height: 1.05em; }
 .com-icone .texto-do-icone { text-align: center; }
+
+/* os dados para escolher um por um (Dados de pictogramas, 2026-12-07) */
+.folhas-dados {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.4rem 0 1rem;
+}

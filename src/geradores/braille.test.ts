@@ -123,6 +123,7 @@ describe('pictogramas da prancha na oficina', () => {
       // os temas de sempre (2026-12-02), na ordem da lista
       'bichos', 'frutas', 'corpo', 'casa', 'transporte', 'natureza', 'cores', 'profissoes', 'brinquedos', 'inclusao',
       'pessoas', 'acoes', 'preferencial',
+      'cartas-que-falam',
       'rotina',
     ]);
     const base = pedidoInicial('pictogramas') as Pedido & { tipo: 'pictogramas' };

@@ -37,7 +37,7 @@ import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTe
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
-import { folhasDeDados } from './dadoDePictogramas';
+import { ESCOLHER_DADOS, folhasDeDados } from './dadoDePictogramas';
 import { TODOS, folhasDoJogoDePictogramas, pictogramaGrande, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
 import type { Contexto } from '../conteudo/lerOMundo';
@@ -193,7 +193,7 @@ export type PedidoDoTipo =
   | { tipo: 'cartoes'; modelo: ModeloCartoes; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
   | { tipo: 'braille'; modelo: ModeloBraille; palavras: string }
   /** `folha`: o grupo da prancha (inicio, sinto…, rotina) ou «todos» */
-  | { tipo: 'pictogramas'; modelo: ModeloPictogramas; folha: string; cores: boolean; verso: boolean }
+  | { tipo: 'pictogramas'; modelo: ModeloPictogramas; folha: string; cores: boolean; verso: boolean; /** os dados escolhidos um por um (modelo dado, folha «escolher») */ dados?: string[] }
   | { tipo: 'rotina'; modelo: ModeloRotina; titulo: string; passos: string; maiusculas: boolean; hora: boolean }
   | { tipo: 'sequencia'; livro: string; partes: Partial<Record<ParteDaSequencia, boolean>>; palavras: string }
   | {
@@ -772,9 +772,13 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       if (p.modelo === 'dado') {
         const grupo = p.folha || TODOS;
         avisos.push('Imprima em tamanho real (escala 100%): cada face tem 3,7 cm. Papel mais grosso (180 g ou cartolina) deixa o dado firme.');
-        if (grupo !== 'frase') avisos.push('Para montar frase, escolha «Montar frase» em Quais pictogramas: saem os três dados (quem, o que faz, o quê) numa folha só.');
+        if (grupo === ESCOLHER_DADOS) {
+          const n = (p.dados ?? []).length;
+          if (!n) avisos.push('Marque os dados que quer imprimir.');
+          else if (n % 3) avisos.push('São três dados por folha: as vagas que sobraram receberam os primeiros dados da lista de novo.');
+        }
         if (p.ampliada) avisos.push('Na folha ampliada o dado continua com faces de 3,7 cm: maior que isso, não cabem três dados na folha.');
-        return { titulo: 'Dados de pictogramas', folhas: folhasDeDados(grupo, p.cores), avisos };
+        return { titulo: 'Dados de pictogramas', folhas: folhasDeDados(grupo, p.cores, p.dados), avisos };
       }
       if (p.economia && p.modelo !== 'prancha') {
         avisos.push(p.ampliada ? 'Na folha ampliada as cartas ficam grandes de propósito: o modo otimizado não muda nada nela.' : 'Modo otimizado: 20 cartas de 47 mm por folha, em vez de 12 de 55 mm.');
