@@ -159,7 +159,7 @@ export function nomesDosGrupos(): Record<string, string> {
   return r;
 }
 
-const escolhidos = (grupo: string): GrupoDePictogramas[] => {
+export const escolhidos = (grupo: string): GrupoDePictogramas[] => {
   if (grupo === MONTAR_FRASE) return montesDaFrase();
   const frase = gruposDaFrase().filter((g) => g.id === grupo);
   if (frase.length) return frase;

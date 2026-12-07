@@ -100,6 +100,7 @@ const SINONIMOS: Partial<Record<TipoDeFolha | `${TipoDeFolha}.${string}`, string
   'pictogramas.prancha': 'caa comunicacao alternativa',
   'pictogramas.cartas': 'caa frases',
   'pictogramas.jogo': 'caa frases caixinha',
+  'pictogramas.dado': 'caa frases jogar dado cubo caixinha braille',
   'pictogramas.colorir': 'pintar desenho',
   rotina: 'agenda dia',
   sequencia: 'livro plano de aula professora',
