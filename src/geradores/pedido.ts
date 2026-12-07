@@ -771,13 +771,13 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       const op = { cores: p.cores, verso: p.verso };
       if (p.modelo === 'dado') {
         const grupo = p.folha || TODOS;
-        avisos.push('Imprima em tamanho real (escala 100%): cada face tem 3,7 cm. Papel mais grosso (180 g ou cartolina) deixa o dado firme.');
+        avisos.push(p.ampliada ? 'Imprima em tamanho real (escala 100%), sem margem extra: a cruz ocupa a folha toda. Papel mais grosso (180 g ou cartolina) deixa o dado firme.' : 'Imprima em tamanho real (escala 100%): cada face tem 3,7 cm. Papel mais grosso (180 g ou cartolina) deixa o dado firme.');
         if (grupo === ESCOLHER_DADOS) {
           const n = (p.dados ?? []).length;
           if (!n) avisos.push('Marque os dados que quer imprimir.');
           else if (n % 3) avisos.push('São três dados por folha: as vagas que sobraram receberam os primeiros dados da lista de novo.');
         }
-        if (p.ampliada) avisos.push('Na folha ampliada o dado continua com faces de 3,7 cm: maior que isso, não cabem três dados na folha.');
+        if (p.ampliada) avisos.push('Folha ampliada: um dado grande por folha, com faces de 6,3 cm (o maior que cabe no A4).');
         return { titulo: 'Dados de pictogramas', folhas: folhasDeDados(grupo, p.cores, p.dados), avisos };
       }
       if (p.economia && p.modelo !== 'prancha') {

@@ -21,7 +21,7 @@
 // (cada aresta solta da planificação encontra o seu par).
 
 import { CORES_CAA } from '../caa/cores';
-import { TINTA, casa, escrever, folhaNua, mm, n } from './comum';
+import { TINTA, ampliada, casa, escrever, folhaNua, mm, n } from './comum';
 import { cabecalho, face, type Folha } from './jogosDeMesa';
 import type { CategoriaCaa } from '../caa/modelo';
 import { MONTAR_FRASE, PARTES_DA_FRASE, completar, escolhidos, gruposDePictogramas, montesDaFrase, naFrase, type GrupoDePictogramas, type Pictograma } from './pictogramasFolha';
@@ -163,11 +163,11 @@ export function dadoPronto(id: string): Dado | undefined {
  * Os dados escolhidos, completados até a folha encher: a vaga que sobra
  * recebe os primeiros dados da lista outra vez (um segundo QUEM serve no jogo).
  */
-export function dadosEscolhidos(ids: string[]): Dado[] {
+export function dadosEscolhidos(ids: string[], porFolha = DADOS_POR_FOLHA): Dado[] {
   const dados = ids.map(dadoPronto).filter((d): d is Dado => Boolean(d));
   if (!dados.length) return [];
   const r = [...dados];
-  for (let i = 0; r.length % DADOS_POR_FOLHA; i++) r.push(dados[i % dados.length]);
+  for (let i = 0; r.length % porFolha; i++) r.push(dados[i % dados.length]);
   return r;
 }
 
@@ -177,10 +177,10 @@ export interface Dado {
 }
 
 /** Os dados de um pedido: os três da frase, ou o assunto em grupos de seis. */
-export function dadosDoGrupo(grupo: string, escolhidosAMao: string[] = []): Dado[] {
-  if (grupo === ESCOLHER_DADOS) return dadosEscolhidos(escolhidosAMao);
+export function dadosDoGrupo(grupo: string, escolhidosAMao: string[] = [], porFolha = DADOS_POR_FOLHA): Dado[] {
+  if (grupo === ESCOLHER_DADOS) return dadosEscolhidos(escolhidosAMao, porFolha);
   const jogo = JOGOS_DE_DADOS.find((j) => j.id === grupo && j.id !== MONTAR_FRASE);
-  if (jogo) return dadosEscolhidos(jogo.dados);
+  if (jogo) return dadosEscolhidos(jogo.dados, porFolha);
   if (grupo === MONTAR_FRASE) {
     return montesDaFrase().map((m) => {
       const porFigura = new Map(m.itens.map((p) => [p.figura, p]));
@@ -194,7 +194,7 @@ export function dadosDoGrupo(grupo: string, escolhidosAMao: string[] = []): Dado
   // FOLHA CHEIA: a última folha completa-se com mais dados (repetindo as figuras)
   const todas = dados.flatMap((d) => d.faces);
   const r = [...dados];
-  for (let i = 0; r.length % DADOS_POR_FOLHA; i++) {
+  for (let i = 0; r.length % porFolha; i++) {
     r.push({ nome: dados[i % dados.length].nome, faces: completar(todas, 6, [], i * 6) });
   }
   return r;
@@ -239,11 +239,57 @@ function aba(x: number, y: number, s: number, t: number, lado: Lado): { corte: s
   };
 }
 
-/** Um dado planificado, com o canto de cima à esquerda em (x0, y0) (unidades da folha). */
-export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boolean): string {
-  const s = mm(LADO_DO_DADO_MM);
-  const t = mm(ABA_MM);
-  const pos = CASAS.map(([c, l]) => [x0 + c * s, y0 + l * s] as const);
+// ---------------------------------------------------------------------------
+// O DADO GRANDE (pedido do Bruno, 2026-12-07): «para baixa visão ficou
+// pequeno em mãos». Na folha ampliada sai um dado por folha, o maior que
+// cabe: planificação em CRUZ (3 × 4 casas) de faces de 63 mm — 3 × 63 =
+// 189 mm, a largura útil da folha. As abas vão nos cantos vazios da cruz,
+// menos a do fim, embaixo (a altura sobra: 4 × 63 + 9 = 261 de 268 mm).
+// O nome do dado e como montar vão nos cantos de cima.
+//
+//        T            T em cima · F frente · L esquerda · R direita
+//      L F R          B embaixo da frente · K atrás (o fundo)
+//        B
+//        K
+// ---------------------------------------------------------------------------
+
+export interface Planificacao {
+  ladoMm: number;
+  abaMm: number;
+  casas: Array<[number, number]>;
+  abas: Array<[number, Lado]>;
+}
+
+export const ESCADA: Planificacao = { ladoMm: LADO_DO_DADO_MM, abaMm: ABA_MM, casas: CASAS, abas: ABAS };
+
+export const CRUZ: Planificacao = {
+  ladoMm: 63,
+  abaMm: 9,
+  casas: [
+    [1, 0], // T em cima
+    [1, 1], // F frente
+    [0, 1], // L esquerda
+    [2, 1], // R direita
+    [1, 2], // B
+    [1, 3], // K
+  ],
+  // pares (da dobra): T←/L↑, T→/R↑, L↓/B←, R↓/B→, L←/K←, R→/K→, T↑/K↓
+  abas: [
+    [2, 'cima'],
+    [3, 'cima'],
+    [4, 'esquerda'],
+    [4, 'direita'],
+    [5, 'esquerda'],
+    [5, 'direita'],
+    [5, 'baixo'],
+  ],
+};
+
+/** As faces, as dobras, os cortes e as abas de uma planificação. */
+function desenharPlanificacao(dado: Dado, x0: number, y0: number, cores: boolean, pl: Planificacao): string {
+  const s = mm(pl.ladoMm);
+  const t = mm(pl.abaMm);
+  const pos = pl.casas.map(([c, l]) => [x0 + c * s, y0 + l * s] as const);
   let fundo = '';
   let conteudo = '';
   pos.forEach(([x, y], k) => {
@@ -252,13 +298,11 @@ export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boole
     if (cores) fundo += `<rect x="${n(x)}" y="${n(y)}" width="${n(s)}" height="${n(s)}" fill="${CORES_CAA[p.categoria]}"/>`;
     conteudo += face(p, x, y, s, s, 'ambos');
   });
-
-  // as arestas de cada face: dobra se tem face ou aba do outro lado, corte se não
-  const comAba = new Set(ABAS.map(([k, l]) => `${k}${l}`));
-  const ocupada = (c: number, l: number) => CASAS.some(([a, b]) => a === c && b === l);
+  const comAba = new Set(pl.abas.map(([k, l]) => `${k}${l}`));
+  const ocupada = (c: number, l: number) => pl.casas.some(([a, b]) => a === c && b === l);
   let corte = '';
   let dobra = '';
-  CASAS.forEach(([c, l], k) => {
+  pl.casas.forEach(([c, l], k) => {
     const [x, y] = pos[k];
     const arestas: Array<[Lado, number, number, string]> = [
       ['cima', c, l - 1, `M${n(x)} ${n(y)}H${n(x + s)}`],
@@ -268,7 +312,6 @@ export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boole
     ];
     for (const [lado, vc, vl, d] of arestas) {
       if (ocupada(vc, vl)) {
-        // a dobra entre duas faces, desenhada uma vez só (por quem está à esquerda ou em cima)
         if (lado === 'direita' || lado === 'baixo') dobra += d;
       } else if (comAba.has(`${k}${lado}`)) {
         const a = aba(x, y, s, t, lado);
@@ -277,7 +320,37 @@ export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boole
       } else corte += d;
     }
   });
+  return (
+    fundo +
+    conteudo +
+    `<path d="${dobra}" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="8 6"/>` +
+    `<path d="${corte}" fill="none" stroke="${TINTA}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`
+  );
+}
 
+/** O dado grande numa folha só: a cruz, com o nome e como jogar nos cantos de cima. */
+export function dadoGrande(dado: Dado, cores: boolean, como: string[]): string {
+  const s = mm(CRUZ.ladoMm);
+  const t = mm(CRUZ.abaMm);
+  const x0 = (800 - 3 * s) / 2;
+  const y0 = 18;
+  let r = desenharPlanificacao(dado, x0, y0, cores, CRUZ);
+  // canto de cima à esquerda: o nome do dado (com braille, se ligado), acima da aba de L
+  r += face({ texto: `DADO ${dado.nome}` }, x0 + mm(2), y0 + mm(2), s - mm(4), s - t - mm(4), 'palavra');
+  // canto de cima à direita: como montar e como jogar
+  const xd = x0 + 2 * s + mm(3);
+  const linhas = ['1. Recorte na linha cheia.', '2. Dobre no tracejado.', '3. Cole as abas por dentro.'];
+  linhas.forEach((p, i) => (r += escrever(p, xd, y0 + mm(8) + i * mm(7), 17, 'start', s - mm(6))));
+  // como jogar, em letra grande, no canto vazio de baixo à esquerda (longe das abas de B e K)
+  const linhasJogo = como;
+  linhasJogo.forEach((l, i) => (r += escrever(l, x0 + mm(3), y0 + 2 * s + mm(14) + i * mm(9), 22, 'start', s - mm(6))));
+  return r;
+}
+
+/** Um dado planificado, com o canto de cima à esquerda em (x0, y0) (unidades da folha). */
+export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boolean): string {
+  const s = mm(LADO_DO_DADO_MM);
+  const t = mm(ABA_MM);
   // o nome do dado (com braille, se ligado) no vão de baixo da escada,
   // embaixo de A e B, longe das abas; e como montar no vão de cima, sobre E e F
   // (o vão termina onde começam as abas de cima do dado seguinte)
@@ -285,14 +358,7 @@ export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boole
   const nome = face({ texto: `DADO ${dado.nome}` }, x0 + mm(2), y0 + s + t + mm(1), s * 2 - mm(4), vao, 'palavra');
   const passos = ['1. Recorte na linha cheia.', '2. Dobre no tracejado.', '3. Cole as abas por dentro.'];
   const ajuda = passos.map((p, i) => escrever(p, x0 + 3 * s + mm(3), y0 + mm(7) + i * mm(6.5), 15, 'start', s * 2 - mm(6))).join('');
-  return (
-    fundo +
-    conteudo +
-    `<path d="${dobra}" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="8 6"/>` +
-    `<path d="${corte}" fill="none" stroke="${TINTA}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
-    nome +
-    ajuda
-  );
+  return desenharPlanificacao(dado, x0, y0, cores, ESCADA) + nome + ajuda;
 }
 
 /** A altura de um dado na folha, sem as abas de fora, mais o vão até o próximo. */
@@ -300,12 +366,22 @@ export const passoDoDado = (): number => mm(LADO_DO_DADO_MM * 2 + VAO_MM);
 
 /** As folhas de dados: três por folha, um embaixo do outro. */
 export function folhasDeDados(grupo: string, cores: boolean, escolhidosAMao: string[] = []): Folha[] {
-  const dados = dadosDoGrupo(grupo, escolhidosAMao);
+  const grande = ampliada();
+  const dados = dadosDoGrupo(grupo, escolhidosAMao, grande ? 1 : DADOS_POR_FOLHA);
   const frase = grupo === MONTAR_FRASE || grupo === ESCOLHER_DADOS || JOGOS_DE_DADOS.some((j) => j.id === grupo);
   const titulo = frase ? 'Dados de montar frase' : 'Dados de pictogramas';
   const como = frase
     ? 'Jogue um dado de QUEM, um de O QUE FAZ e um de O QUÊ que combine com ele, e leia o que caiu em cima. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.'
     : 'Jogue o dado e diga o que caiu em cima. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.';
+  if (grande) {
+    const jogar = frase
+      ? ['Jogue com um dado', 'de QUEM, um de', 'O QUE FAZ e um', 'de O QUÊ.', 'Leia o que caiu', 'em cima.']
+      : ['Jogue o dado e', 'diga o que caiu', 'em cima.'];
+    return dados.map((d, i) => ({
+      titulo: `Dado grande ${d.nome}${dados.length > 1 ? ` (${i + 1} de ${dados.length})` : ''}`,
+      svg: folhaNua(`Dado grande ${d.nome}`, dadoGrande(d, cores, jogar)),
+    }));
+  }
   const s = mm(LADO_DO_DADO_MM);
   const x0 = (800 - 5 * s) / 2;
   const y0 = 100 + mm(ABA_MM);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ABAS, DADOS_POR_FOLHA, dadosDoGrupo, folhasDeDados } from './dadoDePictogramas';
+import { ABAS, CRUZ, DADOS_POR_FOLHA, dadosDoGrupo, folhasDeDados } from './dadoDePictogramas';
 import { fazerFolhas, type Pedido } from './pedido';
 import { MONTAR_FRASE, gruposDePictogramas } from './pictogramasFolha';
 
@@ -120,5 +120,55 @@ describe('dados prontos por tema (roteiro Cartas que Falam)', () => {
     expect(p.casas.map((c) => c.rotulo)).toEqual(kit);
     const temas = conjuntoEssencial().pranchas.find((x) => x.id === 'temas')!;
     expect(temas.casas.some((c) => c.abre === 'cartas-que-falam')).toBe(true);
+  });
+});
+
+describe('dado grande (folha ampliada)', () => {
+  // a dobra da cruz: T em cima, F frente (no plano), L, R, B, K
+  const DOBRA_CRUZ: Array<(x: number, y: number) => P3> = [
+    (x, y) => [x - 1, 0, y],
+    (x, y) => [x - 1, y - 1, 1],
+    (x, y) => [0, y - 1, x],
+    (x, y) => [1, y - 1, 3 - x],
+    (x, y) => [x - 1, 1, 3 - y],
+    (x, y) => [x - 1, 4 - y, 0],
+  ];
+
+  it('a cruz cola certo: 7 pares, uma aba em cada, e as abas não saem da largura', () => {
+    const casas = CRUZ.casas;
+    const ocupada = (c: number, l: number) => casas.some(([a, b]) => a === c && b === l);
+    const pares = new Map<string, string[]>();
+    casas.forEach(([c, l], k) => {
+      const m = DOBRA_CRUZ[k];
+      const arestas: Array<[string, [number, number], [number, number], [number, number]]> = [
+        ['cima', [c, l], [c + 1, l], [c, l - 1]],
+        ['baixo', [c, l + 1], [c + 1, l + 1], [c, l + 1]],
+        ['esquerda', [c, l], [c, l + 1], [c - 1, l]],
+        ['direita', [c + 1, l], [c + 1, l + 1], [c + 1, l]],
+      ];
+      for (const [lado, a, b, viz] of arestas) {
+        if (ocupada(...viz)) continue;
+        const chave = [m(...a).join(), m(...b).join()].sort().join('|');
+        pares.set(chave, [...(pares.get(chave) ?? []), `${k}${lado}`]);
+      }
+    });
+    expect(pares.size).toBe(7);
+    const abas = new Set(CRUZ.abas.map(([k, l]) => `${k}${l}`));
+    for (const lados of pares.values()) expect(lados.filter((x) => abas.has(x))).toHaveLength(1);
+    // nenhuma aba para fora dos lados da cruz (a largura é a da folha)
+    for (const [k, l] of CRUZ.abas) {
+      if (l === 'esquerda') expect(casas[k][0]).toBeGreaterThan(0);
+      if (l === 'direita') expect(casas[k][0]).toBeLessThan(2);
+    }
+    expect(3 * CRUZ.ladoMm).toBeLessThanOrEqual(190);
+    expect(4 * CRUZ.ladoMm + CRUZ.abaMm).toBeLessThanOrEqual(268);
+  });
+
+  it('na folha ampliada sai um dado grande por folha, sem dado repetido para encher', () => {
+    const p: Pedido = { tipo: 'pictogramas', modelo: 'dado', folha: 'escolher', dados: ['quem', 'faz-comer', 'oque-comidas', 'oque-frutas'], cores: true, verso: false, ampliada: true, braille: true };
+    const { folhas } = fazerFolhas(p);
+    expect(folhas).toHaveLength(4);
+    expect(folhas[0].titulo).toMatch(/^Dado grande QUEM/);
+    for (const f of folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
