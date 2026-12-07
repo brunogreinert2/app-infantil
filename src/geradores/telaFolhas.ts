@@ -785,7 +785,16 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         const grupos = nomesDosGrupos();
         campos.appendChild(rotulado('Quais pictogramas', lista(opcoes(grupos), p.folha in grupos ? p.folha : 'todos', (v) => ((p.folha = v), atualizar(true)))));
         campos.appendChild(marcar('Colorido pela categoria (pessoas, ações, coisas…)', p.cores, (v) => ((p.cores = v), atualizar(true))));
-        if (p.modelo !== 'prancha') {
+        if (p.modelo === 'dado') {
+          campos.appendChild(
+            el(
+              'p',
+              'texto-sobre',
+              'Brincadeira: escolha «Montar frase» em Quais pictogramas e saem três dados numa folha: quem, o que faz e o quê. Jogue os três e leia o que caiu em cima: ELE · COMER · PÃO. Ligue o braille embaixo para a palavra sair também em braille em cada face.',
+            ),
+          );
+        }
+        if (p.modelo !== 'prancha' && p.modelo !== 'dado') {
           campos.appendChild(marcar('Verso das cartas: a cor e o nome do monte, para separar sem virar (frente e verso)', p.verso, (v) => ((p.verso = v), atualizar(true))));
           campos.appendChild(marcar('Modo otimizado: cartas menores (47 mm), 20 por folha, para aproveitar melhor a área da folha', p.economia === true, (v) => ((p.economia = v || undefined), atualizar(true))));
           campos.appendChild(

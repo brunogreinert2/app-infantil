@@ -37,6 +37,7 @@ import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTe
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
+import { folhasDeDados } from './dadoDePictogramas';
 import { TODOS, folhasDoJogoDePictogramas, pictogramaGrande, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
 import type { Contexto } from '../conteudo/lerOMundo';
@@ -94,12 +95,13 @@ export type ModeloContas = 'armadas' | 'tabuada' | 'tabua';
 export type ModeloMotora = 'tesoura' | 'tracar';
 export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas';
 export type ModeloBraille = 'alfabeto' | 'molde';
-export type ModeloPictogramas = 'cartas' | 'prancha' | 'jogo' | 'colorir';
+export type ModeloPictogramas = 'cartas' | 'prancha' | 'jogo' | 'dado' | 'colorir';
 
 export const NOMES_DOS_PICTOGRAMAS_DA_FOLHA: Record<ModeloPictogramas, string> = {
   cartas: 'Cartas para recortar (jogo de montar frases)',
   prancha: 'Prancha inteira (uma folha por assunto)',
   jogo: 'Jogo completo: as cartas e a caixinha de montar (por assunto)',
+  dado: 'Dados de pictogramas: jogar e montar a frase (3 por folha)',
   colorir: 'Um pictograma grande para colorir',
 };
 
@@ -288,7 +290,7 @@ export const TIPOS: TipoNaOficina[] = (<TipoNaOficina[]>[
   { tipo: 'capa', nome: 'Capas: caderno, trabalho escolar (ABNT), lista de leituras', secao: 'papeis' },
   { tipo: 'cartoes', nome: 'Quadrinhos, crachás, marcadores, etiquetas', secao: 'papeis' },
   { tipo: 'braille', nome: 'Braille: alfabeto e molde de palavras', secao: 'atividades', tambem: ['papeis'] },
-  { tipo: 'pictogramas', nome: 'Pictogramas da prancha: cartas e prancha inteira', secao: 'jogos', tambem: ['planejar'] },
+  { tipo: 'pictogramas', nome: 'Pictogramas da prancha: cartas, dados e prancha inteira', secao: 'jogos', tambem: ['planejar'] },
   { tipo: 'sequencia', nome: 'Sequência didática de um livro da estante', secao: 'planejar' },
   { tipo: 'rotina', nome: 'Rotina visual: agenda do dia, passo a passo, primeiro → depois', secao: 'planejar' },
   // os cadernos prontos dos livros (2026-11-20)
@@ -767,6 +769,13 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
         return { titulo: desenho.titulo, folhas: [desenho], avisos };
       }
       const op = { cores: p.cores, verso: p.verso };
+      if (p.modelo === 'dado') {
+        const grupo = p.folha || TODOS;
+        avisos.push('Imprima em tamanho real (escala 100%): cada face tem 3,7 cm. Papel mais grosso (180 g ou cartolina) deixa o dado firme.');
+        if (grupo !== 'frase') avisos.push('Para montar frase, escolha «Montar frase» em Quais pictogramas: saem os três dados (quem, o que faz, o quê) numa folha só.');
+        if (p.ampliada) avisos.push('Na folha ampliada o dado continua com faces de 3,7 cm: maior que isso, não cabem três dados na folha.');
+        return { titulo: 'Dados de pictogramas', folhas: folhasDeDados(grupo, p.cores), avisos };
+      }
       if (p.economia && p.modelo !== 'prancha') {
         avisos.push(p.ampliada ? 'Na folha ampliada as cartas ficam grandes de propósito: o modo otimizado não muda nada nela.' : 'Modo otimizado: 20 cartas de 47 mm por folha, em vez de 12 de 55 mm.');
       }
