@@ -809,7 +809,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             el(
               'p',
               'texto-sobre',
-              'Brincadeira: um dado de QUEM, um de verbos e os de objeto que combinam com ele (comer e beber com Comidas ou Frutas; brincar e pegar com Brinquedos, Transporte ou Escola), para não cair COMER SABONETE. Escolha qual dado de objeto entra na rodada, jogue e leia o que caiu em cima: ELE · COMER · PÃO. Cada dado tem seis pictogramas diferentes. Em «Escolher dado por dado», marque quantos quiser (três por folha). Ligue o braille embaixo para a palavra sair também em braille em cada face.',
+              'Brincadeira: um dado de QUEM, um de verbos e os de objeto que combinam com ele (comer e beber com Comidas ou Frutas; brincar e pegar com Brinquedos, Transporte ou Escola), para não cair COMER SABONETE. Escolha qual dado de objeto entra na rodada, jogue e leia o que caiu em cima: ELE · COMER · PÃO. Cada dado tem seis pictogramas diferentes. Em «Escolher dado por dado», marque quantos quiser (três por folha). Ligue o braille embaixo para a palavra sair também em braille em cada face. Com a folha ampliada, sai um dado grande por folha (faces de 6,3 cm), para baixa visão.',
             ),
           );
           break;
