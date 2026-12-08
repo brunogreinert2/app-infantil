@@ -758,6 +758,10 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           campos.appendChild(marcar('Linhas para escrever embaixo de cada quadro', p.linhas, (v) => ((p.linhas = v), atualizar(true))));
           break;
         }
+        if (p.modelo === 'qr') {
+          campos.appendChild(el('p', 'texto-sobre', 'Oito cartões por folha, com o endereço historinhas.app.br, o arco-íris e o nome em braille. A câmera do celular abre o app.'));
+          break;
+        }
         const nomes = areaDeTexto(p.nomes, 8, (v) => ((p.nomes = v), atualizar()));
         nomes.autocapitalize = 'words';
         campos.appendChild(rotulado('Nomes', nomes, 'Um por linha. Sem nomes, sai em branco para escrever à mão.'));

@@ -191,3 +191,98 @@ export function svgEtiquetasA4(nomes: string[], turma = '', materia = ''): Folha
     return { titulo: `Etiquetas${todas.length > 1 ? ` ${i + 1}` : ''}`, svg: folhaNua('Etiquetas de caderno', corpo) };
   });
 }
+
+// ---------------------------------------------------------------------------
+// O QR code do Historinhas (pedido do Bruno no dia da Mostra, 2026-12-08:
+// cartões para dar aos colegas). O QR vai PRONTO, como desenho: o endereço é
+// sempre o mesmo e o app não usa rede, então não há biblioteca de QR no
+// bundle. Versão 2, correção L, endereço https://historinhas.app.br.
+// Linha a linha, 1 = módulo preto. Conferido com um leitor de QR no teste.
+// ---------------------------------------------------------------------------
+
+export const ENDERECO_DO_APP = 'https://historinhas.app.br';
+
+export const QR_DO_APP: readonly string[] = [
+  '1111111000111011001111111',
+  '1000001011110101001000001',
+  '1011101001100000101011101',
+  '1011101000011010001011101',
+  '1011101011000001001011101',
+  '1000001000111001001000001',
+  '1111111010101010101111111',
+  '0000000000110110100000000',
+  '1010101001100111100010010',
+  '0010000100001000111000001',
+  '1000101100010100000010111',
+  '0001010100011101000110010',
+  '0001101110011101111001011',
+  '0100000010110100101001001',
+  '1010101101001010101100111',
+  '0111010110100110001010010',
+  '1000011111100100111111000',
+  '0000000011001110100011011',
+  '1111111000101011101011011',
+  '1000001001000100100011011',
+  '1011101011101100111111000',
+  '1011101000101110100111100',
+  '1011101011001011010010001',
+  '1000001001101101100011010',
+  '1111111010111111101100011',
+];
+
+/** O QR desenhado num quadrado de `lado` (já com a margem branca de um módulo). */
+export function desenharQr(x: number, y: number, lado: number): string {
+  const modulos = QR_DO_APP.length;
+  const m = lado / (modulos + 2);
+  let d = '';
+  QR_DO_APP.forEach((linha, r) => {
+    // módulos pretos seguidos viram um retângulo só: arquivo menor
+    for (let c = 0; c < linha.length; ) {
+      if (linha[c] !== '1') {
+        c++;
+        continue;
+      }
+      let fim = c;
+      while (linha[fim] === '1') fim++;
+      d += `M${c} ${r}h${fim - c}v1h${c - fim}z`;
+      c = fim;
+    }
+  });
+  return (
+    `<rect x="${n(x)}" y="${n(y)}" width="${n(lado)}" height="${n(lado)}" fill="#ffffff"/>` +
+    `<path transform="translate(${n(x + m)} ${n(y + m)}) scale(${n(m)})" d="${d}" fill="${TINTA}" shape-rendering="crispEdges"/>`
+  );
+}
+
+/**
+ * Oito cartões de 95 × 67 mm por folha (2 × 4, a folha inteira): o QR, o
+ * arco-íris, o nome, o endereço e "historinhas" em braille no tamanho real.
+ */
+export function svgQrDoAppA4(): Folha[] {
+  const w = 400;
+  const h = 1131 / 4;
+  let corpo = '';
+  for (let k = 0; k < 8; k++) {
+    const x = (k % 2) * w;
+    const y = Math.floor(k / 2) * h;
+    const lado = mm(42);
+    const qx = x + mm(5);
+    const qy = y + mm(4);
+    corpo += desenharQr(qx, qy, lado);
+    const tx = qx + lado + mm(3);
+    const largo = x + w - mm(4) - tx;
+    corpo += face({ texto: '', figura: 'arco-iris' }, tx - mm(1.5), qy, mm(19), mm(17), 'figura');
+    corpo += negrito(escrever('Historinhas', tx, qy + mm(24), 34, 'start', largo), 40);
+    corpo += escrever('historinhas.app.br', tx, qy + mm(31), 18, 'start', largo);
+    corpo += escrever('Grátis, sem cadastro,', tx, qy + mm(37), 15, 'start', largo);
+    corpo += escrever('funciona sem internet.', tx, qy + mm(42), 15, 'start', largo);
+    corpo += desenharBraille('historinhas', x + w / 2, qy + lado + mm(5), { ancora: 'middle' }).svg;
+    corpo += escrever('historinhas em braille (molde: cole ou fure cada ponto cheio)', x + w / 2, qy + lado + mm(15.5), 11, 'middle', w - mm(8));
+  }
+  // linhas de corte: as bordas dos cartões
+  let corte = '';
+  for (let c = 1; c < 2; c++) corte += `M${c * w} 0V1131`;
+  for (let r = 1; r < 4; r++) corte += `M0 ${n(r * h)}H800`;
+  corpo += `<path d="${corte}" fill="none" stroke="${TINTA}" stroke-width="1.4" stroke-dasharray="9 7"/>`;
+  return [{ titulo: 'QR code do Historinhas', svg: folhaNua('QR code do Historinhas', corpo) }];
+}

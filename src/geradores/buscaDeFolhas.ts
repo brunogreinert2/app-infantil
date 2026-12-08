@@ -96,6 +96,7 @@ const SINONIMOS: Partial<Record<TipoDeFolha | `${TipoDeFolha}.${string}`, string
   calendario: 'mes ano datas feriados',
   'cartoes.hq': 'gibi tirinha',
   'cartoes.crachas': 'nome',
+  'cartoes.qr': 'qrcode qr code endereco site link celular camera divulgar',
   'braille.alfabeto': 'abc',
   'pictogramas.prancha': 'caa comunicacao alternativa',
   'pictogramas.cartas': 'caa frases',
