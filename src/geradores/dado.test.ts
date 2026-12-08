@@ -244,6 +244,6 @@ describe('QR code do Historinhas', () => {
     const dois = fazerFolhas({ ...base, modelo: 'qr-os-dois' }).folhas[0].svg;
     expect(dois.match(/shape-rendering="crispEdges"/g)).toHaveLength(8);
     expect(dois).toContain('Pedra Angular');
-    expect(dois).toContain("M50 12V88");
+    expect(dois).toContain('fill="currentColor" stroke="none"');
   });
 });

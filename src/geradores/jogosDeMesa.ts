@@ -10,7 +10,6 @@
 
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
 import { DESENHOS_DO_MENU } from '../caa/pictogramasDoMenu';
-import { DESENHOS_RODADA_4 } from '../caa/pictogramasRodada4';
 import { TINTA, ampliada, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando, marcarPictograma } from './comum';
 import { braille, desenharBraille, textoDaPeca } from './braille';
 
@@ -37,8 +36,10 @@ for (const chave of Object.keys(PICTOGRAMAS)) {
 const DESENHOS_DA_PECA: Record<string, string> = {
   ...PICTOGRAMAS,
   'arco-iris': DESENHOS_DO_MENU['arco-iris'],
-  // o Φ, marca do Pedra Angular (o irmão), no cartão do QR code
-  'grego-fi-maiuscula': DESENHOS_RODADA_4['grego-fi-maiuscula'],
+  // o Φ da marca do Pedra Angular (o irmão), no cartão do QR code: a LETRA,
+  // com serifa (Cardo Bold, scripts/fontes/cardo-bold.ttf), não o desenho do
+  // alfabeto grego — pedido do Bruno, 2026-12-08. Contorno cheio.
+  'phi-pedra-angular': '<path fill="currentColor" stroke="none" d="M58.5 81.3Q58.5 83.3 59.1 84.7Q59.7 86 60.9 86.9Q62.1 87.7 63.8 88.1Q65.5 88.4 67.5 88.4Q68 88.4 68 88.9V91.5Q68 91.7 68 91.9Q67.9 92 67.5 92H32.5Q32.2 92 32.1 91.8Q32 91.6 32 91.5V88.9Q32 88.8 32.1 88.6Q32.2 88.4 32.5 88.4Q34.5 88.4 36.2 88.2Q37.9 87.9 39.1 87Q40.3 86.1 41 84.4Q41.6 82.8 41.6 79.9V76.5Q35.1 76 29.8 74Q24.5 72 20.7 68.6Q17 65.1 14.9 60Q12.8 55 12.8 48.3Q12.8 41.8 14.9 36.8Q17 31.8 20.9 28.3Q24.7 24.8 30 22.8Q35.3 20.7 41.6 20.2V18.1Q41.6 16.1 41 14.8Q40.4 13.5 39.2 12.8Q38.1 12.1 36.4 11.8Q34.7 11.6 32.6 11.6Q32.1 11.6 32.1 11.1V8.5Q32.1 8 32.6 8H67.7Q68 8 68.1 8.2Q68.1 8.4 68.1 8.5V11.1Q68.1 11.2 68.1 11.4Q68 11.6 67.7 11.6Q65.6 11.6 63.9 11.8Q62.2 11.9 61 12.7Q59.8 13.5 59.1 15.1Q58.5 16.6 58.5 19.5V20.2Q65 20.7 70.3 22.8Q75.6 24.8 79.3 28.3Q83.1 31.9 85.1 36.9Q87.2 41.9 87.2 48.3Q87.2 54.8 85.1 59.8Q83.1 64.8 79.3 68.3Q75.6 71.9 70.3 73.9Q65 76 58.5 76.5ZM73.9 48.3Q73.9 43.7 72.5 39.8Q71 35.9 68.8 33Q66.5 30.2 63.8 28.5Q61.1 26.9 58.5 26.9V69.8Q61.1 69.8 63.8 68.2Q66.5 66.6 68.8 63.7Q71 60.8 72.5 56.9Q73.9 53 73.9 48.3ZM26.1 48.3Q26.1 53 27.5 56.9Q29 60.8 31.3 63.7Q33.6 66.6 36.3 68.2Q39.1 69.8 41.6 69.8V26.9Q39.1 26.9 36.3 28.5Q33.6 30.2 31.3 33Q29 35.9 27.5 39.8Q26.1 43.7 26.1 48.3Z"/>',
 };
 CHAVE_POR_NOME.set(soLetras('historinhas'), 'arco-iris');
 

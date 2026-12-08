@@ -250,7 +250,7 @@ export const APPS_DO_QR = {
   pedra: {
     nome: 'Pedra Angular',
     site: 'pedraangular.app.br',
-    figura: 'grego-fi-maiuscula',
+    figura: 'phi-pedra-angular',
     frase: ['Livros para ler, grátis,', 'funciona sem internet.'],
     braille: 'pedra angular',
     qr: [
