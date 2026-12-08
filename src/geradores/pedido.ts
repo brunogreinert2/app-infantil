@@ -33,7 +33,7 @@ import { folhasDeLogica, gerarLabirinto, gerarSudoku, type NivelLabirinto } from
 import { gerarContas, lerContas, svgContasA4, svgTabuaA4, svgTabuadaA4, type Conta, type Operacao } from './contas';
 import { folhasDeRecortar, type ModeloRecortar } from './recortar';
 import { folhasDeGeometria, type ModeloGeometria } from './geometria';
-import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTesouraA4, svgTracarA4 } from './cartoes';
+import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgQrDoAppA4, svgTesouraA4, svgTracarA4 } from './cartoes';
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
@@ -93,7 +93,7 @@ export type ModeloSilabas = 'familias' | 'moveis' | 'bingo' | 'domino';
 export type ModeloLogica = 'labirinto' | 'sudoku4' | 'sudoku6' | 'sudokuFiguras';
 export type ModeloContas = 'armadas' | 'tabuada' | 'tabua';
 export type ModeloMotora = 'tesoura' | 'tracar';
-export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas';
+export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas' | 'qr' | 'qr-pedra' | 'qr-os-dois';
 export type ModeloBraille = 'alfabeto' | 'molde';
 export type ModeloPictogramas = 'cartas' | 'prancha' | 'jogo' | 'dado' | 'colorir';
 
@@ -149,6 +149,9 @@ export const NOMES_DOS_CARTOES: Record<ModeloCartoes, string> = {
   crachas: 'Crachás',
   marcadores: 'Marcadores de página',
   etiquetas: 'Etiquetas de caderno',
+  qr: 'QR code do Historinhas (para dar aos colegas)',
+  'qr-pedra': 'QR code do Pedra Angular (o app irmão, de leitura)',
+  'qr-os-dois': 'QR code dos dois apps (4 de cada)',
 };
 
 export const NOMES_DA_ROTINA: Record<ModeloRotina, string> = {
@@ -825,6 +828,12 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
           return { titulo: 'Crachás', folhas: svgCrachasA4(nomes, textoSeguro(p.linha2)), avisos };
         case 'marcadores':
           return { titulo: 'Marcadores de página', folhas: svgMarcadoresA4(nomes), avisos };
+        case 'qr':
+          return { titulo: 'QR code do Historinhas', folhas: svgQrDoAppA4(['historinhas']), avisos };
+        case 'qr-pedra':
+          return { titulo: 'QR code do Pedra Angular', folhas: svgQrDoAppA4(['pedra']), avisos };
+        case 'qr-os-dois':
+          return { titulo: 'QR code dos apps', folhas: svgQrDoAppA4(['historinhas', 'pedra']), avisos };
         case 'etiquetas':
           return { titulo: 'Etiquetas de caderno', folhas: svgEtiquetasA4(nomes, textoSeguro(p.linha2 ?? ''), textoSeguro(p.materia ?? '')), avisos };
       }

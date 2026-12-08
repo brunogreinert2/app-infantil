@@ -191,3 +191,157 @@ export function svgEtiquetasA4(nomes: string[], turma = '', materia = ''): Folha
     return { titulo: `Etiquetas${todas.length > 1 ? ` ${i + 1}` : ''}`, svg: folhaNua('Etiquetas de caderno', corpo) };
   });
 }
+
+// ---------------------------------------------------------------------------
+// O QR code dos apps (pedido do Bruno no dia da Mostra, 2026-12-08: cartões
+// para dar aos colegas — o do Historinhas e o do irmão, o Pedra Angular). O
+// QR vai PRONTO, como desenho: o endereço é sempre o mesmo e o app não usa
+// rede, então não há biblioteca de QR no bundle. Versão 2, correção L.
+// Linha a linha, 1 = módulo preto. Conferidos com um leitor de QR.
+// ---------------------------------------------------------------------------
+
+export interface AppDoQr {
+  nome: string;
+  site: string;
+  /** chave do pictograma (o mesmo desenho do resto do app) */
+  figura: string;
+  /** o que diz o cartão, em duas linhas */
+  frase: [string, string];
+  /** o nome em braille */
+  braille: string;
+  qr: readonly string[];
+}
+
+export const APPS_DO_QR = {
+  historinhas: {
+    nome: 'Historinhas',
+    site: 'historinhas.app.br',
+    figura: 'arco-iris',
+    frase: ['Grátis, sem cadastro,', 'funciona sem internet.'],
+    braille: 'historinhas',
+    qr: [
+      '1111111000111011001111111',
+      '1000001011110101001000001',
+      '1011101001100000101011101',
+      '1011101000011010001011101',
+      '1011101011000001001011101',
+      '1000001000111001001000001',
+      '1111111010101010101111111',
+      '0000000000110110100000000',
+      '1010101001100111100010010',
+      '0010000100001000111000001',
+      '1000101100010100000010111',
+      '0001010100011101000110010',
+      '0001101110011101111001011',
+      '0100000010110100101001001',
+      '1010101101001010101100111',
+      '0111010110100110001010010',
+      '1000011111100100111111000',
+      '0000000011001110100011011',
+      '1111111000101011101011011',
+      '1000001001000100100011011',
+      '1011101011101100111111000',
+      '1011101000101110100111100',
+      '1011101011001011010010001',
+      '1000001001101101100011010',
+      '1111111010111111101100011',
+    ],
+  },
+  pedra: {
+    nome: 'Pedra Angular',
+    site: 'pedraangular.app.br',
+    figura: 'phi-pedra-angular',
+    frase: ['Livros para ler, grátis,', 'funciona sem internet.'],
+    braille: 'pedra angular',
+    qr: [
+      '1111111001110010001111111',
+      '1000001000011010101000001',
+      '1011101001110001101011101',
+      '1011101010111100001011101',
+      '1011101010101000101011101',
+      '1000001001101000101000001',
+      '1111111010101010101111111',
+      '0000000001001011100000000',
+      '1100011101101111000011000',
+      '0111010110101001000111110',
+      '1010011101001101011001011',
+      '1000010100111001111001001',
+      '1010111101110010101000001',
+      '1000100110110101100100010',
+      '1010101011001111111111011',
+      '1010100010011010101101101',
+      '1000111011001111111110100',
+      '0000000010110000100010000',
+      '1111111010111110101010001',
+      '1000001011010011100010010',
+      '1011101001111111111110100',
+      '1011101000111001111000011',
+      '1011101001001001010001101',
+      '1000001010001000101110001',
+      '1111111011010000110001001',
+    ],
+  },
+} satisfies Record<string, AppDoQr>;
+
+export type QualApp = keyof typeof APPS_DO_QR;
+
+/** O QR desenhado num quadrado de `lado` (já com a margem branca de um módulo). */
+export function desenharQr(qr: readonly string[], x: number, y: number, lado: number): string {
+  const m = lado / (qr.length + 2);
+  let d = '';
+  qr.forEach((linha, r) => {
+    // módulos pretos seguidos viram um retângulo só: arquivo menor
+    for (let c = 0; c < linha.length; ) {
+      if (linha[c] !== '1') {
+        c++;
+        continue;
+      }
+      let fim = c;
+      while (linha[fim] === '1') fim++;
+      d += `M${c} ${r}h${fim - c}v1h${c - fim}z`;
+      c = fim;
+    }
+  });
+  return (
+    `<rect x="${n(x)}" y="${n(y)}" width="${n(lado)}" height="${n(lado)}" fill="#ffffff"/>` +
+    `<path transform="translate(${n(x + m)} ${n(y + m)}) scale(${n(m)})" d="${d}" fill="${TINTA}" shape-rendering="crispEdges"/>`
+  );
+}
+
+/**
+ * Oito cartões de 95 × 67 mm por folha (2 × 4, a folha inteira): o QR, o
+ * desenho do app, o nome, o endereço e o nome em braille no tamanho real.
+ * Com os dois apps, quatro de cada (uma linha de cada app, alternadas).
+ */
+export function svgQrDoAppA4(quais: QualApp[] = ['historinhas']): Folha[] {
+  const w = 400;
+  const h = 1131 / 4;
+  let corpo = '';
+  for (let k = 0; k < 8; k++) {
+    const app: AppDoQr = APPS_DO_QR[quais[Math.floor(k / 2) % quais.length]];
+    const x = (k % 2) * w;
+    const y = Math.floor(k / 2) * h;
+    const lado = mm(42);
+    const qx = x + mm(5);
+    const qy = y + mm(4);
+    corpo += desenharQr(app.qr, qx, qy, lado);
+    const tx = qx + lado + mm(3);
+    const largo = x + w - mm(4) - tx;
+    corpo += face({ texto: '', figura: app.figura }, tx - mm(1.5), qy, mm(19), mm(17), 'figura');
+    corpo += negrito(escrever(app.nome, tx, qy + mm(24), 34, 'start', largo), 40);
+    corpo += escrever(app.site, tx, qy + mm(31), 18, 'start', largo);
+    corpo += escrever(app.frase[0], tx, qy + mm(37), 15, 'start', largo);
+    corpo += escrever(app.frase[1], tx, qy + mm(42), 15, 'start', largo);
+    corpo += desenharBraille(app.braille, x + w / 2, qy + lado + mm(5), {
+      ancora: 'middle',
+      max: w - mm(8),
+    }).svg;
+    corpo += escrever(`${app.braille} em braille (molde: cole ou fure cada ponto cheio)`, x + w / 2, qy + lado + mm(15.5), 11, 'middle', w - mm(8));
+  }
+  // linhas de corte: as bordas dos cartões
+  let corte = 'M400 0V1131';
+  for (let r = 1; r < 4; r++) corte += `M0 ${n(r * h)}H800`;
+  corpo += `<path d="${corte}" fill="none" stroke="${TINTA}" stroke-width="1.4" stroke-dasharray="9 7"/>`;
+  const titulo = quais.length > 1 ? 'QR code dos apps' : `QR code do ${APPS_DO_QR[quais[0]].nome}`;
+  return [{ titulo, svg: folhaNua(titulo, corpo) }];
+}
