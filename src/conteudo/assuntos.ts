@@ -143,6 +143,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('COMPUTADOR', 'computador', 'Tem tela e teclado.'),
       p('RECREIO', 'recreio', 'Hora de brincar e lanchar.'),
       p('MÚSICA', 'musica', 'A gente canta e dança com ela.'),
+      // 2026-12-08: a MOCHILA das cartas e dos dados também mora na prancha
+      sp('MOCHILA', 'mochila', 'Leva o caderno e o lanche para a escola.'),
     ],
   },
   {
@@ -364,6 +366,10 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('VESTIR', 'vestir', 'Pôr a roupa.'),
       p('AJUDAR', 'ajuda', 'Dar uma mão a quem precisa.'),
       p('PARAR', 'parar', 'Não andar mais.'),
+      // 2026-12-08: os verbos dos dados (PEGAR, VER, ESPERAR) também na prancha
+      sp('PEGAR', 'mao', 'Segurar uma coisa com a mão.'),
+      sp('VER', 'olho', 'O que a gente faz com os olhos.'),
+      sp('ESPERAR', 'espera', 'Ficar até chegar a vez.'),
     ],
   },
   {

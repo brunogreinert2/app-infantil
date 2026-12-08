@@ -51,9 +51,11 @@ const ANTIGAS = ['sinto', 'lugares', 'comida', 'escola'].map((id) => TEMAS_COMUN
  * 2 = Pessoas e Ações (quem e o que faz) e Atendimento preferencial (2026-12-02);
  * 3 = o símbolo da ONU em Inclusão e os verbos de Ações no infinitivo (2026-12-03);
  * 4 = mais oito sentimentos na prancha Sinto (2026-12-04);
- * 5 = a prancha Cartas que Falam, a da brincadeira da Mostra (2026-12-07).
+ * 5 = a prancha Cartas que Falam, a da brincadeira da Mostra (2026-12-07);
+ * 6 = PESSOAS e AÇÕES na Início, a prancha Rotina e casa, MOCHILA na Escola e
+ *     PEGAR, VER e ESPERAR em Ações: tudo o que se imprime está na prancha (2026-12-08).
  */
-export const VERSAO_DO_PADRAO = 5;
+export const VERSAO_DO_PADRAO = 6;
 
 /**
  * Casas que chegaram depois, numa prancha que o aparelho JÁ TEM: entram no
@@ -69,7 +71,48 @@ const CASAS_QUE_CHEGARAM: { versao: number; prancha: string; casa: string }[] = 
   { versao: 4, prancha: 'sinto', casa: 'calma' },
   { versao: 4, prancha: 'sinto', casa: 'orgulho' },
   { versao: 4, prancha: 'sinto', casa: 'carinho' },
+  { versao: 6, prancha: 'escola', casa: 'mochila' },
+  { versao: 6, prancha: 'acoes', casa: 'mao' },
+  { versao: 6, prancha: 'acoes', casa: 'olho' },
+  { versao: 6, prancha: 'acoes', casa: 'espera' },
 ];
+
+/**
+ * QUEM e O QUE FAZ NA INÍCIO (pedido do Bruno, 2026-12-08): as pastas PESSOAS
+ * e AÇÕES ficam na primeira prancha, antes das outras pastas — o sujeito e o
+ * verbo são o começo de toda frase. No aparelho que já tem a Início, elas
+ * entram antes da primeira pasta (as palavras não saem do lugar).
+ */
+const PASTAS_DA_INICIO_QUE_CHEGARAM: { versao: number; abre: string }[] = [
+  { versao: 6, abre: 'pessoas' },
+  { versao: 6, abre: 'acoes' },
+];
+
+/**
+ * ROTINA E CASA (2026-12-08): os desenhos da rotina (banho, escovar os dentes,
+ * lavar as mãos) saíam no papel, no grupo «Rotina e casa», mas não estavam em
+ * prancha nenhuma. Agora têm a sua, com o SABONETE e a TOALHA. A ordem é a de
+ * antes no papel; o id é o do grupo impresso.
+ */
+const ROTINA_E_CASA: PranchaCaa = {
+  id: 'rotina',
+  titulo: 'Rotina e casa',
+  colunas: 4,
+  casas: [
+    c('QUARTO', 'lugar', 'quarto'),
+    c('TOMAR BANHO', 'acao', 'banho'),
+    c('SABONETE', 'coisa', 'sabonete'),
+    c('SECAR COM A TOALHA', 'acao', 'toalha'),
+    c('ESCOVAR OS DENTES', 'acao', 'escovar-dentes'),
+    c('PASTA NA ESCOVA', 'acao', 'pasta'),
+    c('CUSPIR NA PIA', 'acao', 'pia'),
+    c('CAFÉ DA MANHÃ', 'coisa', 'cafe'),
+    c('ABRIR A TORNEIRA', 'acao', 'torneira'),
+    c('FECHAR A TORNEIRA', 'acao', 'fechar-torneira'),
+    c('ESFREGAR AS MÃOS', 'acao', 'esfregar'),
+    c('ENXAGUAR AS MÃOS', 'acao', 'enxaguar'),
+  ],
+};
 
 /**
  * Rótulos que mudaram (versão 3: Ações no infinitivo). Só troca quando a casa
@@ -159,6 +202,11 @@ const ESSENCIAL: ConjuntoCaa = {
         c('OBRIGADO', 'social', 'obrigado'),
 
         c('POR FAVOR', 'social', 'por-favor'),
+        // 2026-12-08: QUEM e O QUE FAZ na primeira prancha
+        ...['pessoas', 'acoes'].map((id) => {
+          const t = TEMAS_COMUNS.find((x) => x.prancha.id === id)!;
+          return pasta(t.prancha.pasta, t.pictograma, id);
+        }),
         pasta('SINTO', 'sinto', 'sinto'),
         pasta('LUGARES', 'lugares', 'lugares'),
         pasta('COMIDA', 'comida', 'comida'),
@@ -178,10 +226,12 @@ const ESSENCIAL: ConjuntoCaa = {
       casas: [
         ...TEMAS_COMUNS.map((t) => pasta(t.prancha.pasta, t.pictograma, t.prancha.id)),
         pasta('CARTAS QUE FALAM', 'oi', 'cartas-que-falam'),
+        pasta('ROTINA E CASA', 'escovar-dentes', 'rotina'),
       ],
     },
     ...TEMAS_COMUNS.filter((t) => !ANTIGAS.includes(t)).map(pranchaDoTema),
     CARTAS_QUE_FALAM,
+    ROTINA_E_CASA,
   ],
 };
 
@@ -219,6 +269,18 @@ export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
     inicio.casas.length < LIMITES.casasPorPrancha
   ) {
     inicio.casas.push(copiar(pastaTemas));
+  }
+  // PESSOAS e AÇÕES na Início, antes da primeira pasta
+  const casasDaInicio = novo.pranchas.find((p) => p.id === 'inicio')!.casas;
+  for (const x of PASTAS_DA_INICIO_QUE_CHEGARAM) {
+    if (!inicio || x.versao <= antes || !ids.has(x.abre) || inicio.casas.length >= LIMITES.casasPorPrancha) continue;
+    const casa = casasDaInicio.find((c) => c.abre === x.abre)!;
+    if (inicio.casas.some((c) => c.abre === x.abre || c.id === casa.id)) continue;
+    // depois das que já chegaram nesta mesma leva (PESSOAS, depois AÇÕES)
+    const jaVieram = PASTAS_DA_INICIO_QUE_CHEGARAM.filter((y) => y.versao === x.versao && y !== x).map((y) => y.abre);
+    let onde = inicio.casas.findIndex((c) => c.abre && !jaVieram.includes(c.abre));
+    if (onde < 0) onde = inicio.casas.length;
+    inicio.casas.splice(onde, 0, copiar(casa));
   }
   // a prancha Temas já guardada ganha, no fim, a pasta de cada tema que
   // acabou de chegar (a pasta que a professora tirou de um tema antigo não volta)
