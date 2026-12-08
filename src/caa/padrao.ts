@@ -73,6 +73,8 @@ const CASAS_QUE_CHEGARAM: { versao: number; prancha: string; casa: string }[] = 
   { versao: 4, prancha: 'sinto', casa: 'carinho' },
   { versao: 6, prancha: 'escola', casa: 'mochila' },
   { versao: 6, prancha: 'brinquedos', casa: 'musica' },
+  { versao: 6, prancha: 'casa', casa: 'quarto' },
+  { versao: 6, prancha: 'comida', casa: 'cafe' },
   { versao: 6, prancha: 'acoes', casa: 'mao' },
   { versao: 6, prancha: 'acoes', casa: 'olho' },
   { versao: 6, prancha: 'acoes', casa: 'espera' },
@@ -99,24 +101,23 @@ const PASTAS_DA_INICIO_QUE_CHEGARAM: { versao: number; abre: string }[] = [
 ];
 
 /**
- * ROTINA E CASA (2026-12-08): os desenhos da rotina (banho, escovar os dentes,
- * lavar as mãos) saíam no papel, no grupo «Rotina e casa», mas não estavam em
- * prancha nenhuma. Agora têm a sua, com o SABONETE e a TOALHA. A ordem é a de
- * antes no papel; o id é o do grupo impresso.
+ * HIGIENE (2026-12-08): os desenhos da rotina do banheiro (banho, escovar os
+ * dentes, lavar as mãos) saíam no papel, no grupo «Rotina e casa», mas não
+ * estavam em prancha nenhuma. Agora têm a sua, com o SABONETE. Na revisão do
+ * mesmo dia, o QUARTO foi para A casa e o CAFÉ DA MANHÃ para Comida; o que
+ * ficou é higiene, e a prancha se chama assim. O id é o do grupo impresso.
  */
 const ROTINA_E_CASA: PranchaCaa = {
   id: 'rotina',
-  titulo: 'Rotina e casa',
-  colunas: 4,
+  titulo: 'Higiene',
+  colunas: 5,
   casas: [
-    c('QUARTO', 'lugar', 'quarto'),
     c('TOMAR BANHO', 'acao', 'banho'),
     c('SABONETE', 'coisa', 'sabonete'),
     c('SECAR COM A TOALHA', 'acao', 'toalha'),
     c('ESCOVAR OS DENTES', 'acao', 'escovar-dentes'),
     c('PASTA NA ESCOVA', 'acao', 'pasta'),
     c('CUSPIR NA PIA', 'acao', 'pia'),
-    c('CAFÉ DA MANHÃ', 'coisa', 'cafe'),
     c('ABRIR A TORNEIRA', 'acao', 'torneira'),
     c('FECHAR A TORNEIRA', 'acao', 'fechar-torneira'),
     c('ESFREGAR AS MÃOS', 'acao', 'esfregar'),
@@ -236,7 +237,7 @@ const ESSENCIAL: ConjuntoCaa = {
       casas: [
         ...TEMAS_COMUNS.map((t) => pasta(t.prancha.pasta, t.pictograma, t.prancha.id)),
         pasta('CARTAS QUE FALAM', 'oi', 'cartas-que-falam'),
-        pasta('ROTINA E CASA', 'escovar-dentes', 'rotina'),
+        pasta('HIGIENE', 'escovar-dentes', 'rotina'),
       ],
     },
     ...TEMAS_COMUNS.filter((t) => !ANTIGAS.includes(t)).map(pranchaDoTema),

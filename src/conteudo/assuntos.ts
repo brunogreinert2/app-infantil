@@ -125,6 +125,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('SOFÁ', 'sofa', 'Banco macio da sala.'),
       p('TELHADO', 'telhado', 'Cobre a casa lá em cima.'),
       p('COZINHA', 'cozinha', 'Onde se faz a comida.'),
+      // 2026-12-08 (revisão de onde cada desenho mora): o QUARTO é da casa
+      sp('QUARTO', 'quarto', 'Onde fica a cama da gente.'),
     ],
   },
   {
@@ -231,6 +233,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('PÃO', 'pao', 'Sai quentinho da padaria.'),
       p('ALMOÇO', 'comer', 'A comida do meio do dia.', { id: 'almoco' }),
       p('DOCE', 'doce', 'Bala, bolo e brigadeiro.'),
+      // 2026-12-08: o CAFÉ DA MANHÃ é refeição, como o ALMOÇO
+      sp('CAFÉ DA MANHÃ', 'cafe', 'A primeira comida do dia.'),
     ],
   },
   {
