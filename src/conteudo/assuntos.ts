@@ -142,9 +142,9 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('LIVRO', 'livro', 'Tem páginas e histórias.'),
       p('COMPUTADOR', 'computador', 'Tem tela e teclado.'),
       p('RECREIO', 'recreio', 'Hora de brincar e lanchar.'),
-      p('MÚSICA', 'musica', 'A gente canta e dança com ela.'),
-      // 2026-12-08: a MOCHILA das cartas e dos dados também mora na prancha
-      sp('MOCHILA', 'mochila', 'Leva o caderno e o lanche para a escola.'),
+      // 2026-12-08 (Bruno: "música dentro de escola, nada a ver"): a MOCHILA
+      // entra no lugar da MÚSICA, que foi para Brinquedos
+      p('MOCHILA', 'mochila', 'Leva o caderno e o lanche para a escola.'),
     ],
   },
   {
@@ -248,6 +248,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('IOIÔ', 'ioio', 'Sobe e desce no barbante.'),
       p('PIÃO', 'piao', 'Gira, gira no chão.'),
       p('BALANÇO', 'balanco', 'Vai e vem no parquinho.'),
+      // 2026-12-08: a MÚSICA saiu da Escola e veio brincar aqui
+      sp('MÚSICA', 'musica', 'A gente canta e dança com ela.'),
     ],
   },
   {

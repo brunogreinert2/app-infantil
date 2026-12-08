@@ -123,7 +123,9 @@ describe('conjunto essencial', () => {
     const temas5 = v5.pranchas.find((p) => p.id === 'temas')!;
     temas5.casas = temas5.casas.filter((c) => c.abre !== 'rotina');
     const escola5 = v5.pranchas.find((p) => p.id === 'escola')!;
-    escola5.casas = escola5.casas.filter((c) => c.id !== 'mochila');
+    escola5.casas = [...escola5.casas.filter((c) => c.id !== 'mochila'), { id: 'musica', rotulo: 'MÚSICA', categoria: 'coisa', pictograma: 'musica' }];
+    const brinquedos5 = v5.pranchas.find((p) => p.id === 'brinquedos')!;
+    brinquedos5.casas = brinquedos5.casas.filter((c) => c.id !== 'musica');
     const acoes5 = v5.pranchas.find((p) => p.id === 'acoes')!;
     acoes5.casas = acoes5.casas.filter((c) => !['mao', 'olho', 'espera'].includes(c.id));
     expect(acrescentarNovidades(v5)).toBe(true);
@@ -145,6 +147,18 @@ describe('conjunto essencial', () => {
         expect(figuras.has(k), f).toBe(true);
         if (rotulo) expect(naPrancha.has(`${k}:${rotulo}`), f).toBe(true);
       }
+  });
+  it('a busca acha a casa em qualquer prancha, sem acento e sem repetir (2026-12-08)', async () => {
+    const { buscarCasas } = await import('./busca');
+    expect(buscarCasas(ess, 'mochila').map((c) => c.rotulo)).toEqual(['MOCHILA']);
+    expect(buscarCasas(ess, 'musica').map((c) => c.rotulo)).toEqual(['MÚSICA']);
+    // EU está na Início, em Pessoas e na Cartas que Falam: uma vez só
+    expect(buscarCasas(ess, 'eu').filter((c) => c.rotulo === 'EU')).toHaveLength(1);
+    // a pasta também aparece, para abrir a prancha
+    expect(buscarCasas(ess, 'acoes').some((c) => c.abre === 'acoes')).toBe(true);
+    // o que começa com o que se escreveu vem primeiro
+    expect(buscarCasas(ess, 'ba')[0].rotulo.startsWith('BA')).toBe(true);
+    expect(buscarCasas(ess, '   ')).toEqual([]);
   });
   it('cópias são independentes', () => {
     const a = conjuntoEssencial();

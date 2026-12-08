@@ -2565,6 +2565,15 @@ button {
   font: inherit; font-weight: 700; font-size: 1em; cursor: pointer;
 }
 .caa-botao:disabled { opacity: 0.45; cursor: default; }
+/* BUSCAR (2026-12-08): lupa e palavra; o campo abre logo abaixo da frase */
+.caa-buscar { display: inline-flex; align-items: center; gap: 0.4em; }
+.caa-busca { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.caa-busca[hidden] { display: none; }
+.caa-busca-campo {
+  flex: 1 1 auto; min-width: 0; min-height: max(48px, 3em); padding: 0 0.8em; border-radius: 12px;
+  border: 2px solid var(--caa-borda); background: #ffffff; color: var(--caa-tinta); font: inherit; font-size: 1.2em;
+}
+.caa-busca-campo:focus-visible { outline: 4px solid var(--caa-foco); outline-offset: 2px; }
 .caa-botao-discreto { border-color: #8a8a8a; }
 .caa-botao:focus-visible, .casa-caa:focus-visible { outline: 4px solid var(--caa-foco); outline-offset: 2px; }
 /* a frase cresce com o zoom só até 1,5×: no 3× ela ocupava a tela do
@@ -2995,6 +3004,7 @@ button.casa-caa.vazia { cursor: pointer; }
   --caa-casa: #141414;
   --caa-foco: #ffd400;
 }
+.tela-caa.escura .caa-busca-campo,
 .tela-caa.escura .caa-botao,
 .tela-caa.escura .caa-frase { background: var(--caa-casa); color: var(--caa-tinta); border-color: var(--caa-borda); }
 .tela-caa.escura .caa-frase-vazia { color: #d6d6d6; }

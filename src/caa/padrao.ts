@@ -72,9 +72,19 @@ const CASAS_QUE_CHEGARAM: { versao: number; prancha: string; casa: string }[] = 
   { versao: 4, prancha: 'sinto', casa: 'orgulho' },
   { versao: 4, prancha: 'sinto', casa: 'carinho' },
   { versao: 6, prancha: 'escola', casa: 'mochila' },
+  { versao: 6, prancha: 'brinquedos', casa: 'musica' },
   { versao: 6, prancha: 'acoes', casa: 'mao' },
   { versao: 6, prancha: 'acoes', casa: 'olho' },
   { versao: 6, prancha: 'acoes', casa: 'espera' },
+];
+
+/**
+ * Casas que SAÍRAM de uma prancha (versão 6: MÚSICA não é da Escola, pediu o
+ * Bruno; foi para Brinquedos). Só sai se ainda está como veio: rótulo igual,
+ * sem fala própria — a casa que a professora mexeu é dela e fica.
+ */
+const CASAS_QUE_SAIRAM: { versao: number; prancha: string; casa: string; rotulo: string }[] = [
+  { versao: 6, prancha: 'escola', casa: 'musica', rotulo: 'MÚSICA' },
 ];
 
 /**
@@ -292,6 +302,12 @@ export function acrescentarNovidades(conjunto: ConjuntoCaa): boolean {
       if (!pasta.abre || !chegaram.has(pasta.abre) || temas.casas.some((x) => x.abre === pasta.abre || x.id === pasta.id)) continue;
       temas.casas.push(copiar(pasta));
     }
+  }
+  for (const x of CASAS_QUE_SAIRAM) {
+    if (x.versao <= antes || chegaram.has(x.prancha)) continue;
+    const p = conjunto.pranchas.find((q) => q.id === x.prancha);
+    const i = p?.casas.findIndex((c) => c.id === x.casa && c.rotulo === x.rotulo && !c.fala) ?? -1;
+    if (p && i >= 0) p.casas.splice(i, 1);
   }
   // casas novas em pranchas que o aparelho já tinha (as que chegaram agora já vêm completas)
   for (const x of CASAS_QUE_CHEGARAM) {
