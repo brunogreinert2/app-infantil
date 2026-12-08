@@ -207,3 +207,12 @@ describe('o meu dado (escrever as palavras)', () => {
     expect('pedido' in volta && (volta.pedido as Pedido & { meuDado?: string }).meuDado).toBe(p.meuDado);
   });
 });
+
+it('o app se conhece: HISTORINHAS sai com o arco-íris', async () => {
+  const { dadosDasPalavras } = await import('./dadoDePictogramas');
+  const { dados, avisos } = dadosDasPalavras('', 'historinhas\nigualdade\ndiversidade\nequidade\ninclusão\npertencimento');
+  expect(dados[0].faces[0].figura).toBe('arco-iris');
+  expect(avisos.join(' ')).not.toMatch(/HISTORINHAS/);
+  const p: Pedido = { tipo: 'pictogramas', modelo: 'dado', folha: 'meu', cores: false, verso: false, meuNome: 'x', meuDado: 'historinhas' };
+  expect(fazerFolhas(p).folhas[0].svg).toContain('C12 5 88 5 88 66');
+});

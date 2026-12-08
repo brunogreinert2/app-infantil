@@ -9,6 +9,7 @@
 // bingo é de papel (as fichas de chamar vão para um saquinho).
 
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
+import { DESENHOS_DO_MENU } from '../caa/pictogramasDoMenu';
 import { TINTA, ampliada, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando, marcarPictograma } from './comum';
 import { braille, desenharBraille, textoDaPeca } from './braille';
 
@@ -25,6 +26,15 @@ for (const chave of Object.keys(PICTOGRAMAS)) {
   const nome = NOMES_DOS_PICTOGRAMAS[chave];
   if (nome) CHAVE_POR_NOME.set(soLetras(nome), chave);
 }
+
+/**
+ * O APP SE CONHECE (pedido do Bruno, 2026-12-08): escrita numa peça (o meu
+ * dado, a memória, as cartas), a palavra HISTORINHAS sai com o arco-íris, o
+ * desenho do app no menu. Os desenhos do menu ficam fora de PICTOGRAMAS (não
+ * são palavra de prancha); este é o único que as peças conhecem.
+ */
+const DESENHOS_DA_PECA: Record<string, string> = { ...PICTOGRAMAS, 'arco-iris': DESENHOS_DO_MENU['arco-iris'] };
+CHAVE_POR_NOME.set(soLetras('historinhas'), 'arco-iris');
 
 /** Os nomes que têm desenho, para a tela mostrar a quem ensina. */
 export const NOMES_COM_DESENHO: string[] = Object.keys(PICTOGRAMAS).map((c) => NOMES_DOS_PICTOGRAMAS[c] ?? c);
@@ -51,7 +61,7 @@ export type Face = 'ambos' | 'figura' | 'palavra';
  * de um lado não caírem atrás dos do outro).
  */
 export function face(p: Peca, x: number, y: number, w: number, hInteira: number, mostrar: Face = 'ambos', brailleEmCima = false): string {
-  const temFigura = Boolean(p.figura && PICTOGRAMAS[p.figura]) && mostrar !== 'palavra';
+  const temFigura = Boolean(p.figura && DESENHOS_DA_PECA[p.figura]) && mostrar !== 'palavra';
   const temPalavra = mostrar !== 'figura' || !temFigura;
   const folga = Math.min(w, hInteira) * 0.08;
   let s = '';
@@ -75,7 +85,7 @@ export function face(p: Peca, x: number, y: number, w: number, hInteira: number,
     const lado = Math.min(w - folga * 2, h - alturaPalavra - folga * 1.5);
     const fx = x + (w - lado) / 2;
     const fy = y + folga + (h - alturaPalavra - folga * 1.5 - lado) / 2;
-    const grupo = `<g transform="translate(${n(fx)} ${n(fy)}) scale(${n(lado / 100)})" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${marcarPictograma(p.figura!, PICTOGRAMAS[p.figura!])}</g>`;
+    const grupo = `<g transform="translate(${n(fx)} ${n(fy)}) scale(${n(lado / 100)})" color="${TINTA}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${marcarPictograma(p.figura!, DESENHOS_DA_PECA[p.figura!])}</g>`;
     // na tela de pintura o desenho vai marcado: as formas fechadas dele (o
     // rosto, a boca, a lataria do ônibus) viram partes pintáveis, separadas
     // do fundo da carta. Na folha impressa, nada muda.
