@@ -50,6 +50,8 @@ export const CAMPOS_NO_CODIGO: string[] = [
   'braille', 'cores',
   // 2026-12-04: modo otimizado
   'economia',
+  // 2026-12-08: o meu dado (nome e palavras)
+  'meuNome', 'meuDado',
 ];
 
 const LETRAS_NO_CODIGO: Letra[] = ['atkinson', 'cardo', 'opendyslexic'];

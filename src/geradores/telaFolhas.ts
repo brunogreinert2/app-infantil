@@ -11,7 +11,7 @@ import { barraTopo, el } from '../telas/comum';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
 import { nomesDosGrupos } from './pictogramasFolha';
-import { DADOS_PRONTOS, ESCOLHER_DADOS, nomesDosJogosDeDados } from './dadoDePictogramas';
+import { DADOS_PRONTOS, ESCOLHER_DADOS, MEU_DADO, PALAVRAS_DO_MEU_DADO, modelosDoMeuDado, nomesDosJogosDeDados } from './dadoDePictogramas';
 import { nomesParaColorir } from '../caa/pictogramasParaColorir';
 import { MODELOS as MODELOS_DE_ROTINA } from './rotina';
 import { NOMES_DAS_PARTES, sugerirPalavras, type ParteDaSequencia } from './sequencia';
@@ -788,6 +788,30 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           const jogos = nomesDosJogosDeDados();
           if (!(p.folha in jogos)) p.folha = 'kit';
           campos.appendChild(rotulado('Quais dados', lista(opcoes(jogos), p.folha, (v) => ((p.folha = v), desenharCampos(), atualizar(true)))));
+          if (p.folha === MEU_DADO) {
+            p.meuNome ??= 'INCLUSÃO';
+            p.meuDado ??= PALAVRAS_DO_MEU_DADO;
+            const modelos = modelosDoMeuDado();
+            const escolha = el('select');
+            escolha.appendChild(el('option', undefined, 'Escolha um assunto para começar…'));
+            modelos.forEach((m, i) => {
+              const op = el('option', undefined, m.nome);
+              op.value = String(i);
+              escolha.appendChild(op);
+            });
+            escolha.addEventListener('change', () => {
+              const m = modelos[Number(escolha.value)];
+              if (!m) return;
+              p.meuNome = m.titulo;
+              p.meuDado = m.palavras;
+              desenharCampos();
+              atualizar(true);
+            });
+            campos.appendChild(rotulado('Começar de um modelo', escolha));
+            campos.appendChild(rotulado('Nome do dado', campoTexto(p.meuNome, (v) => ((p.meuNome = v), atualizar()), 30)));
+            const palavras = areaDeTexto(p.meuDado, 8, (v) => ((p.meuDado = v), atualizar()));
+            campos.appendChild(rotulado('Palavras', palavras, 'Uma por linha. A cada seis palavras, um dado. Palavra que o app conhece sai com o desenho.'));
+          }
           if (p.folha === ESCOLHER_DADOS) {
             const marcados = new Set(p.dados ?? []);
             const caixa = el('div', 'folhas-dados');

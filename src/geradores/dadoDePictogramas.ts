@@ -22,7 +22,7 @@
 
 import { CORES_CAA } from '../caa/cores';
 import { TINTA, ampliada, casa, escrever, folhaNua, mm, n } from './comum';
-import { cabecalho, face, type Folha } from './jogosDeMesa';
+import { cabecalho, face, lerPecas, type Folha } from './jogosDeMesa';
 import type { CategoriaCaa } from '../caa/modelo';
 import { MONTAR_FRASE, PARTES_DA_FRASE, completar, escolhidos, gruposDePictogramas, montesDaFrase, naFrase, type GrupoDePictogramas, type Pictograma } from './pictogramasFolha';
 
@@ -129,12 +129,70 @@ export const JOGOS_DE_DADOS: Array<{ id: string; nome: string; dados: string[] }
 /** Escolher dado por dado (os dados vão em `dados` no pedido). */
 export const ESCOLHER_DADOS = 'escolher';
 
+/** Fazer o próprio dado, escrevendo as palavras. */
+export const MEU_DADO = 'meu';
+
 /** Os nomes para o seletor da tela. */
 export function nomesDosJogosDeDados(): Record<string, string> {
   const r: Record<string, string> = {};
   for (const j of JOGOS_DE_DADOS) r[j.id] = j.nome;
   r[ESCOLHER_DADOS] = 'Escolher dado por dado (comidas, brinquedos…)';
+  r[MEU_DADO] = 'Fazer o meu dado: escrever as seis palavras';
   return r;
+}
+
+// ---------------------------------------------------------------------------
+// O MEU DADO (pedido do Bruno, 2026-12-08): «o usuário criar seu próprio
+// dado, com aquela aba lateral na qual escrevo» — como o Passo a passo para
+// a parede. Escreve-se uma palavra por linha; a cada seis palavras, um dado.
+// A palavra que tem desenho no app ganha o desenho (INCLUSÃO, BOLA…); as
+// outras saem só escritas (e em braille). O dado tem a cor da categoria que
+// mais aparece nas suas palavras.
+// ---------------------------------------------------------------------------
+
+export const PALAVRAS_DO_MEU_DADO = 'INCLUSÃO\nIGUALDADE\nDIVERSIDADE\nEQUIDADE\nACESSIBILIDADE\nPERTENCIMENTO';
+
+/** Os modelos para começar: os assuntos da prancha e os dados prontos. */
+export function modelosDoMeuDado(): Array<{ nome: string; titulo: string; palavras: string }> {
+  const r: Array<{ nome: string; titulo: string; palavras: string }> = [];
+  for (const g of gruposDePictogramas()) {
+    r.push({ nome: g.nome, titulo: g.nome.toLocaleUpperCase('pt-BR'), palavras: g.itens.map((p) => p.texto).join('\n') });
+  }
+  for (const d of DADOS_PRONTOS) {
+    const dado = dadoPronto(d.id)!;
+    r.push({ nome: `Dado pronto: ${d.descricao}`, titulo: d.nome, palavras: dado.faces.map((p) => p.texto).join('\n') });
+  }
+  return r;
+}
+
+/** Os dados das palavras escritas: seis por dado; o último completa repetindo as primeiras. */
+export function dadosDasPalavras(nome: string, texto: string, porFolha = DADOS_POR_FOLHA): { dados: Dado[]; avisos: string[] } {
+  const avisos: string[] = [];
+  const pecas = lerPecas(texto);
+  if (!pecas.length) return { dados: [], avisos: ['Escreva as palavras do dado, uma por linha (seis para cada dado).'] };
+  const cats = new Map([...pecasPorFigura().values()].map((p) => [p.figura, p.categoria]));
+  const titulo = (nome.trim() || 'MEU DADO').toLocaleUpperCase('pt-BR').slice(0, 30);
+  const sobra = pecas.length % 6;
+  if (sobra) avisos.push(`O último dado ficou com ${sobra} palavra${sobra > 1 ? 's' : ''}: as faces que faltavam repetem as primeiras. Escreva mais ${6 - sobra} para não repetir.`);
+  const semDesenho = pecas.filter((p) => !p.figura).map((p) => p.texto);
+  if (semDesenho.length) avisos.push(`Sem desenho no app (sai só a palavra): ${semDesenho.join(', ')}.`);
+  const dados: Dado[] = [];
+  for (let i = 0; i < pecas.length; i += 6) {
+    const grupo = pecas.slice(i, i + 6);
+    const todas = grupo.length < 6 ? [...grupo, ...Array.from({ length: 6 - grupo.length }, (_, k) => grupo[k % grupo.length])] : grupo;
+    const conta = new Map<CategoriaCaa, number>();
+    for (const p of grupo) {
+      const c = (p.figura && cats.get(p.figura)) || 'coisa';
+      conta.set(c, (conta.get(c) ?? 0) + 1);
+    }
+    const categoria = [...conta.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const quantos = Math.ceil(pecas.length / 6);
+    dados.push({ nome: quantos > 1 ? `${titulo} ${dados.length + 1}` : titulo, faces: todas.map((p) => ({ ...p, categoria })) });
+  }
+  // folha cheia: as vagas que sobram recebem cópias dos dados (um para cada grupo)
+  const r = [...dados];
+  for (let i = 0; r.length % porFolha; i++) r.push(dados[i % dados.length]);
+  return { dados: r, avisos };
 }
 
 /** Cada figura com a palavra da frase (verbo no infinitivo). */
@@ -365,11 +423,12 @@ export function dadoPlanificado(dado: Dado, x0: number, y0: number, cores: boole
 export const passoDoDado = (): number => mm(LADO_DO_DADO_MM * 2 + VAO_MM);
 
 /** As folhas de dados: três por folha, um embaixo do outro. */
-export function folhasDeDados(grupo: string, cores: boolean, escolhidosAMao: string[] = []): Folha[] {
+export function folhasDeDados(grupo: string, cores: boolean, escolhidosAMao: string[] = [], meu?: { nome: string; palavras: string }): Folha[] {
   const grande = ampliada();
-  const dados = dadosDoGrupo(grupo, escolhidosAMao, grande ? 1 : DADOS_POR_FOLHA);
+  const porFolha = grande ? 1 : DADOS_POR_FOLHA;
+  const dados = grupo === MEU_DADO ? dadosDasPalavras(meu?.nome ?? '', meu?.palavras ?? '', porFolha).dados : dadosDoGrupo(grupo, escolhidosAMao, porFolha);
   const frase = grupo === MONTAR_FRASE || grupo === ESCOLHER_DADOS || JOGOS_DE_DADOS.some((j) => j.id === grupo);
-  const titulo = frase ? 'Dados de montar frase' : 'Dados de pictogramas';
+  const titulo = grupo === MEU_DADO ? 'Meu dado' : frase ? 'Dados de montar frase' : 'Dados de pictogramas';
   const como = frase
     ? 'Jogue um dado de QUEM, um de O QUE FAZ e um de O QUÊ que combine com ele, e leia o que caiu em cima. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.'
     : 'Jogue o dado e diga o que caiu em cima. Recorte na linha cheia, dobre no tracejado e cole as abas por dentro.';
