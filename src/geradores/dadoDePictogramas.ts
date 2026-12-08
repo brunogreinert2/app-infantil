@@ -100,7 +100,7 @@ export const DADOS_PRONTOS: DadoPronto[] = [
   { id: 'oque-frutas', nome: 'O QUÊ: FRUTAS', descricao: 'O QUÊ, frutas: banana, maçã, uva, laranja, melancia, morango', categoria: 'coisa', faces: ['banana', 'maca', 'uva', 'laranja', 'melancia', 'morango'] },
   { id: 'oque-brinquedos', nome: 'O QUÊ: BRINQUEDOS', descricao: 'O QUÊ, brinquedos: bola, pipa, boneca, carrinho, peteca, pião', categoria: 'coisa', faces: ['bola', 'pipa', 'boneca', 'carrinho', 'peteca', 'piao'] },
   { id: 'oque-transporte', nome: 'O QUÊ: TRANSPORTE', descricao: 'O QUÊ, transporte: ônibus, carro, bicicleta, avião, barco, trem', categoria: 'coisa', faces: ['onibus', 'carro', 'bicicleta', 'aviao', 'barco', 'trem'] },
-  { id: 'oque-escola', nome: 'O QUÊ: ESCOLA', descricao: 'O QUÊ, escola: livro, lápis, caderno, computador, mochila, música', categoria: 'coisa', faces: ['livro', 'lapis', 'caderno', 'computador', 'mochila', 'musica'] },
+  { id: 'oque-escola', nome: 'O QUÊ: ESCOLA', descricao: 'O QUÊ, escola: livro, lápis, caderno, computador, mochila, cadeira', categoria: 'coisa', faces: ['livro', 'lapis', 'caderno', 'computador', 'mochila', 'cadeira'] },
   { id: 'onde-lugares', nome: 'ONDE: LUGARES', descricao: 'ONDE, lugares: casa, escola, rua, pátio, sala, refeitório', categoria: 'lugar', faces: ['casa', 'escola', 'rua', 'patio', 'sala', 'refeitorio'] },
   { id: 'faz-kit', nome: 'O QUE FAZ', descricao: 'O QUE FAZ, Cartas que Falam: querer, gostar, comer, dormir, vestir, ir', categoria: 'acao', faces: ['quero', 'gosto', 'comer', 'dormir', 'vestir', 'ir'] },
   { id: 'oque-kit', nome: 'O QUÊ', descricao: 'O QUÊ, Cartas que Falam: livro, ônibus, sabonete, doce, mochila, computador', categoria: 'coisa', faces: ['livro', 'onibus', 'sabonete', 'doce', 'mochila', 'computador'] },

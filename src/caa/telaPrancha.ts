@@ -30,6 +30,7 @@ import {
   type PranchaCaa,
 } from './modelo';
 import { svgDoPictograma } from './pictogramas';
+import { buscarCasas } from './busca';
 
 export interface NavPrancha {
   sair: () => void;
@@ -81,6 +82,11 @@ const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
 const CHAVE_ZOOM = 'caa:zoom';
 const CHAVE_ESCURA = 'caa:escura';
 
+/** A lupa do botão Buscar, no traço dos pictogramas da prancha. */
+const LUPA =
+  '<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">' +
+  '<circle cx="42" cy="42" r="26"/><path d="M62 62L86 86"/></svg>';
+
 export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav: NavPrancha): void {
   pararFala();
   raiz.innerHTML = '';
@@ -126,7 +132,13 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
   };
   escura.addEventListener('click', () => aplicarEscura(!raiz.classList.contains('escura')));
   zoom.append(menor, maior, escura);
-  barra.appendChild(zoom);
+  // BUSCAR (pedido do Bruno, 2026-12-08: "fica mais fácil procurar"): uma
+  // palavra de qualquer prancha, sem saber em que pasta ela mora.
+  const buscar = el('button', 'caa-botao caa-buscar');
+  buscar.innerHTML = `${LUPA}<span>Buscar</span>`;
+  buscar.setAttribute('aria-label', 'Buscar uma palavra em todas as pranchas');
+  buscar.setAttribute('aria-expanded', 'false');
+  barra.append(buscar, zoom);
   let nivelZoom = 0;
   const aplicarZoom = (n: number, guardar = true) => {
     nivelZoom = Math.min(ZOOMS.length - 1, Math.max(0, n));
@@ -213,7 +225,39 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
   caminho.setAttribute('aria-label', 'Pranchas');
   const inicio = el('button', 'caa-botao', '⌂ Início');
   inicio.addEventListener('click', () => irPara(pranchaInicial(conjunto)));
-  raiz.appendChild(caminho);
+
+  // ---------------------------------------------------------------- busca --
+  const linhaBusca = el('div', 'caa-busca');
+  linhaBusca.hidden = true;
+  const campoBusca = el('input', 'caa-busca-campo') as HTMLInputElement;
+  campoBusca.type = 'search';
+  campoBusca.placeholder = 'Escreva a palavra…';
+  campoBusca.setAttribute('aria-label', 'Palavra para buscar');
+  campoBusca.autocomplete = 'off';
+  campoBusca.spellcheck = false;
+  const fecharBusca = el('button', 'caa-botao', '✕ Fechar');
+  fecharBusca.setAttribute('aria-label', 'Fechar a busca');
+  linhaBusca.append(campoBusca, fecharBusca);
+  let busca = '';
+  const abrirBusca = (aberta: boolean) => {
+    linhaBusca.hidden = !aberta;
+    buscar.setAttribute('aria-expanded', String(aberta));
+    buscar.classList.toggle('ativa', aberta);
+    busca = '';
+    campoBusca.value = '';
+    desenharGrade();
+    if (aberta) campoBusca.focus();
+  };
+  buscar.addEventListener('click', () => abrirBusca(linhaBusca.hidden));
+  fecharBusca.addEventListener('click', () => abrirBusca(false));
+  campoBusca.addEventListener('input', () => {
+    busca = campoBusca.value;
+    desenharGrade();
+  });
+  campoBusca.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') abrirBusca(false);
+  });
+  raiz.append(linhaBusca, caminho);
 
   // ---------------------------------------------------------------- grade --
   const grade = el('div', 'caa-grade');
@@ -233,7 +277,13 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
     reiniciarVarredura();
   }
 
-  function tocar(casa: CasaCaa): void {
+  function tocar(casa: CasaCaa, daBusca = false): void {
+    if (daBusca) {
+      // achou: a busca se esvazia para a próxima palavra (e fecha se abriu uma pasta)
+      busca = '';
+      campoBusca.value = '';
+      if (casa.abre) abrirBusca(false);
+    }
     const agora = performance.now();
     if (casa.id === ultimo.id && agora - ultimo.quando < aj.esperaEntreToques) return;
     ultimo = { id: casa.id, quando: agora };
@@ -250,21 +300,42 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
       desenharFrase();
     }
     if (aj.voltarAoInicio && !atual.ficar && atual.id !== conjunto.inicial) irPara(pranchaInicial(conjunto));
+    else if (daBusca) desenharGrade();
   }
+
+  // o que a grade mostra agora: a prancha, ou o que a busca achou
+  let mostrada: { colunas: number; casas: number } = { colunas: atual.colunas, casas: atual.casas.length };
 
   function desenharGrade(): void {
     titulo.textContent = atual.id === conjunto.inicial ? conjunto.nome : `${conjunto.nome} · ${atual.titulo}`;
     caminho.innerHTML = '';
+    grade.innerHTML = '';
+    if (busca.trim()) {
+      const achadas = buscarCasas(conjunto, busca);
+      caminho.hidden = false;
+      caminho.append(
+        el('span', 'caa-caminho-aqui', achadas.length ? `Busca: ${achadas.length === 1 ? '1 casa' : `${achadas.length} casas`}` : `Nenhuma casa com «${busca.trim()}»`),
+      );
+      grade.setAttribute('aria-label', 'Casas achadas');
+      for (const casa of achadas) {
+        const no = desenharCasa(casa, conjunto, aj.cores);
+        if (no instanceof HTMLButtonElement) no.addEventListener('click', () => tocar(casa, true));
+        grade.appendChild(no);
+      }
+      mostrada = { colunas: Math.min(atual.colunas, Math.max(1, achadas.length)), casas: Math.max(1, achadas.length) };
+      ajustarLado();
+      return;
+    }
     if (atual.id !== conjunto.inicial) caminho.append(inicio, el('span', 'caa-caminho-aqui', atual.titulo));
     caminho.hidden = atual.id === conjunto.inicial;
 
-    grade.innerHTML = '';
     grade.setAttribute('aria-label', `Prancha ${atual.titulo}`);
     for (const casa of atual.casas) {
       const no = desenharCasa(casa, conjunto, aj.cores);
       if (no instanceof HTMLButtonElement) no.addEventListener('click', () => tocar(casa));
       grade.appendChild(no);
     }
+    mostrada = { colunas: atual.colunas, casas: atual.casas.length };
     ajustarLado();
   }
 
@@ -280,7 +351,7 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
     const largura = Math.max(MINIMO, rolagem.clientWidth - 8);
     const topo = grade.getBoundingClientRect().top + window.scrollY;
     const altura = window.innerHeight - topo - 12;
-    const espaco = { colunas: atual.colunas, casas: atual.casas.length, largura, altura, folga: 8, zoom: 1 };
+    const espaco = { colunas: mostrada.colunas, casas: mostrada.casas, largura, altura, folga: 8, zoom: 1 };
     // a altura no zoom 1 fica guardada: com o zoom a frase cresce e
     // encolheria a conta da altura, e as casas diminuiriam justamente quando
     // se pediu maiores

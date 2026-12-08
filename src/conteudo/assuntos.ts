@@ -125,6 +125,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('SOFÁ', 'sofa', 'Banco macio da sala.'),
       p('TELHADO', 'telhado', 'Cobre a casa lá em cima.'),
       p('COZINHA', 'cozinha', 'Onde se faz a comida.'),
+      // 2026-12-08 (revisão de onde cada desenho mora): o QUARTO é da casa
+      sp('QUARTO', 'quarto', 'Onde fica a cama da gente.'),
     ],
   },
   {
@@ -142,7 +144,9 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('LIVRO', 'livro', 'Tem páginas e histórias.'),
       p('COMPUTADOR', 'computador', 'Tem tela e teclado.'),
       p('RECREIO', 'recreio', 'Hora de brincar e lanchar.'),
-      p('MÚSICA', 'musica', 'A gente canta e dança com ela.'),
+      // 2026-12-08 (Bruno: "música dentro de escola, nada a ver"): a MOCHILA
+      // entra no lugar da MÚSICA, que foi para Brinquedos
+      p('MOCHILA', 'mochila', 'Leva o caderno e o lanche para a escola.'),
     ],
   },
   {
@@ -229,6 +233,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('PÃO', 'pao', 'Sai quentinho da padaria.'),
       p('ALMOÇO', 'comer', 'A comida do meio do dia.', { id: 'almoco' }),
       p('DOCE', 'doce', 'Bala, bolo e brigadeiro.'),
+      // 2026-12-08: o CAFÉ DA MANHÃ é refeição, como o ALMOÇO
+      sp('CAFÉ DA MANHÃ', 'cafe', 'A primeira comida do dia.'),
     ],
   },
   {
@@ -246,6 +252,8 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('IOIÔ', 'ioio', 'Sobe e desce no barbante.'),
       p('PIÃO', 'piao', 'Gira, gira no chão.'),
       p('BALANÇO', 'balanco', 'Vai e vem no parquinho.'),
+      // 2026-12-08: a MÚSICA saiu da Escola e veio brincar aqui
+      sp('MÚSICA', 'musica', 'A gente canta e dança com ela.'),
     ],
   },
   {
@@ -364,6 +372,10 @@ export const TEMAS_COMUNS: TemaComum[] = [
       p('VESTIR', 'vestir', 'Pôr a roupa.'),
       p('AJUDAR', 'ajuda', 'Dar uma mão a quem precisa.'),
       p('PARAR', 'parar', 'Não andar mais.'),
+      // 2026-12-08: os verbos dos dados (PEGAR, VER, ESPERAR) também na prancha
+      sp('PEGAR', 'mao', 'Segurar uma coisa com a mão.'),
+      sp('VER', 'olho', 'O que a gente faz com os olhos.'),
+      sp('ESPERAR', 'espera', 'Ficar até chegar a vez.'),
     ],
   },
   {
