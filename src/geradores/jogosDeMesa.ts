@@ -10,6 +10,7 @@
 
 import { NOMES_DOS_PICTOGRAMAS, PICTOGRAMAS } from '../caa/pictogramas';
 import { DESENHOS_DO_MENU } from '../caa/pictogramasDoMenu';
+import { DESENHOS_RODADA_4 } from '../caa/pictogramasRodada4';
 import { TINTA, ampliada, escrever, folhaNua, mm, n, semear, soLetras, sorteador, textoSeguro, casa as casaPintavel, pintando, marcarPictograma } from './comum';
 import { braille, desenharBraille, textoDaPeca } from './braille';
 
@@ -33,7 +34,12 @@ for (const chave of Object.keys(PICTOGRAMAS)) {
  * desenho do app no menu. Os desenhos do menu ficam fora de PICTOGRAMAS (não
  * são palavra de prancha); este é o único que as peças conhecem.
  */
-const DESENHOS_DA_PECA: Record<string, string> = { ...PICTOGRAMAS, 'arco-iris': DESENHOS_DO_MENU['arco-iris'] };
+const DESENHOS_DA_PECA: Record<string, string> = {
+  ...PICTOGRAMAS,
+  'arco-iris': DESENHOS_DO_MENU['arco-iris'],
+  // o Φ, marca do Pedra Angular (o irmão), no cartão do QR code
+  'grego-fi-maiuscula': DESENHOS_RODADA_4['grego-fi-maiuscula'],
+};
 CHAVE_POR_NOME.set(soLetras('historinhas'), 'arco-iris');
 
 /** Os nomes que têm desenho, para a tela mostrar a quem ensina. */

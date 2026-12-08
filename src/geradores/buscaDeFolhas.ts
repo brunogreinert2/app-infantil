@@ -97,6 +97,8 @@ const SINONIMOS: Partial<Record<TipoDeFolha | `${TipoDeFolha}.${string}`, string
   'cartoes.hq': 'gibi tirinha',
   'cartoes.crachas': 'nome',
   'cartoes.qr': 'qrcode qr code endereco site link celular camera divulgar',
+  'cartoes.qr-pedra': 'qrcode qr code pedra angular leitura livros endereco site link celular camera divulgar',
+  'cartoes.qr-os-dois': 'qrcode qr code pedra angular endereco site link celular camera divulgar',
   'braille.alfabeto': 'abc',
   'pictogramas.prancha': 'caa comunicacao alternativa',
   'pictogramas.cartas': 'caa frases',

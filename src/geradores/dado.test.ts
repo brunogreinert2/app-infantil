@@ -219,25 +219,31 @@ it('o app se conhece: HISTORINHAS sai com o arco-íris', async () => {
 
 describe('QR code do Historinhas', () => {
   it('o QR tem 25 × 25 módulos com os três quadrados de canto', async () => {
-    const { QR_DO_APP } = await import('./cartoes');
-    expect(QR_DO_APP).toHaveLength(25);
-    for (const linha of QR_DO_APP) expect(linha).toMatch(/^[01]{25}$/);
-    const canto = ['1111111', '1000001', '1011101', '1011101', '1011101', '1000001', '1111111'];
-    canto.forEach((l, i) => {
-      expect(QR_DO_APP[i].slice(0, 7)).toBe(l);
-      expect(QR_DO_APP[i].slice(18)).toBe(l);
-      expect(QR_DO_APP[18 + i].slice(0, 7)).toBe(l);
-    });
+    const { APPS_DO_QR } = await import('./cartoes');
+    for (const { qr: QR_DO_APP } of Object.values(APPS_DO_QR)) {
+      expect(QR_DO_APP).toHaveLength(25);
+      for (const linha of QR_DO_APP) expect(linha).toMatch(/^[01]{25}$/);
+      const canto = ['1111111', '1000001', '1011101', '1011101', '1011101', '1000001', '1111111'];
+      canto.forEach((l, i) => {
+        expect(QR_DO_APP[i].slice(0, 7)).toBe(l);
+        expect(QR_DO_APP[i].slice(18)).toBe(l);
+        expect(QR_DO_APP[18 + i].slice(0, 7)).toBe(l);
+      });
+    }
   });
 
   it('a folha sai com oito cartões, arco-íris e braille', async () => {
-    const { pedidoInicial } = await import("./pedido");
+    const { pedidoInicial } = await import('./pedido');
     const base = pedidoInicial('cartoes');
     if (base.tipo !== 'cartoes') throw new Error('tipo');
-    const r = fazerFolhas({ ...base, modelo: "qr" });
+    const r = fazerFolhas({ ...base, modelo: 'qr' });
     expect(r.folhas).toHaveLength(1);
     const svg = r.folhas[0].svg;
     expect(svg.match(/shape-rendering="crispEdges"/g)).toHaveLength(8);
     expect(svg.match(/data-braille="1"/g)).toHaveLength(8);
+    const dois = fazerFolhas({ ...base, modelo: 'qr-os-dois' }).folhas[0].svg;
+    expect(dois.match(/shape-rendering="crispEdges"/g)).toHaveLength(8);
+    expect(dois).toContain('Pedra Angular');
+    expect(dois).toContain("M50 12V88");
   });
 });

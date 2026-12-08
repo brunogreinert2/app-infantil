@@ -758,8 +758,8 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           campos.appendChild(marcar('Linhas para escrever embaixo de cada quadro', p.linhas, (v) => ((p.linhas = v), atualizar(true))));
           break;
         }
-        if (p.modelo === 'qr') {
-          campos.appendChild(el('p', 'texto-sobre', 'Oito cartões por folha, com o endereço historinhas.app.br, o arco-íris e o nome em braille. A câmera do celular abre o app.'));
+        if (p.modelo === 'qr' || p.modelo === 'qr-pedra' || p.modelo === 'qr-os-dois') {
+          campos.appendChild(el('p', 'texto-sobre', 'Oito cartões por folha, com o endereço, o desenho do app e o nome em braille. A câmera do celular abre o app. O Pedra Angular é o irmão do Historinhas: livros para ler, com letra grande e leitura em voz alta.'));
           break;
         }
         const nomes = areaDeTexto(p.nomes, 8, (v) => ((p.nomes = v), atualizar()));
