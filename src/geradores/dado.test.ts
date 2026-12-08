@@ -172,3 +172,38 @@ describe('dado grande (folha ampliada)', () => {
     for (const f of folhas) expect(f.svg).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
+
+describe('o meu dado (escrever as palavras)', () => {
+  it('seis palavras, um dado com o nome; palavra conhecida ganha o desenho', async () => {
+    const { dadosDasPalavras, PALAVRAS_DO_MEU_DADO } = await import('./dadoDePictogramas');
+    const { dados, avisos } = dadosDasPalavras('Inclusão', PALAVRAS_DO_MEU_DADO);
+    expect(dados).toHaveLength(3); // folha cheia: três cópias
+    expect(dados[0].nome).toBe('INCLUSÃO');
+    expect(dados[0].faces.map((p) => p.texto)).toEqual(['INCLUSÃO', 'IGUALDADE', 'DIVERSIDADE', 'EQUIDADE', 'ACESSIBILIDADE', 'PERTENCIMENTO']);
+    for (const p of dados[0].faces) expect(p.figura).toBeTruthy();
+    expect(avisos).toHaveLength(0);
+  });
+
+  it('sete palavras: dois dados, o segundo completa e avisa; sem desenho também vale', async () => {
+    const { dadosDasPalavras } = await import('./dadoDePictogramas');
+    const { dados, avisos } = dadosDasPalavras('', 'bola\npipa\npião\nboneca\npeteca\nioiô\nTHEO', 1);
+    expect(dados).toHaveLength(2);
+    expect(dados[1].faces).toHaveLength(6);
+    expect(dados[1].faces[0].texto).toBe('THEO');
+    expect(avisos.join(' ')).toMatch(/THEO/);
+    expect(avisos.join(' ')).toMatch(/Escreva mais 5/);
+  });
+
+  it('sai na folha (e no dado grande) e entra no código da folha', async () => {
+    const p: Pedido = { tipo: 'pictogramas', modelo: 'dado', folha: 'meu', cores: true, verso: false, braille: true, meuNome: 'Meu', meuDado: 'eu\nvocê\nbola\nágua\nsim\nnão' };
+    const r = fazerFolhas(p);
+    expect(r.folhas).toHaveLength(1);
+    expect(r.folhas[0].svg).toContain('DADO MEU');
+    expect(fazerFolhas({ ...p, ampliada: true }).folhas).toHaveLength(1);
+    const { codificar, decodificar } = await import('./codigo');
+    const c = codificar(p);
+    expect('codigo' in c).toBe(true);
+    const volta = decodificar((c as { codigo: string }).codigo);
+    expect('pedido' in volta && (volta.pedido as Pedido & { meuDado?: string }).meuDado).toBe(p.meuDado);
+  });
+});

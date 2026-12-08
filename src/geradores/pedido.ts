@@ -37,7 +37,7 @@ import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgTe
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
-import { ESCOLHER_DADOS, folhasDeDados } from './dadoDePictogramas';
+import { ESCOLHER_DADOS, MEU_DADO, PALAVRAS_DO_MEU_DADO, dadosDasPalavras, folhasDeDados } from './dadoDePictogramas';
 import { TODOS, folhasDoJogoDePictogramas, pictogramaGrande, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
 import type { Contexto } from '../conteudo/lerOMundo';
@@ -193,7 +193,7 @@ export type PedidoDoTipo =
   | { tipo: 'cartoes'; modelo: ModeloCartoes; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
   | { tipo: 'braille'; modelo: ModeloBraille; palavras: string }
   /** `folha`: o grupo da prancha (inicio, sinto…, rotina) ou «todos» */
-  | { tipo: 'pictogramas'; modelo: ModeloPictogramas; folha: string; cores: boolean; verso: boolean; /** os dados escolhidos um por um (modelo dado, folha «escolher») */ dados?: string[] }
+  | { tipo: 'pictogramas'; modelo: ModeloPictogramas; folha: string; cores: boolean; verso: boolean; /** os dados escolhidos um por um (modelo dado, folha «escolher») */ dados?: string[]; /** o meu dado: nome e palavras, uma por linha (folha «meu») */ meuNome?: string; meuDado?: string }
   | { tipo: 'rotina'; modelo: ModeloRotina; titulo: string; passos: string; maiusculas: boolean; hora: boolean }
   | { tipo: 'sequencia'; livro: string; partes: Partial<Record<ParteDaSequencia, boolean>>; palavras: string }
   | {
@@ -772,6 +772,11 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
       if (p.modelo === 'dado') {
         const grupo = p.folha || TODOS;
         avisos.push(p.ampliada ? 'Imprima em tamanho real (escala 100%), sem margem extra: a cruz ocupa a folha toda. Papel mais grosso (180 g ou cartolina) deixa o dado firme.' : 'Imprima em tamanho real (escala 100%): cada face tem 3,7 cm. Papel mais grosso (180 g ou cartolina) deixa o dado firme.');
+        if (grupo === MEU_DADO) {
+          const meu = { nome: p.meuNome ?? 'INCLUSÃO', palavras: p.meuDado ?? PALAVRAS_DO_MEU_DADO };
+          avisos.push(...dadosDasPalavras(meu.nome, meu.palavras).avisos);
+          return { titulo: 'Meu dado', folhas: folhasDeDados(grupo, p.cores, [], meu), avisos };
+        }
         if (grupo === ESCOLHER_DADOS) {
           const n = (p.dados ?? []).length;
           if (!n) avisos.push('Marque os dados que quer imprimir.');
