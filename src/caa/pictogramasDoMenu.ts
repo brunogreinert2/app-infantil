@@ -23,6 +23,9 @@ export const DESENHOS_DO_MENU: Record<string, string> = {
   // o Alfabeto Grego (Ωα)
   'alfabeto-grego':
     '<path d="M8 73 H21 C4 58 6 27 28 27 C50 27 52 58 35 73 H48 M91 41 C85 64 79 73 70 73 C55 73 55 41 70 41 C82 41 83 65 92 73" stroke-width="6.5"/>',
+  // o Alfabeto Cirílico (Жж, 2026-12-09): o Jê, a letra que mais diz «cirílico»
+  'alfabeto-cirilico':
+    '<path d="M7 27 L26 50 L7 73 M49 27 L30 50 L49 73 M28 27 V73 M59 41 L74 57 L59 73 M95 41 L80 57 L95 73 M77 41 V73" stroke-width="6.5"/>',
   // os Ajustes: a engrenagem
   ajustes:
     '<path d="M79.94 41.98 L91.30 42.35 L91.30 57.65 L79.94 58.02 L76.85 65.50 L84.61 73.79 L73.79 84.61 L65.50 76.85 L58.02 79.94 L57.65 91.30 L42.35 91.30 L41.98 79.94 L34.50 76.85 L26.21 84.61 L15.39 73.79 L23.15 65.50 L20.06 58.02 L8.70 57.65 L8.70 42.35 L20.06 41.98 L23.15 34.50 L15.39 26.21 L26.21 15.39 L34.50 23.15 L41.98 20.06 L42.35 8.70 L57.65 8.70 L58.02 20.06 L65.50 23.15 L73.79 15.39 L84.61 26.21 L76.85 34.50Z M36 50 A14 14 0 1 1 64 50 A14 14 0 1 1 36 50Z"/>',
@@ -105,6 +108,7 @@ export const NOMES_DO_MENU: Record<string, string> = {
   letras: 'letras (ABC)',
   numeros: 'números (123)',
   'alfabeto-grego': 'alfabeto grego',
+  'alfabeto-cirilico': 'alfabeto cirílico',
   ajustes: 'engrenagem',
   mundo: 'mundo',
   prancha: 'prancha de comunicação',

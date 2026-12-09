@@ -76,7 +76,7 @@ export const GUIA: SecaoDoGuia[] = [
     titulo: 'Imprimir',
     paragrafos: [
       'Toda impressão é pensada para folha A4. Na tela de pintar, o botão 🖨️ pergunta: "Só o contorno, para pintar no papel" ou "Do jeito que eu pintei".',
-      'Nos livros "O Alfabeto", "O Alfabeto Grego" e "Os Números", os botões do alto imprimem a folha-resumo ou o caderno inteiro.',
+      'Nos livros "O Alfabeto", "O Alfabeto Grego", "O Alfabeto Cirílico" e "Os Números", os botões do alto imprimem a folha-resumo ou o caderno inteiro.',
       'No iPhone, com o app instalado na tela inicial, a folha sai como imagem pelo botão de compartilhar (de onde se escolhe Imprimir). Para o caderno completo, abra historinhas.app.br no Safari.',
     ],
   },
@@ -85,6 +85,7 @@ export const GUIA: SecaoDoGuia[] = [
     paragrafos: [
       'Cada letra tem uma folha com a mesma estrutura: observar e pintar as duas formas, encontrar a letra entre outras, e um espaço livre para escrever ou desenhar. A estrutura repetida é proposital: a criança aprende o caminho uma vez.',
       'O alfabeto grego segue a pronúncia do grego antigo (ática), explicada nas próprias folhas.',
+      'O alfabeto cirílico traz as 33 letras do russo de hoje e as duas que o bielorrusso acrescenta (Ў e І). Os sons são aproximados do português; as letras que parecem nossas e fazem outro som (В, Н, Р, С, У, Х) têm uma folha própria.',
       'Em toda folha a criança pode participar pintando, apontando, falando ou escrevendo. Se a escrita ainda não vem, apontar e falar já é fazer a atividade.',
     ],
   },

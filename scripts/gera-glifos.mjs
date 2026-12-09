@@ -18,31 +18,39 @@ const caminhoFonte = new URL('./fontes/cardo-bold.ttf', import.meta.url);
 
 const GREGAS = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψως';
 const LATINAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+// O ALFABETO CIRÍLICO (2026-12-09): as 33 do russo e as duas que o bielorrusso
+// acrescenta (Ў, І). A Cardo não tem cirílico: estas vêm da Gentium Book Plus
+// (SIL, OFL), a serifada clássica irmã da Cardo — ver scripts/fontes/LEIA-ME.md.
+const CIRILICAS = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюяЎўІі';
 // algarismos: as folhas de Números (src/conteudo/numeroArte.ts)
 const ALGARISMOS = '0123456789';
 // maiúsculas acentuadas: as fichas de palavra de Ler o Mundo (SAÍDA, ÔNIBUS, ATENÇÃO…)
 const MAIUSCULAS_ACENTUADAS = 'ÁÉÍÓÚÂÊÔÃÕÀ';
-const TODAS = GREGAS + LATINAS + 'çÇãõáéíóúâêôàᾳῃῳἀἁάὰᾶ' + ALGARISMOS + MAIUSCULAS_ACENTUADAS;
+const TODAS = GREGAS + LATINAS + CIRILICAS + 'çÇãõáéíóúâêôàᾳῃῳἀἁάὰᾶ' + ALGARISMOS + MAIUSCULAS_ACENTUADAS;
 
 function lerFonte(caminho) {
   const bytes = readFileSync(caminho);
   return opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
 }
 const fonte = lerFonte(caminhoFonte);
+const gentiumNegrito = lerFonte(new URL('./fontes/gentium-book-plus-cirilico-700.woff', import.meta.url));
+const gentium = lerFonte(new URL('./fontes/gentium-book-plus-cirilico-400.woff', import.meta.url));
+const ehCirilico = c => /[\u0400-\u04ff]/u.test(c);
 
 // tamanho de referência 1000; o app aplica scale() para o tamanho final
 const glifos = {};
 for (const letra of TODAS) {
-  if (!fonte.charToGlyphIndex(letra)) throw new Error(`Cardo sem glifo: ${letra}`);
-  const caminho = fonte.getPath(letra, 0, 0, 1000);
+  const propria = ehCirilico(letra) ? gentiumNegrito : fonte;
+  if (!propria.charToGlyphIndex(letra)) throw new Error(`${ehCirilico(letra) ? 'Gentium' : 'Cardo'} sem glifo: ${letra}`);
+  const caminho = propria.getPath(letra, 0, 0, 1000);
   glifos[letra] = {
-    fonte: 'Cardo',
+    fonte: ehCirilico(letra) ? 'Gentium Book Plus' : 'Cardo',
     // A otimização da opentype remove o último segmento de alguns contornos
     // porque o fill fecha implicitamente. Para letras vazadas precisamos de
     // todos os segmentos e fechamento explícito em cada subcaminho.
     d: caminho.toPathData({ decimalPlaces: 1, optimize: false, flipY: false })
       .replace(/M/g, 'ZM').replace(/^Z/, '') + 'Z',
-    adv: Math.round(fonte.getAdvanceWidth(letra, 1000)),
+    adv: Math.round(propria.getAdvanceWidth(letra, 1000)),
     ...caminho.getBoundingBox(),
   };
 }
@@ -58,10 +66,11 @@ const atkinson = ['latin', 'latin-ext'].map(sub => lerFonte(require.resolve(
 const cardo = lerFonte(new URL('./fontes/cardo-regular.ttf', import.meta.url));
 const fontePara = c => {
   if (/[\u0370-\u03ff\u1f00-\u1fff]/u.test(c)) return cardo;
+  if (ehCirilico(c)) return gentium;
   return atkinson.find(f => f.charToGlyphIndex(c)) ?? cardo;
 };
 const caracteres = new Set();
-for (const [inicio, fim] of [[32, 126], [160, 383], [0x370, 0x3ff], [0x1f00, 0x1fff]]) {
+for (const [inicio, fim] of [[32, 126], [160, 383], [0x370, 0x3ff], [0x400, 0x45f], [0x1f00, 0x1fff]]) {
   for (let n = inicio; n <= fim; n++) {
     const c = String.fromCodePoint(n);
     if (fontePara(c).charToGlyphIndex(c)) caracteres.add(c);
@@ -73,7 +82,7 @@ for (const c of caracteres) {
   const fonteLegendas = fontePara(c);
   if (!fonteLegendas.charToGlyphIndex(c)) throw new Error(`Sem glifo nas fontes da identidade: ${c}`);
   const p = fonteLegendas.getPath(c, 0, 0, 1000);
-  legendas[c] = { fonte: fonteLegendas === cardo ? 'Cardo' : 'Atkinson Hyperlegible', d: p.toPathData(1), adv: fonteLegendas.getAdvanceWidth(c, 1000) };
+  legendas[c] = { fonte: fonteLegendas === cardo ? 'Cardo' : fonteLegendas === gentium ? 'Gentium Book Plus' : 'Atkinson Hyperlegible', d: p.toPathData(1), adv: fonteLegendas.getAdvanceWidth(c, 1000) };
 }
 writeFileSync(new URL('../src/conteudo/glifos-legendas.json', import.meta.url), JSON.stringify(legendas));
 console.log(`ok: ${Object.keys(legendas).length} caracteres para legendas vetoriais`);

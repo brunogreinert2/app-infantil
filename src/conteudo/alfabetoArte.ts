@@ -2,7 +2,7 @@
 // Uma fonte de verdade para o app, SVG avulso e impressão.
 import glifos from './glifos.json';
 import legendas from './glifos-legendas.json';
-import type { DadoLetra } from './alfabetos';
+import type { DadoLetra, Escrita } from './alfabetos';
 import type { Complemento } from './alfabetoComplementos';
 
 const G = glifos as Record<string, { d: string; adv: number; x1: number; y1: number; x2: number; y2: number }>;
@@ -10,7 +10,9 @@ const L = legendas as Record<string, { d: string; adv: number }>;
 const TINTA = '#000000', PAPEL = '#ffffff';
 export const FOLHA = { largura: 800, altura: 1131, margem: 48 };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const idioma = (s: string) => /[\u0370-\u03ff\u1f00-\u1fff]/u.test(s) ? 'grc' : 'pt-BR';
+const idioma = (s: string) => /[\u0370-\u03ff\u1f00-\u1fff]/u.test(s) ? 'grc' : /[\u0400-\u04ff]/u.test(s) ? 'ru' : 'pt-BR';
+/** O nome da escrita no alto de cada folha. */
+const IDIOMA_DA_FOLHA: Record<Escrita, string> = { latino: 'Português', grego: 'Grego antigo', cirilico: 'Russo e bielorrusso' };
 
 export function regiao(id: string, corpo: string): string {
   return `<g id="${id}" class="colorir-alvo" fill="${PAPEL}" stroke="${TINTA}" stroke-width="3">${corpo}</g>`;
@@ -152,7 +154,9 @@ function icone(letra: string): string {
   return regiao('regiao-ilustracao',`<g transform="translate(79 834) scale(1.05)">${desenho}</g>`);
 }
 
-export function svgLetraA4(l: DadoLetra, indice: number, todas: DadoLetra[], grego: boolean): string {
+export function svgLetraA4(l: DadoLetra, indice: number, todas: DadoLetra[], escrita: Escrita): string {
+  // o grego e o cirílico têm nome de letra e dica escrita; o latino tem o desenho
+  const grego=escrita!=='latino';
   const [mai,min,nome,dica]=l;
   const titulo=grego?`${nome} · ${mai} ${min}`:`${mai} ${dica}`;
   const candidates=[mai,todas[(indice+1)%todas.length][0],min,todas[(indice+3)%todas.length][1],mai,todas[(indice+2)%todas.length][0]];
@@ -170,22 +174,29 @@ export function svgLetraA4(l: DadoLetra, indice: number, todas: DadoLetra[], gre
   corpo+=linha(263,883,740,883)+linha(263,965,740,965);
   if(grego&&mai==='Σ')corpo+=texto('No fim da palavra, sigma também aparece como ς.',48,1033,20);
   else if(grego)corpo+=linhasTexto(dica,48,1033,704,17,22);
-  return base(titulo,grego?'Grego antigo · letra por letra':'Português · letra por letra',corpo);
+  return base(titulo,`${IDIOMA_DA_FOLHA[escrita]} · letra por letra`,corpo);
 }
 
-export function svgTabelaA4(titulo: string, letrasDados: DadoLetra[], grego: boolean): string {
-  const linhas=Math.ceil(letrasDados.length/4), passo=grego?142:123;
+export function svgTabelaA4(titulo: string, letrasDados: DadoLetra[], escrita: Escrita): string {
+  const grego=escrita==='grego';
+  // o cirílico tem 35 casas (33 do russo, Ў e І do bielorrusso): cinco colunas
+  // de sete fileiras enchem a folha sem casa vazia
+  const colunas=escrita==='cirilico'?5:4, larg=704/colunas, linhas=Math.ceil(letrasDados.length/colunas);
+  const passo=grego?142:escrita==='cirilico'?122:123;
   let corpo=texto('Observe, aponte e pinte. Cada letra tem duas formas.',48,154,21);
   letrasDados.forEach((l,i)=>{
-    const x=48+(i%4)*180,y=179+Math.floor(i/4)*passo;
-    corpo+=quadro(`regiao-quadro-${i+1}`,x,y,164,passo-11);
+    const x=48+(i%colunas)*larg,y=179+Math.floor(i/colunas)*passo,w=larg-16;
+    corpo+=quadro(`regiao-quadro-${i+1}`,x,y,w,passo-11);
     const sinais=l[0]==='Σ'?'Σσς':l[0]+l[1];
-    corpo+=letras(`regiao-letra-${i+1}`,sinais,x+16,y+15,132,passo-61);
-    corpo+=texto(l[2],x+82,y+passo-24,19,'middle');
+    corpo+=letras(`regiao-letra-${i+1}`,sinais,x+16,y+15,w-32,passo-61);
+    // nome comprido (Sinal brando) encolhe para caber na casa
+    const tam=Math.min(19,19*(w-10)/Math.max(1,largura(l[2],19)));
+    corpo+=texto(l[2],x+w/2,y+passo-24,Number(tam.toFixed(2)),'middle');
   });
-  if(linhas===7)corpo+=texto('Quais aparecem no seu nome?',411,997,16);
+  if(linhas===7&&escrita==='latino')corpo+=texto('Quais aparecem no seu nome?',411,997,16);
   if(grego)corpo+=texto('24 letras. Sigma: σ no início/meio; ς no final.',48,1050,18);
-  return base(titulo,grego?'Grego antigo · alfabeto completo':'Português · alfabeto completo',corpo,false);
+  if(escrita==='cirilico')corpo+=texto('33 letras do russo. As duas últimas, Ў e І, são do bielorrusso.',48,1052,17);
+  return base(titulo,`${IDIOMA_DA_FOLHA[escrita]} · alfabeto completo`,corpo,false);
 }
 
 /** `traco`: o traço romano em cima das letras (vezes mil), pintável à parte. */

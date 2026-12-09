@@ -56,6 +56,7 @@ describe('pastas da estante', () => {
     ]);
     expect(secoesDaPasta(acharPasta('alfabetos')!, ids)[0].livros.sort()).toEqual([
       'alfabeto',
+      'alfabeto-cirilico',
       'alfabeto-grego',
     ]);
   });

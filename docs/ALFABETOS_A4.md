@@ -30,6 +30,24 @@ As regiões existentes das letras e tabelas mantêm seus IDs. Pincel antigo
 usa coordenadas relativas: traços feitos no layout anterior podem aparecer
 em posições diferentes no novo; nenhum estado é apagado automaticamente.
 
+- Cirílico (2026-12-09, pedido do Bruno depois da Mostra): 41 folhas.
+  Alfabeto completo em uma folha (35 casas: as 33 do russo e Ў, І do
+  bielorrusso, cinco colunas de sete, sem casa vazia); vogais em pares e
+  letras que enganam (В Н Р С У Х З Е); 33 fichas de letras; Ў e І em ficha
+  própria; U breve, I com pontinho, os pontinhos do Ё e a primeira palavra
+  (мама). Em Oficina → Braille, a folha «Alfabeto braille cirílico».
+
+## Convenção de leitura do cirílico
+
+Russo de hoje, em leitura aproximada para o português: cada letra tem um
+nome escrito como se fala aqui (Bê, Vê, Tchê, Chiá), para a voz do aparelho
+ler direito, e o nome russo fica no 5º campo dos dados. Х é o R de rato
+(carioca); Ы, um i do fundo da boca; Ъ e Ь não têm som próprio. O texto lido
+em voz alta não traz letra cirílica (a voz em português a pularia). As letras
+de pintar vêm da Gentium Book Plus (a Cardo não tem cirílico).
+Braille: russo conforme https://en.wikipedia.org/wiki/Russian_Braille ;
+і (13456) e ў (346) conforme https://en.wikipedia.org/wiki/Belarusian_Braille .
+
 ## Convenção de leitura do grego
 
 Grego antigo, convenção didática de base ática clássica. θ/φ/χ são
