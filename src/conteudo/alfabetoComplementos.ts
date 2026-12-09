@@ -62,4 +62,13 @@ export const EXTRAS_PORTUGUES: Complemento[] = [
   { id:'hiato',titulo:'Vogais em sílabas diferentes',simbolos:'aí',categoria:'Português · hiato',explicacao:'No hiato, as vogais ficam em sílabas diferentes.',exemplo:'sa-í-da · sa-ú-de · po-e-ta',atividade:'Ouça a separação das sílabas. Fale, aponte ou desenhe.' },
 ];
 
+// O cirílico (2026-12-09): o que a tabela não explica sozinha. As duas letras
+// do bielorrusso, o Ё que os livros escrevem sem pontinhos e a primeira palavra.
+export const EXTRAS_CIRILICOS: Complemento[] = [
+  { id:'bielorrusso-u-breve', titulo:'U breve: Ў', simbolos:'Ўў', categoria:'Bielorrusso · letras a mais', explicacao:'O bielorrusso tem esta letra e o russo não: é o U com uma tigelinha em cima.', exemplo:'Ela faz um u bem curtinho, como o u de pau, sempre depois de uma vogal.', atividade:'Pinte a tigelinha de uma cor e o U de outra. Ache a letra na tabela.' },
+  { id:'bielorrusso-i', titulo:'I com pontinho: І', simbolos:'Іі', categoria:'Bielorrusso · letras a mais', explicacao:'No bielorrusso, o som de i é escrito com І, igual ao nosso I.', exemplo:'O russo escreve o mesmo som com И, que parece um N ao contrário.', atividade:'Compare І e И. Pinte as duas e diga o som: i!' },
+  { id:'io-pontinhos', titulo:'Os dois pontinhos do Ё', simbolos:'Ёё', categoria:'Russo · sinais da escrita', explicacao:'O Ё é o Е com dois pontinhos em cima, e faz io.', exemplo:'Muitos livros russos escrevem sem os pontinhos: quem lê já sabe que ali é io.', atividade:'Pinte os pontinhos de uma cor forte. Depois tampe-os com o dedo: que letra sobrou?' },
+  { id:'primeira-palavra', titulo:'Primeira palavra: мама', simbolos:'мама', categoria:'Russo e bielorrusso · palavras', explicacao:'Com duas letras já dá para escrever uma palavra: м faz m, а faz a.', exemplo:'мама se lê mama, e quer dizer mamãe, no russo e no bielorrusso.', atividade:'Pinte cada letra. Depois escreva o nome de alguém da sua família como souber.' },
+];
+
 export const CONVENCAO_GREGO = 'Grego antigo: leitura didática de base ática clássica. As aproximações em português não reproduzem todos os sons antigos. Nesta convenção, θ, φ e χ são t, p e k aspirados; η e ω são vogais longas, υ é arredondado; ει e ου podem representar vogais longas. A professora apresenta os modelos, sem cobrar imitação perfeita.';

@@ -14,11 +14,12 @@ import { svgPalavraA4 } from '../conteudo/lerOMundoArte';
 import { comLetraDaLegenda } from '../conteudo/alfabetoArte';
 import { letraEmUso, tabelaDaLetra } from './comum';
 
-export type Caderno = 'alfabeto' | 'alfabeto-grego' | 'numeros' | 'ler-o-mundo';
+export type Caderno = 'alfabeto' | 'alfabeto-grego' | 'alfabeto-cirilico' | 'numeros' | 'ler-o-mundo';
 
 export const NOMES_DOS_CADERNOS: Record<Exclude<Caderno, 'numeros' | 'ler-o-mundo'>, string> = {
   alfabeto: 'O Alfabeto',
   'alfabeto-grego': 'O Alfabeto Grego (grego antigo)',
+  'alfabeto-cirilico': 'O Alfabeto Cirílico (russo e bielorrusso)',
 };
 
 /** Onde a palavra própria aparece na ficha do Ler o Mundo (o desenho em volta dela). */

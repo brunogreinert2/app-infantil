@@ -103,6 +103,31 @@ export function svgAlfabetoBrailleA4(): Folha[] {
   ];
 }
 
+// O BRAILLE DO CIRÍLICO (2026-12-09, junto com o alfabeto cirílico): o braille
+// russo, letra por letra, e as duas do bielorrusso (і e ў, que são o espelho de
+// й e у). Conferido na Wikipédia (Russian Braille, Belarusian Braille).
+// 33 + 2 = 35 casas: sete colunas de cinco fileiras, a folha cheia.
+const CIRILICO_BRAILLE: Verbete[] = [
+  ['а', '1'], ['б', '12'], ['в', '2456'], ['г', '1245'], ['д', '145'], ['е', '15'], ['ё', '16'],
+  ['ж', '245'], ['з', '1356'], ['и', '24'], ['й', '12346'], ['к', '13'], ['л', '123'], ['м', '134'],
+  ['н', '1345'], ['о', '135'], ['п', '1234'], ['р', '1235'], ['с', '234'], ['т', '2345'], ['у', '136'],
+  ['ф', '124'], ['х', '125'], ['ц', '14'], ['ч', '12345'], ['ш', '156'], ['щ', '1346'], ['ъ', '12356'],
+  ['ы', '2346'], ['ь', '23456'], ['э', '246'], ['ю', '1256'], ['я', '1246'], ['і', '13456'], ['ў', '346'],
+].map(([l, p]) => letra(l, p));
+
+/** O alfabeto braille do russo (e as duas letras do bielorrusso), numa folha. */
+export function svgAlfabetoBrailleCirilicoA4(): Folha[] {
+  const titulo = 'Alfabeto braille cirílico';
+  let p = cabecalho(titulo, COMO);
+  p += escrever('A cela tem seis lugares, em duas colunas de três:', 48, 150, 20);
+  p += celaGuia(560, 112);
+  // a nota fica ao lado da cela-guia: as cinco fileiras ocupam o pé da folha
+  p += escrever('Braille russo, letra por letra.', 48, 190, 17, 'start', 480);
+  p += escrever('As duas últimas, і e ў, são do bielorrusso.', 48, 216, 17, 'start', 480);
+  p += grade(CIRILICO_BRAILLE, 290, 7, 2.5).svg;
+  return [{ titulo, svg: folhaNua(titulo, p) }];
+}
+
 /** Uma palavra por linha (vírgula e ponto e vírgula também separam), até 40. */
 export function lerFrases(texto: string): string[] {
   return texto

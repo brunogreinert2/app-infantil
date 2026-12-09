@@ -16,7 +16,7 @@ try {
   const {gerarCadernoComunicacao}=await server.ssrLoadModule('/src/conteudo/pranchaCaa.ts');
   const outros={numeros:gerarCadernoNumeros,'ler-o-mundo':gerarCadernoLerOMundo,comunicacao:gerarCadernoComunicacao};
   const indice=[];
-  for(const id of ['alfabeto','alfabeto-grego','numeros','ler-o-mundo','comunicacao']){
+  for(const id of ['alfabeto','alfabeto-grego','alfabeto-cirilico','numeros','ler-o-mundo','comunicacao']){
     const fichas=outros[id]?outros[id]():gerarCadernoAlfabeto(id);
     await mkdir(join(destino,'svg',id),{recursive:true});
     for(const [n,f] of fichas.entries()){

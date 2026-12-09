@@ -1,13 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { gerarAlfabetos, gerarCadernoAlfabeto, GREGO, LATINO } from './alfabetos';
+import { gerarAlfabetos, gerarCadernoAlfabeto, GREGO, LATINO, CIRILICO, BIELORRUSSAS } from './alfabetos';
 import { DIGRAFOS, DITONGOS_GREGOS } from './alfabetoComplementos';
 import glifos from './glifos.json';
 import legendas from './glifos-legendas.json';
-import { DICAS_GREGO, BRINCADEIRAS_PORTUGUES } from './alfabetoBrincadeiras';
+import { DICAS_GREGO, DICAS_CIRILICO, BRINCADEIRAS_PORTUGUES } from './alfabetoBrincadeiras';
+import { svgAlfabetoBrailleCirilicoA4 } from '../geradores/folhasBraille';
 
 describe('cadernos A4 de alfabetos', () => {
-  it('usa Cardo para pintar e grego, e Atkinson para legendas latinas', () => {
-    for (const g of Object.values(glifos)) expect(g.fonte).toBe('Cardo');
+  it('usa Cardo para pintar e grego, Gentium para o cirílico, e Atkinson para legendas latinas', () => {
+    for (const [c, g] of Object.entries(glifos)) expect(g.fonte).toBe(/[\u0400-\u04ff]/u.test(c) ? 'Gentium Book Plus' : 'Cardo');
+    for (const c of 'ЖжЎўІіЯя') {
+      expect((legendas as Record<string, {fonte: string}>)[c].fonte).toBe('Gentium Book Plus');
+      expect((glifos as Record<string, {fonte: string}>)[c].fonte).toBe('Gentium Book Plus');
+    }
     for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÁáÇçÃãÉéÕõ0123456789') {
       expect((legendas as Record<string, {fonte: string}>)[c].fonte).toBe('Atkinson Hyperlegible');
     }
@@ -52,7 +57,7 @@ describe('cadernos A4 de alfabetos', () => {
     }
   });
   it('gera todas as folhas sem IDs repetidos, fontes externas ou scripts', () => {
-    for(const id of ['alfabeto','alfabeto-grego']) for(const f of gerarCadernoAlfabeto(id)) {
+    for(const id of ['alfabeto','alfabeto-grego','alfabeto-cirilico']) for(const f of gerarCadernoAlfabeto(id)) {
       expect(f.svg).toContain('viewBox="0 0 800 1131"');
       expect(f.svg).toContain('data-folha-a4="true"');
       const ids=[...f.svg.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
@@ -72,4 +77,30 @@ describe('cadernos A4 de alfabetos', () => {
     for(const id of ['digrafo-ch','ditongo-ai','hiato','cedilha']) expect(ids).toContain(id);
     for(const c of DIGRAFOS.filter(c=>c.simbolos==='qu'||c.simbolos==='gu')) expect(c.atividade).toContain('U não é pronunciado');
   });
+  it('cirílico: as 33 letras do russo, Ў e І do bielorrusso, e a tabela cheia', () => {
+    expect(CIRILICO).toHaveLength(33);
+    expect(CIRILICO.map(l=>l[0]).join('')).toBe('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ');
+    expect(BIELORRUSSAS.map(l=>l[0]).join('')).toBe('ЎІ');
+    const fs=gerarCadernoAlfabeto('alfabeto-cirilico');
+    expect(fs.filter(f=>f.id.startsWith('letra'))).toHaveLength(33);
+    expect(fs.filter(f=>f.id.startsWith('bielorrussa'))).toHaveLength(2);
+    for(const id of ['tabela','vogais','bielorrusso-u-breve','bielorrusso-i','io-pontinhos','primeira-palavra']) expect(fs.map(f=>f.id)).toContain(id);
+    const tabela=fs.find(f=>f.id==='tabela')!.svg;
+    // 35 casas, cinco por fileira: nenhuma casa vazia na folha
+    expect(tabela).toContain('regiao-quadro-35'); expect(tabela).not.toContain('regiao-quadro-36');
+    expect(tabela).toContain('lang="ru"');
+  });
+  it('cirílico: a leitura em voz alta não tem letra cirílica no meio', () => {
+    expect(Object.keys(DICAS_CIRILICO)).toEqual([...CIRILICO,...BIELORRUSSAS].map(l=>l[0]));
+    const livro=gerarAlfabetos().find(g=>g.livro.id==='alfabeto-cirilico')!.livro;
+    const textos=livro.nos.filter(n=>n.tipo==='paragrafo').map(n=>n.texto).join(' ');
+    expect(textos).not.toMatch(/[\u0400-\u04ff]/u);
+    expect(textos).not.toMatch(/professora|undefined/i);
+  });
+  it('cirílico em braille: 35 letras, і e ў espelho de й e у', () => {
+    const [folha]=svgAlfabetoBrailleCirilicoA4();
+    expect(folha.titulo).toBe('Alfabeto braille cirílico');
+    expect(folha.svg).toContain('aria-label="13456"');
+  });
 });
+

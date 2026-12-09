@@ -36,7 +36,7 @@ import { folhasDeGeometria, type ModeloGeometria } from './geometria';
 import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgQrDoAppA4, svgTesouraA4, svgTracarA4 } from './cartoes';
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
-import { lerFrases, svgAlfabetoBrailleA4, svgMoldeBrailleA4 } from './folhasBraille';
+import { lerFrases, svgAlfabetoBrailleA4, svgAlfabetoBrailleCirilicoA4, svgMoldeBrailleA4 } from './folhasBraille';
 import { ESCOLHER_DADOS, MEU_DADO, PALAVRAS_DO_MEU_DADO, dadosDasPalavras, folhasDeDados } from './dadoDePictogramas';
 import { TODOS, folhasDoJogoDePictogramas, pictogramaGrande, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
 import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
@@ -94,7 +94,7 @@ export type ModeloLogica = 'labirinto' | 'sudoku4' | 'sudoku6' | 'sudokuFiguras'
 export type ModeloContas = 'armadas' | 'tabuada' | 'tabua';
 export type ModeloMotora = 'tesoura' | 'tracar';
 export type ModeloCartoes = 'hq' | 'crachas' | 'marcadores' | 'etiquetas' | 'qr' | 'qr-pedra' | 'qr-os-dois';
-export type ModeloBraille = 'alfabeto' | 'molde';
+export type ModeloBraille = 'alfabeto' | 'cirilico' | 'molde';
 export type ModeloPictogramas = 'cartas' | 'prancha' | 'jogo' | 'dado' | 'colorir';
 
 export const NOMES_DOS_PICTOGRAMAS_DA_FOLHA: Record<ModeloPictogramas, string> = {
@@ -107,6 +107,7 @@ export const NOMES_DOS_PICTOGRAMAS_DA_FOLHA: Record<ModeloPictogramas, string> =
 
 export const NOMES_DO_BRAILLE: Record<ModeloBraille, string> = {
   alfabeto: 'Alfabeto braille (letras, acentos, números e sinais)',
+  cirilico: 'Alfabeto braille cirílico (russo e bielorrusso)',
   molde: 'Molde de palavras em braille (ampliado e tamanho real)',
 };
 
@@ -229,7 +230,7 @@ export type PedidoDoTipo =
       feriados: boolean;
     }
   // os cadernos prontos (2026-11-20): as folhas dos livros, impressas pela oficina
-  | { tipo: 'alfabetos'; caderno: 'alfabeto' | 'alfabeto-grego'; folha: string }
+  | { tipo: 'alfabetos'; caderno: 'alfabeto' | 'alfabeto-grego' | 'alfabeto-cirilico'; folha: string }
   | { tipo: 'numeros'; folha: string }
   | { tipo: 'lerOMundo'; folha: string; palavra: string; silabas: string; contexto: Contexto };
 /**
@@ -297,7 +298,7 @@ export const TIPOS: TipoNaOficina[] = (<TipoNaOficina[]>[
   { tipo: 'sequencia', nome: 'Sequência didática de um livro da estante', secao: 'planejar' },
   { tipo: 'rotina', nome: 'Rotina visual: agenda do dia, passo a passo, primeiro → depois', secao: 'planejar' },
   // os cadernos prontos dos livros (2026-11-20)
-  { tipo: 'alfabetos', nome: 'Alfabetos para pintar: o ABC e o grego', secao: 'atividades' },
+  { tipo: 'alfabetos', nome: 'Alfabetos para pintar: o ABC, o grego e o cirílico', secao: 'atividades' },
   { tipo: 'numeros', nome: 'Os Números para pintar: de 0 a 20, contas, romanos, tabuadas', secao: 'atividades' },
   { tipo: 'lerOMundo', nome: 'Ler o Mundo: alfabetização para jovens e adultos (placas e sinais)', secao: 'atividades' },
   // em ordem alfabética na tela (pedido do Bruno, 2026-11-18)
@@ -659,7 +660,7 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
     case 'alfabetos':
     case 'numeros':
     case 'lerOMundo': {
-      const caderno: Caderno = p.tipo === 'alfabetos' ? (p.caderno === 'alfabeto-grego' ? 'alfabeto-grego' : 'alfabeto') : p.tipo === 'numeros' ? 'numeros' : 'ler-o-mundo';
+      const caderno: Caderno = p.tipo === 'alfabetos' ? (p.caderno === 'alfabeto-grego' || p.caderno === 'alfabeto-cirilico' ? p.caderno : 'alfabeto') : p.tipo === 'numeros' ? 'numeros' : 'ler-o-mundo';
       const titulo = p.tipo === 'alfabetos' ? NOMES_DOS_CADERNOS[caderno as 'alfabeto'] : p.tipo === 'numeros' ? 'Os Números' : 'Ler o Mundo';
       if (p.tipo === 'lerOMundo' && p.folha === PALAVRA_PROPRIA) {
         if (!p.palavra.trim()) {
@@ -810,6 +811,7 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
         avisos.push('Para o braille sair no tamanho de verdade, imprima em tamanho real (escala 100%).');
         return { titulo: 'Molde em braille', folhas: svgMoldeBrailleA4(palavras), avisos };
       }
+      if (p.modelo === 'cirilico') return { titulo: 'Alfabeto braille cirílico', folhas: svgAlfabetoBrailleCirilicoA4(), avisos };
       return { titulo: 'Alfabeto braille', folhas: svgAlfabetoBrailleA4(), avisos };
     }
     case 'geometria':

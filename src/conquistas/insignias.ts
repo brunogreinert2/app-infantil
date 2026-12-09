@@ -16,6 +16,7 @@ export interface Insignia {
 export const INSIGNIAS: Insignia[] = [
   { id: 'trofeu-tartaruga', emoji: '🏆', titulo: 'Devagar e Sempre', descricao: 'Terminou "A Lebre e a Tartaruga"' },
   { id: 'pequeno-grego', emoji: 'Ω', titulo: 'Pequeno Grego', descricao: 'Terminou o Alfabeto Grego' },
+  { id: 'pequeno-cirilico', emoji: 'Ж', titulo: 'Amigo do Cirílico', descricao: 'Terminou o Alfabeto Cirílico' },
   { id: 'mestre-abc', emoji: '🔤', titulo: 'Mestre do ABC', descricao: 'Terminou o Alfabeto' },
   { id: 'amigo-dos-numeros', emoji: '🔢', titulo: 'Amigo dos Números', descricao: 'Terminou Os Números' },
   { id: 'pequeno-filosofo', emoji: '🏺', titulo: 'Pequeno Filósofo', descricao: 'Terminou "O Que Depende de Mim"' },
@@ -31,6 +32,7 @@ const POR_LIVRO: Record<string, string> = {
   'lebre-e-tartaruga': 'trofeu-tartaruga',
   'alfabeto-grego': 'pequeno-grego',
   'alfabeto': 'mestre-abc',
+  'alfabeto-cirilico': 'pequeno-cirilico',
   'numeros': 'amigo-dos-numeros',
   'o-que-depende-de-mim': 'pequeno-filosofo',
   'o-pequeno-principe': 'amigo-principe',

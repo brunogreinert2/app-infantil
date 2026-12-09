@@ -9,6 +9,7 @@ function imprimirFichas(idLivro: string, ids?: string[]): void {
   if (!fichas.length) return;
   const titulos: Record<string, string> = {
     'alfabeto-grego': 'Historinhas - grego antigo',
+    'alfabeto-cirilico': 'Historinhas - alfabeto cirílico',
     [ID_LIVRO_NUMEROS]: 'Historinhas - números',
   };
   imprimirDocumento(titulos[idLivro] ?? 'Historinhas - alfabeto e encontros', corpoCadernoA4(fichas), cssCadernoA4());
@@ -27,7 +28,12 @@ export function botoesTabelas(idLivro: string): Array<{ rotulo: string; acao: ()
       { rotulo: '🖨️ Caderno completo · A4', acao: () => imprimirFichas(idLivro) },
     ];
   }
-  if (idLivro !== 'alfabeto' && idLivro !== 'alfabeto-grego') return [];
+  if (idLivro !== 'alfabeto' && idLivro !== 'alfabeto-grego' && idLivro !== 'alfabeto-cirilico') return [];
+  if (idLivro === 'alfabeto-cirilico') return [
+    { rotulo: '🖨️ Alfabeto completo · 1 folha A4', acao: () => imprimirTabelaAlfabeto(idLivro) },
+    { rotulo: '🖨️ Vogais e letras que enganam · A4', acao: () => imprimirFichas(idLivro, ['vogais']) },
+    { rotulo: '🖨️ Caderno completo · A4', acao: () => imprimirCadernoAlfabeto(idLivro) },
+  ];
   const grego = idLivro === 'alfabeto-grego';
   return [
     { rotulo: '🖨️ Alfabeto completo · 1 folha A4', acao: () => imprimirTabelaAlfabeto(idLivro) },

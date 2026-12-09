@@ -62,7 +62,7 @@ export const PASTAS: Pasta[] = [
   {
     id: 'alfabetos',
     rotulo: 'Alfabetos',
-    livros: ['alfabeto', 'alfabeto-grego'],
+    livros: ['alfabeto', 'alfabeto-grego', 'alfabeto-cirilico'],
     filhas: [],
   },
   {
