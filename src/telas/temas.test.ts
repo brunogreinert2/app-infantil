@@ -55,6 +55,19 @@ describe('o contraste de cada tema (AAA)', () => {
     });
   }
 
+  it('a estante no tema Arco-íris mantém o contraste da letra, dos botões e das bordas', () => {
+    const bloco = css.match(/\[data-theme='arco-iris'\] :is\(\.tela-estante,[^{]+\{([^}]+)/);
+    if (!bloco) throw new Error('sem a paleta da estante');
+    const c: Record<string, string> = {};
+    for (const m of bloco[1].matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})\b/gi)) c[m[1]] = m[2];
+    for (const papel of ['papel-estante', 'cartao', 'realce-estante']) {
+      for (const tinta of ['texto', 'texto-suave', 'titulo', 'acao-estante']) {
+        expect(contraste(c[tinta], c[papel]), tinta + '/' + papel).toBeGreaterThanOrEqual(7);
+      }
+      expect(contraste(c['linha-estante'], c[papel])).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('os de enxergar melhor vêm primeiro e são os do Pedra Angular', () => {
     const ordem = TEMAS.map((t) => t.grupo);
     expect(ordem.indexOf('conforto')).toBeGreaterThan(ordem.lastIndexOf('enxergar'));

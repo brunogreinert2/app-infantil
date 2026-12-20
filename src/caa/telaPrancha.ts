@@ -30,6 +30,7 @@ import {
   type PranchaCaa,
 } from './modelo';
 import { svgDoPictograma } from './pictogramas';
+import { LUPA } from './iconePicto';
 import { buscarCasas } from './busca';
 
 export interface NavPrancha {
@@ -81,11 +82,6 @@ export function desenharCasa(casa: CasaCaa, conjunto: ConjuntoCaa, comCor: boole
 const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
 const CHAVE_ZOOM = 'caa:zoom';
 const CHAVE_ESCURA = 'caa:escura';
-
-/** A lupa do botão Buscar, no traço dos pictogramas da prancha. */
-const LUPA =
-  '<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">' +
-  '<circle cx="42" cy="42" r="26"/><path d="M62 62L86 86"/></svg>';
 
 export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav: NavPrancha): void {
   pararFala();

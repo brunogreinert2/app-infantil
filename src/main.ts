@@ -194,10 +194,10 @@ async function abrirEstante(idPasta?: unknown): Promise<void> {
   await montarTelaEstante(raiz, id, {
     perfis: irPerfis,
     aparencia: () => irAparencia(irEstante),
-    leitura: (livro) => {
+    leitura: (livro, retomar) => {
       livroAtual = livro;
       marcarLocal(livro.id); // no menu: o livro aberto, com o caminho até ele
-      irLeitura(true); // vindo da estante → abertura cênica (se o livro tiver)
+      irLeitura(true, retomar);
     },
     anotacoes: irAnotacoes,
     pinturas: irPinturas,
@@ -294,13 +294,13 @@ function irAparencia(voltar: () => void): void {
   montarTelaAparencia(raiz, { voltar });
 }
 
-function irLeitura(comAbertura = false): void {
+function irLeitura(comAbertura = false, retomar = false): void {
   if (!livroAtual) return irEstante();
   window.scrollTo(0, 0);
   // imersão: o tema do livro entra SÓ na chegada pela estante (comAbertura);
   // trocas feitas pelo usuário no meio da leitura ficam soberanas
   if (comAbertura) void aplicarTemaDeLivro(livroAtual.metadados);
-  if (comAbertura && livroAtual.metadados.abertura) {
+  if (comAbertura && !retomar && livroAtual.metadados.abertura) {
     montarTelaAbertura(raiz, livroAtual, () => irLeitura(false), irEstante);
     return;
   }

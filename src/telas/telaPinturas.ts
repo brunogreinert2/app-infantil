@@ -74,7 +74,7 @@ export async function montarTelaPinturas(
   raiz.className = 'tela tela-pinturas';
   raiz.appendChild(
     barraTopo({
-      titulo: 'Minhas pinturas',
+      titulo: nav.abas ? 'Pinturas' : 'Minhas pinturas',
       icone: ICONE.pinturas,
       aoVoltar: nav.abas ? undefined : nav.estante,
       aoTrocarPerfil: nav.perfis,

@@ -26,11 +26,7 @@ import { toHtml } from 'hast-util-to-html';
 import type { Element } from 'hast';
 import { falar, pararFala, suportaTTS, textoFalando } from '../tts';
 import { barraTopo, el } from './comum';
-
-interface Progresso {
-  posicaoAtual?: string;
-  status?: 'em_andamento' | 'concluido';
-}
+import type { Progresso } from './destaqueEstante';
 
 export async function montarTelaLeitura(
   raiz: HTMLElement,
@@ -104,6 +100,13 @@ export async function montarTelaLeitura(
   const chaveProgresso = `${p.id}:progresso:${livro.id}`;
   const progresso: Progresso =
     (await armazenamento.obter<Progresso>(chaveProgresso)) ?? {};
+
+  if (!textoProprio && progresso.status !== 'concluido') {
+    progresso.status = 'em_andamento';
+    progresso.abertoEm = Date.now();
+    // Com o armazenamento cheio, ainda é possível abrir e ler o livro.
+    await armazenamento.definir(chaveProgresso, progresso).catch(() => undefined);
+  }
 
   const artigo = el('article', 'leitura');
   // Front matter de um texto próprio: numa caixa "Detalhes" fechada no alto,
@@ -206,8 +209,10 @@ export async function montarTelaLeitura(
   if (progresso.posicaoAtual) {
     const alvo = document.getElementById(`no-${progresso.posicaoAtual}`);
     if (alvo) {
-      alvo.scrollIntoView({ block: 'start' });
       abrirSecaoDe(alvo);
+      alvo.tabIndex = -1;
+      alvo.focus({ preventScroll: true });
+      alvo.scrollIntoView({ block: 'start' });
       alvo.classList.add('retomada');
       setTimeout(() => alvo.classList.remove('retomada'), 5000);
     }
@@ -217,7 +222,12 @@ export async function montarTelaLeitura(
   let temporizador: number | undefined;
   const aoRolar = () => {
     clearTimeout(temporizador);
+    if (!artigo.isConnected) {
+      window.removeEventListener('scroll', aoRolar);
+      return;
+    }
     temporizador = window.setTimeout(() => {
+      if (!artigo.isConnected) return;
       const blocos = artigo.querySelectorAll<HTMLElement>('.paragrafo');
       for (const b of blocos) {
         if (b.getBoundingClientRect().bottom > 90) {

@@ -107,7 +107,7 @@ export async function montarTelaAnotacoes(
   raiz.className = 'tela tela-anotacoes';
   raiz.appendChild(
     barraTopo({
-      titulo: 'Minhas anotações',
+      titulo: nav.abas ? 'Anotações' : 'Minhas anotações',
       icone: ICONE.anotacoes,
       aoVoltar: nav.abas ? undefined : nav.estante,
       aoTrocarPerfil: nav.perfis,

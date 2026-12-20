@@ -257,6 +257,16 @@ export function alternarPainel(chip: HTMLElement): void {
   }
 }
 
+/** Mesmo campo de pesquisa no menu fixo e na gaveta. No celular, o foco
+ * precisa acontecer no próprio toque para abrir o teclado virtual. */
+export function abrirBusca(botao: HTMLElement): void {
+  origem = botao;
+  if (!fixadoAgora()) desenhar(true);
+  const campo = painel?.querySelector<HTMLInputElement>('.busca-painel');
+  campo?.focus();
+  campo?.select();
+}
+
 function primeiroItem(): HTMLElement | null {
   return painel?.querySelector<HTMLElement>('[role="treeitem"]') ?? null;
 }
@@ -560,6 +570,9 @@ function desenhar(comoGaveta: boolean): void {
       ev.stopPropagation();
       busca.value = '';
       filtrar();
+    } else if (ev.key === 'Escape' && fixadoAgora() && origem?.isConnected) {
+      ev.preventDefault();
+      origem.focus();
     }
   });
   novo.append(busca, arvore, achados);

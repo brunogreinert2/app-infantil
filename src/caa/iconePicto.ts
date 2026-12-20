@@ -13,6 +13,11 @@ import { CORES_CAA, TINTA_CAA } from './cores';
 import type { CategoriaCaa } from './modelo';
 import { svgDoPictograma } from './pictogramas';
 
+/** A lupa do botão Buscar, no traço dos pictogramas da prancha. */
+export const LUPA =
+  '<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">' +
+  '<circle cx="42" cy="42" r="26"/><path d="M62 62L86 86"/></svg>';
+
 export type JeitoDoIcone = 'pasta' | 'solto' | CategoriaCaa;
 
 export function iconePicto(chave: string, jeito: JeitoDoIcone = 'pasta', classe = ''): HTMLSpanElement {
