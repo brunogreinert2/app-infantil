@@ -3,11 +3,12 @@
 // Escolhe o tipo, preenche, vê a prévia ao lado e imprime (no computador, a
 // janela de impressão guarda em PDF). Tudo acontece no aparelho, sem rede.
 //
-// Ligada desde 2026-11-19 (FOLHAS_LIGADAS em ligado.ts), em quatro seções.
+// Ligada desde 2026-11-19 (FOLHAS_LIGADAS em ligado.ts), com busca e catálogo por assunto.
 
 import { armazenamento } from '../armazenamento/armazenamento';
 import { corpoCadernoA4, cssCadernoA4, imprimirDocumento } from '../impressao/motorImpressao';
 import { barraTopo, el } from '../telas/comum';
+import { comIcone, ICONE } from '../telas/iconesDoMenu';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
 import { nomesDosGrupos } from './pictogramasFolha';
@@ -37,7 +38,6 @@ import {
   PALAVRAS_DE_FRASE,
   NOMES_DAS_PAUTAS,
   TIPOS,
-  SECOES,
   tiposDaSecao,
   type SecaoDaOficina,
   fazerFolhas,
@@ -61,9 +61,12 @@ import { montarTelaQuebraCabeca } from '../telas/telaQuebraCabeca';
 import { montarTelaJogo } from './telaJogo';
 import { CRUZADINHAS_PRONTAS, proximaPronta, textoDaPronta } from './cruzadinhasProntas';
 import { NOMES_DOS_CADERNOS, NOMES_DOS_CONTEXTOS, PALAVRA_PROPRIA, opcoesDeFolha, type Caderno } from './cadernos';
+import { COLECOES, ehColecao, matriz, type Colecao } from './capitulares';
 import type { ParteDaCapa } from './capas';
 import { MOLDURA_DA_FIGURA, encaixeDaFigura, zoomFiguraInteira } from './papeis';
-import { buscarFolhas, type FolhaAchada } from './buscaDeFolhas';
+import { ESTILOS_DE_MARCADOR } from './marcadores';
+import { menuFolhas } from './menuFolhas';
+import { ROTULOS, type FolhaAchada } from './buscaDeFolhas';
 
 // do aparelho, não do perfil (como as pranchas): é material de quem ensina
 const CHAVE = 'folhas:pedidos';
@@ -87,7 +90,19 @@ interface Guardado {
 function rotulado(nome: string, controle: HTMLElement, dica?: string): HTMLElement {
   const linha = el('label', 'caa-campo');
   linha.appendChild(el('span', 'caa-campo-nome', nome));
-  linha.appendChild(controle);
+  if (controle instanceof HTMLSelectElement) {
+    // O valor do select nativo é sempre de uma linha. Mostrar o mesmo texto
+    // com quebra de linha, preservando a lista nativa e seu nome acessível.
+    const caixa = el('span', 'folhas-escolha');
+    const valor = el('span', 'folhas-valor');
+    valor.setAttribute('aria-hidden', 'true');
+    const sincronizar = () => { valor.textContent = controle.selectedOptions[0]?.text ?? ''; };
+    controle.addEventListener('change', sincronizar);
+    controle.addEventListener('input', sincronizar);
+    sincronizar();
+    caixa.append(valor, controle);
+    linha.append(caixa);
+  } else linha.append(controle);
   if (dica) linha.appendChild(el('span', 'folhas-dica', dica));
   return linha;
 }
@@ -139,8 +154,9 @@ function lista<T extends string | number>(opcoes: Array<{ valor: T; nome: string
   return sel;
 }
 
-function botao(texto: string, aoClicar: () => void): HTMLButtonElement {
+function botao(texto: string, aoClicar: () => void, desenho?: string): HTMLButtonElement {
   const b = el('button', 'botao-opcao', texto);
+  if (desenho) comIcone(b, desenho, texto, 'solto');
   b.type = 'button';
   b.addEventListener('click', aoClicar);
   return b;
@@ -148,6 +164,52 @@ function botao(texto: string, aoClicar: () => void): HTMLButtonElement {
 
 function opcoes<T extends string>(nomes: Record<T, string>): Array<{ valor: T; nome: string }> {
   return (Object.keys(nomes) as T[]).map((valor) => ({ valor, nome: nomes[valor] }));
+}
+
+// As três coleções têm as mesmas opções de folha. A criança compara a
+// mesma letra nos três estilos sem perder a seleção nem o foco do teclado.
+function escolherCapitular(
+  campos: HTMLElement, colecao: Colecao, folha: string,
+  aoMudar: (c: Colecao, f: string) => void,
+): void {
+  const caixa = el('fieldset', 'folhas-capitulares');
+  caixa.appendChild(el('legend', 'caa-campo-nome', 'Escolha o desenho'));
+  const grade = el('div', 'folhas-amostras');
+  const resumo = el('p', 'folhas-dica');
+  resumo.setAttribute('aria-live', 'polite');
+  const atualizarAmostras = () => {
+    const mai = /^[a-z]$/.test(folha) ? folha.toUpperCase() : folha === 'grupo:Consoantes' ? 'B' : 'A';
+    for (const { familia, imagem, radio } of amostras) {
+      imagem.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(matriz(familia, mai));
+      radio.checked = familia === colecao;
+    }
+    resumo.textContent = COLECOES[colecao].nome + ' · Letra ' + mai;
+  };
+  const amostras = (Object.keys(COLECOES) as Colecao[]).map((familia) => {
+    const opcao = el('label', 'folhas-amostra');
+    const imagem = el('img');
+    imagem.alt = '';
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = 'estilo-capitular';
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      colecao = familia;
+      atualizarAmostras();
+      aoMudar(colecao, folha);
+    });
+    opcao.append(imagem, el('span', undefined, COLECOES[familia].tema), radio);
+    grade.appendChild(opcao);
+    return { familia, imagem, radio };
+  });
+  const seletor = lista(opcoesDeFolha(colecao), folha, (v) => {
+    folha = v;
+    atualizarAmostras();
+    aoMudar(colecao, folha);
+  });
+  atualizarAmostras();
+  caixa.append(grade, resumo);
+  campos.append(rotulado('Quais folhas', seletor), caixa);
 }
 
 function marcar(nome: string, marcado: boolean, aoMudar: (v: boolean) => void): HTMLElement {
@@ -189,7 +251,7 @@ async function reduzirParaCalendario(arquivo: File): Promise<{ url: string; aspe
   }
 }
 
-export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => void }): Promise<void> {
+export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => void }, retomar = false): Promise<void> {
   const guardado = (await armazenamento.obter<Guardado>(CHAVE)) ?? { tipo: 'caca', pedidos: {} };
   const pinturasGuardadas = new Set(await armazenamento.chaves('folhas:pintura:'));
   let tipo: TipoDeFolha = TIPOS.some((t) => t.tipo === guardado.tipo) ? guardado.tipo : 'caca';
@@ -213,7 +275,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   raiz.innerHTML = '';
   raiz.className = 'tela tela-folhas';
   // a mesma barra das outras telas (← · menu · título · A− A+ · 🎨)
-  raiz.appendChild(barraTopo({ titulo: 'Fazer uma folha', aoVoltar: nav.voltar, aoTrocarPerfil: nav.voltar }));
+  raiz.appendChild(barraTopo({ titulo: 'Fazer uma folha', aoVoltar: voltar, aoTrocarPerfil: nav.voltar }));
 
   const corpo = el('main', 'folhas-corpo');
   const formulario = el('section', 'folhas-formulario');
@@ -223,6 +285,15 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   avisos.setAttribute('aria-live', 'polite');
   const previa = el('section', 'folhas-previa');
   previa.setAttribute('aria-label', 'Prévia');
+  const areaPrevia = el('div', 'area-previa');
+  const irAte = (alvo: HTMLElement) => {
+    alvo.focus({ preventScroll: true });
+    alvo.scrollIntoView({ block: 'start' });
+  };
+  const verPrevia = botao('Ver prévia', () => irAte(voltarOpcoes));
+  const voltarOpcoes = botao('Voltar às opções', () => irAte(verPrevia));
+  const quantidade = el('p', 'folhas-quantidade');
+  areaPrevia.append(voltarOpcoes, previa);
 
   const pedido = (): Pedido => {
     // o que foi guardado por uma versão antiga pode não servir: cai no inicial
@@ -255,6 +326,10 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         if (codigoAtual && imprimirCodigo) resultado = { ...resultado, folhas: folhasComCodigo(resultado.folhas, codigoAtual) };
         avisos.innerHTML = '';
         for (const a of resultado.avisos) avisos.appendChild(el('li', undefined, a));
+        const n = folhasPara(resultado.folhas, paraQuem).length;
+        quantidade.textContent = n === 1 ? '1 página para imprimir' : n + ' páginas para imprimir';
+        imprimir.disabled = !n;
+        verPrevia.disabled = resultado.folhas.length === 0;
         previa.innerHTML = '';
         for (const f of resultado.folhas) {
           const figura = el('figure', 'folhas-folha');
@@ -271,22 +346,22 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           const indice = previa.childElementCount;
           // para pintar, a folha é refeita com as CASAS ligadas (o dia do
           // calendário, a casa do sudoku, a letra do caça-palavras viram região)
-          const chaveAnterior = chaveDaPintura(codigoAtual, indice, semear(f.svg));
+          const chaveAnterior = chaveDaPintura(codigoAtual, indice, codigoAtual ? 0 : semear(f.svg));
           const fonte = (usarArteNova = true) => {
             const arte = folhaParaPintar(comCasas(() => fazerFolhas(pedido(), letra)).folhas[indice]?.svg ?? f.svg, usarArteNova);
             return { svg: arte.svg, titulo: f.titulo, chave: arte.figurasNovas ? chaveAnterior + ':pictogramas-v1' : chaveAnterior };
           };
-          const voltarParaCa = { perfis: nav.voltar, voltar: () => void montarTelaFolhas(raiz, nav) };
+          const voltarParaCa = { perfis: nav.voltar, voltar: () => void montarTelaFolhas(raiz, nav, true) };
           const fazer = el('div', 'folhas-fazer');
           fazer.append(
-            botao('🎨 Pintar', () => {
+            botao('Pintar', () => {
               window.scrollTo(0, 0);
               void montarTelaColorir(raiz, fonte(), '', voltarParaCa);
-            }),
-            botao('🧩 Quebra-cabeça', () => {
+            }, ICONE.pinturas),
+            botao('Quebra-cabeça', () => {
               window.scrollTo(0, 0);
               void montarTelaQuebraCabeca(raiz, fonte(), '', voltarParaCa);
-            }),
+            }, 'quebra-peca'),
           );
           if (pinturasGuardadas.has(chaveAnterior) && fonte().chave !== chaveAnterior) {
             fazer.append(botao('Continuar pintura anterior', () => void montarTelaColorir(raiz, fonte(false), '', voltarParaCa)));
@@ -296,13 +371,12 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           const jogavel = !ehDoProfessor(f) && indice === 0 ? jogoDoPedido(pedido()) : undefined;
           if (jogavel) {
             fazer.prepend(
-              botao('🎮 Jogar', () => abrirJogo(pedido(), f.svg)),
+              botao('Jogar', () => abrirJogo(pedido(), f.svg), ICONE.jogos),
             );
           }
           figura.appendChild(fazer);
           previa.appendChild(figura);
         }
-        imprimir.disabled = !folhasPara(resultado.folhas, paraQuem).length;
         // a figura do calendário pode ser grande demais para guardar: sem ela
         const paraGuardar: Guardado = { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, braille, pedidos: { ...pedidos } };
         const cal = paraGuardar.pedidos.calendario;
@@ -340,7 +414,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
             abrirJogo(novo, svgDaFolha + prox.id);
           }
         : undefined);
-    void montarTelaJogo(raiz, jogavel, chave, { voltar: () => void montarTelaFolhas(raiz, nav), outra });
+    void montarTelaJogo(raiz, jogavel, chave, { voltar: () => void montarTelaFolhas(raiz, nav, true), outra });
   };
 
   // a «Letra das folhas» não muda os alfabetos nem Os Números (lá a letra É o
@@ -351,9 +425,11 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   };
 
   const desenharCampos = (): void => {
+    titulo.textContent = nomeAtual();
     campos.innerHTML = '';
     const p = pedido();
     mostrarLetra();
+    caixaBraille.style.display = p.tipo === 'alfabetos' || p.tipo === 'numeros' ? 'none' : '';
     switch (p.tipo) {
       case 'caca': {
         campos.appendChild(rotulado('Título', campoTexto(p.titulo, (v) => ((p.titulo = v), atualizar()))));
@@ -747,7 +823,12 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         campos.appendChild(el('p', 'texto-sobre', 'As mesmas formas da pintura do app: toque em Pintar e cada forma vira uma parte para o balde.'));
         break;
       case 'cartoes': {
-        campos.appendChild(rotulado('Qual folha?', lista(opcoes(NOMES_DOS_CARTOES), p.modelo, (v) => ((p.modelo = v), desenharCampos(), atualizar(true)))));
+        campos.appendChild(rotulado('Qual folha?', lista(opcoes(NOMES_DOS_CARTOES), p.modelo, v => {
+          p.modelo = v;
+          desenharCampos();
+          campos.querySelector('select')?.focus({ preventScroll: true });
+          atualizar(true);
+        })));
         if (p.modelo === 'hq') {
           campos.appendChild(
             rotulado(
@@ -762,9 +843,22 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           campos.appendChild(el('p', 'texto-sobre', 'Oito cartões por folha, com o endereço, o desenho do app e o nome em braille. A câmera do celular abre o app. O Pedra Angular é o irmão do Historinhas: livros para ler, com letra grande e leitura em voz alta.'));
           break;
         }
-        const nomes = areaDeTexto(p.nomes, 8, (v) => ((p.nomes = v), atualizar()));
+        if (p.modelo === 'marcadores') {
+          const estilo = lista(opcoes(ESTILOS_DE_MARCADOR), p.marcador ?? 'leitura', v => {
+            p.marcador = v;
+            desenharCampos();
+            campos.querySelector<HTMLSelectElement>('#estilo-marcador')?.focus({ preventScroll: true });
+            atualizar(true);
+          });
+          estilo.id = 'estilo-marcador';
+          campos.append(rotulado('Estilo do marcador', estilo, 'Quatro por folha A4. Recorte nas linhas tracejadas.'));
+        }
+        const nomes = areaDeTexto(p.nomes, 5, (v) => ((p.nomes = v), atualizar()));
         nomes.autocapitalize = 'words';
-        campos.appendChild(rotulado('Nomes', nomes, 'Um por linha. Sem nomes, sai em branco para escrever à mão.'));
+        const decorado = p.modelo === 'marcadores' && p.marcador && ehColecao(p.marcador);
+        campos.appendChild(rotulado('Nomes', nomes, decorado
+          ? 'Um por linha. Até 10 letras, o nome fica na vertical. Acima disso, sai a inicial. O nome completo fica no rodapé. Deixe vazio para pintar A, B, C e D.'
+          : 'Um por linha. Sem nomes, fica espaço para escrever à mão.'));
         if (p.modelo !== 'marcadores') {
           campos.appendChild(rotulado(p.modelo === 'crachas' ? 'Segunda linha (turma, escola)' : 'Turma', campoTexto(p.linha2 ?? '', (v) => ((p.linha2 = v), atualizar()), 40)));
           if (p.modelo === 'etiquetas') {
@@ -883,14 +977,23 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           campos.appendChild(
             rotulado(
               'Qual alfabeto',
-              lista(opcoes(NOMES_DOS_CADERNOS), p.caderno, (v) => {
-                p.caderno = v;
-                p.folha = '';
+              lista(opcoes(NOMES_DOS_CADERNOS), ehColecao(p.caderno) ? 'enfeitadas' : p.caderno, (v) => {
+                p.caderno = v === 'enfeitadas' ? 'vivario' : v;
+                p.folha = v === 'enfeitadas' ? 'tabela' : 'grupo:Alfabeto completo';
                 desenharCampos();
+                campos.querySelector('select')?.focus({ preventScroll: true });
                 atualizar(true);
               }),
             ),
           );
+          if (ehColecao(p.caderno)) {
+            escolherCapitular(campos, p.caderno, p.folha, (colecao, folha) => {
+              p.caderno = colecao;
+              p.folha = folha;
+              atualizar(true);
+            });
+            break;
+          }
         }
         campos.appendChild(
           rotulado(
@@ -1081,124 +1184,52 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     }
   };
 
-  // as quatro seções no alto; a lista de baixo mostra só o que é da seção
-  const abas = el('div', 'folhas-secoes');
-  abas.setAttribute('role', 'group');
-  abas.setAttribute('aria-label', 'Seções da oficina');
-  const lugarDoSeletor = el('div', 'folhas-lugar-do-seletor');
-  const desenharSeletor = (): void => {
-    for (const b of abas.querySelectorAll<HTMLButtonElement>('button')) {
-      const ativa = b.dataset.secao === secao;
-      b.setAttribute('aria-pressed', String(ativa));
-      b.classList.toggle('ativa', ativa);
-    }
-    lugarDoSeletor.innerHTML = '';
-    const seletorTipo = lista(tiposDaSecao(secao).map((t) => ({ valor: t.tipo, nome: t.nome })), tipo, (v) => {
-      tipo = v;
-      desenharCampos();
-      atualizar(true);
-    });
-    lugarDoSeletor.appendChild(rotulado('O que você quer fazer?', seletorTipo));
+  // O catálogo mantém a busca e o foco enquanto a professora monta a folha.
+  const titulo = el('h2', 'folhas-titulo');
+  titulo.tabIndex = -1;
+  const nomeAtual = () => {
+    const p = pedido();
+    if (p.tipo === 'alfabetos' && ehColecao(p.caderno)) return 'Letras enfeitadas';
+    if (p.tipo === 'cartoes') return NOMES_DOS_CARTOES[p.modelo];
+    return ROTULOS[tipo];
   };
-  for (const s of SECOES) {
-    const b = botao(`${s.emoji} ${s.nome}`, () => {
-      secao = s.id;
-      const daqui = tiposDaSecao(secao);
-      if (!daqui.some((t) => t.tipo === tipo)) {
-        tipo = daqui[0].tipo;
-        desenharCampos();
-      }
-      desenharSeletor();
-      atualizar(true);
-    });
-    b.dataset.secao = s.id;
-    abas.appendChild(b);
-  }
-  desenharSeletor();
-
-  // A PESQUISA (Bruno, 2026-12-02): quem já sabe o que quer digita «tangram» e
-  // vai direto, sem passar pelas seções e pelo «Qual folha?». Os menus ficam.
-  const pesquisa = el('div', 'folhas-pesquisa');
-  pesquisa.setAttribute('role', 'search');
-  const campoPesquisa = el('input');
-  campoPesquisa.type = 'search';
-  campoPesquisa.id = 'folhas-pesquisa';
-  campoPesquisa.placeholder = 'Ex.: tangram, relógio, sudoku';
-  campoPesquisa.autocomplete = 'off';
-  campoPesquisa.spellcheck = false;
-  campoPesquisa.enterKeyHint = 'search';
-  const nomeDaPesquisa = el('label', 'caa-campo-nome', '🔎 Procurar uma folha');
-  nomeDaPesquisa.htmlFor = campoPesquisa.id;
-  const achados = el('ul', 'folhas-achados');
-  achados.setAttribute('aria-label', 'Folhas achadas');
-  const contagem = el('p', 'folhas-dica');
-  contagem.setAttribute('aria-live', 'polite');
-  let achadosAgora: FolhaAchada[] = [];
-  const abrirAchado = (a: FolhaAchada): void => {
-    tipo = a.tipo;
-    secao = a.secao;
-    a.aplicar?.(pedido());
-    campoPesquisa.value = '';
-    mostrarAchados();
-    contagem.textContent = `Aberta: ${a.nome}.`;
-    desenharSeletor();
+  const abrir = (a?: FolhaAchada) => {
+    if (a) {
+      tipo = a.tipo;
+      secao = a.secao;
+      a.aplicar?.(pedido());
+    }
+    catalogo.menu.hidden = true;
+    corpo.hidden = false;
     desenharCampos();
     atualizar(true);
-    // a folha escolhida aparece logo abaixo, com os campos dela
-    lugarDoSeletor.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    titulo.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   };
-  const mostrarAchados = (): void => {
-    achadosAgora = buscarFolhas(campoPesquisa.value);
-    achados.innerHTML = '';
-    for (const a of achadosAgora) {
-      const item = el('li');
-      const b = el('button', 'botao-opcao folhas-achado');
-      b.type = 'button';
-      b.append(el('span', 'folhas-achado-nome', a.nome), el('span', 'folhas-achado-caminho', a.caminho));
-      b.addEventListener('click', () => abrirAchado(a));
-      item.appendChild(b);
-      achados.appendChild(item);
-    }
-    achados.hidden = !achadosAgora.length;
-    const digitado = campoPesquisa.value.trim();
-    contagem.textContent = !digitado
-      ? ''
-      : achadosAgora.length
-        ? achadosAgora.length === 1
-          ? 'Achei 1 folha. Toque nela para abrir.'
-          : `Achei ${achadosAgora.length} folhas. Toque numa para abrir.`
-        : 'Não achei nenhuma folha com essa palavra. Tente outra, ou use as seções abaixo.';
-  };
-  campoPesquisa.addEventListener('input', mostrarAchados);
-  campoPesquisa.addEventListener('keydown', (ev) => {
-    // Enter abre a primeira; Esc limpa
-    if (ev.key === 'Enter' && achadosAgora[0]) {
-      ev.preventDefault();
-      abrirAchado(achadosAgora[0]);
-    } else if (ev.key === 'Escape' && campoPesquisa.value) {
-      ev.preventDefault();
-      campoPesquisa.value = '';
-      mostrarAchados();
-    }
-  });
-  mostrarAchados();
-  pesquisa.append(nomeDaPesquisa, campoPesquisa, contagem, achados);
-  formulario.appendChild(pesquisa);
-  formulario.appendChild(abas);
-  formulario.appendChild(lugarDoSeletor);
-  formulario.appendChild(campos);
+  const catalogo = menuFolhas(abrir, abrirCodigo, pedidos[tipo] ? nomeAtual() : undefined);
+  function trocar() {
+    corpo.hidden = true;
+    catalogo.retornar(nomeAtual());
+  }
+  function voltar() {
+    if (!corpo.hidden) trocar();
+    else if (!catalogo.voltar()) nav.voltar();
+  }
+  const navegacao = el('div', 'folhas-navegacao');
+  navegacao.append(botao('Trocar folha', trocar), verPrevia);
+  formulario.append(navegacao, titulo, campos);
   const seletorLetra = lista(opcoes(NOMES_DAS_LETRAS), letra, (v) => ((letra = v), atualizar(true)));
   campoLetra = rotulado('Letra das folhas', seletorLetra);
   formulario.appendChild(campoLetra);
   mostrarLetra();
   // sem a palavra "acessibilidade": é só uma folha maior, para quem quiser
-  const caixaAmpliada = marcar('🔍 Folha ampliada: letra e traço mais grossos, e maiores onde cabe', ampliada, (v) => {
+  const caixaAmpliada = marcar('Folha ampliada com letras e traços mais grossos', ampliada, (v) => {
     ampliada = v;
     desenharCampos(); // as dicas do formulário mudam (seis contas por folha, não doze)
     atualizar(true);
   });
   formulario.appendChild(caixaAmpliada);
-  const caixaBraille = marcar('⠃ Braille embaixo das palavras (memória, dominó, bingo, cartões, crachás, rotina)', braille, (v) => {
+  const caixaBraille = marcar('Braille nas peças e nomes compatíveis', braille, (v) => {
     braille = v;
     atualizar(true);
   });
@@ -1212,7 +1243,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   );
   formulario.appendChild(avisos);
 
-  const imprimir = el('button', 'botao-grande', '🖨️ Imprimir ou guardar em PDF');
+  const imprimir = comIcone(el('button', 'botao-grande'), ICONE.folhas, 'Imprimir ou guardar em PDF', 'solto');
   imprimir.type = 'button';
   imprimir.addEventListener('click', () => {
     if (!resultado?.folhas.length) return;
@@ -1221,7 +1252,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     const sufixo = paraQuem === 'aluno' ? ' - aluno' : paraQuem === 'professor' ? ' - professor' : '';
     imprimirDocumento(resultado.titulo + sufixo, corpoCadernoA4(vao), cssCadernoA4());
   });
-  formulario.appendChild(imprimir);
+  formulario.append(quantidade, imprimir);
   formulario.appendChild(
     el('p', 'folhas-dica', 'No computador, a janela de impressão tem "Salvar como PDF". Deixe a escala em 100% para as medidas saírem certas.'),
   );
@@ -1250,13 +1281,9 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   entradaCodigo.placeholder = 'H1-…';
   entradaCodigo.autocapitalize = 'characters';
   entradaCodigo.spellcheck = false;
-  const montar = botao('Montar a folha', () => {
-    const d = decodificar(entradaCodigo.value);
-    if ('erro' in d) {
-      avisos.innerHTML = '';
-      avisos.appendChild(el('li', undefined, d.erro));
-      return;
-    }
+  function abrirCodigo(codigo: string): string | undefined {
+    const d = decodificar(codigo);
+    if ('erro' in d) return d.erro;
     tipo = d.pedido.tipo;
     pedidos[tipo] = d.pedido;
     // o código lembra se a folha era a ampliada
@@ -1269,12 +1296,15 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     letra = d.letra;
     // o código pode ser de outra seção: a oficina vai até ela
     if (!tiposDaSecao(secao).some((t) => t.tipo === tipo)) secao = TIPOS.find((t) => t.tipo === tipo)?.secao ?? secao;
-    desenharSeletor();
     seletorLetra.value = letra;
+    seletorLetra.dispatchEvent(new Event('input'));
     entradaCodigo.value = '';
-    desenharCampos();
-    atualizar(true);
+    abrir();
     for (const a of d.avisos) window.setTimeout(() => avisos.appendChild(el('li', undefined, a)), 50);
+  }
+  const montar = botao('Montar a folha', () => {
+    const erro = abrirCodigo(entradaCodigo.value);
+    if (erro) avisos.replaceChildren(el('li', undefined, erro));
   });
   entradaCodigo.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter') montar.click();
@@ -1283,7 +1313,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   caixaCodigo.appendChild(montar);
   formulario.appendChild(caixaCodigo);
 
-  corpo.append(formulario, previa);
+  corpo.append(formulario, areaPrevia);
 
   // Arrastar a figura do calendário na prévia: muda a posição (posX/posY).
   const figuraArrastavel = (): (Pedido & { tipo: 'calendario' }) | undefined => {
@@ -1324,7 +1354,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   };
   previa.addEventListener('pointerup', soltar);
   previa.addEventListener('pointercancel', soltar);
-  raiz.appendChild(corpo);
-  desenharCampos();
-  atualizar(true);
+  corpo.hidden = true;
+  raiz.append(catalogo.menu, corpo);
+  if (retomar) abrir();
 }

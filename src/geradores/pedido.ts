@@ -33,13 +33,15 @@ import { folhasDeLogica, gerarLabirinto, gerarSudoku, type NivelLabirinto } from
 import { gerarContas, lerContas, svgContasA4, svgTabuaA4, svgTabuadaA4, type Conta, type Operacao } from './contas';
 import { folhasDeRecortar, type ModeloRecortar } from './recortar';
 import { folhasDeGeometria, type ModeloGeometria } from './geometria';
+import type { EstiloMarcador } from './marcadores';
 import { lerNomes, svgCrachasA4, svgEtiquetasA4, svgHqA4, svgMarcadoresA4, svgQrDoAppA4, svgTesouraA4, svgTracarA4 } from './cartoes';
 import { ampliarFolha, comAmpliada, comLetra, textoSeguro, type Letra } from './comum';
 import { comBraille } from './braille';
 import { lerFrases, svgAlfabetoBrailleA4, svgAlfabetoBrailleCirilicoA4, svgMoldeBrailleA4 } from './folhasBraille';
 import { ESCOLHER_DADOS, MEU_DADO, PALAVRAS_DO_MEU_DADO, dadosDasPalavras, folhasDeDados } from './dadoDePictogramas';
 import { TODOS, folhasDoJogoDePictogramas, pictogramaGrande, svgCartasDePictogramasA4, svgPranchaDePictogramasA4 } from './pictogramasFolha';
-import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Caderno } from './cadernos';
+import { NOMES_DOS_CADERNOS, PALAVRA_PROPRIA, fichaDaPalavra, folhasDoCaderno, type Alfabeto, type Caderno } from './cadernos';
+import { COLECOES, ehColecao } from './capitulares';
 import type { Contexto } from '../conteudo/lerOMundo';
 import { folhasDaRotina, lerPassos, type ModeloRotina } from './rotina';
 import { ESTILOS_PADRAO, svgCapaA4, type ModeloCapa, type ParteDaCapa } from './capas';
@@ -51,7 +53,7 @@ import { arquivoDeColorir, lerPalavrasDaSequencia, montarSequencia, textoDoLivro
 
 /** Os livros que dão sequência didática: história com texto corrido (não os alfabetos e números). */
 // alfabetos e números são livros gerados por código: têm texto, mas não são histórias
-const NAO_SAO_HISTORIA = (id: string) => id.startsWith('alfabeto') || id === 'numeros';
+const NAO_SAO_HISTORIA = (id: string) => id.startsWith('alfabeto') || id.startsWith('capitulares-') || id === 'numeros';
 export const LIVROS_DA_SEQUENCIA = livros
   .filter((l) => !NAO_SAO_HISTORIA(l.id))
   .filter((l) => textoDoLivro(l).filter((p) => p.tipo === 'paragrafo').length >= 3 && (l.metadados.quiz?.length ?? 0) > 0)
@@ -194,7 +196,7 @@ export type PedidoDoTipo =
   | { tipo: 'recortar'; modelo: ModeloRecortar; ordens: 3 | 4 | 6 }
   | { tipo: 'motora'; modelo: ModeloMotora }
   | { tipo: 'geometria'; modelo: ModeloGeometria; respostas: boolean }
-  | { tipo: 'cartoes'; modelo: ModeloCartoes; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
+  | { tipo: 'cartoes'; modelo: ModeloCartoes; marcador?: EstiloMarcador; quadros: 3 | 4 | 6; linhas: boolean; nomes: string; linha2: string; materia?: string }
   | { tipo: 'braille'; modelo: ModeloBraille; palavras: string }
   /** `folha`: o grupo da prancha (inicio, sinto…, rotina) ou «todos» */
   | { tipo: 'pictogramas'; modelo: ModeloPictogramas; folha: string; cores: boolean; verso: boolean; /** os dados escolhidos um por um (modelo dado, folha «escolher») */ dados?: string[]; /** o meu dado: nome e palavras, uma por linha (folha «meu») */ meuNome?: string; meuDado?: string }
@@ -230,7 +232,7 @@ export type PedidoDoTipo =
       feriados: boolean;
     }
   // os cadernos prontos (2026-11-20): as folhas dos livros, impressas pela oficina
-  | { tipo: 'alfabetos'; caderno: 'alfabeto' | 'alfabeto-grego' | 'alfabeto-cirilico'; folha: string }
+  | { tipo: 'alfabetos'; caderno: Alfabeto; folha: string }
   | { tipo: 'numeros'; folha: string }
   | { tipo: 'lerOMundo'; folha: string; palavra: string; silabas: string; contexto: Contexto };
 /**
@@ -298,7 +300,7 @@ export const TIPOS: TipoNaOficina[] = (<TipoNaOficina[]>[
   { tipo: 'sequencia', nome: 'Sequência didática de um livro da estante', secao: 'planejar' },
   { tipo: 'rotina', nome: 'Rotina visual: agenda do dia, passo a passo, primeiro → depois', secao: 'planejar' },
   // os cadernos prontos dos livros (2026-11-20)
-  { tipo: 'alfabetos', nome: 'Alfabetos para pintar: o ABC, o grego e o cirílico', secao: 'atividades' },
+  { tipo: 'alfabetos', nome: 'Alfabetos para pintar: o ABC, o grego, o cirílico e letras enfeitadas', secao: 'atividades' },
   { tipo: 'numeros', nome: 'Os Números para pintar: de 0 a 20, contas, romanos, tabuadas', secao: 'atividades' },
   { tipo: 'lerOMundo', nome: 'Ler o Mundo: alfabetização para jovens e adultos (placas e sinais)', secao: 'atividades' },
   // em ordem alfabética na tela (pedido do Bruno, 2026-11-18)
@@ -660,8 +662,13 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
     case 'alfabetos':
     case 'numeros':
     case 'lerOMundo': {
-      const caderno: Caderno = p.tipo === 'alfabetos' ? (p.caderno === 'alfabeto-grego' || p.caderno === 'alfabeto-cirilico' ? p.caderno : 'alfabeto') : p.tipo === 'numeros' ? 'numeros' : 'ler-o-mundo';
-      const titulo = p.tipo === 'alfabetos' ? NOMES_DOS_CADERNOS[caderno as 'alfabeto'] : p.tipo === 'numeros' ? 'Os Números' : 'Ler o Mundo';
+      let caderno: Caderno;
+      if (p.tipo === 'numeros') caderno = 'numeros';
+      else if (p.tipo === 'lerOMundo') caderno = 'ler-o-mundo';
+      else caderno = ehColecao(p.caderno) || p.caderno === 'alfabeto-grego' || p.caderno === 'alfabeto-cirilico' ? p.caderno : 'alfabeto';
+      const titulo = ehColecao(caderno)
+        ? NOMES_DOS_CADERNOS.enfeitadas + ' · ' + COLECOES[caderno].nome
+        : caderno === 'numeros' ? 'Os Números' : caderno === 'ler-o-mundo' ? 'Ler o Mundo' : NOMES_DOS_CADERNOS[caderno];
       if (p.tipo === 'lerOMundo' && p.folha === PALAVRA_PROPRIA) {
         if (!p.palavra.trim()) {
           avisos.push('Escreva a palavra (uma só), e, se quiser, as partes: ÔNI-BUS.');
@@ -829,7 +836,7 @@ function fazerNaLetraAtual(p: Pedido): Resultado {
           if (!nomes.length) avisos.push('Sem nomes, saem crachás em branco para escrever à mão.');
           return { titulo: 'Crachás', folhas: svgCrachasA4(nomes, textoSeguro(p.linha2)), avisos };
         case 'marcadores':
-          return { titulo: 'Marcadores de página', folhas: svgMarcadoresA4(nomes), avisos };
+          return { titulo: 'Marcadores de página', folhas: svgMarcadoresA4(nomes, p.marcador), avisos };
         case 'qr':
           return { titulo: 'QR code do Historinhas', folhas: svgQrDoAppA4(['historinhas']), avisos };
         case 'qr-pedra':

@@ -7,6 +7,7 @@
 import { carregarLivro } from '../motor/frontmatter';
 import type { Livro } from '../motor/tipos';
 import { livrosBosquesCastelos, assetsBosquesCastelos } from './colecaoBosquesCastelos';
+import { enfeitadas } from './letrasEnfeitadas';
 import { gerarAlfabetos } from './alfabetos';
 import { gerarNumeros } from './numeros';
 import { livrosPrimeirasAventuras, assetsPrimeirasAventuras } from './colecaoPrimeirasAventuras';
@@ -51,6 +52,7 @@ export const livros: Livro[] = [
   ...livrosPrimeirasAventuras,
   ...livrosBosquesCastelos,
   ...gerados.map((g) => g.livro),
+  ...enfeitadas.map(g => g.livro),
 ];
 
 // arquivo declarado no front matter → conteúdo SVG
@@ -74,6 +76,10 @@ export const arquivosAssets: Record<string, string> = {
   ...assetsBosquesCastelos,
   ...Object.assign({}, ...gerados.map((g) => g.arquivos)),
 };
+
+for (const { fichas } of enfeitadas) {
+  for (const f of fichas) Object.defineProperty(arquivosAssets, f.arquivo, { enumerable: true, get: () => f.svg });
+}
 
 // Imagens raster (PNG/JPG/WebP) — para ilustrações que não são SVG.
 // Adicionar depois do livro pronto é só: 1) colocar o arquivo em assets/,

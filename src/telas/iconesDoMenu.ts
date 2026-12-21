@@ -90,6 +90,9 @@ export const ICONE_DO_LIVRO: Record<string, string> = {
   // Alfabetos e Números
   alfabeto: 'letras',
   'alfabeto-grego': 'alfabeto-grego',
+  'capitulares-vivario': 'flor',
+  'capitulares-catedral': 'castelo',
+  'capitulares-konigsberg': 'passaro',
   'alfabeto-cirilico': 'alfabeto-cirilico',
   numeros: 'numeros',
 };

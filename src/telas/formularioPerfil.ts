@@ -19,10 +19,20 @@ export function formularioPerfil(
   const form = el('div', 'form-perfil');
 
   const nome = el('input', 'campo-nome') as HTMLInputElement;
-  nome.placeholder = 'Nome ou apelido';
+  const rotuloNome = el('label', 'campo-perfil', 'Nome ou apelido');
+  const aviso = el('span', 'erro-nome');
+  aviso.id = 'aviso-nome-' + (existente?.id ?? 'novo');
+  aviso.setAttribute('role', 'alert');
+  nome.setAttribute('aria-describedby', aviso.id);
+  nome.required = true;
+  nome.addEventListener('input', () => {
+    nome.removeAttribute('aria-invalid');
+    aviso.textContent = '';
+  });
   nome.maxLength = 20;
   nome.value = existente?.nome ?? '';
-  form.appendChild(nome);
+  rotuloNome.appendChild(nome);
+  form.append(rotuloNome, aviso);
 
   let avatarEscolhido = chaveDoAvatar(existente?.avatar ?? AVATARES[0]);
   const marcar = () => {
@@ -82,7 +92,9 @@ export function formularioPerfil(
       par.appendChild(botao);
     }
   }
-  form.append(grade, letras);
+  grade.setAttribute('role', 'group');
+  grade.setAttribute('aria-label', 'Escolha seu símbolo');
+  form.append(el('span', 'rotulo-perfil', 'Escolha seu símbolo'), grade, letras);
   // quem já é uma letra grega abre o formulário com o alfabeto à vista
   abrirLetras(avatarEhGrego(avatarEscolhido));
   marcar();
@@ -95,13 +107,20 @@ export function formularioPerfil(
     if (f === (existente?.faixaEtaria ?? '6-8')) opcao.selected = true;
     faixa.appendChild(opcao);
   }
-  form.appendChild(faixa);
+  const idade = el('label', 'campo-perfil', 'Idade');
+  idade.appendChild(faixa);
+  form.appendChild(idade);
 
   const linha = el('div', 'botoes-imagem');
   const salvar = el('button', 'botao-grande', 'Salvar');
   salvar.addEventListener('click', () => {
     const n = nome.value.trim();
     if (n) aoSalvar(n, avatarEscolhido, faixa.value);
+    else {
+      aviso.textContent = 'Escreva seu nome ou apelido para salvar.';
+      nome.setAttribute('aria-invalid', 'true');
+      nome.focus();
+    }
   });
   const cancelar = el('button', 'botao-extra', 'Cancelar');
   cancelar.addEventListener('click', aoCancelar);

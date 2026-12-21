@@ -9,6 +9,7 @@
 //            ela abre outra prancha.
 // Cada mudança se guarda sozinha (sem botão "salvar" para esquecer).
 
+import { comIcone, ICONE } from '../telas/iconesDoMenu';
 import { entregarArquivo } from '../armazenamento/copiaNoAparelho';
 import { cssCadernoA4, fatorDoPapel, imprimirDocumento } from '../impressao/motorImpressao';
 import { barraTopo, el } from '../telas/comum';
@@ -136,7 +137,7 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
   raiz.className = 'tela tela-config tela-caa-montar';
   window.scrollTo(0, 0);
   const recarregar = () => montarTelaPranchasAdultos(raiz, nav);
-  raiz.appendChild(barra('💬 Pranchas de comunicação', nav.voltar));
+  raiz.appendChild(barra('Pranchas', nav.voltar));
 
   const corpo = el('div', 'corpo-config');
   raiz.appendChild(corpo);
@@ -186,7 +187,7 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
         `Prancha "${guardado.nome}" trazida.` + (v.avisos.length ? ` Atenção: ${v.avisos.join(' ')}` : '');
     }
   });
-  const trazer = el('button', 'botao-opcao', '📂 Trazer de um arquivo…');
+  const trazer = comIcone(el('button', 'botao-opcao'), 'importar', 'Trazer de um arquivo…', 'solto');
   trazer.addEventListener('click', () => seletor.click());
   corpo.append(trazer, seletor, aviso);
 
@@ -206,8 +207,9 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
         (conjunto.id === ativo ? ' · é a que abre no botão "Prancha de comunicação"' : ''),
     );
     const botoes = el('div', 'caa-cartao-botoes');
-    const botao = (rotulo: string, classe: string, acao: () => void) => {
+    const botao = (rotulo: string, classe: string, acao: () => void, desenho?: string) => {
       const b = el('button', classe, rotulo);
+      if (desenho) comIcone(b, desenho, rotulo, 'solto');
       b.addEventListener('click', acao);
       botoes.appendChild(b);
       return b;
@@ -218,15 +220,15 @@ export async function montarTelaPranchasAdultos(raiz: HTMLElement, nav: NavMonta
         await recarregar();
       });
     }
-    botao('✏️ Montar', 'botao-opcao', () => montarEditor(raiz, conjunto, nav));
-    botao('▶ Experimentar', 'botao-opcao', () => nav.experimentar(conjunto, recarregar));
-    const imprimir = botao('🖨️ Imprimir…', 'botao-opcao', () => {
+    botao('Montar', 'botao-opcao', () => montarEditor(raiz, conjunto, nav), ICONE.escrevendo);
+    botao('Experimentar', 'botao-opcao', () => nav.experimentar(conjunto, recarregar), ICONE.continuar);
+    const imprimir = botao('Imprimir…', 'botao-opcao', () => {
       imprimir.replaceWith(opcoesDeImpressao(conjunto));
-    });
-    botao('💾 Guardar arquivo', 'botao-opcao', () => {
+    }, ICONE.folhas);
+    botao('Guardar arquivo', 'botao-opcao', () => {
       const arquivo = new File([paraArquivo(conjunto)], nomeDoArquivo(conjunto), { type: 'application/json' });
       void entregarArquivo(arquivo);
-    });
+    }, 'guardar');
     botao('⧉ Duplicar', 'botao-opcao', async () => {
       await duplicarConjunto(conjunto);
       await recarregar();
@@ -344,7 +346,9 @@ export function montarEditor(raiz: HTMLElement, conjunto: ConjuntoCaa, nav: NavM
   );
 
   const grade = el('div', 'caa-grade caa-grade-editor');
-  corpo.appendChild(grade);
+  const quadro = el('div', 'quadro-editor-caa');
+  quadro.appendChild(grade);
+  corpo.appendChild(quadro);
   const aviso = el('p', 'caa-editor-aviso');
   aviso.setAttribute('role', 'status');
   corpo.appendChild(aviso);
@@ -522,11 +526,6 @@ export function montarEditor(raiz: HTMLElement, conjunto: ConjuntoCaa, nav: NavM
     grade.innerHTML = '';
     grade.setAttribute('aria-label', `Casas da prancha ${prancha.titulo}`);
     grade.style.setProperty('--colunas', String(prancha.colunas));
-    // a largura do conteúdo do corpo (sem o recuo dos lados)
-    const estilo = getComputedStyle(corpo);
-    const recuo = (parseFloat(estilo.paddingLeft) || 0) + (parseFloat(estilo.paddingRight) || 0);
-    const largura = Math.min((corpo.clientWidth || window.innerWidth) - recuo, 900);
-    grade.style.setProperty('--lado', `${Math.floor(Math.max(48, Math.min(120, (largura - 8 * (prancha.colunas - 1)) / prancha.colunas)))}px`);
     prancha.casas.forEach((casa, i) => {
       // no editor até a casa vazia é botão: é tocando nela que se preenche
       const vazia = !casa.rotulo.trim();
@@ -941,8 +940,4 @@ export function montarEditor(raiz: HTMLElement, conjunto: ConjuntoCaa, nav: NavM
     desenharGrade();
   }
   desenharTudo();
-  // a largura do corpo só é certa depois do primeiro desenho
-  requestAnimationFrame(() => {
-    if (grade.isConnected && !arrasto) desenharGrade();
-  });
 }

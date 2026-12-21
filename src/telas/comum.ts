@@ -32,15 +32,29 @@ export interface OpcoesBarra {
 
 /** A aparência por cima da tela atual: as mudanças valem na hora, por baixo. */
 function abrirAparenciaPorCima(): void {
+  const origem = document.activeElement;
   const camada = el('div');
   document.body.appendChild(camada);
   const fechar = () => {
     camada.remove();
+    if (origem instanceof HTMLElement && origem.isConnected) origem.focus();
     document.removeEventListener('keydown', aoTeclar, true);
   };
   const aoTeclar = (ev: KeyboardEvent) => {
-    if (ev.key === 'Escape') {
+    if (!camada.contains(document.activeElement)) return;
+    if (ev.key === 'Tab') {
+      const itens = Array.from(camada.querySelectorAll<HTMLElement>(
+        'button:enabled, input:enabled, select:enabled, textarea:enabled, a[href], summary, [tabindex="0"]',
+      )).filter((e) => e.tabIndex >= 0 && e.getClientRects().length);
+      const primeiro = itens[0];
+      const ultimo = itens[itens.length - 1];
+      if (ev.shiftKey ? document.activeElement === primeiro : document.activeElement === ultimo) {
+        ev.preventDefault();
+        (ev.shiftKey ? ultimo : primeiro)?.focus();
+      }
+    } else if (ev.key === 'Escape') {
       ev.preventDefault();
+      ev.stopPropagation();
       fechar();
     }
   };

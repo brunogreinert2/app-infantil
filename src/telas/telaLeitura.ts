@@ -3,6 +3,7 @@
 // cores que a criança já pintou, e conclusão explícita do livro
 // ("Terminei!") que concede insígnia fixa e previsível.
 
+import { icone, ICONE, comIcone } from './iconesDoMenu';
 import { ligarRealce } from './realceLeitura';
 import {
   ROTULO_DA_REGUA,
@@ -26,11 +27,7 @@ import { toHtml } from 'hast-util-to-html';
 import type { Element } from 'hast';
 import { falar, pararFala, suportaTTS, textoFalando } from '../tts';
 import { barraTopo, el } from './comum';
-
-interface Progresso {
-  posicaoAtual?: string;
-  status?: 'em_andamento' | 'concluido';
-}
+import type { Progresso } from './destaqueEstante';
 
 export async function montarTelaLeitura(
   raiz: HTMLElement,
@@ -71,7 +68,7 @@ export async function montarTelaLeitura(
   const botaoHistoria = botaoOuvirHistoria(livro);
   if (botaoHistoria) barraExtras.appendChild(botaoHistoria);
   for (const b of botoesTabelas(livro.id)) {
-    const botao = el('button', 'botao-extra', b.rotulo);
+    const botao = comIcone(el('button', 'botao-extra'), ICONE.folhas, b.rotulo.replace(/^🖨️?\s*/u, ''), 'solto');
     botao.addEventListener('click', b.acao);
     barraExtras.appendChild(botao);
   }
@@ -85,7 +82,7 @@ export async function montarTelaLeitura(
   let regua = await modoDaRegua();
   const botaoRegua = el('button', 'botao-extra');
   const marcarRegua = () => {
-    botaoRegua.textContent = ROTULO_DA_REGUA[regua];
+    comIcone(botaoRegua, 'regua-leitura', ROTULO_DA_REGUA[regua], 'solto');
     botaoRegua.setAttribute('aria-pressed', String(regua !== 'desligada'));
     botaoRegua.classList.toggle('ativa', regua !== 'desligada');
     botaoRegua.title = 'Uma faixa clara mostra a linha que você está lendo. Tocar muda o jeito.';
@@ -104,6 +101,13 @@ export async function montarTelaLeitura(
   const chaveProgresso = `${p.id}:progresso:${livro.id}`;
   const progresso: Progresso =
     (await armazenamento.obter<Progresso>(chaveProgresso)) ?? {};
+
+  if (!textoProprio && progresso.status !== 'concluido') {
+    progresso.status = 'em_andamento';
+    progresso.abertoEm = Date.now();
+    // Com o armazenamento cheio, ainda é possível abrir e ler o livro.
+    await armazenamento.definir(chaveProgresso, progresso).catch(() => undefined);
+  }
 
   const artigo = el('article', 'leitura');
   // Front matter de um texto próprio: numa caixa "Detalhes" fechada no alto,
@@ -191,7 +195,7 @@ export async function montarTelaLeitura(
   // quiz de capítulo ao final
   const deCapitulo = perguntas.filter((q) => q.nivel === 'capitulo');
   if (deCapitulo.length > 0) {
-    artigo.appendChild(el('h2', 'titulo-fim', 'Para pensar 💭'));
+    artigo.appendChild(el('h2', 'titulo-fim', 'Para pensar'));
     deCapitulo.forEach((q) => artigo.appendChild(blocoQuiz(q, livro, perguntas.indexOf(q))));
   }
 
@@ -206,8 +210,10 @@ export async function montarTelaLeitura(
   if (progresso.posicaoAtual) {
     const alvo = document.getElementById(`no-${progresso.posicaoAtual}`);
     if (alvo) {
-      alvo.scrollIntoView({ block: 'start' });
       abrirSecaoDe(alvo);
+      alvo.tabIndex = -1;
+      alvo.focus({ preventScroll: true });
+      alvo.scrollIntoView({ block: 'start' });
       alvo.classList.add('retomada');
       setTimeout(() => alvo.classList.remove('retomada'), 5000);
     }
@@ -217,7 +223,12 @@ export async function montarTelaLeitura(
   let temporizador: number | undefined;
   const aoRolar = () => {
     clearTimeout(temporizador);
+    if (!artigo.isConnected) {
+      window.removeEventListener('scroll', aoRolar);
+      return;
+    }
     temporizador = window.setTimeout(() => {
+      if (!artigo.isConnected) return;
       const blocos = artigo.querySelectorAll<HTMLElement>('.paragrafo');
       for (const b of blocos) {
         if (b.getBoundingClientRect().bottom > 90) {
@@ -241,18 +252,18 @@ function botaoOuvirHistoria(livro: Livro): HTMLElement | null {
 
   if (urlNarracao) {
     const audio = new Audio(urlNarracao);
-    const botao = el('button', 'botao-extra', '🎙️ Ouvir a história');
+    const botao = comIcone(el('button', 'botao-extra'), 'ler-voz', 'Ouvir a história', 'solto');
     botao.addEventListener('click', () => {
       if (audio.paused) {
         pararFala();
         audio.play();
-        botao.textContent = '⏸ Pausar a história';
+        comIcone(botao, 'pausar-voz', 'Pausar a história', 'solto');
       } else {
         audio.pause();
-        botao.textContent = '🎙️ Ouvir a história';
+        comIcone(botao, 'ler-voz', 'Ouvir a história', 'solto');
       }
     });
-    audio.addEventListener('ended', () => (botao.textContent = '🎙️ Ouvir a história'));
+    audio.addEventListener('ended', () => (comIcone(botao, 'ler-voz', 'Ouvir a história', 'solto')));
     return botao;
   }
 
@@ -269,14 +280,14 @@ function botaoOuvirHistoria(livro: Livro): HTMLElement | null {
   if (partes.length === 0) return null;
   const textoTodo = partes.join(' ');
 
-  const botao = el('button', 'botao-extra', '🔊 Ouvir a história');
+  const botao = comIcone(el('button', 'botao-extra'), 'ler-voz', 'Ouvir a história', 'solto');
   botao.addEventListener('click', () => {
     if (textoFalando() === textoTodo) {
       pararFala();
-      botao.textContent = '🔊 Ouvir a história';
+      comIcone(botao, 'ler-voz', 'Ouvir a história', 'solto');
     } else {
-      botao.textContent = '⏹ Parar a história';
-      falar(textoTodo, () => (botao.textContent = '🔊 Ouvir a história'), partes);
+      comIcone(botao, 'parar-voz', 'Parar a história', 'solto');
+      falar(textoTodo, () => (comIcone(botao, 'ler-voz', 'Ouvir a história', 'solto')), partes);
     }
   });
   return botao;
@@ -295,19 +306,24 @@ function desenhar(hast: Element): HTMLElement {
 
 // 🔊 vira ⏹ enquanto fala — e volta sozinho quando a fala termina
 function botaoOuvir(texto: string, nome = 'Ouvir este parágrafo', partes?: string[]): HTMLElement {
-  const botao = el('button', 'botao-ouvir', '🔊');
-  botao.setAttribute('aria-label', nome);
+  const botao = el('button', 'botao-ouvir');
+  botao.title = nome;
+  const marcarVoz = (b: HTMLButtonElement, falando: boolean) => {
+    b.replaceChildren(icone(falando ? 'parar-voz' : 'ler-voz', 'solto'));
+    b.setAttribute('aria-label', falando ? 'Parar de ouvir' : b.title);
+  };
+  marcarVoz(botao, false);
   botao.addEventListener('click', () => {
     if (textoFalando() === texto) {
       pararFala();
-      botao.textContent = '🔊';
+      marcarVoz(botao, false);
     } else {
       // reseta qualquer outro botão que estivesse em modo ⏹
       document
         .querySelectorAll<HTMLButtonElement>('.botao-ouvir')
-        .forEach((b) => (b.textContent = '🔊'));
-      botao.textContent = '⏹';
-      falar(texto, () => (botao.textContent = '🔊'), partes);
+        .forEach((b) => (marcarVoz(b, false)));
+      marcarVoz(botao, true);
+      falar(texto, () => (marcarVoz(botao, false)), partes);
     }
   });
   return botao;
@@ -358,9 +374,9 @@ function cartaoImagem(
     aplicarCoresSalvas(moldura, livro.id, assetId, svg);
 
     const botoes = el('div', 'botoes-imagem');
-    const pintar = el('button', 'botao-grande', '🎨 Pintar');
+    const pintar = comIcone(el('button', 'botao-grande'), ICONE.pinturas, 'Pintar', 'solto');
     pintar.addEventListener('click', () => nav.colorir(assetId));
-    const montar = el('button', 'botao-grande', '🧩 Quebra-cabeça');
+    const montar = comIcone(el('button', 'botao-grande'), 'quebra-peca', 'Quebra-cabeça', 'solto');
     montar.addEventListener('click', () => nav.quebraCabeca(assetId));
     botoes.append(pintar, montar);
     cartao.appendChild(botoes);
@@ -476,7 +492,7 @@ function blocoQuiz(q: PerguntaQuiz, livro: Livro, indice: number): HTMLElement {
     `${q.pergunta} ` +
     q.alternativas.map((alt, i) => `${ORDINAIS[i] ?? `Opção ${i + 1}`}: ${alt}.`).join(' ');
   const cabeca = el('div', 'quiz-cabeca');
-  cabeca.appendChild(el('p', 'quiz-pergunta', `🤔 ${q.pergunta}`));
+  cabeca.appendChild(el('p', 'quiz-pergunta', q.pergunta));
   if (suportaTTS()) cabeca.appendChild(botaoOuvir(falaDaPergunta, 'Ouvir a pergunta e as respostas'));
   caixa.appendChild(cabeca);
 
@@ -510,7 +526,7 @@ function blocoQuiz(q: PerguntaQuiz, livro: Livro, indice: number): HTMLElement {
 
       if (q.explicacao) {
         const linha = el('div', 'quiz-cabeca');
-        linha.appendChild(el('p', 'quiz-explicacao', `💡 ${q.explicacao}`));
+        linha.appendChild(el('p', 'quiz-explicacao', q.explicacao));
         if (suportaTTS()) {
           linha.appendChild(
             botaoOuvir(

@@ -43,7 +43,7 @@ export const armazenamento: Armazenamento = new ArmazenamentoWeb();
 
 // Convenção de chaves (documentada para o schema SQLite futuro casar 1:1):
 //   perfis                                  → Perfil[]
-//   <perfilId>:progresso:<livroId>          → { posicaoAtual: string }
+//   <perfilId>:progresso:<livroId>          → { posicaoAtual?, status?, abertoEm? }
 //   <perfilId>:quiz:<perguntaId>            → { tentativas: number; acertou: boolean }
 //   <perfilId>:colorir:<ilustracaoId>       → EstadoColorir (regiões + traços)
 //   <perfilId>:tema                         → string

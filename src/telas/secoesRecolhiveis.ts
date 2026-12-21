@@ -83,8 +83,11 @@ function secionar(recipiente: HTMLElement, opcoes: OpcoesDeSecao): number {
 
     const recolher = document.createElement('button');
     recolher.className = 'botao-recolher';
-    recolher.textContent = '▴ Recolher';
-    recolher.setAttribute('aria-label', `Recolher: ${nome}`);
+    const rotuloRecolher = recipiente.closest('.tela-leitura')
+      ? (titulo.tagName === 'H2' ? 'Recolher livro' : 'Recolher seção')
+      : 'Recolher';
+    recolher.textContent = '▴ ' + rotuloRecolher;
+    recolher.setAttribute('aria-label', rotuloRecolher + ' · ' + nome);
     corpo.appendChild(recolher);
 
     const definir = (aberta: boolean) => {

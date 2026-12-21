@@ -4,6 +4,8 @@
 // as abas sumiam. Agora as seis telas mostram a mesma fileira, com a aba de
 // onde se está marcada — tocar em qualquer uma é sempre o mesmo gesto.
 
+import { LUPA } from '../caa/iconePicto';
+import { abrirBusca } from './painelLateral';
 import { PASTAS } from '../conteudo/pastas';
 import { el } from './comum';
 import { comIcone, ICONE, iconeDaPasta } from './iconesDoMenu';
@@ -24,15 +26,17 @@ export type AbaAtual = string | 'jogos' | 'calculadora' | 'pinturas' | 'anotacoe
 export function abasDaEstante(atual: AbaAtual, nav: AbasDaEstante): HTMLElement {
   const abas = el('nav', 'pastas-estante');
   abas.setAttribute('aria-label', 'Pastas da estante');
+  const grade = el('div', 'grade-pastas');
+  abas.appendChild(grade);
   const aba = (chave: string, rotulo: string, ativa: boolean, aoTocar: () => void) => {
-    const b = comIcone(el('button', 'botao-opcao aba-pasta'), chave, rotulo);
+    const b = comIcone(el('button', 'botao-opcao aba-pasta'), chave, rotulo, 'solto');
     b.type = 'button';
     if (ativa) {
       b.classList.add('ativa');
       b.setAttribute('aria-current', 'page');
     }
     b.addEventListener('click', aoTocar);
-    abas.appendChild(b);
+    grade.appendChild(b);
   };
   for (const f of PASTAS) aba(iconeDaPasta(f.id), f.rotulo, f.id === atual, () => nav.pasta(f.id));
   // pedido do Bruno (2026-11-19): os Jogos também aqui no alto, não só no menu
@@ -40,5 +44,12 @@ export function abasDaEstante(atual: AbaAtual, nav: AbasDaEstante): HTMLElement 
   if (nav.calculadora) aba(ICONE.calculadora, 'Calculadora', atual === 'calculadora', nav.calculadora);
   aba(ICONE.pinturas, 'Pinturas', atual === 'pinturas', nav.pinturas);
   aba(ICONE.anotacoes, 'Anotações', atual === 'anotacoes', nav.anotacoes);
+
+  const buscar = el('button', 'botao-opcao aba-pasta com-icone aba-buscar');
+  buscar.type = 'button';
+  buscar.innerHTML = LUPA;
+  buscar.appendChild(el('span', 'texto-do-icone', 'Buscar'));
+  buscar.addEventListener('click', () => abrirBusca(buscar));
+  grade.appendChild(buscar);
   return abas;
 }

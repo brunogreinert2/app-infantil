@@ -14,9 +14,11 @@ try {
   const {gerarCadernoNumeros}=await server.ssrLoadModule('/src/conteudo/numeros.ts');
   const {gerarCadernoLerOMundo}=await server.ssrLoadModule('/src/conteudo/lerOMundo.ts');
   const {gerarCadernoComunicacao}=await server.ssrLoadModule('/src/conteudo/pranchaCaa.ts');
-  const outros={numeros:gerarCadernoNumeros,'ler-o-mundo':gerarCadernoLerOMundo,comunicacao:gerarCadernoComunicacao};
+  const {enfeitadas}=await server.ssrLoadModule('/src/conteudo/letrasEnfeitadas.ts');
+  const capitulares=Object.fromEntries(enfeitadas.map(({livro,fichas})=>[livro.id,()=>fichas]));
+  const outros={...capitulares,numeros:gerarCadernoNumeros,'ler-o-mundo':gerarCadernoLerOMundo,comunicacao:gerarCadernoComunicacao};
   const indice=[];
-  for(const id of ['alfabeto','alfabeto-grego','alfabeto-cirilico','numeros','ler-o-mundo','comunicacao']){
+  for(const id of ['alfabeto','alfabeto-grego','alfabeto-cirilico',...Object.keys(capitulares),'numeros','ler-o-mundo','comunicacao']){
     const fichas=outros[id]?outros[id]():gerarCadernoAlfabeto(id);
     await mkdir(join(destino,'svg',id),{recursive:true});
     for(const [n,f] of fichas.entries()){

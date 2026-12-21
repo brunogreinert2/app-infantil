@@ -26,7 +26,7 @@ import { livros } from '../conteudo/catalogo';
 import { PASTAS, contarLivros, secoesDaPasta, type Pasta } from '../conteudo/pastas';
 import { iconePicto } from '../caa/iconePicto';
 import { ICONE, icone, iconeDaPasta, iconeDoLivro, iconeDoTexto } from './iconesDoMenu';
-import { JOGOS_DA_CRIANCA, type JogoDaCrianca } from '../geradores/jogosDaCrianca';
+import { JOGOS_DA_CRIANCA, type JogoDaCrianca } from '../geradores/nomesDosJogos';
 import { perfilAtivo, temPerfilAtivo } from '../perfis/perfis';
 import { listarTextos } from '../armazenamento/textos';
 import { combina, nomeParaMostrar, type TextoProprio } from '../conteudo/textosProprios';
@@ -63,7 +63,7 @@ const PASTA_ANOTACOES = 'pasta-anotacoes';
 const PASTA_JOGOS = 'pasta-jogos';
 /** onde a criança está quando escolhe o tema de um jogo */
 export const localDoJogo = (tipo: string) => `jogos:${tipo}`;
-// o mesmo nome e o mesmo desenho da tela Jogos (jogosDaCrianca.ts)
+// o mesmo nome e o mesmo desenho da tela Jogos (nomesDosJogos.ts)
 const JOGOS_NO_MENU = (Object.keys(JOGOS_DA_CRIANCA) as JogoDaCrianca[]).map((tipo) => ({
   tipo,
   rotulo: JOGOS_DA_CRIANCA[tipo].nome,
@@ -255,6 +255,16 @@ export function alternarPainel(chip: HTMLElement): void {
     (painel?.querySelector<HTMLElement>('[aria-current="page"]') ?? primeiroItem())?.focus();
     void atualizarTextosDoPainel();
   }
+}
+
+/** Mesmo campo de pesquisa no menu fixo e na gaveta. No celular, o foco
+ * precisa acontecer no próprio toque para abrir o teclado virtual. */
+export function abrirBusca(botao: HTMLElement): void {
+  origem = botao;
+  if (!fixadoAgora()) desenhar(true);
+  const campo = painel?.querySelector<HTMLInputElement>('.busca-painel');
+  campo?.focus();
+  campo?.select();
 }
 
 function primeiroItem(): HTMLElement | null {
@@ -560,6 +570,9 @@ function desenhar(comoGaveta: boolean): void {
       ev.stopPropagation();
       busca.value = '';
       filtrar();
+    } else if (ev.key === 'Escape' && fixadoAgora() && origem?.isConnected) {
+      ev.preventDefault();
+      origem.focus();
     }
   });
   novo.append(busca, arvore, achados);

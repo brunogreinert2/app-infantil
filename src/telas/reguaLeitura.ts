@@ -45,9 +45,9 @@ export function proximoModo(atual: ModoDaRegua, comPonteiro: boolean): ModoDaReg
 }
 
 export const ROTULO_DA_REGUA: Record<ModoDaRegua, string> = {
-  desligada: '📏 Régua',
-  parada: '📏 Régua: parada',
-  mouse: '📏 Régua: segue o mouse',
+  desligada: 'Régua',
+  parada: 'Régua: parada',
+  mouse: 'Régua: segue o mouse',
 };
 
 /** Altura da faixa: duas linhas e meia do texto, do tamanho que a criança escolheu. */

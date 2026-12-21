@@ -1,6 +1,7 @@
 // Tela de colorir: monta as três camadas (base + pincel + linhas),
 // a barra de ferramentas e a persistência por perfil (spec 8.2/8.4).
 
+import { icone, ICONE, comIcone } from './iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { CamadaBase, criarCamadaLinhas, refazerCamadaLinhas } from '../canvas/camadaBase';
 import { CamadaEscrita, escritasValidas, type Escrita } from '../canvas/camadaEscrita';
@@ -92,7 +93,8 @@ export async function montarTelaColorir(
 
   raiz.appendChild(
     barraTopo({
-      titulo: '🎨 ' + fonte.titulo,
+      titulo: fonte.titulo,
+      icone: ICONE.pinturas,
       aoVoltar: nav.voltar,
       aoTrocarPerfil: nav.perfis,
     }),
@@ -122,7 +124,7 @@ export async function montarTelaColorir(
   const vb = base.svg.viewBox.baseVal;
   if (vb && vb.width > 0 && vb.height > 0) {
     tela.style.aspectRatio = `${vb.width} / ${vb.height}`;
-    if (vb.height > vb.width) tela.style.width = 'min(96vw, 600px)';
+    if (vb.height > vb.width) tela.classList.add('arte-retrato');
   }
   let roteador: RoteadorFerramenta;
   const pincel = new CamadaPincel(lente, () => roteador.estiloPincel());
@@ -262,14 +264,16 @@ export async function montarTelaColorir(
   const barra = el('div', 'barra-ferramentas');
 
   const ferramentas: { id: Ferramenta; rotulo: string; nome: string }[] = [
-    { id: 'balde', rotulo: '🪣', nome: 'Balde de tinta' },
-    { id: 'pincel', rotulo: '🖌️', nome: 'Pincel' },
-    { id: 'borracha', rotulo: '🧽', nome: 'Borracha' },
-    { id: 'texto', rotulo: '✏️', nome: 'Escrever no desenho: toque onde quer escrever' },
+    { id: 'balde', rotulo: 'balde-tinta', nome: 'Balde de tinta' },
+    { id: 'pincel', rotulo: 'pincel-tinta', nome: 'Pincel' },
+    { id: 'borracha', rotulo: 'borracha-tinta', nome: 'Borracha' },
+    { id: 'texto', rotulo: ICONE.escrevendo, nome: 'Escrever no desenho: toque onde quer escrever' },
   ];
   const grupoFerr = el('div', 'grupo-ferramentas');
   for (const f of ferramentas) {
-    const b = el('button', 'botao-ferramenta', f.rotulo);
+    const b = el('button', 'botao-ferramenta');
+    b.appendChild(icone(f.rotulo, 'solto'));
+    b.title = f.nome;
     b.dataset.ferramenta = f.id;
     b.setAttribute('aria-label', f.nome);
     b.addEventListener('click', () => roteador.definirFerramenta(f.id));
@@ -291,7 +295,8 @@ export async function montarTelaColorir(
   grupoFerr.appendChild(botaoFormas);
 
   // o balde em todas as partes da mesma cor: liga e desliga
-  const todas = el('button', 'botao-ferramenta botao-todas', '🪣🪣');
+  const todas = el('button', 'botao-ferramenta botao-todas');
+  todas.appendChild(icone('trocar-tinta', 'solto'));
   todas.setAttribute('aria-label', 'Balde em todas as partes da mesma cor');
   todas.setAttribute('aria-pressed', 'false');
   todas.title = 'Ligado: um toque troca a cor de todas as partes que têm a mesma cor (as casas cinza do tabuleiro, por exemplo)';
@@ -303,14 +308,16 @@ export async function montarTelaColorir(
     avisar(baldeEmTodas ? 'Balde em todas da mesma cor' : 'Balde numa parte por vez');
   });
   grupoFerr.appendChild(todas);
-  const desf = el('button', 'botao-ferramenta', '↩️');
+  const desf = el('button', 'botao-ferramenta');
+  desf.appendChild(icone('desfazer-tinta', 'solto'));
   desf.setAttribute('aria-label', 'Desfazer');
   desf.addEventListener('click', desfazer);
   grupoFerr.appendChild(desf);
 
   // --- pintar por partes: escolher a região numa lista, sem precisar tocar
   // no lugar exato do desenho ---
-  const botaoPartes = el('button', 'botao-ferramenta', '📋');
+  const botaoPartes = el('button', 'botao-ferramenta');
+  botaoPartes.appendChild(icone('escolher-parte', 'solto'));
   botaoPartes.setAttribute('aria-label', 'Pintar escolhendo a parte do desenho');
   botaoPartes.setAttribute('aria-controls', 'painel-partes');
   grupoFerr.appendChild(botaoPartes);
@@ -329,10 +336,16 @@ export async function montarTelaColorir(
   grupoFerr.appendChild(lupa);
 
   // --- imprimir: primeiro a pergunta (contorno ou pintado) ---
-  const imprimir = el('button', 'botao-ferramenta', '🖨️');
+  const imprimir = el('button', 'botao-ferramenta');
+  imprimir.appendChild(icone('impressora', 'solto'));
   imprimir.setAttribute('aria-label', 'Imprimir');
   imprimir.setAttribute('aria-controls', 'escolha-impressao');
   grupoFerr.appendChild(imprimir);
+  grupoFerr.setAttribute('role', 'group');
+  grupoFerr.setAttribute('aria-label', 'Ferramentas de pintura');
+  for (const b of grupoFerr.querySelectorAll('button')) {
+    if (!b.title) b.title = b.getAttribute('aria-label') ?? 'Lupa';
+  }
   barra.appendChild(grupoFerr);
 
   // com zoom, andar pela arte sem precisar de dois dedos
@@ -354,7 +367,8 @@ export async function montarTelaColorir(
     setas.appendChild(b);
   }
   // mão: arrastar anda pelo desenho em vez de pintar (mouse ou um dedo)
-  const mao = el('button', 'botao-ferramenta botao-seta', '✋');
+  const mao = el('button', 'botao-ferramenta botao-seta');
+  mao.appendChild(icone('oi', 'solto'));
   mao.setAttribute('aria-label', 'Mover o desenho arrastando, em vez de pintar');
   mao.setAttribute('aria-pressed', 'false');
   mao.title = 'Arrastar para andar pelo desenho (ou segure a barra de espaço)';
@@ -369,7 +383,7 @@ export async function montarTelaColorir(
   const atualizarZoom = () => {
     const fator = zoom.escala();
     const texto = Number.isInteger(fator) ? String(fator) : fator.toFixed(1).replace('.', ',');
-    lupa.textContent = `🔍 ${texto}×`;
+    lupa.textContent = `${texto}×`;
     lupa.setAttribute('aria-label', `Lupa: aumento de ${texto} vezes. Tocar muda o aumento.`);
     setas.hidden = fator <= 1.01;
     // sem zoom não há para onde andar: a mão desliga junto
@@ -435,7 +449,7 @@ export async function montarTelaColorir(
   const corDaParte = el('p', 'cor-da-parte');
   const pintarParte = el('button', 'botao-grande botao-pintar-parte');
   // escrever no meio da parte escolhida: o caminho de quem não acerta o toque
-  const escreverParte = el('button', 'botao-opcao', '✏️ Escrever nesta parte');
+  const escreverParte = comIcone(el('button', 'botao-opcao'), ICONE.escrevendo, 'Escrever nesta parte', 'solto');
   painelPartes.append(linhaPartes, corDaParte, pintarParte, escreverParte);
   barra.appendChild(painelPartes);
 
@@ -875,7 +889,7 @@ export async function montarTelaColorir(
       temTons ? `Tons de ${matiz!.nome}: mais claro e mais escuro` : `${nome} não tem tons`,
     );
 
-    botaoVoz.textContent = falarCores ? '🔊' : '🔇';
+    botaoVoz.replaceChildren(icone(falarCores ? 'ler-voz' : 'sem-voz', 'solto'));
     botaoVoz.setAttribute('aria-pressed', String(falarCores));
     botaoVoz.setAttribute('aria-label', 'Falar o nome das cores');
     botaoVoz.title = falarCores ? 'Falando o nome das cores' : 'Sem falar o nome das cores';

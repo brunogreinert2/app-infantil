@@ -111,10 +111,15 @@ export function recorte(x0: number, y0: number, w: number, h: number, colunas: n
   // cada peça de recortar é uma casa para pintar (cartas, pedras, fichas, cartões)
   let casas = '';
   for (let l = 0; l < linhas; l++) for (let c = 0; c < colunas; c++) casas += casaPintavel(x0 + c * w, y0 + l * h, w, h);
+  return casas + linhasDeRecorte(x0, y0, w, h, colunas, linhas);
+}
+
+/** Só as guias, para peças que já têm suas próprias regiões de pintura. */
+export function linhasDeRecorte(x0: number, y0: number, w: number, h: number, colunas: number, linhas: number): string {
   let d = '';
   for (let c = 0; c <= colunas; c++) d += `M${n(x0 + c * w)} ${n(y0)}V${n(y0 + linhas * h)}`;
   for (let l = 0; l <= linhas; l++) d += `M${n(x0)} ${n(y0 + l * h)}H${n(x0 + colunas * w)}`;
-  return casas + `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
+  return `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="1.6" stroke-dasharray="9 7"/>`;
 }
 
 export const cabecalho = (titulo: string, como: string): string =>

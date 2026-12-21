@@ -30,6 +30,7 @@ import {
   type PranchaCaa,
 } from './modelo';
 import { svgDoPictograma } from './pictogramas';
+import { LUPA, iconePicto } from './iconePicto';
 import { buscarCasas } from './busca';
 
 export interface NavPrancha {
@@ -81,11 +82,6 @@ export function desenharCasa(casa: CasaCaa, conjunto: ConjuntoCaa, comCor: boole
 const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
 const CHAVE_ZOOM = 'caa:zoom';
 const CHAVE_ESCURA = 'caa:escura';
-
-/** A lupa do botão Buscar, no traço dos pictogramas da prancha. */
-const LUPA =
-  '<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round">' +
-  '<circle cx="42" cy="42" r="26"/><path d="M62 62L86 86"/></svg>';
 
 export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav: NavPrancha): void {
   pararFala();
@@ -151,7 +147,8 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
   menor.addEventListener('click', () => aplicarZoom(nivelZoom - 1));
   maior.addEventListener('click', () => aplicarZoom(nivelZoom + 1));
   if (nav.montar) {
-    const montar = el('button', 'caa-botao caa-botao-discreto', '✏️');
+    const montar = el('button', 'caa-botao caa-botao-discreto');
+    montar.appendChild(iconePicto('lapis', 'solto'));
     montar.setAttribute('aria-label', 'Montar pranchas (área dos adultos)');
     montar.title = 'Montar pranchas (área dos adultos)';
     montar.addEventListener('click', () => {
@@ -167,7 +164,8 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
   casasFrase.setAttribute('role', 'log');
   casasFrase.setAttribute('aria-live', 'polite');
   casasFrase.setAttribute('aria-label', 'Frase');
-  const botaoFalar = el('button', 'caa-botao caa-falar', '🔊 Falar');
+  const botaoFalar = el('button', 'caa-botao caa-falar');
+  botaoFalar.append(iconePicto('ler-voz', 'solto'), 'Falar');
   const botaoApagar = el('button', 'caa-botao', '⌫');
   botaoApagar.setAttribute('aria-label', 'Apagar a última palavra');
   const botaoLimpar = el('button', 'caa-botao', '✕');
@@ -367,6 +365,20 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
     if (viva()) ajustarLado(true);
   };
   window.addEventListener('resize', aoRedimensionar);
+  // Na entrada, a largura útil pode mudar após a primeira medição.
+  // Só a largura conta aqui: a altura muda ao montar uma frase.
+  let larguraAnterior = 0;
+  const observarLargura = new ResizeObserver(() => {
+    if (!grade.isConnected) {
+      observarLargura.disconnect();
+      return;
+    }
+    if (rolagem.clientWidth !== larguraAnterior) {
+      larguraAnterior = rolagem.clientWidth;
+      ajustarLado(true);
+    }
+  });
+  observarLargura.observe(rolagem);
 
   // ------------------------------------------------------------ varredura --
   // Para quem não consegue apontar mas consegue UM gesto (um toque em
@@ -433,6 +445,7 @@ export function montarTelaPrancha(raiz: HTMLElement, conjunto: ConjuntoCaa, nav:
 
   function encerrar(): void {
     clearInterval(tique);
+    observarLargura.disconnect();
     window.removeEventListener('resize', aoRedimensionar);
     raiz.removeEventListener('pointerdown', aoApontar, true);
     raiz.removeEventListener('click', engolirClique, true);

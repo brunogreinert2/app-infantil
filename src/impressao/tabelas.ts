@@ -1,10 +1,12 @@
 // A tabela, a ficha individual e o caderno completo usam a MESMA arte A4.
+import { enfeitadas } from '../conteudo/letrasEnfeitadas';
 import { gerarCadernoAlfabeto } from '../conteudo/alfabetos';
 import { ID_LIVRO_NUMEROS, gerarCadernoNumeros } from '../conteudo/numeros';
 import { cssCadernoA4, corpoCadernoA4, imprimirDocumento } from './motorImpressao';
 
 function imprimirFichas(idLivro: string, ids?: string[]): void {
-  const todas = idLivro === ID_LIVRO_NUMEROS ? gerarCadernoNumeros() : gerarCadernoAlfabeto(idLivro);
+  const colecao = enfeitadas.find(g => g.livro.id === idLivro);
+  const todas = colecao?.fichas ?? (idLivro === ID_LIVRO_NUMEROS ? gerarCadernoNumeros() : gerarCadernoAlfabeto(idLivro));
   const fichas = ids ? todas.filter(f => ids.includes(f.id)) : todas;
   if (!fichas.length) return;
   const titulos: Record<string, string> = {
@@ -12,7 +14,7 @@ function imprimirFichas(idLivro: string, ids?: string[]): void {
     'alfabeto-cirilico': 'Historinhas - alfabeto cirílico',
     [ID_LIVRO_NUMEROS]: 'Historinhas - números',
   };
-  imprimirDocumento(titulos[idLivro] ?? 'Historinhas - alfabeto e encontros', corpoCadernoA4(fichas), cssCadernoA4());
+  imprimirDocumento(colecao?.livro.metadados.titulo ?? titulos[idLivro] ?? 'Historinhas - alfabeto e encontros', corpoCadernoA4(fichas), cssCadernoA4());
 }
 
 export function imprimirTabelaAlfabeto(idLivro: string): void { imprimirFichas(idLivro, ['tabela']); }
@@ -28,6 +30,10 @@ export function botoesTabelas(idLivro: string): Array<{ rotulo: string; acao: ()
       { rotulo: '🖨️ Caderno completo · A4', acao: () => imprimirFichas(idLivro) },
     ];
   }
+  if (enfeitadas.some(g => g.livro.id === idLivro)) return [
+    { rotulo: 'A a Z para recortar · 1 folha A4', acao: () => imprimirTabelaAlfabeto(idLivro) },
+    { rotulo: 'Caderno completo · 27 folhas A4', acao: () => imprimirCadernoAlfabeto(idLivro) },
+  ];
   if (idLivro !== 'alfabeto' && idLivro !== 'alfabeto-grego' && idLivro !== 'alfabeto-cirilico') return [];
   if (idLivro === 'alfabeto-cirilico') return [
     { rotulo: '🖨️ Alfabeto completo · 1 folha A4', acao: () => imprimirTabelaAlfabeto(idLivro) },

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pacote from './package.json' with { type: 'json' };
@@ -14,7 +15,30 @@ export default defineConfig({
     __VERSAO__: JSON.stringify(pacote.version),
     __MONTADO_EM__: JSON.stringify(new Date().toISOString().slice(0, 10)),
   },
+  // As gravuras também precisam funcionar quando um SVG inteiro vira imagem
+  // (quebra-cabeça e compartilhamento no iOS). Um SVG assim não pode baixar
+  // subimagens. Vite 5 trata ?inline de imagens como URL em desenvolvimento.
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/geradores/marcgrave/')) return 'gravuras-1648';
+        },
+      },
+    },
+  },
   plugins: [
+    {
+      name: 'gravuras-na-folha',
+      enforce: 'pre',
+      async load(id) {
+        const m = id.match(/\/src\/geradores\/marcgrave\/[\w-]+\.(png|svg)\?folha$/);
+        if (!m) return;
+        const dados = await readFile(id.split('?')[0]);
+        const mime = m[1] === 'png' ? 'image/png' : 'image/svg+xml';
+        return 'export default "data:' + mime + ';base64,' + dados.toString('base64') + '"';
+      },
+    },
     // PWA: instalável na tela do tablet e 100% offline após a primeira
     // visita (precache de tudo, incluindo fontes — princípio zero-rede).
     VitePWA({

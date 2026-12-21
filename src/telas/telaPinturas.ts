@@ -5,7 +5,7 @@
 // Não guarda nada novo: lê as mesmas chaves `<perfil>:colorir:<livro>:<asset>`
 // que a tela de pintar grava.
 
-import { ICONE } from './iconesDoMenu';
+import { ICONE, comIcone, icone } from './iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { arquivosAssets, livros } from '../conteudo/catalogo';
 import { colocarFormas, formasValidas } from '../canvas/formas';
@@ -74,7 +74,7 @@ export async function montarTelaPinturas(
   raiz.className = 'tela tela-pinturas';
   raiz.appendChild(
     barraTopo({
-      titulo: 'Minhas pinturas',
+      titulo: nav.abas ? 'Pinturas' : 'Minhas pinturas',
       icone: ICONE.pinturas,
       aoVoltar: nav.abas ? undefined : nav.estante,
       aoTrocarPerfil: nav.perfis,
@@ -86,11 +86,11 @@ export async function montarTelaPinturas(
   const pinturas = await listarPinturas();
   if (pinturas.length === 0) {
     const vazio = el('div', 'pinturas-vazio');
-    vazio.appendChild(el('p', 'capa-emoji', '🎨'));
+    vazio.appendChild(icone(ICONE.pinturas, 'solto', 'simbolo-galeria'));
     vazio.appendChild(
       el('p', 'texto-vazio', 'Aqui vão morar os seus desenhos pintados. Abra uma história, toque em “Pintar” e volte para ver!'),
     );
-    const ir = el('button', 'botao-grande', '📚 Escolher uma história');
+    const ir = comIcone(el('button', 'botao-grande'), ICONE.guia, 'Escolher uma história', 'solto');
     ir.addEventListener('click', nav.estante);
     vazio.appendChild(ir);
     raiz.appendChild(vazio);
