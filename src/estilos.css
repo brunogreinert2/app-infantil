@@ -2613,7 +2613,7 @@ button.casa-caa.vazia { cursor: pointer; }
    para as folhas ao lado, elas descem para baixo dele (2026-11-20) */
 .folhas-corpo > .folhas-formulario { flex: 1 1 16em; max-width: 24em; }
 /* as folhas são desenho: a largura mínima é em pixels, não em letras */
-.folhas-corpo > .folhas-previa { flex: 999 1 360px; min-width: min(100%, 360px); }
+.folhas-corpo > .area-previa { flex: 999 1 360px; min-width: min(100%, 360px); }
 .folhas-corpo > * { min-width: 0; }
 .folhas-formulario { display: flex; flex-direction: column; gap: 6px; }
 .folhas-formulario select, .folhas-formulario input { max-width: 100%; min-width: 0; box-sizing: border-box; }
@@ -3169,13 +3169,18 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
 
 /* Estante: todas as fileiras usam as mesmas margens e o mesmo intervalo.
    A largura disponível já desconta o menu lateral fixado no computador. */
-.tela-estante, .barra-topo:has(+ .pastas-estante), .pastas-estante {
+.tela:not(.tela-caa) {
   --acao-estante: var(--destaque);
   --linha-estante: var(--borda);
 }
-[data-theme='arco-iris'] :is(.tela-estante, .barra-topo:has(+ .pastas-estante), .pastas-estante) {
+[data-theme='arco-iris'] .tela:not(.tela-caa, .tela-abertura), [data-theme='arco-iris'] .painel-lateral {
   --acao-estante: #005349;
   --linha-estante: #657a75;
+  --borda: var(--linha-estante);
+  --destaque: var(--acao-estante);
+  --fundo: var(--papel-estante);
+  --sombra: none;
+  --ui-foco: #822b30;
   --papel-estante: #fbf7ed;
   --realce-estante: #e6f0e8;
   --cartao: #fffdf7;
@@ -3183,13 +3188,14 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
   --texto-suave: #344f49;
   --titulo: #822b30;
 }
-[data-theme='arco-iris'] .tela-estante { background: var(--papel-estante); }
+[data-theme='arco-iris'] .tela:not(.tela-caa, .tela-abertura) { background: var(--papel-estante); color: var(--texto); }
 .tela-estante { container: estante / inline-size; padding-bottom: 2rem; }
-.barra-topo:has(+ .pastas-estante, + .destaque-livro) {
+.tela > .barra-topo {
+  border-bottom: 1px solid var(--borda);
   padding-inline: max(1rem, (100% - 80rem) / 2);
   gap: .5rem;
 }
-.barra-topo:has(+ .pastas-estante, + .destaque-livro) :is(.chip-perfil, .botao-icone) {
+.tela > .barra-topo :is(.chip-perfil, .botao-icone) {
   display: grid;
   place-items: center;
   padding: 0;
@@ -3200,16 +3206,16 @@ body.caa-arrastando-corpo { -webkit-user-select: none; user-select: none; cursor
   height: 3rem;
   width: 3rem;
 }
-.barra-topo:has(+ .pastas-estante, + .destaque-livro) .chip-perfil { border-color: var(--acao-estante); }
-.barra-topo:has(+ .pastas-estante, + .destaque-livro) .ajustes .botao-icone { border: 1px solid var(--linha-estante); }
+.tela > .barra-topo .chip-perfil { border-color: var(--acao-estante); }
+.tela > .barra-topo .ajustes .botao-icone { border: 1px solid var(--linha-estante); }
 @media (max-width: 27rem) {
-  .barra-topo:has(+ .pastas-estante, + .destaque-livro) .titulo-barra { font-size: 1rem; gap: .25rem; }
+  .tela > .barra-topo .titulo-barra { font-size: 1rem; gap: .25rem; }
 }
 @media (max-width: 23rem) {
-  .barra-topo:has(+ .pastas-estante, + .destaque-livro) { gap: .25rem; font-size: 1rem; }
-  .barra-topo:has(+ .pastas-estante, + .destaque-livro) .titulo-barra .icone-do-texto { width: 1.1rem; height: 1.1rem; }
-  .barra-topo:has(+ .pastas-estante, + .destaque-livro) .ajustes { gap: .25rem; }
-  .barra-topo:has(+ .pastas-estante, + .destaque-livro) :is(.chip-perfil, .botao-icone) { min-width: 44px; width: 44px; }
+  .tela > .barra-topo { gap: .25rem; font-size: 1rem; }
+  .tela > .barra-topo .titulo-barra .icone-do-texto { width: 1.1rem; height: 1.1rem; }
+  .tela > .barra-topo .ajustes { gap: .25rem; }
+  .tela > .barra-topo :is(.chip-perfil, .botao-icone) { min-width: 44px; width: 44px; }
 }
 .pastas-estante, .destaque-livro, .colecao-estante {
   width: min(calc(100% - 2rem), 80rem);

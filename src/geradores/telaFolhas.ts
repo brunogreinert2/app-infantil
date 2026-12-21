@@ -8,6 +8,7 @@
 import { armazenamento } from '../armazenamento/armazenamento';
 import { corpoCadernoA4, cssCadernoA4, imprimirDocumento } from '../impressao/motorImpressao';
 import { barraTopo, el } from '../telas/comum';
+import { comIcone, ICONE } from '../telas/iconesDoMenu';
 import { separarSilabas, silabasComHifens } from '../conteudo/silabas';
 import { NOMES_COM_DESENHO } from './jogosDeMesa';
 import { nomesDosGrupos } from './pictogramasFolha';
@@ -139,8 +140,9 @@ function lista<T extends string | number>(opcoes: Array<{ valor: T; nome: string
   return sel;
 }
 
-function botao(texto: string, aoClicar: () => void): HTMLButtonElement {
+function botao(texto: string, aoClicar: () => void, desenho?: string): HTMLButtonElement {
   const b = el('button', 'botao-opcao', texto);
+  if (desenho) comIcone(b, desenho, texto, 'solto');
   b.type = 'button';
   b.addEventListener('click', aoClicar);
   return b;
@@ -223,6 +225,15 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   avisos.setAttribute('aria-live', 'polite');
   const previa = el('section', 'folhas-previa');
   previa.setAttribute('aria-label', 'Prévia');
+  const areaPrevia = el('div', 'area-previa');
+  const irAte = (alvo: HTMLElement) => {
+    alvo.focus({ preventScroll: true });
+    alvo.scrollIntoView({ block: 'start' });
+  };
+  const verPrevia = botao('Ver prévia', () => irAte(voltarOpcoes));
+  const voltarOpcoes = botao('Voltar às opções', () => irAte(verPrevia));
+  const quantidade = el('p', 'folhas-quantidade');
+  areaPrevia.append(voltarOpcoes, previa);
 
   const pedido = (): Pedido => {
     // o que foi guardado por uma versão antiga pode não servir: cai no inicial
@@ -255,6 +266,10 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
         if (codigoAtual && imprimirCodigo) resultado = { ...resultado, folhas: folhasComCodigo(resultado.folhas, codigoAtual) };
         avisos.innerHTML = '';
         for (const a of resultado.avisos) avisos.appendChild(el('li', undefined, a));
+        const n = folhasPara(resultado.folhas, paraQuem).length;
+        quantidade.textContent = n === 1 ? '1 página para imprimir' : n + ' páginas para imprimir';
+        imprimir.disabled = !n;
+        verPrevia.disabled = resultado.folhas.length === 0;
         previa.innerHTML = '';
         for (const f of resultado.folhas) {
           const figura = el('figure', 'folhas-folha');
@@ -279,14 +294,14 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           const voltarParaCa = { perfis: nav.voltar, voltar: () => void montarTelaFolhas(raiz, nav) };
           const fazer = el('div', 'folhas-fazer');
           fazer.append(
-            botao('🎨 Pintar', () => {
+            botao('Pintar', () => {
               window.scrollTo(0, 0);
               void montarTelaColorir(raiz, fonte(), '', voltarParaCa);
-            }),
-            botao('🧩 Quebra-cabeça', () => {
+            }, ICONE.pinturas),
+            botao('Quebra-cabeça', () => {
               window.scrollTo(0, 0);
               void montarTelaQuebraCabeca(raiz, fonte(), '', voltarParaCa);
-            }),
+            }, 'quebra-peca'),
           );
           if (pinturasGuardadas.has(chaveAnterior) && fonte().chave !== chaveAnterior) {
             fazer.append(botao('Continuar pintura anterior', () => void montarTelaColorir(raiz, fonte(false), '', voltarParaCa)));
@@ -296,13 +311,12 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
           const jogavel = !ehDoProfessor(f) && indice === 0 ? jogoDoPedido(pedido()) : undefined;
           if (jogavel) {
             fazer.prepend(
-              botao('🎮 Jogar', () => abrirJogo(pedido(), f.svg)),
+              botao('Jogar', () => abrirJogo(pedido(), f.svg), ICONE.jogos),
             );
           }
           figura.appendChild(fazer);
           previa.appendChild(figura);
         }
-        imprimir.disabled = !folhasPara(resultado.folhas, paraQuem).length;
         // a figura do calendário pode ser grande demais para guardar: sem ela
         const paraGuardar: Guardado = { tipo, secao, letra, paraQuem, imprimirCodigo, ampliada, braille, pedidos: { ...pedidos } };
         const cal = paraGuardar.pedidos.calendario;
@@ -1100,8 +1114,9 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     });
     lugarDoSeletor.appendChild(rotulado('O que você quer fazer?', seletorTipo));
   };
+  const desenhos = { jogos: ICONE.jogos, atividades: ICONE.escrevendo, papeis: ICONE.todasAsAnotacoes, planejar: ICONE.ensinar };
   for (const s of SECOES) {
-    const b = botao(`${s.emoji} ${s.nome}`, () => {
+    const b = botao(s.nome, () => {
       secao = s.id;
       const daqui = tiposDaSecao(secao);
       if (!daqui.some((t) => t.tipo === tipo)) {
@@ -1111,6 +1126,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
       desenharSeletor();
       atualizar(true);
     });
+    comIcone(b, desenhos[s.id], s.nome, 'solto');
     b.dataset.secao = s.id;
     abas.appendChild(b);
   }
@@ -1127,7 +1143,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   campoPesquisa.autocomplete = 'off';
   campoPesquisa.spellcheck = false;
   campoPesquisa.enterKeyHint = 'search';
-  const nomeDaPesquisa = el('label', 'caa-campo-nome', '🔎 Procurar uma folha');
+  const nomeDaPesquisa = el('label', 'caa-campo-nome', 'Procurar uma folha');
   nomeDaPesquisa.htmlFor = campoPesquisa.id;
   const achados = el('ul', 'folhas-achados');
   achados.setAttribute('aria-label', 'Folhas achadas');
@@ -1183,7 +1199,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   });
   mostrarAchados();
   pesquisa.append(nomeDaPesquisa, campoPesquisa, contagem, achados);
-  formulario.appendChild(pesquisa);
+  formulario.append(verPrevia, pesquisa);
   formulario.appendChild(abas);
   formulario.appendChild(lugarDoSeletor);
   formulario.appendChild(campos);
@@ -1192,7 +1208,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   formulario.appendChild(campoLetra);
   mostrarLetra();
   // sem a palavra "acessibilidade": é só uma folha maior, para quem quiser
-  const caixaAmpliada = marcar('🔍 Folha ampliada: letra e traço mais grossos, e maiores onde cabe', ampliada, (v) => {
+  const caixaAmpliada = marcar('Folha ampliada com letras e traços mais grossos', ampliada, (v) => {
     ampliada = v;
     desenharCampos(); // as dicas do formulário mudam (seis contas por folha, não doze)
     atualizar(true);
@@ -1212,7 +1228,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   );
   formulario.appendChild(avisos);
 
-  const imprimir = el('button', 'botao-grande', '🖨️ Imprimir ou guardar em PDF');
+  const imprimir = comIcone(el('button', 'botao-grande'), ICONE.folhas, 'Imprimir ou guardar em PDF', 'solto');
   imprimir.type = 'button';
   imprimir.addEventListener('click', () => {
     if (!resultado?.folhas.length) return;
@@ -1221,7 +1237,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
     const sufixo = paraQuem === 'aluno' ? ' - aluno' : paraQuem === 'professor' ? ' - professor' : '';
     imprimirDocumento(resultado.titulo + sufixo, corpoCadernoA4(vao), cssCadernoA4());
   });
-  formulario.appendChild(imprimir);
+  formulario.append(quantidade, imprimir);
   formulario.appendChild(
     el('p', 'folhas-dica', 'No computador, a janela de impressão tem "Salvar como PDF". Deixe a escala em 100% para as medidas saírem certas.'),
   );
@@ -1283,7 +1299,7 @@ export async function montarTelaFolhas(raiz: HTMLElement, nav: { voltar: () => v
   caixaCodigo.appendChild(montar);
   formulario.appendChild(caixaCodigo);
 
-  corpo.append(formulario, previa);
+  corpo.append(formulario, areaPrevia);
 
   // Arrastar a figura do calendário na prévia: muda a posição (posX/posY).
   const figuraArrastavel = (): (Pedido & { tipo: 'calendario' }) | undefined => {

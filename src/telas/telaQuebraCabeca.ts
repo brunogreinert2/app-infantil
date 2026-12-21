@@ -4,6 +4,7 @@
 // toque-para-trocar (tap-swap): mais robusto que arrastar em tablet de
 // entrada, e o puzzle de troca é sempre solucionável.
 
+import { comIcone } from './iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { derivarContornoPB } from '../canvas/camadaBase';
 import { soltarConfetes } from '../efeitos/confete';
@@ -39,7 +40,8 @@ export async function montarTelaQuebraCabeca(
 
   raiz.appendChild(
     barraTopo({
-      titulo: '🧩 ' + fonte.titulo,
+      titulo: fonte.titulo,
+      icone: 'quebra-peca',
       aoVoltar: nav.voltar,
       aoTrocarPerfil: nav.perfis,
     }),
@@ -75,11 +77,12 @@ export async function montarTelaQuebraCabeca(
     corpo.innerHTML = '';
     corpo.appendChild(el('h2', 'titulo-quebra', 'Quantas peças?'));
     corpo.appendChild(
-      el('p', 'instrucao-quebra', 'As peças vêm embaralhadas. Toque numa peça e depois em outra: elas trocam de lugar até o desenho ficar montado!'),
+      el('p', 'instrucao-quebra', 'Toque em duas peças para trocar suas posições. Repita até montar o desenho.'),
     );
     const grade = el('div', 'grade-tamanhos');
     for (const [rotulo, c, l] of TAMANHOS) {
-      const botao = el('button', 'botao-grande', rotulo);
+      const botao = el('button', 'botao-grande', String(c * l));
+      botao.setAttribute('aria-label', rotulo);
       // em arte retrato, gira a grade para as peças ficarem ~quadradas
       botao.addEventListener('click', () =>
         montarTabuleiro(retrato ? Math.min(c, l) : c, retrato ? Math.max(c, l) : l),
@@ -129,7 +132,7 @@ export async function montarTelaQuebraCabeca(
       soltarConfetes();
       const fim = el('div', 'rodape-livro');
       fim.appendChild(el('p', 'fim-livro', '🎉 Montou! Mandou muito bem!'));
-      const denovo = el('button', 'botao-grande', '🧩 Jogar de novo');
+      const denovo = comIcone(el('button', 'botao-grande'), 'quebra-peca', 'Jogar de novo', 'solto');
       denovo.addEventListener('click', escolherTamanho);
       const voltar = el('button', 'botao-grande botao-terminei', '✓ Pronto!');
       voltar.addEventListener('click', nav.voltar);

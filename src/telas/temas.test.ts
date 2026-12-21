@@ -56,7 +56,7 @@ describe('o contraste de cada tema (AAA)', () => {
   }
 
   it('a estante no tema Arco-íris mantém o contraste da letra, dos botões e das bordas', () => {
-    const bloco = css.match(/\[data-theme='arco-iris'\] :is\(\.tela-estante,[^{]+\{([^}]+)/);
+    const bloco = css.match(/\[data-theme='arco-iris'\] \.tela:not\(\.tela-caa,[^{]+\{([^}]+)/);
     if (!bloco) throw new Error('sem a paleta da estante');
     const c: Record<string, string> = {};
     for (const m of bloco[1].matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})\b/gi)) c[m[1]] = m[2];

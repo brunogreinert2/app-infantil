@@ -11,6 +11,7 @@
 // erro; acertar ganha cor e a palavra falada; a ajuda e a resposta aparecem
 // quando a criança pede. O progresso fica guardado pelo código da folha.
 
+import { comIcone } from '../telas/iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { soltarConfetes } from '../efeitos/confete';
 import { barraTopo, el } from '../telas/comum';
@@ -82,7 +83,7 @@ function botaoDasFalas(corpo: HTMLElement): HTMLButtonElement {
   const b = el('button', 'botao-opcao jogo-falas');
   b.type = 'button';
   const mostrar = () => {
-    b.textContent = falasLigadas ? '🔊 Falas ligadas' : '🔇 Falas desligadas';
+    comIcone(b, falasLigadas ? 'ler-voz' : 'sem-voz', falasLigadas ? 'Falas ligadas' : 'Falas desligadas', 'solto');
     b.setAttribute('aria-pressed', String(falasLigadas));
     corpo.classList.toggle('jogo-mudo', !falasLigadas);
   };
@@ -282,16 +283,22 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
   const grade = el('div', 'jogo-grade jogo-grade-caca');
   grade.style.setProperty('--colunas', String(jogo.colunas));
   grade.setAttribute('role', 'grid');
-  grade.setAttribute('aria-label', 'Grade de letras');
+  grade.setAttribute('aria-label', 'Grade de letras. Use as setas para andar e Enter para escolher a primeira e a última letra.');
+  grade.setAttribute('aria-rowcount', String(jogo.linhas));
+  grade.setAttribute('aria-colcount', String(jogo.colunas));
   const casas: HTMLElement[][] = [];
   for (let l = 0; l < jogo.linhas; l++) {
     casas.push([]);
+    const fileira = el('div', 'jogo-fileira');
+    fileira.setAttribute('role', 'row');
+    grade.appendChild(fileira);
     for (let c = 0; c < jogo.colunas; c++) {
       const casa = el('div', 'jogo-casa', jogo.grade[l][c]);
       casa.dataset.l = String(l);
       casa.dataset.c = String(c);
       casa.setAttribute('role', 'gridcell');
-      grade.appendChild(casa);
+      casa.tabIndex = l === 0 && c === 0 ? 0 : -1;
+      fileira.appendChild(casa);
       casas[l].push(casa);
     }
   }
@@ -415,6 +422,42 @@ async function montarCaca(corpo: HTMLElement, aviso: HTMLElement, jogo: CacaPala
     inicio = undefined;
     atual = undefined;
   };
+  // Uma parada de Tab na grade. O teclado usa a mesma escolha de duas
+  // pontas do toque, com o mesmo retorno de voz e salvamento.
+  grade.addEventListener('keydown', (ev) => {
+    const casa = ev.target;
+    if (!(casa instanceof HTMLElement) || !casa.classList.contains('jogo-casa') || inicio) return;
+    const l = Number(casa.dataset.l);
+    const c = Number(casa.dataset.c);
+    const teclas: Record<string, Casa> = {
+      ArrowLeft: [l, c - 1], ArrowRight: [l, c + 1],
+      ArrowUp: [l - 1, c], ArrowDown: [l + 1, c],
+      Home: [l, 0], End: [l, jogo.colunas - 1],
+    };
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      if (ev.repeat) return;
+      inicio = atual = [l, c];
+      soltar();
+    } else if (ev.key === 'Escape' && tocado) {
+      ev.preventDefault();
+      tocado = undefined;
+      marcar([]);
+      aviso.textContent = 'Seleção cancelada.';
+    } else if (teclas[ev.key]) {
+      ev.preventDefault();
+      const [y, x] = teclas[ev.key];
+      const proxima = casas[y]?.[x];
+      if (!proxima) return;
+      casa.tabIndex = -1;
+      proxima.tabIndex = 0;
+      proxima.focus();
+      if (tocado) {
+        const linha = linhaEntre(tocado, [y, x]);
+        marcar(linha.length ? linha : [tocado]);
+      }
+    }
+  });
   grade.addEventListener('pointerup', (ev) => {
     if (quadro.soltouDedo(ev)) return;
     soltar();

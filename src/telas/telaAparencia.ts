@@ -4,7 +4,7 @@
 // e o "Monte o seu": fundo + cor favorita, com legibilidade derivada
 // automaticamente (nunca combinação ilegível).
 
-import { ICONE } from './iconesDoMenu';
+import { ICONE, comIcone } from './iconesDoMenu';
 import { fundoLegivel } from '../canvas/cores';
 import { PILHAS_DE_FONTE } from '../fontes';
 import { falar } from '../tts';
@@ -61,7 +61,7 @@ export async function montarTelaAparencia(
   const amostra = el('p', 'previa-texto');
   amostra.append('E o texto fica assim.', el('br'), 'Com duas linhas, dá para ver o espaço entre elas.');
   previa.appendChild(amostra);
-  previa.appendChild(el('button', 'botao-grande', '🎨 E o botão fica assim'));
+  previa.appendChild(comIcone(el('span', 'botao-grande'), ICONE.aparencia, 'E o botão fica assim', 'solto'));
   corpo.appendChild(previa);
   // Sem a palavra "acessibilidade" em menu nenhum (Bruno, 2026-11-20): o rótulo
   // afasta quem mais precisa. O trabalho está feito antes; aqui é só escolher.
@@ -105,17 +105,21 @@ export async function montarTelaAparencia(
   );
   const gradeSoberania = el('div', 'grade-opcoes');
   const opcoesSoberania: Array<[string, boolean]> = [
-    ['✨ Usar o tema do livro', false],
-    ['🛡️ Manter meu tema', true],
+    ['Usar o tema do livro', false],
+    ['Manter meu tema', true],
   ];
   const soberanoAtual = await obterTemaSoberano();
   const botoesSoberania: HTMLButtonElement[] = [];
   for (const [rotulo, valor] of opcoesSoberania) {
     const botao = el('button', 'botao-opcao', rotulo);
+    botao.setAttribute('aria-pressed', String(valor === soberanoAtual));
     if (valor === soberanoAtual) botao.classList.add('ativa');
     botao.addEventListener('click', async () => {
       await definirTemaSoberano(valor);
-      botoesSoberania.forEach((b) => b.classList.remove('ativa'));
+      botoesSoberania.forEach((b) => {
+        b.classList.remove('ativa');
+        b.setAttribute('aria-pressed', String(b === botao));
+      });
       botao.classList.add('ativa');
     });
     botoesSoberania.push(botao);
@@ -133,8 +137,12 @@ export async function montarTelaAparencia(
     botao.style.fontFamily = PILHAS_DE_FONTE[f.id]; // amostra na própria fonte
     botao.addEventListener('click', async () => {
       await trocarFonte(f.id);
-      botoesFonte.forEach((b, fid) => b.classList.toggle('ativa', fid === f.id));
+      botoesFonte.forEach((b, fid) => {
+        b.classList.toggle('ativa', fid === f.id);
+        b.setAttribute('aria-pressed', String(fid === f.id));
+      });
     });
+    botao.setAttribute('aria-pressed', String(f.id === prefs.fonte));
     if (f.id === prefs.fonte) botao.classList.add('ativa');
     botoesFonte.set(f.id, botao);
     gradeFontes.appendChild(botao);

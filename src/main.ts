@@ -2,6 +2,7 @@
 // O app SEMPRE abre na seleção de perfil (spec 8.6) — nunca pula direto.
 
 import './estilos.css';
+import './layout.css';
 import './fontes';
 import { montarTelaAparencia } from './telas/telaAparencia';
 import type { Livro } from './motor/tipos';

@@ -11,6 +11,19 @@
 // nomeadas, moram em ./colorir/ com o mesmo nome.
 
 export const DESENHOS_DO_MENU: Record<string, string> = {
+  // Ferramentas da leitura e da pintura, no mesmo traço das abas.
+  'quebra-peca': '<path d="M12 35H36C30 28 30 11 44 11S58 28 52 35H76V58C84 51 96 54 96 66S84 81 76 74V90H52C59 79 54 68 44 68S29 79 36 90H12Z"/>',
+  'ler-voz': '<path d="M10 36H26L48 16V84L26 64H10Z M64 34Q78 50 64 66 M76 21Q101 50 76 79"/>',
+  'sem-voz': '<path d="M10 36H26L48 16V84L26 64H10Z M65 37L90 63M90 37L65 63"/>',
+  'pausar-voz': '<path d="M33 20V80M67 20V80" stroke-width="16"/>',
+  'parar-voz': '<rect x="22" y="22" width="56" height="56" rx="5" fill="currentColor"/>',
+  'regua-leitura': '<path d="M8 65L65 8L92 35L35 92Z M22 51L34 63 M38 35L46 43 M53 20L65 32"/>',
+  'balde-tinta': '<path d="M12 51L46 17L79 50L45 84Z M13 51H77 M45 40L20 14 M85 62C67 85 100 85 85 62Z"/>',
+  'trocar-tinta': '<path d="M10 41L40 11L69 40L39 70Z M11 41H68 M39 32L19 10 M12 86H84M71 74L84 86L71 97 M82 44C63 70 101 70 82 44Z"/>',
+  'pincel-tinta': '<path d="M37 56L78 12Q89 4 91 18L52 67Z M37 56Q20 51 19 70Q18 80 9 85Q51 94 52 67Z"/>',
+  'borracha-tinta': '<path d="M9 57L56 10L90 44L49 85H36Z M32 34L66 68 M48 85H91"/>',
+  'desfazer-tinta': '<path d="M36 15L12 39L36 63M14 39H60C95 39 95 84 60 84H38"/>',
+  'escolher-parte': '<path d="M34 18H15V90H85V18H66 M34 11H66V28H34Z M31 56L45 69L69 43"/>',
   // a calculadora
   calculadora:
     '<path d="M29 8 h42 q10 0 10 10 v64 q0 10 -10 10 h-42 q-10 0 -10 -10 v-64 q0 -10 10 -10Z M33 19 h34 q3 0 3 3 v12 q0 3 -3 3 h-34 q-3 0 -3 -3 v-12 q0 -3 3 -3Z"/> <path d="M28.6 51 A4.4 4.4 0 1 1 37.4 51 A4.4 4.4 0 1 1 28.6 51Z M45.6 51 A4.4 4.4 0 1 1 54.4 51 A4.4 4.4 0 1 1 45.6 51Z M62.6 51 A4.4 4.4 0 1 1 71.4 51 A4.4 4.4 0 1 1 62.6 51Z M28.6 65 A4.4 4.4 0 1 1 37.4 65 A4.4 4.4 0 1 1 28.6 65Z M45.6 65 A4.4 4.4 0 1 1 54.4 65 A4.4 4.4 0 1 1 45.6 65Z M62.6 65 A4.4 4.4 0 1 1 71.4 65 A4.4 4.4 0 1 1 62.6 65Z M28.6 79 A4.4 4.4 0 1 1 37.4 79 A4.4 4.4 0 1 1 28.6 79Z M45.6 79 A4.4 4.4 0 1 1 54.4 79 A4.4 4.4 0 1 1 45.6 79Z M62.6 79 A4.4 4.4 0 1 1 71.4 79 A4.4 4.4 0 1 1 62.6 79Z" fill="currentColor" stroke="none"/>',

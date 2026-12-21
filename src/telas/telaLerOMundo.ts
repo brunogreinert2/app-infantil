@@ -9,7 +9,7 @@
 // Sem cara de coisa de criança: nenhum bicho, nenhuma estrela. Quiz zero-gate,
 // como no resto do app: qualquer toque mostra a resposta certa, nada trava.
 
-import { ICONE } from './iconesDoMenu';
+import { ICONE, comIcone } from './iconesDoMenu';
 import { armazenamento } from '../armazenamento/armazenamento';
 import { fichaDePalavraPropria, type Contexto, type PalavraDoMundo } from '../conteudo/lerOMundo';
 import { svgPlacaDaPalavra } from '../conteudo/lerOMundoArte';
@@ -58,8 +58,8 @@ function botao(rotulo: string, classe: string, aoTocar: () => void): HTMLButtonE
   return b;
 }
 
-function botaoOuvir(texto: string, rotulo = '🔊 Ouvir'): HTMLButtonElement {
-  return botao(rotulo, 'botao-opcao lom-ouvir', () => falar(paraFalar(texto)));
+function botaoOuvir(texto: string, rotulo = 'Ouvir'): HTMLButtonElement {
+  return comIcone(botao('', 'botao-opcao lom-ouvir', () => falar(paraFalar(texto))), 'ler-voz', rotulo, 'solto');
 }
 
 // ---------------------------------------------------------------------------
@@ -248,7 +248,7 @@ async function abrirPalavra(raiz: HTMLElement, nav: NavLerOMundo, ordem: NaOrdem
     const linha = el('div', 'lom-partes');
     for (const pedaco of pedacos) linha.appendChild(botao(pedaco, 'lom-parte', () => falar(paraFalar(pedaco))));
     corpo.appendChild(linha);
-    corpo.appendChild(botaoOuvir(p.palavra, '🔊 A palavra inteira'));
+    corpo.appendChild(botaoOuvir(p.palavra, 'A palavra inteira'));
   } else if (passo === 2) {
     corpo.appendChild(el('p', 'lom-instrucao', `Encontre ${p.palavra}.`));
     corpo.appendChild(botaoOuvir(p.palavra));
