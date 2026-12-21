@@ -1,5 +1,27 @@
 # Geradores de folhas — `src/geradores/` (2026-11-16)
 
+## Oficina na versão 0.33.0
+
+A tela está ativa. Em **Fazer uma folha**, procure por palavra ou cole um código H1. Os atalhos abrem **Letras enfeitadas** e **Marcadores de página**. Os seis assuntos mostram os modelos de cada atividade. **Trocar folha** volta à escolha anterior, preservando a pesquisa e o foco. **Continuar** retoma o último pedido guardado no aparelho.
+
+### Como acrescentar uma atividade
+
+- Registre o gerador em `pedido.ts`. Em `buscaDeFolhas.ts`, inclua seu tipo em `ASSUNTOS` e dê um título curto em `ROTULOS`. A função `modelosDe` serve ao catálogo e à pesquisa. As seções antigas continuam compatíveis com os pedidos salvos.
+- Para manter os códigos H1, acrescente campos no fim da lista em `codigo.ts`. Não mude a ordem nem os valores padrão de pedidos antigos.
+- Teste a atividade em 320 e 390 px, com letra ampliada, teclado, prévia de impressão e sem internet depois do primeiro acesso.
+
+### Letras e marcadores do Ateliê
+
+As 78 matrizes de contorno vieram das Oficinas do Vivário e Gótica de 1798 do Ateliê de Διαφορεύς. Jardim usa Vivário, Vitral usa Catedral com moldura e Pena usa Königsberg livre. Cada coleção começa com A a Z numa página, seguida de 26 fichas. O caderno completo tem 27 páginas. Nos códigos antigos, folha vazia mantém a sequência das 26 individuais.
+
+O modelo Diário de leitura conserva o desenho anterior. Os três estilos de letras usam os sinais de acentuação das Oficinas e mantêm o nome na legenda. Com mais de dez letras, a inicial ocupa a coluna. Sem nomes, aparecem A, B, C e D. Os nomes dos alunos ficam fora dos códigos.
+
+Marcgrave adapta a folha de 1648 do Ateliê a quatro marcadores de 45 × 190 mm. As vinhetas, capitulares, remates e três gravuras vêm de `Marcadores-1648.html`. O ex-líbris tem espaço para a criança assinar. As figuras ficam incorporadas ao SVG pelo carregador `?folha` do Vite, inclusive em desenvolvimento e nos testes. O pacote separado de gravuras entra no cache offline.
+
+## Histórico da implementação
+
+As anotações abaixo descrevem as versões anteriores.
+
 Branch `fable/ler-o-mundo-e-caa`. **Não publicado.** Motores puros com teste e
 uma tela pronta, mas desligada (ver abaixo). Feito por Claude (Fable 5.2).
 

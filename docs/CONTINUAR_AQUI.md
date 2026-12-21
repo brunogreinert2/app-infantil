@@ -1,5 +1,12 @@
 # CONTINUAR AQUI — chave de handoff entre sessões/modelos
 
+## Historinhas 0.33.0 em preparação
+
+A branch `codex/estante-acessivel` parte da 0.32.0 (`f27babf`) e reúne a estante, os ajustes de layout e a nova Oficina. A versão em produção só muda com a publicação.
+
+- **Estante → Alfabetos** agora reúne Latino, Grego, Cirílico e os cadernos Jardim, Vitral e Pena. Cada novo caderno abre com as 26 capitulares para recortar em uma página A4.
+- **Fazer uma folha** tem seis assuntos, busca por nome ou código H1, retomada e atalhos. As coleções aparecem também nos marcadores de página, ao lado do modelo antigo e de Marcgrave 1648. Veja [Geradores](GERADORES.md).
+- O motor de leitura foi preservado. Para verificar a versão local, use Node 24, `npm test -- --maxWorkers=1` e `npm run build`.
 
 ## 🃏 Verso das cartas, modo otimizado e mais sentimentos (2026-12-04, branch `claude/project-thread-equ5ns`, PR 20)
 

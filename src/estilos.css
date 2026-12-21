@@ -2620,6 +2620,29 @@ button.casa-caa.vazia { cursor: pointer; }
 .folhas-formulario select { width: 100%; text-overflow: ellipsis; }
 .folhas-campos { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
 .folhas-campos .botao-opcao { align-self: flex-start; }
+.folhas-capitulares {
+  --ui-esp-1: 0.25rem;
+  --ui-esp-2: 0.5rem;
+  --ui-raio-1: 0.25rem;
+  --ui-raio-2: 0.5rem;
+  --ui-fundo-folha: #fff;
+  border: 0; padding: 0; margin: 0 0 var(--ui-esp-2); min-width: 0;
+}
+.folhas-capitulares legend { padding: 0; }
+.folhas-amostras {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.25em), 1fr));
+  gap: var(--ui-esp-2); margin: var(--ui-esp-2) 0;
+}
+.folhas-amostra {
+  display: flex; flex-direction: column; align-items: center; gap: var(--ui-esp-1);
+  padding: var(--ui-esp-2) var(--ui-esp-1); background: var(--cartao); color: var(--texto);
+  border: 2px solid var(--texto-suave); border-radius: var(--ui-raio-2); cursor: pointer;
+}
+.folhas-amostra:has(input:checked) { border-color: var(--destaque); box-shadow: inset 0 0 0 1px var(--destaque); }
+.folhas-amostra:focus-within { outline: 3px solid var(--ui-foco); outline-offset: 2px; }
+.folhas-amostra img { width: min(100%, 5em); aspect-ratio: 1; background: var(--ui-fundo-folha); border-radius: var(--ui-raio-1); }
+.folhas-amostra span { font-weight: 700; font-size: 0.9em; overflow-wrap: anywhere; text-align: center; }
+.folhas-amostra input { accent-color: var(--destaque); font-size: inherit; width: 1.1em; height: 1.1em; margin: 0; }
 .folhas-area, .folhas-formulario input[type='number'], .folhas-formulario input[type='file'] {
   padding: 10px 12px; border-radius: 12px; border: 2px solid var(--borda);
   background: var(--cartao); color: var(--texto); font: inherit; max-width: 100%; box-sizing: border-box;
@@ -2708,10 +2731,6 @@ button.casa-caa.vazia { cursor: pointer; }
 .jogo-dicas .jogo-lista { flex-direction: column; align-items: stretch; }
 .jogo-ajudas { justify-content: center; }
 
-/* ---------- a oficina em quatro seções (2026-11-19) ---------- */
-.folhas-secoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr)); gap: 6px; margin-bottom: 4px; }
-.folhas-secoes .botao-opcao { min-height: 48px; padding: 6px 8px; white-space: normal; line-height: 1.2; }
-.folhas-secoes .botao-opcao.ativa { border-color: var(--destaque); box-shadow: inset 0 0 0 3px var(--destaque); text-decoration: underline; text-underline-offset: 4px; }
 /* a pesquisa da oficina (2026-12-02): campo grande, letra do tema, resultados como botões largos */
 .folhas-pesquisa { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
 .folhas-pesquisa .caa-campo-nome { font-size: 1.05em; }
@@ -2727,8 +2746,6 @@ button.casa-caa.vazia { cursor: pointer; }
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
 }
 .folhas-achado-nome { font-weight: 700; }
-/* depois de abrir um achado, a tela rola até aqui: a barra do alto não cobre o «O que você quer fazer?» */
-.folhas-lugar-do-seletor { scroll-margin-top: 7em; }
 .folhas-achado-caminho { color: var(--texto-suave); font-size: 0.85em; }
 
 /* ---------- Jogos, a tela da criança (2026-11-19) ---------- */

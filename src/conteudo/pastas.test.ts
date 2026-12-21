@@ -58,6 +58,9 @@ describe('pastas da estante', () => {
       'alfabeto',
       'alfabeto-cirilico',
       'alfabeto-grego',
+      'capitulares-catedral',
+      'capitulares-konigsberg',
+      'capitulares-vivario',
     ]);
   });
 });

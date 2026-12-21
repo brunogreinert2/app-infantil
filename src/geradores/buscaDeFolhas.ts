@@ -15,6 +15,7 @@ import {
   NOMES_DAS_GRADES,
   NOMES_DAS_PAUTAS,
   NOMES_DAS_SILABAS,
+  NOMES_DA_GEOMETRIA,
   NOMES_DA_LOGICA,
   NOMES_DA_MATEMATICA,
   NOMES_DA_MOTORA,
@@ -32,9 +33,12 @@ import {
   type SecaoDaOficina,
   type TipoDeFolha,
 } from './pedido';
+import { COLECOES, ehColecao } from './capitulares';
+import { ESTILOS_DE_MARCADOR, type EstiloMarcador } from './marcadores';
 import { NOMES_DOS_CADERNOS } from './cadernos';
 
 export interface FolhaAchada {
+  valor?: string;
   tipo: TipoDeFolha;
   /** a seção onde a folha mora (a oficina vai até ela) */
   secao: SecaoDaOficina;
@@ -94,6 +98,11 @@ const SINONIMOS: Partial<Record<TipoDeFolha | `${TipoDeFolha}.${string}`, string
   grade: 'papel',
   reguas: 'regua medir centimetro',
   calendario: 'mes ano datas feriados',
+  'alfabetos.enfeitadas': 'capitulares inicial iluminura recorte recortar medieval arte letras decoradas',
+  'cartoes.marcadores': 'marca pagina livro leitura',
+  'cartoes.marcgrave': 'gravuras animais peixes aves preguica historia natural ex libris',
+  'cartoes.catedral': 'gotica',
+  'cartoes.konigsberg': 'gotica kant',
   'cartoes.hq': 'gibi tirinha',
   'cartoes.crachas': 'nome',
   'cartoes.qr': 'qrcode qr code endereco site link celular camera divulgar',
@@ -151,16 +160,27 @@ function modelosDe(tipo: TipoDeFolha): Array<{ valor: string; nome: string; apli
           p.modelo = valor as typeof p.modelo;
         },
       }));
-    case 'alfabetos':
-      return Object.entries(NOMES_DOS_CADERNOS).map(([valor, nome]) => ({
-        valor,
-        nome,
+    case 'alfabetos': {
+      const nomes = {
+        ...NOMES_DOS_CADERNOS,
+        ...Object.fromEntries(Object.entries(COLECOES).map(([id, c]) => [id, 'Letras enfeitadas · ' + c.tema + ' (' + c.nome + ')'])),
+      };
+      return Object.entries(nomes).map(([valor, nome]) => ({
+        valor, nome,
         aplicar: (p: Pedido) => {
-          if (p.tipo !== 'alfabetos' || p.caderno === valor) return;
-          p.caderno = valor as typeof p.caderno;
-          p.folha = '';
+          if (p.tipo !== 'alfabetos') return;
+          if (valor === 'enfeitadas' || ehColecao(valor)) {
+            p.caderno = ehColecao(valor) ? valor : ehColecao(p.caderno) ? p.caderno : 'vivario';
+            p.folha = 'tabela';
+          } else if (p.caderno !== valor) {
+            p.caderno = valor as typeof p.caderno;
+            p.folha = 'grupo:Alfabeto completo';
+          }
         },
       }));
+    }
+    case 'geometria':
+      return comModelo(NOMES_DA_GEOMETRIA);
     case 'matematica':
       return comModelo(NOMES_DA_MATEMATICA);
     case 'silabas':
@@ -174,7 +194,17 @@ function modelosDe(tipo: TipoDeFolha): Array<{ valor: string; nome: string; apli
     case 'motora':
       return comModelo(NOMES_DA_MOTORA);
     case 'cartoes':
-      return comModelo(NOMES_DOS_CARTOES);
+      return [
+        ...comModelo(NOMES_DOS_CARTOES),
+        ...Object.entries(ESTILOS_DE_MARCADOR).map(([valor, estilo]) => ({
+          valor, nome: 'Marcadores de página · ' + estilo,
+          aplicar: (p: Pedido) => {
+            if (p.tipo !== 'cartoes') return;
+            p.modelo = 'marcadores';
+            p.marcador = valor as EstiloMarcador;
+          },
+        })),
+      ];
     case 'braille':
       return comModelo(NOMES_DO_BRAILLE);
     case 'rotina':
@@ -196,21 +226,53 @@ function modelosDe(tipo: TipoDeFolha): Array<{ valor: string; nome: string; apli
   }
 }
 
+// Um mesmo gerador pode aparecer em mais de um assunto. As seções originais
+// continuam nos pedidos salvos. O catálogo e a busca compartilham os modelos.
+export const ASSUNTOS: { nome: string; desenho: string; tipos: TipoDeFolha[] }[] = [
+  { nome: 'Letras e leitura', desenho: 'letras', tipos: ['alfabetos', 'silabas', 'braille', 'lerOMundo'] },
+  { nome: 'Matemática', desenho: 'numeros', tipos: ['numeros', 'contas', 'matematica', 'geometria', 'recortar', 'reguas', 'plano'] },
+  { nome: 'Jogos', desenho: 'brincar', tipos: ['caca', 'cruzadinha', 'jogo', 'logica', 'silabas', 'pictogramas'] },
+  { nome: 'Arte e recorte', desenho: 'pinturas', tipos: ['cartoes', 'motora', 'geometria', 'recortar'] },
+  { nome: 'Papéis e capas', desenho: 'caderno', tipos: ['pauta', 'grade', 'capa', 'cartoes', 'reguas', 'calendario'] },
+  { nome: 'Planejar a aula', desenho: 'professora', tipos: ['rotina', 'sequencia', 'pictogramas', 'calendario', 'braille'] },
+];
+
+export const ROTULOS: Record<TipoDeFolha, string> = {
+  alfabetos: 'Alfabetos para pintar', silabas: 'Sílabas', braille: 'Braille', lerOMundo: 'Ler o Mundo',
+  numeros: 'Números para pintar', contas: 'Contas e tabuada', matematica: 'Relógio e reta numérica',
+  geometria: 'Geometria', recortar: 'Matemática de recortar', reguas: 'Réguas', plano: 'Plano cartesiano',
+  caca: 'Caça-palavras', cruzadinha: 'Cruzadinha', jogo: 'Jogos de mesa', logica: 'Labirinto e sudoku',
+  pictogramas: 'Pictogramas', cartoes: 'Cartões e quadrinhos', motora: 'Coordenação motora',
+  pauta: 'Folha pautada', grade: 'Grades e pontos', capa: 'Capas', calendario: 'Calendário',
+  rotina: 'Rotina visual', sequencia: 'Sequência didática',
+};
+
+export function opcoesDoTipo(tipo: TipoDeFolha): FolhaAchada[] {
+  const t = TIPOS.find(item => item.tipo === tipo)!;
+  // Desenhos e estilos ficam no editor ou na busca. Aqui basta um botão por atividade.
+  const modelos = modelosDe(tipo).filter(m =>
+    (tipo !== 'alfabetos' || !ehColecao(m.valor)) &&
+    (tipo !== 'cartoes' || m.valor in NOMES_DOS_CARTOES));
+  const caminho = ASSUNTOS.find(a => a.tipos.includes(tipo))!.nome;
+  if (!modelos.length) return [{ tipo, nome: t.nome, secao: t.secao, caminho }];
+  return modelos.map(m => ({ ...m, tipo, secao: t.secao, caminho: caminho + ' › ' + ROTULOS[tipo] }));
+}
+
 let indice: Entrada[] | undefined;
 
 function montarIndice(): Entrada[] {
   const todas: Entrada[] = [];
   for (const t of TIPOS) {
     const secao = SECOES.find((s) => s.id === t.secao);
-    const nomeDaSecao = secao?.nome ?? '';
-    const deCima = [...palavras(nomeDaSecao), ...palavras(SINONIMOS[t.tipo] ?? '')];
+    const nomeDaSecao = ASSUNTOS.find(a => a.tipos.includes(t.tipo))!.nome;
+    const deCima = [...palavras(secao?.nome ?? ''), ...palavras(SINONIMOS[t.tipo] ?? '')];
     todas.push({ tipo: t.tipo, secao: t.secao, nome: t.nome, caminho: nomeDaSecao, proprias: palavras(t.nome), outras: deCima });
     for (const m of modelosDe(t.tipo)) {
       todas.push({
         tipo: t.tipo,
         secao: t.secao,
         nome: m.nome,
-        caminho: `${nomeDaSecao} › ${t.nome}`,
+        caminho: `${nomeDaSecao} › ${ROTULOS[t.tipo]}`,
         aplicar: m.aplicar,
         proprias: palavras(m.nome),
         // o nome do tipo de cima NÃO entra: «tang» acharia também Material

@@ -13,13 +13,16 @@ import { fichaDePalavraPropria, gerarCadernoLerOMundo, type Contexto } from '../
 import { svgPalavraA4 } from '../conteudo/lerOMundoArte';
 import { comLetraDaLegenda } from '../conteudo/alfabetoArte';
 import { letraEmUso, tabelaDaLetra } from './comum';
+import { ehColecao, gerarCapitulares, type Colecao } from './capitulares';
 
-export type Caderno = 'alfabeto' | 'alfabeto-grego' | 'alfabeto-cirilico' | 'numeros' | 'ler-o-mundo';
+export type Alfabeto = 'alfabeto' | 'alfabeto-grego' | 'alfabeto-cirilico' | Colecao;
+export type Caderno = Alfabeto | 'numeros' | 'ler-o-mundo';
 
-export const NOMES_DOS_CADERNOS: Record<Exclude<Caderno, 'numeros' | 'ler-o-mundo'>, string> = {
+export const NOMES_DOS_CADERNOS = {
   alfabeto: 'O Alfabeto',
   'alfabeto-grego': 'O Alfabeto Grego (grego antigo)',
   'alfabeto-cirilico': 'O Alfabeto Cirílico (russo e bielorrusso)',
+  enfeitadas: 'Letras enfeitadas',
 };
 
 /** Onde a palavra própria aparece na ficha do Ler o Mundo (o desenho em volta dela). */
@@ -58,12 +61,10 @@ export function fichasDoCaderno(caderno: Caderno): FichaAlfabeto[] {
   const chave = caderno === 'ler-o-mundo' ? `${caderno}:${letraEmUso()}` : caderno;
   let fichas = cache.get(chave);
   if (!fichas) {
-    fichas =
-      caderno === 'numeros'
-        ? gerarCadernoNumeros()
-        : caderno === 'ler-o-mundo'
-          ? naLetraEscolhida(gerarCadernoLerOMundo)
-          : gerarCadernoAlfabeto(caderno);
+    if (ehColecao(caderno)) fichas = gerarCapitulares(caderno);
+    else if (caderno === 'numeros') fichas = gerarCadernoNumeros();
+    else if (caderno === 'ler-o-mundo') fichas = naLetraEscolhida(gerarCadernoLerOMundo);
+    else fichas = gerarCadernoAlfabeto(caderno);
     cache.set(chave, fichas);
   }
   return fichas;
@@ -72,19 +73,31 @@ export function fichasDoCaderno(caderno: Caderno): FichaAlfabeto[] {
 /** As opções do formulário: todas, cada grupo, cada folha (e a palavra própria). */
 export function opcoesDeFolha(caderno: Caderno): Array<{ valor: string; nome: string }> {
   const fichas = fichasDoCaderno(caderno);
-  const grupos = [...new Set(fichas.map((f) => f.grupo))];
+  const enfeitadas = ehColecao(caderno);
+  const individuais = enfeitadas ? fichas.slice(1) : fichas;
+  const grupos = [...new Set(individuais.map((f) => f.grupo))];
   const plural = (n: number) => (n === 1 ? '1 folha' : `${n} folhas`);
   return [
-    { valor: '', nome: `Todas (${plural(fichas.length)})` },
+    ...(enfeitadas ? [
+      { valor: fichas[0].id, nome: 'A a Z em uma folha' },
+      { valor: 'caderno', nome: `Todas (${plural(fichas.length)})` },
+      { valor: '', nome: `Uma por letra (${plural(individuais.length)})` },
+    ] : [{ valor: '', nome: `Todas (${plural(fichas.length)})` }]),
     ...grupos.map((g) => ({ valor: `grupo:${g}`, nome: `${g} (${plural(fichas.filter((f) => f.grupo === g).length)})` })),
     ...(caderno === 'ler-o-mundo' ? [{ valor: PALAVRA_PROPRIA, nome: '✏️ Uma palavra sua (a ficha da palavra que você escolher)' }] : []),
-    ...fichas.map((f) => ({ valor: f.id, nome: `· ${f.titulo}` })),
+    ...individuais.map((f) => ({ valor: f.id, nome: `· ${f.titulo}` })),
   ];
 }
 
 /** As folhas escolhidas. Escolha que não existe mais (versão antiga) cai em todas. */
 export function folhasDoCaderno(caderno: Caderno, folha: string): FichaAlfabeto[] {
   const fichas = fichasDoCaderno(caderno);
+  // Os primeiros códigos H1 das enfeitadas com folha vazia começam no A.
+  // Conservar a ordem também preserva a pintura salva pelo índice da página.
+  if (ehColecao(caderno)) {
+    if (folha === '') return fichas.slice(1);
+    if (folha === 'caderno') return fichas;
+  }
   if (folha.startsWith('grupo:')) {
     const grupo = fichas.filter((f) => f.grupo === folha.slice(6));
     if (grupo.length) return grupo;

@@ -980,6 +980,9 @@ describe('código da folha', () => {
       ['sudoku 6', 'H1-64R7-WC3Y-6MYJ-EWVN-CHQP-PX9P-FRSK-TC8P', 547246054],
       ['parábola', 'H1-6XZ3-0ZHJ-74YN-8ZHM-7NA0-3', 1988075199],
       ['sequência do Leão', 'H1-64V7-WC8V', 142976344],
+      // Fichas da 0.20.0, antes de incluir as Letras enfeitadas.
+      ['B de bola', 'H1-64W7-WC3Y-6MV3-T9VC-CNT7-4R9G-68J', 1114333893],
+      ['Beta', 'H1-64W7-WC3Y-6MTK-T9V1-DHK6-2RK5-EHQJ-TSVJ-CNKP-YZHN-6RYJ-EV35-EHS6-2C1J-W', 2479701731],
     ];
     for (const [nome, codigo, impressao] of referencia) {
       const d = decodificar(codigo);

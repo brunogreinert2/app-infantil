@@ -4,6 +4,7 @@
 import { armazenamento } from '../armazenamento/armazenamento';
 import { comIcone, ICONE, icone, iconeDaPasta, iconeDoLivro } from './iconesDoMenu';
 import { creditoDoAutor } from '../conteudo/credito';
+import { ehColecao, matriz } from '../geradores/capitulares';
 import { arquivosAssets, livros } from '../conteudo/catalogo';
 import { PASTAS, PASTA_PADRAO, acharPasta, secoesDaPasta, todasAsPastas } from '../conteudo/pastas';
 import type { Livro } from '../motor/tipos';
@@ -22,7 +23,8 @@ interface Navegacao extends AbasDaEstante {
 // desenho aparece no destaque e na coleção. Só usamos arte do acervo.
 function ilustracao(livro: Livro): HTMLImageElement | null {
   const arquivo = livro.metadados.assets?.find((a) => a.tipo === 'colorir')?.arquivo_interativo;
-  const svg = arquivo && arquivosAssets[arquivo];
+  const colecao = livro.id.replace(/^capitulares-/, '');
+  const svg = ehColecao(colecao) ? matriz(colecao, 'A') : arquivo && arquivosAssets[arquivo];
   if (!svg) return null;
   const img = el('img', 'arte-estante');
   img.alt = '';
@@ -50,7 +52,7 @@ function cartaoLivro(livro: Livro, progresso: Progresso | null, historia: boolea
   const cartao = el('button', 'cartao-livro');
   cartao.type = 'button';
   const capa = el('span', 'capa-estante');
-  const arte = historia && ilustracao(livro);
+  const arte = (historia || livro.id.startsWith('capitulares-')) && ilustracao(livro);
   if (arte) capa.appendChild(arte);
   capa.appendChild(icone(iconeDoLivro(livro.id), 'solto', 'capa-picto'));
   cartao.append(capa, el('span', 'titulo-livro', livro.metadados.titulo));

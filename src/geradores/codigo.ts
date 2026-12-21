@@ -52,6 +52,7 @@ export const CAMPOS_NO_CODIGO: string[] = [
   'economia',
   // 2026-12-08: o meu dado (nome e palavras)
   'meuNome', 'meuDado',
+  'marcador',
 ];
 
 const LETRAS_NO_CODIGO: Letra[] = ['atkinson', 'cardo', 'opendyslexic'];

@@ -345,7 +345,7 @@ export async function montarTelaConfiguracoes(
   }
   if (nav.folhas) {
     corpo.appendChild(
-      el('p', 'texto-sobre', 'Caça-palavras, cruzadinha, folha pautada (comum e ampliada), quadriculado, régua, plano cartesiano e calendário: feitos na hora, para imprimir.'),
+      el('p', 'texto-sobre', 'Procure pelo nome ou escolha um assunto. Monte jogos, alfabetos, marcadores de página e outras atividades para pintar ou imprimir.'),
     );
     const abrirFolhas = comIcone(el('button', 'botao-grande'), ICONE.folhas, 'Fazer uma folha', 'solto');
     abrirFolhas.addEventListener('click', nav.folhas);

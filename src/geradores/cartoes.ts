@@ -3,6 +3,7 @@
 
 import { TINTA, escrever, folha, folhaNua, mm, n, negrito, textoSeguro } from './comum';
 import { cabecalho, face, paginar, type Folha } from './jogosDeMesa';
+import { ESTILOS_DE_MARCADOR, marcadorArtistico, type EstiloMarcador } from './marcadores';
 import { braille, desenharBraille, textoDaPeca } from './braille';
 
 // ---------------------------------------------------------------------------
@@ -140,7 +141,7 @@ export function svgCrachasA4(nomes: string[], linha2 = ''): Folha[] {
 }
 
 /** Marcadores de página de 45 × 190 mm, quatro por folha, com o desenho do livro. */
-export function svgMarcadoresA4(nomes: string[]): Folha[] {
+export function svgMarcadoresA4(nomes: string[], estilo: EstiloMarcador = 'leitura'): Folha[] {
   const w = mm(45);
   const h = mm(190);
   const x0 = 400 - w * 2;
@@ -151,6 +152,10 @@ export function svgMarcadoresA4(nomes: string[]): Folha[] {
     pagina.forEach((nome, k) => {
       const x = x0 + k * w;
       corpo += moldura(x, y0, w, h);
+      if (estilo !== 'leitura' && Object.prototype.hasOwnProperty.call(ESTILOS_DE_MARCADOR, estilo)) {
+        corpo += '<g transform="translate(' + n(x) + ' ' + n(y0) + ')">' + marcadorArtistico(estilo, nome, k, w) + '</g>';
+        return;
+      }
       corpo += face({ texto: '', figura: 'livro' }, x + 30, y0 + 30, w - 60, w - 60, 'figura');
       const campos = ['Este livro é de:', 'Comecei em:', 'Parei na página:', 'Terminei em:'];
       campos.forEach((c, j) => {
@@ -160,7 +165,7 @@ export function svgMarcadoresA4(nomes: string[]): Folha[] {
         corpo += `<path d="M${n(x + 22)} ${y + 56}H${n(x + w - 22)}" stroke="${TINTA}" stroke-width="1.4"/>`;
       });
     });
-    return { titulo: `Marcadores${todas.length > 1 ? ` ${i + 1}` : ''}`, svg: folhaNua('Marcadores de página', corpo) };
+    return { titulo: `Marcadores${todas.length > 1 ? ` ${i + 1}` : ''}`, svg: folhaNua(estilo === 'leitura' ? 'Marcadores de página' : 'Marcadores de página · ' + ESTILOS_DE_MARCADOR[estilo], corpo) };
   });
 }
 
